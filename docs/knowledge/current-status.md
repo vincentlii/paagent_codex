@@ -20,6 +20,8 @@ verification_scope:
 
 ## 2026-11-06：集成PA/VPA候选仅本地验收
 
+**同日勘误：整体完成结论已撤回。** [逐页原文复核](../quality/forward_scope_recheck_20261106.md)覆盖46页指南、21页报告及全部42项，复现正式record丢失日线、volume_context_v2回放身份不一致，并列出覆盖告警、正式时段统计、可靠性、逐笔复盘、时效、冻结登记和网页设置等未齐子项。下述测试数是旧工程回执，不能代替缺口验收；候选须补齐后重新验收，仍不操作VPS。
+
 [本地验收与未验证边界](../quality/forward_candidate_acceptance_20261106.md)对应
 [42项实施基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)：冻结混合退出/净RR/stop-limit、
 候选相关VPA解释、neutral区间边界机会、核心编排拆分、4h+日线、8周量能缓存、覆盖/过期及只读复盘。

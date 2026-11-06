@@ -1,0 +1,488 @@
+{
+  "audited_head": "e13f2964aa1191ecec195f8a9334d3feeb133a91",
+  "guide_pages": 46,
+  "report_pages": 21,
+  "guide_step_headers": [
+    {
+      "step": "P0.1",
+      "page": 6,
+      "title": "密钥卫生"
+    },
+    {
+      "step": "P0.2",
+      "page": 6,
+      "title": "止损触发后按市价成交"
+    },
+    {
+      "step": "P0.3",
+      "page": 8,
+      "title": "账户级亏损熔断与持仓上限"
+    },
+    {
+      "step": "P0.4",
+      "page": 10,
+      "title": "可用性告警与  Fast 复核"
+    },
+    {
+      "step": "P0.5",
+      "page": 11,
+      "title": "治理文档修复"
+    },
+    {
+      "step": "P0.6",
+      "page": 12,
+      "title": "生产版本冻结窗口"
+    },
+    {
+      "step": "P1.1",
+      "page": 12,
+      "title": "历史因果快照构造器"
+    },
+    {
+      "step": "P1.2",
+      "page": 14,
+      "title": "防记忆变换"
+    },
+    {
+      "step": "P1.3",
+      "page": 14,
+      "title": "离线回放执行器"
+    },
+    {
+      "step": "P1.4",
+      "page": 15,
+      "title": "统一结果口径: ITT 净  R 报表"
+    },
+    {
+      "step": "P1.5",
+      "page": 16,
+      "title": "等待影子候选:强制选择臂"
+    },
+    {
+      "step": "P1.6",
+      "page": 17,
+      "title": "概率可靠性报表"
+    },
+    {
+      "step": "P1.7",
+      "page": 17,
+      "title": "对照基线臂"
+    },
+    {
+      "step": "P2.1",
+      "page": 18,
+      "title": "按⻛险定仓"
+    },
+    {
+      "step": "P2.2",
+      "page": 19,
+      "title": "组合⻛险层"
+    },
+    {
+      "step": "P2.3",
+      "page": 20,
+      "title": "佣金后资格去概率化"
+    },
+    {
+      "step": "P2.4",
+      "page": 21,
+      "title": "分腿费用与滑点"
+    },
+    {
+      "step": "P2.5",
+      "page": 21,
+      "title": "突破入场单( stop 单)"
+    },
+    {
+      "step": "P2.6",
+      "page": 23,
+      "title": "结构止盈与最低净  RR"
+    },
+    {
+      "step": "P2.7",
+      "page": 24,
+      "title": "跨交易所基差记录"
+    },
+    {
+      "step": "P3.1",
+      "page": 25,
+      "title": "可执行机会地图"
+    },
+    {
+      "step": "P3.2",
+      "page": 25,
+      "title": "拆除 “ 分歧即等待 ”"
+    },
+    {
+      "step": "P3.3",
+      "page": 27,
+      "title": "neutral 与区间策略"
+    },
+    {
+      "step": "P3.4",
+      "page": 28,
+      "title": "硬禁令条件化"
+    },
+    {
+      "step": "P3.5",
+      "page": 29,
+      "title": "程序侧交易管理"
+    },
+    {
+      "step": "P3.6",
+      "page": 29,
+      "title": "Skill 与知识去噪"
+    },
+    {
+      "step": "P3.7",
+      "page": 30,
+      "title": "决策姿态档位对照"
+    },
+    {
+      "step": "P4.1",
+      "page": 31,
+      "title": "缓存友好的  Prompt 排序"
+    },
+    {
+      "step": "P4.2",
+      "page": 31,
+      "title": "Stage 2 续接与新开对照"
+    },
+    {
+      "step": "P4.3",
+      "page": 32,
+      "title": "模型档位与  Fast 对照"
+    },
+    {
+      "step": "P4.4",
+      "page": 32,
+      "title": "额度感知调度"
+    },
+    {
+      "step": "P4.5",
+      "page": 33,
+      "title": "VPA 不可用时的显式降级"
+    },
+    {
+      "step": "P4.6",
+      "page": 34,
+      "title": "品种事实与量能范围"
+    },
+    {
+      "step": "P4.7",
+      "page": 35,
+      "title": "日线背景"
+    },
+    {
+      "step": "P4.8",
+      "page": 35,
+      "title": "拆分  two_stage.py 与隔离遗留路径"
+    },
+    {
+      "step": "P5.1",
+      "page": 36,
+      "title": "逐笔复盘与错失复盘"
+    },
+    {
+      "step": "P5.2",
+      "page": 37,
+      "title": "经验池写入与启用"
+    },
+    {
+      "step": "P5.3",
+      "page": 38,
+      "title": "概率校准映射"
+    },
+    {
+      "step": "P5.4",
+      "page": 39,
+      "title": "实验登记与发布节奏"
+    },
+    {
+      "step": "P6.1",
+      "page": 40,
+      "title": "晋级门槛"
+    },
+    {
+      "step": "P6.2",
+      "page": 40,
+      "title": "实盘账户与密钥隔离"
+    },
+    {
+      "step": "P6.3",
+      "page": 41,
+      "title": "小额实盘与放量规则"
+    }
+  ],
+  "original_and_plan_step_sets_match": true,
+  "probability_example": {
+    "sample_count": 2,
+    "bins": [
+      {
+        "lower_percent": 60,
+        "upper_percent": 70,
+        "count": 2,
+        "mean_prior": 0.6,
+        "observed_tp_first_rate": 0.5
+      }
+    ],
+    "brier_score": 0.26,
+    "interpretation": "descriptive_uncalibrated_prior_only",
+    "sample_unit": "closed_plan_not_independent_episode"
+  },
+  "public_coverage_example": {
+    "status": "available",
+    "actual_groups": [],
+    "coverage_groups": [
+      {
+        "success_coverage": 0.5,
+        "below_observed_coverage_target": true
+      }
+    ]
+  },
+  "trading_ui_contains_stop_exit_mode": false,
+  "dashboard_consumes_below_coverage_flag": false,
+  "step_count": 42,
+  "record_roundtrip": {
+    "daily_high_change_record_hash_equal": true,
+    "original_htf_evidence_count": 40,
+    "replayed_htf_evidence_count": 20,
+    "daily_status_after_replay": "available",
+    "daily_has_frame_after_replay": false,
+    "original_volume_version": "volume_context_v2",
+    "replayed_volume_version": null,
+    "original_vpa_hash": "915ebe2fac1e1f22dd84f674f260c04ead795a2b20ff34913f9792ecf32a58a7",
+    "replayed_vpa_hash": "ec923a55623d6a67fff80e83726faee312d92920922ea3ffbfc1188dabbbe9a5",
+    "replay_error": "frozen VPA catalog snapshot_hash does not match the frame"
+  },
+  "scope_matrix": [
+    {
+      "step": "P0.1",
+      "pages": "6",
+      "status": "用户"
+    },
+    {
+      "step": "P0.2",
+      "pages": "6–8",
+      "status": "部分"
+    },
+    {
+      "step": "P0.3",
+      "pages": "8–10",
+      "status": "后置"
+    },
+    {
+      "step": "P0.4",
+      "pages": "10–11",
+      "status": "部分"
+    },
+    {
+      "step": "P0.5",
+      "pages": "11",
+      "status": "本地"
+    },
+    {
+      "step": "P0.6",
+      "pages": "12",
+      "status": "部分"
+    },
+    {
+      "step": "P1.1",
+      "pages": "12–13",
+      "status": "阻断"
+    },
+    {
+      "step": "P1.2",
+      "pages": "14",
+      "status": "后置"
+    },
+    {
+      "step": "P1.3",
+      "pages": "14–15",
+      "status": "后置"
+    },
+    {
+      "step": "P1.4",
+      "pages": "15–16",
+      "status": "部分"
+    },
+    {
+      "step": "P1.5",
+      "pages": "16–17",
+      "status": "后置"
+    },
+    {
+      "step": "P1.6",
+      "pages": "17",
+      "status": "部分"
+    },
+    {
+      "step": "P1.7",
+      "pages": "17–18",
+      "status": "后置"
+    },
+    {
+      "step": "P2.1",
+      "pages": "18–19",
+      "status": "后置"
+    },
+    {
+      "step": "P2.2",
+      "pages": "19–20",
+      "status": "后置"
+    },
+    {
+      "step": "P2.3",
+      "pages": "20–21",
+      "status": "本地"
+    },
+    {
+      "step": "P2.4",
+      "pages": "21",
+      "status": "校订"
+    },
+    {
+      "step": "P2.5",
+      "pages": "21–23",
+      "status": "本地"
+    },
+    {
+      "step": "P2.6",
+      "pages": "23",
+      "status": "本地"
+    },
+    {
+      "step": "P2.7",
+      "pages": "24",
+      "status": "校订"
+    },
+    {
+      "step": "P3.1",
+      "pages": "25",
+      "status": "校订"
+    },
+    {
+      "step": "P3.2",
+      "pages": "25–27",
+      "status": "校订"
+    },
+    {
+      "step": "P3.3",
+      "pages": "27",
+      "status": "本地"
+    },
+    {
+      "step": "P3.4",
+      "pages": "28–29",
+      "status": "校订"
+    },
+    {
+      "step": "P3.5",
+      "pages": "29",
+      "status": "后置"
+    },
+    {
+      "step": "P3.6",
+      "pages": "29–30",
+      "status": "部分"
+    },
+    {
+      "step": "P3.7",
+      "pages": "30",
+      "status": "后置"
+    },
+    {
+      "step": "P4.1",
+      "pages": "31",
+      "status": "本地"
+    },
+    {
+      "step": "P4.2",
+      "pages": "31–32",
+      "status": "后置"
+    },
+    {
+      "step": "P4.3",
+      "pages": "32",
+      "status": "校订"
+    },
+    {
+      "step": "P4.4",
+      "pages": "32–33",
+      "status": "部分"
+    },
+    {
+      "step": "P4.5",
+      "pages": "33–34",
+      "status": "后置"
+    },
+    {
+      "step": "P4.6",
+      "pages": "34–35",
+      "status": "阻断"
+    },
+    {
+      "step": "P4.7",
+      "pages": "35",
+      "status": "阻断"
+    },
+    {
+      "step": "P4.8",
+      "pages": "35–36",
+      "status": "部分"
+    },
+    {
+      "step": "P5.1",
+      "pages": "36–37",
+      "status": "部分"
+    },
+    {
+      "step": "P5.2",
+      "pages": "37–38",
+      "status": "后置"
+    },
+    {
+      "step": "P5.3",
+      "pages": "38–39",
+      "status": "校订"
+    },
+    {
+      "step": "P5.4",
+      "pages": "39",
+      "status": "部分"
+    },
+    {
+      "step": "P6.1",
+      "pages": "40",
+      "status": "后置"
+    },
+    {
+      "step": "P6.2",
+      "pages": "40",
+      "status": "后置"
+    },
+    {
+      "step": "P6.3",
+      "pages": "41",
+      "status": "后置"
+    }
+  ],
+  "scope_status_counts": {
+    "用户": 1,
+    "部分": 10,
+    "后置": 15,
+    "本地": 6,
+    "阻断": 3,
+    "校订": 7
+  },
+  "source_documents": {
+    "PA+VPA+交易机器人优化与改造实施指南.pdf": "71262c3c732b5a51c4a824ac1ef4eea771f22c23f895ba8ea7cca559d488377f",
+    "PA+VPA+交易机器人全面审查报告.pdf": "902809da596b0e70ce359527cf52bd5e3b64158d85264e83fdd1152f14e677dc"
+  },
+  "audit_limitations": [
+    "No live/model/exchange/VPS calls",
+    "No production data or credentials read",
+    "No full regression rerun",
+    "Runtime code was not modified; deficiencies remain open"
+  ]
+}
