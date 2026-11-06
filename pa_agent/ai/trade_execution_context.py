@@ -180,13 +180,18 @@ class TradeExecutionContext(BaseModel):
                           "入场限价容忍由冻结政策确定，结构SL与目标保持，市价入场尚不执行。"
                           if self.stop_entry_policy else
                           "当前Demo只执行普通限价；不为适配执行器强造限价。")
+        fee_guidance = (
+            "Host保留毛方程，并按腿复算赢/亏佣金：普通限价不保证maker，"
+            "以maker/taker中较高的非返佣费率保守计入；市价腿按taker且不计返佣。"
+            if self.commission_gate == "net_rr_v1" else
+            "Host保留毛方程，并按两边较高收费、不计返佣复算赢/亏两种佣金后的方程；")
         return ("冻结交易约束（仅本轮Stage 2，时间为UTC epoch毫秒）："
                 + json.dumps(self.model_dump(mode="json"), ensure_ascii=False)
                 + limit_guidance + gate_guidance
                 + "。有效期从source_close_ms起算，只撤未成交余量，不是持仓时限；分析交付也消耗可挂单时间。"
                 "在已有entry_reachability中判断本期限内的路径及反证，区分触达可能性与成交后TP先于SL的概率，"
                 "不编造精确成交率，不强迫每次有候选。" + entry_guidance +
-                "Host保留毛方程，并按两边较高收费、不计返佣复算赢/亏两种佣金后的方程；"
+                fee_guidance +
                 "费率不可用时保留分析但不执行新候选。滑点与资金费未知，佣金后通过不等于总成本后必有优势。"
                 "佣金检查由Host执行，不必为费用另造wait理由；按证据给出原始候选与未校准概率，"
                 "不得为了通过净方程扩大结构SL、目标或上调概率；不改变旧单、金额或本轮到期时间。")
