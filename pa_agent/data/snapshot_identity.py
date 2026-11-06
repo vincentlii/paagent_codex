@@ -27,13 +27,32 @@ def _canonical_context(value: Any) -> Any:
     """Remove observation-time metadata that is not a market fact."""
     if isinstance(value, dict):
         return {
-            key: _canonical_context(item)
+            key: _canonical_record_frame(item) if key == 'record_market_v1' else _canonical_context(item)
             for key, item in value.items()
             if key not in _VOLATILE_CONTEXT_FIELDS
         }
     if isinstance(value, list):
         return [_canonical_context(item) for item in value]
     return value
+
+
+def _canonical_record_frame(value):
+    """Storage retains the full replay metadata, but clocks/fees aren't market samples."""
+    if not isinstance(value, dict):
+        raise ValueError('invalid record_market_v1 frame')
+    fields = ('source_identity', 'source', 'venue', 'volume_kind', 'volume_quality',
+        'volume_provenance', 'timezone_basis', 'continuous_market', 'market_context',
+        'volume_context_version', 'volume_identity', 'volume_scope', 'volume_limitations',
+        'market_session', 'seasonality_samples', 'seasonality_group_scheme',
+        'seasonality_history_bars', 'seasonality_slot_scheme', 'seasonality_context_hash',
+        'seasonality_history_start_ts_open', 'seasonality_history_end_ts_open',
+        'seasonality_history_is_causal', 'seasonality_history_target_start_ts_open',
+        'seasonality_min_samples', 'instrument_spec')
+    metadata = value.get('metadata') or {}
+    result = {key: _canonical_context(item) for key, item in value.items()
+              if key not in ('metadata', 'snapshot_ts_local_ms')}
+    result['metadata'] = {key: _canonical_context(metadata[key]) for key in fields if key in metadata}
+    return result
 
 
 def canonical_market_snapshot_hash(

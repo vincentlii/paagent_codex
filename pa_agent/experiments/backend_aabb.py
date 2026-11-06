@@ -196,7 +196,11 @@ def freeze_backend_experiment_input(
     if shared_settings.get("higher_timeframe_enabled") is not True:
         raise ValueError("backend A/A/B/B requires higher-timeframe analysis")
     frozen_catalog = validate_frozen_vpa_catalog(frame, dict(vpa_catalog))
-    htf_snapshot = serialize_higher_timeframe_context(htf_context)
+    from pa_agent.data.record_snapshot import (
+        complete_record_required, record_higher_timeframe_context, record_snapshot_context,
+    )
+    htf_snapshot = record_higher_timeframe_context(htf_context,
+        complete=complete_record_required(frame, htf_context))
     higher_frame = None
     if isinstance(htf_context, dict) and htf_context.get("status") == "available":
         higher_frame = htf_context.get("frame")
@@ -206,7 +210,7 @@ def freeze_backend_experiment_input(
         raise ValueError("backend A/A/B/B requires an available frozen HTF frame")
     htf_bars = serialize_frame_bars(higher_frame)
     htf_hash = _stable_hash({"context": htf_snapshot, "kline_data": htf_bars})
-    snapshot_context = compact_snapshot_context(frame)
+    snapshot_context = record_snapshot_context(frame, htf_context)
     instrument = InstrumentSpec.from_value(snapshot_context.get("instrument_spec"))
     instrument_hash = _stable_hash(instrument.to_dict() if instrument is not None else None)
     market_hash = canonical_market_snapshot_hash(

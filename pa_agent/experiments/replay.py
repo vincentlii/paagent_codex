@@ -52,7 +52,13 @@ def frozen_input_from_record(
         and record.snapshot_context.get("snapshot_ts_local_ms") is not None
         else record.meta.timestamp_local_ms
     )
-    frame = frame_from_record_klines(
+    from pa_agent.data.record_snapshot import (
+        RECORD_MARKET_VERSION, restore_record_frame, restore_record_higher_timeframes,
+    )
+    header = record.snapshot_context.get(RECORD_MARKET_VERSION)
+    frame = restore_record_frame(record.kline_data, header,
+        symbol=record.meta.symbol, timeframe=record.meta.timeframe, snapshot_ms=snapshot_ms,
+    ) if header is not None else frame_from_record_klines(
         record.kline_data,
         symbol=record.meta.symbol,
         timeframe=record.meta.timeframe,
@@ -60,6 +66,12 @@ def frozen_input_from_record(
         data_metadata=_current_metadata(record),
     )
     compact_htf = copy.deepcopy(record.htf_context)
+    if isinstance(compact_htf, dict) and (
+        compact_htf.get('record_storage_version') is not None or compact_htf.get('protocol_version') == 'multi_htf_v1'
+    ):
+        compact_htf = restore_record_higher_timeframes(compact_htf, record.htf_kline_data,
+            symbol=record.meta.symbol, snapshot_ms=snapshot_ms)
+        return frame, compact_htf, copy.deepcopy(catalog)
     if not isinstance(compact_htf, dict):
         compact_htf = None
     if compact_htf is not None and compact_htf.get("status") == "available":

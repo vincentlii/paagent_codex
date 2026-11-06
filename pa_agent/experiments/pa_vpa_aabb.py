@@ -212,7 +212,11 @@ def freeze_experiment_input(
         else validate_frozen_vpa_catalog(frame, catalog)
     )
 
-    htf_snapshot = serialize_higher_timeframe_context(htf_context)
+    from pa_agent.data.record_snapshot import (
+        complete_record_required, record_higher_timeframe_context, record_snapshot_context,
+    )
+    htf_snapshot = record_higher_timeframe_context(htf_context,
+        complete=complete_record_required(frame, htf_context))
     higher_frame = None
     if isinstance(htf_context, dict) and htf_context.get("status") == "available":
         candidate = htf_context.get("frame")
@@ -226,7 +230,7 @@ def freeze_experiment_input(
             "kline_data": htf_bars,
         }
     )
-    snapshot_context = compact_snapshot_context(frame)
+    snapshot_context = record_snapshot_context(frame, htf_context)
     instrument_spec = InstrumentSpec.from_value(snapshot_context.get("instrument_spec"))
     instrument_spec_hash = _stable_hash(
         instrument_spec.to_dict() if instrument_spec is not None else None

@@ -657,10 +657,11 @@ def _build_empty_record(
 
     from pa_agent.ai.higher_timeframe import (
         render_higher_timeframe_context,
-        serialize_higher_timeframe_context,
     )
     from pa_agent.config.vpa import resolve_vpa_mode
-    from pa_agent.data.snapshot_bundle import compact_snapshot_context
+    from pa_agent.data.record_snapshot import (
+        complete_record_required, record_snapshot_context, record_higher_timeframe_context,
+    )
 
     requested_mode = resolve_vpa_mode(
         getattr(settings, "prompt", None) if settings is not None else None
@@ -715,9 +716,10 @@ def _build_empty_record(
         monitoring_task_id=monitoring_task_id,
         kline_data=kline_data,
         htf_text=render_higher_timeframe_context(htf_context),
-        htf_context=serialize_higher_timeframe_context(htf_context),
+        htf_context=record_higher_timeframe_context(htf_context,
+            complete=complete_record_required(frame, htf_context)),
         htf_kline_data=htf_kline_data,
-        snapshot_context=compact_snapshot_context(frame),
+        snapshot_context=record_snapshot_context(frame, htf_context),
         stage1_messages=[],
         stage1_response=None,
         stage1_diagnosis=None,
