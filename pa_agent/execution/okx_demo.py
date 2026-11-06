@@ -111,7 +111,7 @@ ROW_KEYS = frozenset(
     "px sz accFillSz avgPx fillSz fillPx fillTime tradeId billId ts uTime cTime pnl fee feeCcy "
     "fundingFee balChg ccy type subType pos upl imr margin mgnMode lever reduceOnly closeFraction "
     "slTriggerPx tpTriggerPx slTriggerPxType tpTriggerPxType slOrdPx tpOrdPx actualSz actualPx "
-    "actualSide actualOrdId triggerTime sCode failCode".split()
+    "actualSide actualOrdId triggerTime triggerPx triggerPxType orderPx ordPx sCode failCode".split()
 )
 
 
@@ -239,25 +239,36 @@ class OkxDemoClient:
         return safe_row(rows[0])
 
     def place_limit(self, request: DemoOrderRequest):
+        return self._place_entry(request, trigger=False)
+
+    def place_trigger(self, request: DemoOrderRequest):
+        if request.trigger_price is None:
+            raise ValueError("missing_trigger_price")
+        return self._place_entry(request, trigger=True)
+
+    def _place_entry(self, request: DemoOrderRequest, *, trigger):
         return self._post(
-            "/api/v5/trade/order",
+            "/api/v5/trade/order-algo" if trigger else "/api/v5/trade/order",
             dict(
                 instId=request.inst_id,
                 tdMode="isolated",
                 posSide="net",
                 side=request.side,
-                ordType="limit",
-                px=str(request.px),
                 sz=str(request.sz),
-                clOrdId=request.client_id,
+                **(dict(ordType="trigger", triggerPx=str(request.trigger_price),
+                        triggerPxType="last", orderPx=str(request.px), algoClOrdId=request.client_id)
+                   if trigger else dict(ordType="limit", px=str(request.px), clOrdId=request.client_id)),
                 **({"attachAlgoOrds": [{
                     "attachAlgoClOrdId": request.attached_algo_client_id, "tpOrdKind": "condition",
-                    "slTriggerPx": str(request.stop), "slOrdPx": str(request.stop),
-                    "tpTriggerPx": str(request.tp1), "tpOrdPx": str(request.tp1),
+                    "slTriggerPx": str(request.stop),
+                    "slOrdPx": ("-1" if request.exit_order_type in {"market", "stop_market_tp_limit"}
+                                else str(request.stop)),
+                    "tpTriggerPx": str(request.tp1),
+                    "tpOrdPx": "-1" if request.exit_order_type == "market" else str(request.tp1),
                     "slTriggerPxType": "last", "tpTriggerPxType": "last",
                 }]} if request.attached_algo_client_id else {}),
             ),
-            "ordId",
+            "algoId" if trigger else "ordId",
             exp_time_ms=request.exp_time_ms,
         )
 
@@ -266,13 +277,14 @@ class OkxDemoClient:
         rows = self._request("GET", "/api/v5/trade/order", query={"instId": inst_id, **identity})
         return safe_row(rows[0]) if len(rows) == 1 else {}
 
-    def cancel_order(self, inst_id, client_id):
+    def cancel_order(self, inst_id, client_id=None, *, order_id=None):
         return self._post(
-            "/api/v5/trade/cancel-order", {"instId": inst_id, "clOrdId": client_id}, "ordId"
+            "/api/v5/trade/cancel-order", {"instId": inst_id,
+                **({"ordId": order_id} if order_id else {"clOrdId": client_id})}, "ordId"
         )
 
     def place_oco(self, *, inst_id, side, stop, tp1, client_id, quantity=None, exit_order_type="market"):
-        if exit_order_type not in {"market", "limit"}:
+        if exit_order_type not in {"market", "limit", "stop_market_tp_limit"}:
             raise ValueError("invalid_exit_order_type")
         if quantity is not None and (not quantity.is_finite() or quantity <= 0):
             raise ValueError("invalid_exit_quantity")
@@ -290,7 +302,7 @@ class OkxDemoClient:
                 slTriggerPx=str(stop),
                 tpTriggerPx=str(tp1),
                 slOrdPx=str(stop) if exit_order_type == "limit" else "-1",
-                tpOrdPx=str(tp1) if exit_order_type == "limit" else "-1",
+                tpOrdPx=str(tp1) if exit_order_type in {"limit", "stop_market_tp_limit"} else "-1",
                 slTriggerPxType="last",
                 tpTriggerPxType="last",
             ),
@@ -301,9 +313,10 @@ class OkxDemoClient:
         rows = self._request("GET", "/api/v5/trade/order-algo", query={"algoClOrdId": client_id})
         return safe_row(rows[0]) if len(rows) == 1 and rows[0].get("instId") == inst_id else {}
 
-    def cancel_algo(self, inst_id, algo_id):
+    def cancel_algo(self, inst_id, algo_id=None, *, client_id=None):
         return self._post(
-            "/api/v5/trade/cancel-algos", [{"instId": inst_id, "algoId": algo_id}], "algoId"
+            "/api/v5/trade/cancel-algos", [{"instId": inst_id,
+                **({"algoId": algo_id} if algo_id else {"algoClOrdId": client_id})}], "algoId"
         )
 
     def close_position(self, *, inst_id, side, quantity, client_id, limit_price=None):
@@ -548,7 +561,7 @@ class OkxDemoClient:
                 "GET", "/api/v5/market/ticker", query={"instId": inst}, private=False
             )
             if len(ticker) == 1 and ticker[0].get("instId") == inst:
-                quotes[inst] = {k: str(ticker[0].get(k, "")) for k in ("askPx", "bidPx", "ts")}
+                quotes[inst] = {k: str(ticker[0].get(k, "")) for k in ("askPx", "bidPx", "last", "ts")}
         details = balance[0].get("details", []) if len(balance) == 1 else []
         usdt = next((d for d in details if d.get("ccy") == "USDT"), {})
         return DemoSnapshot(

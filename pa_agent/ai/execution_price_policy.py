@@ -12,7 +12,7 @@ PRICE_FIELDS = ("entry_price", "stop_loss_price", "take_profit_price", "take_pro
 class ExecutionPricePolicy(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    protocol_version: Literal["execution_price_grid_v1"] = "execution_price_grid_v1"
+    protocol_version: Literal["execution_price_grid_v1", "execution_price_grid_v2"] = "execution_price_grid_v1"
     venue: Literal["OKX_DEMO"] = "OKX_DEMO"
     inst_id: Literal["BTC-USDT-SWAP", "ETH-USDT-SWAP", "XAU-USDT-SWAP"]
     tick_size: str | None
@@ -25,7 +25,8 @@ class ExecutionPricePolicy(BaseModel):
     def prices(self, decision: dict, take_profit_policy=None) -> dict:
         if self.tick_size is None:
             raise ValueError("execution_price_tick_unavailable")
-        if decision.get("order_type") != "限价单":
+        breakout = decision.get("order_type") == "突破单" and self.protocol_version == "execution_price_grid_v2"
+        if decision.get("order_type") != "限价单" and not breakout:
             raise ValueError("execution_price_order_type_unsupported")
         direction = decision.get("order_direction")
         if direction not in {"做多", "做空"}:
@@ -49,7 +50,8 @@ class ExecutionPricePolicy(BaseModel):
                 return format((price / tick).to_integral_value(rounding=mode) * tick, "f")
 
             prices = {
-                "entry_price": rounded(decision.get("entry_price"), ROUND_FLOOR if long else ROUND_CEILING),
+                "entry_price": rounded(decision.get("entry_price"),
+                    (ROUND_CEILING if long else ROUND_FLOOR) if breakout else (ROUND_FLOOR if long else ROUND_CEILING)),
                 "stop_loss_price": rounded(decision.get("stop_loss_price"), ROUND_FLOOR if long else ROUND_CEILING),
                 "take_profit_price": rounded(decision.get("take_profit_price"), ROUND_FLOOR if long else ROUND_CEILING),
                 # TP2 remains research-only; it never sets executable TP1.
@@ -77,10 +79,13 @@ class ExecutionPricePolicy(BaseModel):
         }
 
     def guidance(self):
+        breakout = ("突破单触发价买入向上/卖出向下取整，防止提前触发；"
+                    "触发后最坏入场价由另一份冻结容忍政策计算，结构止损和目标保持。"
+                    if self.protocol_version == "execution_price_grid_v2" else "")
         return (f"执行价格规则 execution_price_grid_v1：{self.inst_id} tick={self.tick_size or 'unavailable'}。"
                 "模型给结构原价；Host仅对限价单生成独立执行价格：买入向下/卖出向上取整，止损向结构外取整，"
                 "PA目标向入场方向取整；Entry/SL及PA目标各自调整不足一tick，fixed_rr目标按调整后的风险重算。"
-                "不改Setup、方向或概率。"
+                "不改Setup、方向或概率。" + breakout +
                 "Host按执行价格复算方程，价格重合/几何无效则不执行；缺tick不猜测。")
 
 

@@ -134,6 +134,14 @@ class DemoStore:
             return receipt if stale else None
 
     def save_prepared(self, intent, request):
+        if ((intent.disposition == "trigger") != (request.trigger_price is not None)
+                or request.trigger_price is not None and (
+                    request.trigger_price != intent.entry or request.px != intent.entry_limit_price)):
+            raise ValueError("request_trigger_binding_mismatch")
+        mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
+        if (request.exit_order_type is not None and request.exit_order_type != mode
+                or mode == "stop_market_tp_limit" and request.exit_order_type != mode):
+            raise ValueError("request_exit_mode_mismatch")
         attached = bool(intent.trade_execution_context and intent.trade_execution_context.protection_binding)
         expected = client_id(request.account_key, intent, "oco", 1) if attached else None
         if request.attached_algo_client_id != expected:
@@ -179,7 +187,7 @@ class DemoStore:
                 "SELECT generation,status FROM legs WHERE intent_id=? AND leg=? ORDER BY generation DESC LIMIT 1",
                 (intent_id, leg),
             ).fetchone()
-            independent = intent.schema_version == "okx_demo_intent_v2"
+            independent = intent.independent
             if generation > 1 and (
                 previous is None
                 or previous[0] != generation - 1
@@ -195,7 +203,8 @@ class DemoStore:
                     and request.attached_algo_client_id == cid
                     and params == dict(stop=str(request.stop), tp1=str(request.tp1),
                         quantity=str(request.sz), side="sell" if request.side == "buy" else "buy",
-                        exit_order_type="limit", attached_entry_client_id=request.client_id)
+                        exit_order_type=intent.trade_execution_context.protection_mode,
+                        attached_entry_client_id=request.client_id)
                     and db.execute("SELECT 1 FROM legs WHERE client_id=? AND leg='entry'",
                                    (request.client_id,)).fetchone()
                 ):
@@ -384,7 +393,7 @@ class DemoStore:
                 (intent_id, kind, canonical(payload), observed_at_ms),
             )
 
-    def apply_snapshot(self, snapshot, *, started_at_ms=None):
+    def apply_snapshot(self, snapshot, *, started_at_ms=None, observed_at_ms=None):
         self.pin_account(snapshot.account_key)
         coverage = dict(snapshot.coverage)
         sync = {key: value.model_copy(deep=True) for key, value in snapshot.event_sync.items()}
@@ -437,6 +446,13 @@ class DemoStore:
                     db.execute(
                         f"INSERT OR IGNORE INTO {table} VALUES(?,?)", (identity, canonical(row))
                     )
+                    if table == 'fills' and observed_at_ms is not None:
+                        event = canonical(dict(inst_id=row['instId'], trade_id=row['tradeId'], payload_digest=digest(row)))
+                        if (int(row.get('fillTime') or row.get('ts') or 0) <= observed_at_ms
+                                and not db.execute("SELECT 1 FROM events WHERE kind='exchange_fill_observed_v1' AND payload=? LIMIT 1",
+                                                   (event,)).fetchone()):
+                            db.execute("INSERT INTO events(intent_id,kind,payload,at_ms) VALUES(NULL,'exchange_fill_observed_v1',?,?)",
+                                       (event, observed_at_ms))
                 if db.execute("SELECT 1 FROM metadata WHERE key=?", ("event_conflict:" + table,)).fetchone():
                     coverage[table] = False
                     if table in sync:
@@ -538,7 +554,7 @@ class DemoStore:
                 # Only this balance snapshot can prove exchange-side reservation;
                 # a later GET acknowledging a live order does not prove availBal saw it.
                 reflected = any(o.get("clOrdId") == request.client_id for o in snapshot.orders)
-                if not reflected and intent.schema_version == "okx_demo_intent_v2":
+                if not reflected and intent.independent:
                     entry = next(
                         (l for l in self.legs(intent.content_digest) if l["leg"] == "entry"), None
                     )
@@ -579,7 +595,7 @@ class DemoStore:
                     dict(r)
                     for r in db.execute(
                         "SELECT * FROM intents WHERE request IS NOT NULL "
-                        "OR json_extract(body,'$.disposition') IN ('limit','rejected') "
+                        "OR json_extract(body,'$.disposition') IN ('limit','trigger','rejected') "
                         "ORDER BY (trade_state='active') DESC,rowid DESC LIMIT 150"
                     )
                 ],

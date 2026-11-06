@@ -48,12 +48,18 @@ class DemoConfig(StrictModel):
     accepted_symbols: tuple[str, ...] = ()
     independent_accepted_symbols: tuple[str, ...] = ()
     attached_accepted_symbols: tuple[str, ...] = ()
+    mixed_exit_accepted_symbols: tuple[str, ...] = ()
+    trigger_accepted_symbols: tuple[str, ...] = ()
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
         value = handler(self)
         if not self.attached_accepted_symbols:
             value.pop("attached_accepted_symbols", None)
+        if not self.mixed_exit_accepted_symbols:
+            value.pop("mixed_exit_accepted_symbols", None)
+        if not self.trigger_accepted_symbols:
+            value.pop("trigger_accepted_symbols", None)
         return value
 
     @model_validator(mode="after")
@@ -62,7 +68,9 @@ class DemoConfig(StrictModel):
             raise ValueError("fixed_500_leverage_3_protocol")
         if any(
             s not in MAPPINGS.values()
-            for s in self.symbols + self.accepted_symbols + self.independent_accepted_symbols + self.attached_accepted_symbols
+            for s in (self.symbols + self.accepted_symbols + self.independent_accepted_symbols
+                      + self.attached_accepted_symbols + self.mixed_exit_accepted_symbols
+                      + self.trigger_accepted_symbols)
         ):
             raise ValueError("unsupported_instrument")
         if self.entry_enabled and (
@@ -106,8 +114,15 @@ def resolve_demo_paths(paths: object, *, environ: Mapping[str, str]) -> DemoPath
     )
 
 
+class FrozenSourceClose(StrictModel):
+    protocol: Literal["source_bar_close_v1"] = "source_bar_close_v1"
+    price: Positive
+    price_time_ms: int = Field(strict=True, gt=0)
+    observed_at_ms: int | None = Field(default=None, strict=True, gt=0)
+
+
 class DemoIntent(StrictModel):
-    schema_version: Literal["okx_demo_intent_v1", "okx_demo_intent_v2"] = "okx_demo_intent_v1"
+    schema_version: Literal["okx_demo_intent_v1", "okx_demo_intent_v2", "okx_demo_intent_v3"] = "okx_demo_intent_v1"
     cutover_id: str = Field(min_length=1, max_length=160)
     task_id: str = Field(min_length=1, max_length=160)
     run_id: str = Field(min_length=1, max_length=160)
@@ -122,7 +137,7 @@ class DemoIntent(StrictModel):
     fresh_until_ms: int = Field(gt=0)
     expires_at_ms: int = Field(gt=0)
     inst_id: str
-    disposition: Literal["limit", "no_trade", "rejected"]
+    disposition: Literal["limit", "trigger", "no_trade", "rejected"]
     side: Literal["buy", "sell"] | None = None
     entry: Positive | None = None
     stop: Positive | None = None
@@ -132,6 +147,8 @@ class DemoIntent(StrictModel):
     take_profit_policy: FixedRiskRewardPolicy | None = None
     price_adjustment: dict | None = None
     trade_execution_context: TradeExecutionContext | None = None
+    entry_limit_price: Positive | None = None
+    source_close_reference: FrozenSourceClose | None = None
     content_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
 
     @model_serializer(mode="wrap")
@@ -141,7 +158,19 @@ class DemoIntent(StrictModel):
             value.pop("price_adjustment", None)
         if self.trade_execution_context is None:
             value.pop("trade_execution_context", None)
+        if self.entry_limit_price is None:
+            value.pop("entry_limit_price", None)
+        if self.source_close_reference is None:
+            value.pop("source_close_reference", None)
         return value
+
+    @property
+    def independent(self):
+        return self.schema_version in {"okx_demo_intent_v2", "okx_demo_intent_v3"}
+
+    @property
+    def executable(self):
+        return self.disposition in {"limit", "trigger"}
 
     def digest_payload(self):
         # v1 null price fields participate in the original digest; only this
@@ -155,6 +184,10 @@ class DemoIntent(StrictModel):
             excluded.add("price_adjustment")
         if self.trade_execution_context is None:
             excluded.add("trade_execution_context")
+        if self.entry_limit_price is None:
+            excluded.add("entry_limit_price")
+        if self.source_close_reference is None:
+            excluded.add("source_close_reference")
         return self.model_dump(mode="json", exclude=excluded)
 
     @classmethod
@@ -172,17 +205,44 @@ class DemoIntent(StrictModel):
             raise ValueError("source_target_mapping_mismatch")
         if self.fresh_until_ms <= self.generated_at_ms or self.expires_at_ms < self.fresh_until_ms:
             raise ValueError("invalid_expiry")
-        if self.disposition == "limit" and any(
+        if self.source_close_reference and (
+            self.source_close_reference.price_time_ms != self.source_bar_ms + 3_600_000
+            or self.source_close_reference.observed_at_ms is not None
+            and not self.source_close_reference.price_time_ms <= self.source_close_reference.observed_at_ms <= self.generated_at_ms
+        ):
+            raise ValueError("source_reference_time_mismatch")
+        if self.executable and any(
             v is None for v in (self.side, self.entry, self.stop, self.tp1)
         ):
             raise ValueError("missing_limit_prices")
-        if self.disposition != "limit" and any(
+        if not self.executable and any(
             v is not None for v in (self.side, self.entry, self.stop, self.tp1)
         ):
             raise ValueError("non_limit_has_prices")
         context = self.trade_execution_context
+        if self.disposition == "trigger":
+            if (self.schema_version != "okx_demo_intent_v3" or self.entry_limit_price is None
+                    or context is None or context.stop_entry_policy is None
+                    or self.demo_execution_policy is None
+                    or self.demo_execution_policy.stop_entry_policy != context.stop_entry_policy
+                    or self.price_adjustment is None):
+                raise ValueError("trigger_requires_frozen_execution_policy")
+            tick = Decimal(str(self.price_adjustment["policy"]["tick_size"]))
+            if self.entry_limit_price != context.stop_entry_policy.limit_price(self.entry, self.stop, self.side, tick):
+                raise ValueError("trigger_limit_policy_mismatch")
+        elif self.entry_limit_price is not None:
+            raise ValueError("non_trigger_has_entry_limit")
         if context is not None:
-            if context.exit_order_type and self.schema_version != "okx_demo_intent_v2":
+            policy = self.demo_execution_policy
+            if policy is not None and (
+                context.min_net_rr != policy.min_net_rr
+                or (policy.min_net_rr is not None) != (context.commission_gate == 'net_rr_v1')
+                or context.stop_entry_policy != policy.stop_entry_policy
+                or policy.stop_exit_mode is not None and context.protection_mode != (
+                    'stop_market_tp_limit' if policy.stop_exit_mode == 'market' else 'limit')
+            ):
+                raise ValueError('frozen_execution_policy_mismatch')
+            if context.exit_order_type in {"limit", "stop_market_tp_limit"} and not self.independent:
                 raise ValueError("limit_exit_requires_independent_plan")
             if (context.inst_id != self.inst_id or context.source_close_ms != self.source_bar_ms + 3_600_000
                 or self.demo_execution_policy is None
@@ -190,9 +250,9 @@ class DemoIntent(StrictModel):
                 or self.expires_at_ms != context.expires_at_ms
                 or context.frozen_at_ms > self.generated_at_ms):
                 raise ValueError("trade_context_intent_binding_mismatch")
-            if self.disposition == "limit" and context.fee_schedule is None:
+            if self.executable and context.fee_schedule is None:
                 raise ValueError("commission_unavailable")
-        if self.disposition == "limit" and self.take_profit_policy is not None:
+        if self.executable and self.take_profit_policy is not None:
             if self.tp1 != self.take_profit_policy.target(
                 self.entry, self.stop, "做多" if self.side == "buy" else "做空"
             ):
@@ -200,12 +260,12 @@ class DemoIntent(StrictModel):
         if self.price_adjustment is not None:
             from pa_agent.ai.execution_price_policy import ExecutionPricePolicy, adjusted_decision
             policy = ExecutionPricePolicy.model_validate(self.price_adjustment["policy"])
-            if policy.inst_id != self.inst_id or self.disposition != "limit":
+            if policy.inst_id != self.inst_id or not self.executable:
                 raise ValueError("execution_price_binding_mismatch")
             fixed = self.take_profit_policy.model_dump(mode="json") if self.take_profit_policy else None
             if fixed != self.price_adjustment.get("take_profit_policy"):
                 raise ValueError("execution_price_target_policy_mismatch")
-            original = {"order_type": "限价单", "order_direction": "做多" if self.side == "buy" else "做空",
+            original = {"order_type": "突破单" if self.disposition == "trigger" else "限价单", "order_direction": "做多" if self.side == "buy" else "做空",
                         **self.price_adjustment["original_prices"]}
             effective = adjusted_decision({"decision": original, "execution_disposition": {
                 "price_adjustment": self.price_adjustment}})
@@ -247,12 +307,18 @@ class DemoOrderRequest(StrictModel):
     exp_time_ms: int
     contract_digest: str
     attached_algo_client_id: str | None = Field(default=None, pattern=r"^pad[a-f0-9]{29}$")
+    exit_order_type: Literal["market", "limit", "stop_market_tp_limit"] | None = None
+    trigger_price: Positive | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
         value = handler(self)
         if self.attached_algo_client_id is None:
             value.pop("attached_algo_client_id", None)
+        if self.exit_order_type is None:
+            value.pop("exit_order_type", None)
+        if self.trigger_price is None:
+            value.pop("trigger_price", None)
         return value
 
 

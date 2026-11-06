@@ -5,6 +5,23 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from decimal import Decimal
+
+
+def qualify_external_execution(*, net_reward: Decimal, net_risk: Decimal, min_net_rr: Decimal,
+                               probability: Decimal | None = None, calibration_id: str | None = None):
+    """External gates cannot consume an uncalibrated prior; gross equation stays separate."""
+    values = (net_reward, net_risk, min_net_rr)
+    if any(not v.is_finite() for v in values) or net_risk <= 0 or min_net_rr <= 0:
+        raise ValueError('invalid_external_execution_math')
+    if probability is not None and (
+        not calibration_id or not probability.is_finite() or not 0 <= probability <= 100
+    ):
+        raise ValueError('external_probability_requires_calibration')
+    passed = net_reward > 0 and net_reward / net_risk >= min_net_rr
+    if probability is not None:
+        passed = passed and probability * net_reward > (100-probability) * net_risk
+    return passed
 
 
 @dataclass(frozen=True)

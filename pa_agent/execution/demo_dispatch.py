@@ -100,6 +100,7 @@ class OfficialExecutionDispatcher:
         if not self.demo_selected:
             return None
         return ExecutionPricePolicy(inst_id=MAPPINGS[symbol],
+            protocol_version="execution_price_grid_v2" if self.execution_policy.stop_entry_policy else "execution_price_grid_v1",
             tick_size=self.take_profit_tick_size(symbol)).model_dump(mode="json")
 
     def trade_execution_context(self, frame):
@@ -128,7 +129,11 @@ class OfficialExecutionDispatcher:
         return TradeExecutionContext(inst_id=inst, source_close_ms=close,
             limit_validity_hours=self.execution_policy.limit_validity_hours,
             expires_at_ms=close+self.execution_policy.limit_validity_hours*3_600_000,
-            frozen_at_ms=now, fee_schedule=fee, exit_order_type="limit",
+            frozen_at_ms=now, fee_schedule=fee,
+            exit_order_type=("stop_market_tp_limit" if self.execution_policy.stop_exit_mode == "market" else "limit"),
+            commission_gate="net_rr_v1" if self.execution_policy.min_net_rr is not None else None,
+            min_net_rr=self.execution_policy.min_net_rr,
+            stop_entry_policy=self.execution_policy.stop_entry_policy,
             protection_binding="entry_attached" if inst in self.config.attached_accepted_symbols else None).model_dump(mode="json")
 
     @property

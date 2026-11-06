@@ -50,6 +50,9 @@ def evaluate_trade_plan(
     """
     horizon = max(1, int(horizon_bars))
     candidate = dict(plan or {})
+    if candidate.get("protocol_version") == "stop_limit_ohlc_bound_v1":
+        from pa_agent.records.stop_limit_replay import evaluate_stop_limit
+        return evaluate_stop_limit(candidate, future_bars, horizon_bars=horizon)
     order_type = str(candidate.get("order_type") or "").strip().lower()
     if order_type in _NO_ORDER_TYPES:
         return CounterfactualResult(

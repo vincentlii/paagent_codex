@@ -17,7 +17,7 @@ class IndependentPlanManager:
         self.store = worker.store
 
     def accept_reason(self, intent, snapshot):
-        if intent.disposition != "limit":
+        if not intent.executable:
             return ""
         preceding = True
         for other in self.store.pending_intents():
@@ -28,9 +28,9 @@ class IndependentPlanManager:
                 continue
             if not preceding and not self.store.row(other.content_digest)["request"]:
                 continue
-            if other.schema_version != "okx_demo_intent_v2":
+            if not other.independent:
                 return "legacy_plan_active"
-            if other.disposition == "limit" and other.side != intent.side:
+            if other.executable and other.side != intent.side:
                 return "opposite_plan_active"
         for p in snapshot.positions:
             if p.get("instId") == intent.inst_id and Decimal(p.get("pos", "0")):
@@ -48,7 +48,7 @@ class IndependentPlanManager:
             row = self.store.row(intent.content_digest)
             if not row["request"]:
                 continue
-            if intent.schema_version != "okx_demo_intent_v2":
+            if not intent.independent:
                 return False
             exposure = self.store.plan_exposure(intent.content_digest)
             if exposure.inconsistent or (exposure.uncertain and not protecting):
@@ -80,7 +80,7 @@ class IndependentPlanManager:
         if w.now_ms() >= intent.fresh_until_ms:
             w._finish(intent, "decision_expired")
             return
-        if intent.disposition != "limit":
+        if not intent.executable:
             w._finish(intent, intent.source_reason if intent.disposition == "rejected" else "")
             return
         reason = self.accept_reason(intent, snapshot)
@@ -90,8 +90,13 @@ class IndependentPlanManager:
         if intent.inst_id not in w.config.independent_accepted_symbols:
             w._finish(intent, "independent_protection_not_live_accepted")
             return
+        mixed = bool(intent.trade_execution_context
+                     and intent.trade_execution_context.protection_mode == "stop_market_tp_limit")
+        if mixed and intent.inst_id not in w.config.mixed_exit_accepted_symbols:
+            w._finish(intent, "mixed_exit_not_live_accepted")
+            return
         if (intent.trade_execution_context and intent.trade_execution_context.protection_binding
-                and intent.inst_id not in w.config.attached_accepted_symbols):
+                and not mixed and intent.inst_id not in w.config.attached_accepted_symbols):
             w._finish(intent, "attached_protection_not_live_accepted")
             return
         block = w._entry_block(snapshot)
@@ -202,7 +207,7 @@ class IndependentPlanManager:
             self.store.update_leg(native["client_id"], "canceled", {"_unactivated_attachment": True})
 
     @staticmethod
-    def _verify(result, request, leg, *, limit_exit=False, quantity=None):
+    def _verify(result, request, leg, *, mode="market", quantity=None):
         params = json.loads(leg["params"])
         if (
             result.get("algoClOrdId") != leg["client_id"]
@@ -215,9 +220,9 @@ class IndependentPlanManager:
             or result.get("ordType") != "oco"
             or result.get("reduceOnly") != "true"
             or result.get("posSide") != "net"
-            or Decimal(result.get("slOrdPx", "0")) != (request.stop if limit_exit else Decimal(-1))
-            or Decimal(result.get("tpOrdPx", "0")) != (request.tp1 if limit_exit else Decimal(-1))
-            or (params.get("exit_order_type") == "limit") != limit_exit
+            or Decimal(result.get("slOrdPx", "0")) != (request.stop if mode == "limit" else Decimal(-1))
+            or Decimal(result.get("tpOrdPx", "0")) != (request.tp1 if mode in {"limit", "stop_market_tp_limit"} else Decimal(-1))
+            or params.get("exit_order_type", "market") != mode
             or result.get("slTriggerPxType") != "last"
             or result.get("tpTriggerPxType") != "last"
         ):
@@ -232,9 +237,9 @@ class IndependentPlanManager:
             quantity=str(quantity),
             side="sell" if request.side == "buy" else "buy",
         )
-        limit_exit = bool(intent.trade_execution_context and intent.trade_execution_context.exit_order_type)
-        if limit_exit:
-            params["exit_order_type"] = "limit"
+        mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
+        if mode != "market":
+            params["exit_order_type"] = mode
         cid = self.store.prepare_leg(
             intent.content_digest,
             "oco",
@@ -250,14 +255,14 @@ class IndependentPlanManager:
                 tp1=request.tp1,
                 client_id=cid,
                 quantity=quantity,
-                **({"exit_order_type": "limit"} if limit_exit else {}),
+                **({"exit_order_type": mode} if mode != "market" else {}),
             )
             self.store.update_leg(cid, "accepted", result)
             result = w._leg_query(intent, {"client_id": cid, "leg": "oco"})
             if result.get("state") == "live":
                 try:
                     self._verify(result, request, {"client_id": cid, "params": json.dumps(params)},
-                                 limit_exit=limit_exit)
+                                 mode=mode)
                 except (DemoUnavailable, ArithmeticError):
                     return False  # Never call a mismatched live exit verified or overlap it.
         except DemoRequestRejected as exc:
@@ -274,7 +279,7 @@ class IndependentPlanManager:
             return
         request = DemoOrderRequest.model_validate_json(row["request"])
         native = bool(request.attached_algo_client_id)
-        limit_exit = bool(intent.trade_execution_context and intent.trade_execution_context.exit_order_type)
+        mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
         if not any(l["leg"] == "entry" for l in self.store.legs(intent.content_digest)):
             w._finish(intent, "incomplete_preparation")
             return
@@ -283,7 +288,7 @@ class IndependentPlanManager:
         for leg in self.store.legs(intent.content_digest):
             if leg["leg"] == "oco" and leg["status"] == "live":
                 try:
-                    self._verify(json.loads(leg["response"]), request, leg, limit_exit=limit_exit,
+                    self._verify(json.loads(leg["response"]), request, leg, mode=mode,
                                  quantity=exit_quantity(entry, leg))
                 except (DemoUnavailable, ValueError, ArithmeticError):
                     bad = True
@@ -301,10 +306,10 @@ class IndependentPlanManager:
             return  # Cancel ACK cannot release a possibly live exit budget.
         free = exposure.remaining - exposure.reserved_exit
         if free > 0 and not exposure.inconsistent:
-            if limit_exit and any(l["leg"] == "emergency" and l["status"] in {"rejected", "order_failed"}
+            if mode in {"limit", "stop_market_tp_limit"} and any(l["leg"] == "emergency" and l["status"] in {"rejected", "order_failed"}
                                   for l in self.store.legs(intent.content_digest)):
                 self.store.update(intent.content_digest, protection="protection_failed")
-                w.error = "limit_exit_rejected"
+                w.error = "limit_exit_rejected" if mode == "limit" else "mixed_exit_rejected"
                 w._cancel_entry(intent, request)
                 return
             # Fresh GET fills may precede account snapshot; no whole-position inference or remedy.
@@ -344,3 +349,5 @@ class IndependentPlanManager:
             and self._aligned(intent.inst_id, snapshot)
         ):
             self.store.update(intent.content_digest, trade_state="closed", protection="none")
+            self.store.record_observation(intent.content_digest, 'plan_terminal_observed_v1',
+                dict(entered=str(exposure.entered), exited=str(exposure.exited)), observed_at_ms=w.now_ms())

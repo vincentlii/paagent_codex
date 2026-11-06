@@ -434,10 +434,12 @@ class AnalysisAuditStore:
             (row["run_id"], "official"),
         ).fetchone()
         effective_horizon = self._effective_horizon_for_row(row)
+        plan = self._plan_from_row(row)
+        assumption_version = plan.get("protocol_version", self._COUNTERFACTUAL_VERSION)
         current_assumptions = (
             existing is not None
             and int(existing["horizon_bars"]) == effective_horizon
-            and str(existing["assumption_version"]) == self._COUNTERFACTUAL_VERSION
+            and str(existing["assumption_version"]) == assumption_version
         )
         if current_assumptions and str(existing["status"]) in self._COUNTERFACTUAL_TERMINAL:
             return
@@ -445,7 +447,7 @@ class AnalysisAuditStore:
 
         payload = asdict(
             evaluate_trade_plan(
-                self._plan_from_row(row),
+                plan,
                 future_bars,
                 horizon_bars=effective_horizon,
             )
@@ -488,7 +490,7 @@ class AnalysisAuditStore:
                 payload.get("mfe_r"),
                 payload.get("mae_r"),
                 payload.get("evaluated_through_ts"),
-                self._COUNTERFACTUAL_VERSION,
+                assumption_version,
                 payload.get("notes", ""),
                 self._now_ms(),
             ),
@@ -496,13 +498,18 @@ class AnalysisAuditStore:
 
     @staticmethod
     def _plan_from_row(row: sqlite3.Row) -> dict[str, Any]:
-        return {
+        plan = {
             "order_type": row["order_type"],
             "order_direction": row["order_direction"],
             "entry_price": row["entry_price"],
             "stop_loss_price": row["stop_loss_price"],
             "take_profit_price": row["take_profit_price"],
         }
+        review = json.loads(row["review_context_json"] or "{}") if "review_context_json" in row.keys() else {}
+        extension = review.get("counterfactual_execution")
+        if extension and plan["order_type"] in {"突破单", "breakout", "stop"}:
+            plan.update(extension)
+        return plan
 
     def _effective_horizon_for_row(self, row: sqlite3.Row) -> int:
         """Keep the origin snapshot inside the saved bar window during replay."""
@@ -1144,6 +1151,10 @@ class AnalysisAuditStore:
             ),
             "decision_review": decision_review,
         }
+        from pa_agent.records.stop_limit_replay import freeze_replay_context
+        replay_context = freeze_replay_context(record)
+        if replay_context is not None:
+            review_context["counterfactual_execution"] = replay_context
         from pa_agent.ai.provider_failures import runtime_failure_summary
         review_context["runtime_failure"] = runtime_failure_summary(exception)
         from pa_agent.ai.analysis_metrics import summarize_call_metrics

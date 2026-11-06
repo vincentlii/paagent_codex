@@ -121,6 +121,13 @@ def compile_demo_intent(
             verify_commission_projection(stage2)
         values["trade_execution_context"] = trade_context
         values["expires_at_ms"] = context.expires_at_ms
+        if context.commission_gate == "net_rr_v1":
+            bars = _field(record, "kline_data", [])
+            latest = max(bars, key=lambda b: float(_field(b, "ts_open")))
+            observed = _field(record, "snapshot_context", {}).get("snapshot_ts_local_ms")
+            values["source_close_reference"] = dict(price=str(_field(latest, "close")),
+                price_time_ms=bar_ms+3_600_000,
+                observed_at_ms=observed if type(observed) is int and bar_ms+3_600_000 <= observed <= now_ms else None)
     if plan is None and disposition.get("status") == "suppressed":
         values.update(disposition="rejected", source_reason=",".join(disposition.get("reason_codes") or []))
     if demo_execution_policy is not None:
@@ -128,10 +135,12 @@ def compile_demo_intent(
 
         policy = DemoExecutionPolicy.model_validate(demo_execution_policy)
         values["demo_execution_policy"] = policy.model_dump(mode="json")
-        if plan is not None and plan.order_type == "limit":
+        if plan is not None and plan.order_type in {"limit", "breakout"}:
             values["expires_at_ms"] = bar_ms + (1 + policy.limit_validity_hours) * 3_600_000
     if plan is not None:
-        if plan.order_type != "limit":
+        trigger = (plan.order_type == "breakout" and trade_context is not None
+                   and context.stop_entry_policy is not None)
+        if plan.order_type != "limit" and not trigger:
             values.update(disposition="rejected", source_reason="unsupported_order_type")
         else:
             from pa_agent.ai.execution_policy import effective_decision
@@ -147,15 +156,22 @@ def compile_demo_intent(
                 stop=str(decision["stop_loss_price"]),
                 tp1=str(decision["take_profit_price"]),
             )
+            if trigger:
+                if adjustment is None:
+                    raise ValueError("trigger_requires_target_tick_policy")
+                tick = Decimal(str(adjustment["policy"]["tick_size"]))
+                values.update(schema_version="okx_demo_intent_v3", disposition="trigger",
+                    entry_limit_price=str(context.stop_entry_policy.limit_price(
+                        Decimal(values["entry"]), Decimal(values["stop"]), values["side"], tick)))
     return DemoIntent.seal(values)
 
 
 def bind_demo_limit(
     intent: DemoIntent, contract: DemoContract, *, account_key: str, available_margin: Decimal
 ) -> DemoOrderRequest:
-    if intent.disposition != "limit" or contract.inst_id != intent.inst_id:
+    if not intent.executable or contract.inst_id != intent.inst_id:
         raise ValueError("invalid_limit_binding")
-    entry, stop, tp1 = intent.entry, intent.stop, intent.tp1
+    entry, stop, tp1 = intent.entry_limit_price or intent.entry, intent.stop, intent.tp1
     if intent.price_adjustment is not None:
         if Decimal(intent.price_adjustment["policy"]["tick_size"]) != contract.tick:
             raise ValueError("execution_price_tick_changed")
@@ -165,6 +181,12 @@ def bind_demo_limit(
         raise ValueError("target_tick_mismatch")
     if not (stop < entry < tp1 if intent.side == "buy" else tp1 < entry < stop):
         raise ValueError("invalid_geometry")
+    if intent.disposition == "trigger":
+        # Eligibility is checked at the worst permitted entry; never move SL/TP.
+        check = intent.trade_execution_context.commission_check(dict(entry_price=str(entry),
+            stop_loss_price=str(stop), take_profit_price=str(tp1), estimated_win_rate=50))
+        if intent.trade_execution_context.commission_gate != "net_rr_v1" or not check["passed"]:
+            raise ValueError("trigger_worst_price_net_rr_failed")
     per_contract = entry * contract.ct_val * contract.ct_mult
     target_notional = (
         intent.demo_execution_policy.notional_usdt if intent.demo_execution_policy else Decimal(500)
@@ -186,6 +208,7 @@ def bind_demo_limit(
         side=intent.side,
         client_id=client_id(account_key, intent, "entry", 1),
         px=entry,
+        trigger_price=intent.entry if intent.disposition == "trigger" else None,
         sz=quantity,
         stop=stop,
         tp1=tp1,
@@ -193,6 +216,8 @@ def bind_demo_limit(
         margin=margin,
         exp_time_ms=intent.fresh_until_ms,
         contract_digest=digest(contract.model_dump(mode="json")),
+        exit_order_type=("stop_market_tp_limit" if intent.trade_execution_context
+            and intent.trade_execution_context.protection_mode == "stop_market_tp_limit" else None),
         attached_algo_client_id=(client_id(account_key, intent, "oco", 1)
             if intent.trade_execution_context and intent.trade_execution_context.protection_binding else None),
     )

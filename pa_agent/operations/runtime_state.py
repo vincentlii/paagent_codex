@@ -21,7 +21,7 @@ from pa_agent.operations.analysis_profile import (
     profile_fingerprint as analysis_profile_fingerprint,
 )
 
-from pa_agent.operations.demo_settings import DemoExecutionPolicy, validate_demo_settings
+from pa_agent.operations.demo_settings import DemoExecutionPolicy, validate_demo_settings, is_serialized_demo_policy
 
 DesiredState = Literal["running", "paused"]
 AnalysisBackendMode = Literal["deepseek_only", "auto", "codex_only"]
@@ -172,10 +172,7 @@ class RuntimeControlStore:
             codex_fast_mode = raw["codex_fast_mode"] if schema_version >= 4 else False
             if not isinstance(codex_fast_mode, bool):
                 raise ValueError("codex_fast_mode must be a boolean")
-            if schema_version >= 5 and (
-                not isinstance(raw.get("demo_execution_policy"), dict)
-                or set(raw["demo_execution_policy"]) != set(DemoExecutionPolicy.model_fields)
-            ):
+            if schema_version >= 5 and not is_serialized_demo_policy(raw.get("demo_execution_policy")):
                 raise ValueError("incomplete demo execution policy")
             demo_policy = (
                 DemoExecutionPolicy.model_validate(raw["demo_execution_policy"])
@@ -384,11 +381,12 @@ class RuntimeControlStore:
             if current.error or current.generation != expected_generation:
                 raise RuntimeControlConflict("control generation changed")
             now = int(self._now_ms())
+            policy_values = {**current.demo_execution_policy.model_dump(mode="json"), **settings}
+            policy_values["generation"] = current.demo_execution_policy.generation + 1
+            validated = DemoExecutionPolicy.model_validate(policy_values)
             state = replace(
                 current,
-                demo_execution_policy=validated.model_copy(
-                    update={"generation": current.demo_execution_policy.generation + 1}
-                ),
+                demo_execution_policy=validated,
                 demo_execution_updated_at_ms=now,
                 demo_execution_actor=(str(actor).strip() or "unknown")[:64],
                 generation=current.generation + 1,

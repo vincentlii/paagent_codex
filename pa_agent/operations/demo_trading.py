@@ -311,9 +311,9 @@ def build_demo_projection(store, snapshot, *, now_ms):
             children = store.triggered_orders(i.content_digest)
             entry = next((l for l in legs if l["leg"] == "entry"), None)
             average_fill = json.loads(entry["response"]).get("avgPx") if entry else None
-            independent = i.schema_version == "okx_demo_intent_v2"
+            independent = i.independent
             exit_audit = dict(
-                exit_order_type="limit" if i.trade_execution_context and i.trade_execution_context.exit_order_type else "market",
+                exit_order_type=i.trade_execution_context.protection_mode if i.trade_execution_context else "market",
                 exit_path="protection_failure_emergency" if any(l["leg"] == "emergency" for l in legs) else "oco",
                 protection_rejection_code=next((json.loads(l["response"]).get("sCode")
                     for l in reversed(legs) if l["leg"] == "oco" and l["status"] == "rejected"), None),

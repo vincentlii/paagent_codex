@@ -92,7 +92,7 @@ class DemoWorker:
             raise DemoUnavailable("account_identity_mismatch")
         self.store.pin_account(snapshot.account_key)
         if sync_valid:
-            snapshot = self.store.apply_snapshot(snapshot, started_at_ms=started_at_ms)
+            snapshot = self.store.apply_snapshot(snapshot, started_at_ms=started_at_ms, observed_at_ms=self.now_ms())
         else:
             # Preserve corrupt metadata for inspection, but still observe/manage
             # existing exposure from the fresh, account-bound order/position GETs.
@@ -173,6 +173,12 @@ class DemoWorker:
         row = self.store.row(intent.content_digest)
         if row["entry_state"] in ENTRY_TERMINAL:
             return
+        if intent.disposition == "trigger":
+            from pa_agent.execution.trigger_entry import cancel_trigger_entry
+            leg = next(l for l in self.store.legs(intent.content_digest) if l["leg"] == "entry")
+            cancel_trigger_entry(self, intent, leg, request)
+            self.store.update(intent.content_digest, entry_state="cancel_pending")
+            return
         try:
             self.client.cancel_order(request.inst_id, request.client_id)
         except (DemoRequestRejected, DemoRequestUnknown, DemoUnavailable):
@@ -181,33 +187,42 @@ class DemoWorker:
 
     def _leg_query(self, intent, leg):
         try:
-            result = (
+            if intent.disposition == "trigger" and leg["leg"] == "entry":
+                from pa_agent.execution.trigger_entry import observe_trigger_entry
+                request = DemoOrderRequest.model_validate_json(self.store.row(intent.content_digest)["request"])
+                result = observe_trigger_entry(self, intent, leg, request)
+            else:
+                result = (
                 self.client.get_algo(intent.inst_id, leg["client_id"])
                 if leg["leg"] == "oco"
                 else self.client.get_order(intent.inst_id, leg["client_id"])
-            )
+                )
         except (DemoRequestRejected, DemoRequestUnknown, DemoUnavailable):
             return {}
         if result:
             if result.get("instId") != intent.inst_id:
                 raise DemoUnavailable("order_identity_mismatch")
             identity_field = "algoClOrdId" if leg["leg"] == "oco" else "clOrdId"
-            if result.get(identity_field) not in (None, leg["client_id"]):
+            if (not (intent.disposition == "trigger" and leg["leg"] == "entry")
+                    and result.get(identity_field) not in (None, leg["client_id"])):
                 raise DemoUnavailable("order_client_identity_mismatch")
-            if leg["leg"] == "emergency" and intent.trade_execution_context and intent.trade_execution_context.exit_order_type:
+            mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
+            if leg["leg"] == "emergency" and mode in {"limit", "stop_market_tp_limit"}:
                 params = json.loads(leg["params"])
                 try:
-                    valid = (result.get("ordType") == "limit" and result.get("reduceOnly") == "true"
+                    valid = (result.get("ordType") == ("limit" if mode == "limit" else "market")
+                             and result.get("reduceOnly") == "true"
                              and result.get("side") == params["side"]
-                             and Decimal(result["px"]) == Decimal(params["limit_price"]) == intent.stop
+                             and (Decimal(result["px"]) == Decimal(params["limit_price"]) == intent.stop
+                                  if mode == "limit" else params.get("exit_order_type") == mode)
                              and Decimal(result["sz"]) == Decimal(params["quantity"])
                              and 0 <= Decimal(result["accFillSz"]) <= Decimal(params["quantity"]))
                 except (KeyError, ValueError, ArithmeticError):
                     valid = False
                 if not valid:
-                    self.error = "limit_exit_parameters_mismatch"
+                    self.error = "limit_exit_parameters_mismatch" if mode == "limit" else "mixed_exit_parameters_mismatch"
                     return {}  # Keep the original finite budget; never repair by another POST.
-            if intent.schema_version == "okx_demo_intent_v2" and leg["leg"] == "entry":
+            if intent.independent and leg["leg"] == "entry":
                 previous = json.loads(leg.get("response", "{}"))
                 if Decimal(result.get("accFillSz", "0")) > Decimal(previous.get("accFillSz", "0")):
                     result = result | {"_fill_observed_at_ms": self.now_ms()}
@@ -245,21 +260,30 @@ class DemoWorker:
                 ):
                     complete = False
                     continue
-                if intent.trade_execution_context and intent.trade_execution_context.exit_order_type:
+                mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
+                if mode in {"limit", "stop_market_tp_limit"}:
                     params = json.loads(leg["params"])
                     try:
                         # Retain a valid child even if its parent's fill GET lags.
                         # The exposure ledger then flags quantities above known entry
                         # inconsistent, rather than losing an already observed exit.
-                        valid = (result.get("ordType") == "limit" and result.get("reduceOnly") == "true"
+                        child_type = result.get("ordType")
+                        parent_side = json.loads(leg["response"]).get("actualSide")
+                        price_valid = (
+                            child_type == "limit" and Decimal(result["px"]) in {intent.stop, intent.tp1}
+                            if mode == "limit" else
+                            (child_type == "market" and parent_side in (None, "", "sl"))
+                            or (child_type == "limit" and Decimal(result["px"]) == intent.tp1
+                                and parent_side in (None, "", "tp"))
+                        )
+                        valid = (price_valid and result.get("reduceOnly") == "true"
                                  and result.get("side") == params["side"]
-                                 and Decimal(result["px"]) in {intent.stop, intent.tp1}
                                  and 0 < Decimal(result["sz"]) <= Decimal(params["quantity"])
                                  and 0 <= Decimal(result["accFillSz"]) <= Decimal(result["sz"]))
                     except (KeyError, ValueError, ArithmeticError):
                         valid = False
                     if not valid:
-                        self.error = "limit_exit_parameters_mismatch"
+                        self.error = "limit_exit_parameters_mismatch" if mode == "limit" else "mixed_exit_parameters_mismatch"
                         complete = False
                         continue
                 self.store.observe_triggered(leg["client_id"], child["order_id"], result)
@@ -339,9 +363,12 @@ class DemoWorker:
             return  # Unknown submit is never resent.
         generation = max((l["generation"] for l in legs), default=0) + 1
         params = {"quantity": str(quantity), "side": "sell" if request.side == "buy" else "buy"}
-        limit_exit = bool(intent.trade_execution_context and intent.trade_execution_context.exit_order_type)
+        mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
+        limit_exit = mode == "limit"
         if limit_exit:
             params["limit_price"] = str(request.stop)
+        elif mode == "stop_market_tp_limit":
+            params["exit_order_type"] = mode
         cid = self.store.prepare_leg(
             intent.content_digest, "emergency", params, generation=generation
         )
@@ -496,7 +523,7 @@ class DemoWorker:
             return
         if intent.inst_id in self.config.independent_accepted_symbols or any(
             i.inst_id == intent.inst_id
-            and i.schema_version == "okx_demo_intent_v2"
+            and i.independent
             and self.store.row(i.content_digest)["request"]
             for i in self.store.pending_intents()
         ):
@@ -549,13 +576,25 @@ class DemoWorker:
     def _submit_limit(self, intent, snapshot):
         if self._stopping:
             return
+        if intent.disposition == "trigger" and intent.inst_id not in self.config.trigger_accepted_symbols:
+            self._finish(intent, "trigger_entry_not_live_accepted")
+            return
+        mixed = bool(intent.trade_execution_context
+                     and intent.trade_execution_context.protection_mode == "stop_market_tp_limit")
+        if mixed and intent.inst_id not in self.config.mixed_exit_accepted_symbols:
+            self._finish(intent, "mixed_exit_not_live_accepted")
+            return
         if intent.trade_execution_context is not None:
             fees = [f for f in snapshot.fee_schedules if f.inst_id == intent.inst_id
                     and 0 <= self.now_ms()-f.observed_at_ms <= 300_000]
             if len(fees) != 1:
                 self._finish(intent, "commission_unavailable")
                 return
-            if fees[0].commission_rate > intent.trade_execution_context.fee_schedule.commission_rate:
+            frozen = intent.trade_execution_context.fee_schedule
+            market_loss_increased = (not intent.trade_execution_context.stop_limit_exit
+                and (mixed or intent.trade_execution_context.commission_gate is not None)
+                and max(Decimal(0), -fees[0].taker) > max(Decimal(0), -frozen.taker))
+            if fees[0].commission_rate > frozen.commission_rate or market_loss_increased:
                 self._finish(intent, "commission_rate_increased")
                 return
         if Decimal(snapshot.leverage.get(intent.inst_id, "0")) != self.config.leverage:
@@ -578,11 +617,29 @@ class DemoWorker:
         except (KeyError, ValueError, ArithmeticError):
             self.error = "target_quote_unavailable"
             return
+        if intent.source_close_reference is not None:
+            from pa_agent.execution.market_comparison import compare_execution_reference
+            self.store.record_observation(intent.content_digest, "execution_market_reference",
+                compare_execution_reference(intent.source_close_reference, quote, observed_at_ms=self.now_ms()),
+                observed_at_ms=self.now_ms())
         if (intent.side == "buy" and ask <= intent.stop) or (
             intent.side == "sell" and bid >= intent.stop
         ):
             self._finish(intent, "target_price_beyond_original_stop")
             return
+        if intent.disposition == "trigger":
+            try:
+                last = Decimal(quote["last"])
+                if not last.is_finite() or last <= 0:
+                    raise ValueError("invalid_target_last")
+            except (KeyError, ValueError, ArithmeticError):
+                self.error = "target_trigger_price_unavailable"
+                return
+            if (intent.side == "buy" and last >= intent.entry) or (
+                intent.side == "sell" and last <= intent.entry
+            ):
+                self._finish(intent, "target_price_already_crossed_trigger")
+                return
         try:
             request = bind_demo_limit(
                 intent,
@@ -601,14 +658,16 @@ class DemoWorker:
         self.store.update_leg(cid, "submission_unknown")
         self.store.update(intent.content_digest, entry_state="submission_unknown")
         if request.attached_algo_client_id:
-            if intent.inst_id not in self.config.attached_accepted_symbols:
+            if not mixed and intent.inst_id not in self.config.attached_accepted_symbols:
                 raise DemoUnavailable("attached_protection_not_live_accepted")
             self.store.prepare_leg(intent.content_digest, "oco", dict(
                 stop=str(request.stop), tp1=str(request.tp1), quantity=str(request.sz),
-                side="sell" if request.side == "buy" else "buy", exit_order_type="limit",
+                side="sell" if request.side == "buy" else "buy",
+                exit_order_type=intent.trade_execution_context.protection_mode,
                 attached_entry_client_id=request.client_id), generation=1)
         try:
-            response = self.client.place_limit(request)
+            response = (self.client.place_trigger(request) if intent.disposition == "trigger"
+                        else self.client.place_limit(request))
         except DemoRequestRejected as exc:
             self.store.update_leg(cid, "rejected")
             if request.attached_algo_client_id:
@@ -632,10 +691,10 @@ class DemoWorker:
             reconciliation_error = self.error
             # Gather all per-plan fills before comparing them with a shared net position.
             for intent in self.store.pending_intents():
-                if intent.schema_version == "okx_demo_intent_v2":
+                if intent.independent:
                     self.independent.observe(intent)
             for intent in self.store.pending_intents():
-                if intent.schema_version == "okx_demo_intent_v2":
+                if intent.independent:
                     self.independent.manage(intent, snapshot)
                 else:
                     self._manage(intent, snapshot)
@@ -647,7 +706,7 @@ class DemoWorker:
             for intent in self.store.pending_intents():
                 if self._stopping:
                     break
-                if intent.schema_version == "okx_demo_intent_v2":
+                if intent.independent:
                     self.independent.start(intent, snapshot)
                 else:
                     self._start(intent, snapshot)
