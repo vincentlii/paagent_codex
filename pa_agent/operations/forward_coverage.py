@@ -1,60 +1,358 @@
-"""Read-only, cohort-separated coverage of actually registered source closes."""
-from collections import defaultdict, Counter
+"""Read-only registered-task coverage plus separately declared runtime eligibility.
+
+Legacy fields retain their registered-task denominator and bounded history.
+Scheduled fields use complete UTC 1h closes in (now-lookback, now], intersected
+with (window start, window end]. A clock close is eligibility, never observed
+market evidence. Only source-bound analysis_success=1 can satisfy a slot.
+"""
+
+import itertools
+import math
+import re
+import sqlite3
+import time
+from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
-import sqlite3
+
+HOUR_MS = 3_600_000
+_IDENTITY = ("source", "venue", "symbol", "timeframe")
+_FAILURES = ("rate_limited", "circuit_open", "budget", "other")
 
 
-def read_forward_coverage(db_path: Path, *, limit=20000):
-    result = dict(protocol="registered_close_coverage_v1", status="unavailable", groups=[],
-                  scope="registered_tasks_only", unobserved_eligibility="unknown")
+def _epoch(value, *, milliseconds=False):
+    # Frozen frame.ts_open historically accepts seconds or milliseconds.
+    # Reject lossy casts, bool, unknown and invalid epochs instead of guessing.
+    if type(value) is not int or not 0 <= value < 2**63:
+        return None
+    return value if milliseconds or value >= 10**12 else value * 1000
+
+
+def _source_open(job):
+    for name in ("source_open_ms", "source_open"):
+        if job.get(name) is not None:
+            return _epoch(job[name], milliseconds=name.endswith("_ms"))
+    return _epoch(job.get("frozen_source_open"))
+
+
+def _outcome(job):
+    return (
+        "successful"
+        if job.get("analysis_success") == 1
+        else "expired"
+        if job.get("analysis_status") == "decision_expired"
+        else "failed"
+        if job.get("completion_status")
+        else "pending"
+        if job.get("submission_status") == "accepted"
+        else "admission_blocked"
+    )
+
+
+def _failure_class(job):
+    # Classify internally; never return any raw exception or error message.
+    text = " ".join(
+        str(job.get(key) or "").lower()
+        for key in ("error_type", "error_message", "analysis_status", "submission_status")
+    )
+    if re.search(r"circuit[_ -]?open|circuitbreakeropen", text):
+        return "circuit_open"
+    if "budget" in text:
+        return "budget"
+    if re.search(r"rate[_ -]?limit|ratelimit|too many requests|\b429\b", text):
+        return "rate_limited"
+    return "other"
+
+
+def _percentile(values, fraction):
+    if not values:
+        return None
+    values = sorted(values)
+    position = (len(values) - 1) * fraction
+    low = math.floor(position)
+    high = math.ceil(position)
+    return values[low] + (values[high] - values[low]) * (position - low)
+
+
+def _columns(db, table):
+    return {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
+
+
+def _load_jobs(db, tables, limit):
+    if "monitoring_jobs" not in tables:
+        return []
+    columns = _columns(db, "monitoring_jobs")
+    names = (
+        "asset_key",
+        "source",
+        "venue",
+        "symbol",
+        "timeframe",
+        "cohort_id",
+        "snapshot_hash",
+        "submission_status",
+        "completion_status",
+        "analysis_status",
+        "analysis_success",
+        "task_created_at_ms",
+        "source_open_ms",
+        "source_open",
+        "error_type",
+        "error_message",
+        "queue_latency_ms",
+    )
+    selection = [f"j.{name}" if name in columns else f"NULL AS {name}" for name in names]
+    frozen = "monitoring_frozen_tasks" in tables
+    # Extract only one scalar in SQLite: full frozen windows can be very large.
+    # Guard malformed JSON and reject JSON bool/float/string times per task.
+    selection.append(
+        "CASE WHEN json_valid(f.payload_json) THEN CASE WHEN "
+        "json_type(f.payload_json,'$.payload.frame.bars[0].ts_open')='integer' "
+        "THEN json_extract(f.payload_json,'$.payload.frame.bars[0].ts_open') END END "
+        "AS frozen_source_open"
+        if frozen
+        else "NULL AS frozen_source_open"
+    )
+    return [
+        dict(row)
+        for row in db.execute(
+            "SELECT "
+            + ",".join(selection)
+            + " FROM monitoring_jobs j "
+            + ("LEFT JOIN monitoring_frozen_tasks f ON f.task_id=j.task_id " if frozen else "")
+            + "ORDER BY j.task_created_at_ms DESC LIMIT ?",
+            (limit + 1,),
+        )
+    ]
+
+
+def _scheduled_fields(windows, jobs, *, start_ms, now_ms, truncated):
+    result = {
+        "expected_source_closes": None,
+        "scheduled_successful_closes": None,
+        "scheduled_success_coverage": None,
+        "unregistered_source_closes": None,
+        "scheduled_coverage_status": "unknown",
+        "expected_source_open_ms": None,
+        "eligibility_windows": None,
+        "denominator_basis": None,
+    }
+    if not windows:
+        return result
+    result["eligibility_windows"] = []
+    for window in windows:
+        start = max(start_ms, window["started_at_ms"])
+        end = min(now_ms, window["closed_at_ms"] if window["closed_at_ms"] is not None else now_ms)
+        result["eligibility_windows"].append(
+            {
+                **{
+                    key: window[key]
+                    for key in (
+                        "window_id",
+                        "source",
+                        "venue",
+                        "symbol",
+                        "timeframe",
+                        "started_at_ms",
+                        "last_seen_at_ms",
+                        "closed_at_ms",
+                        "close_reason",
+                    )
+                },
+                "effective_start_exclusive_ms": start if start < end else None,
+                "effective_end_inclusive_ms": end if start < end else None,
+            }
+        )
+    if any(
+        window["last_seen_at_ms"] > now_ms
+        or (window["closed_at_ms"] is not None and window["closed_at_ms"] > now_ms)
+        for window in windows
+    ):
+        result["scheduled_coverage_status"] = "clock_regressed"
+        return result
+    expected = set()
+    for window in windows:
+        if window["timeframe"] != "1h":
+            return result
+        start = max(start_ms, window["started_at_ms"])
+        end = min(now_ms, window["closed_at_ms"] if window["closed_at_ms"] is not None else now_ms)
+        identity = tuple(window[key] for key in _IDENTITY)
+        expected.update(
+            (identity, close)
+            for close in range(
+                (start // HOUR_MS + 1) * HOUR_MS, (end // HOUR_MS) * HOUR_MS + 1, HOUR_MS
+            )
+        )
+    result["expected_source_closes"] = len(expected)
+    result["expected_source_open_ms"] = sorted({close - HOUR_MS for _, close in expected})
+    result["denominator_basis"] = {
+        "protocol": "runtime_eligibility_1h_utc_v1",
+        "unit": "unique_source_close",
+        "market_observation": False,
+        "timeframe": "1h",
+        "source_open_offset_ms": -HOUR_MS,
+        "start_exclusive_ms": start_ms,
+        "end_inclusive_ms": now_ms,
+        "window_boundary": "start_exclusive_end_inclusive",
+        "task_scope": "matching_asset_cohort_source_venue_symbol_timeframe",
+    }
+    if truncated:
+        result["scheduled_coverage_status"] = "truncated"
+        return result
+    registered, successful = set(), set()
+    for job in jobs:
+        if job["source_open"] is None or job["timeframe"] != "1h" or job["source_open"] % HOUR_MS:
+            continue
+        key = (tuple(job[name] for name in _IDENTITY), job["source_open"] + HOUR_MS)
+        if key in expected:
+            registered.add(key)
+            if job["analysis_success"] == 1:
+                successful.add(key)
+    result.update(
+        scheduled_successful_closes=len(successful),
+        scheduled_success_coverage=len(successful) / len(expected) if expected else None,
+        unregistered_source_closes=len(expected - registered),
+        scheduled_coverage_status="known",
+    )
+    return result
+
+
+def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
+    closes = defaultdict(list)
+    outcomes = Counter()
+    failures = Counter(dict.fromkeys(_FAILURES, 0))
+    latencies = []
+    unknown = 0
+    for job in jobs:
+        outcome = _outcome(job)
+        outcomes[outcome] += 1
+        source_open = _source_open(job)
+        # Keep registered-only history intact; grid matching is scheduled-only.
+        job["source_open"] = source_open
+        if source_open is None:
+            unknown += 1
+        else:
+            closes[source_open].append(outcome)
+        event_ms = (
+            source_open + HOUR_MS
+            if source_open is not None and job["timeframe"] == "1h"
+            else job.get("task_created_at_ms")
+        )
+        if type(event_ms) is int and start_ms < event_ms <= now_ms:
+            if outcome in {"failed", "expired", "admission_blocked"}:
+                failures[_failure_class(job)] += 1
+            latency = job.get("queue_latency_ms")
+            if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:
+                latencies.append(latency)
+    successful = sum("successful" in values for values in closes.values())
+    stamps = sorted(closes)
+    gaps = (
+        sum(max(0, (b - a) // HOUR_MS - 1) for a, b in itertools.pairwise(stamps))
+        if jobs and all(job["timeframe"] == "1h" for job in jobs)
+        else None
+    )
+    return dict(
+        asset_key=asset,
+        cohort_id=cohort,
+        task_count=len(jobs),
+        latest_task_outcomes=dict(outcomes),
+        observed_source_closes=len(closes),
+        successful_source_closes=successful,
+        success_coverage=successful / len(closes) if closes else None,
+        unknown_source_close_tasks=unknown,
+        snapshot_revisions=sum(max(0, len(values) - 1) for values in closes.values()),
+        first_source_open_ms=stamps[0] if stamps else None,
+        last_source_open_ms=stamps[-1] if stamps else None,
+        elapsed_grid_gap_count=gaps,
+        failure_classes=dict(failures),
+        queue_latency_p50_ms=_percentile(latencies, 0.5),
+        queue_latency_p90_ms=_percentile(latencies, 0.9),
+        **_scheduled_fields(windows, jobs, start_ms=start_ms, now_ms=now_ms, truncated=truncated),
+    )
+
+
+def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_hours=24):
+    """Return legacy registered groups plus recent schedule/failure/latency fields.
+
+    Groups are (asset_key, cohort_id); scheduled identities additionally match
+    source/venue/symbol/timeframe. Revisions satisfy a source close at most once.
+    Queue percentiles use linear interpolation of finite, nonnegative reported
+    values; failures count latest task outcomes, not independent source closes.
+    Recent diagnostics use real source close, otherwise task creation time.
+    expected_source_open_ms lists eligibility keys, not market bars. Each
+    eligibility_windows entry includes original/effective close boundaries
+    (effective bounds are None when the lookback intersection is empty);
+    denominator_basis declares the grid, unit, identity and non-observation.
+    No windows => scheduled fields None/unknown. Truncated task history keeps
+    the known expected count but withholds scheduled outcomes and denominator
+    ratios. Missing/old DBs are read-only and never create tables or files.
+    """
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    if _epoch(now_ms, milliseconds=True) is None:
+        raise ValueError("now_ms must be a nonnegative integer epoch millisecond")
+    if type(lookback_hours) is not int or lookback_hours <= 0:
+        raise ValueError("lookback_hours must be a positive integer")
+    if type(limit) is not int or not 0 < limit < 2**63 - 1:
+        raise ValueError("limit must be a positive bounded integer")
+    start_ms = now_ms - lookback_hours * HOUR_MS
+    result = {
+        "protocol": "registered_close_coverage_v1",
+        "status": "unavailable",
+        "groups": [],
+        "scope": "registered_tasks_only",
+        "unobserved_eligibility": "unknown",
+        "scheduled_scope": "eligible_runtime_windows_1h_utc",
+        "scope_description": "success_coverage: registered tasks; scheduled_*: declared runtime eligibility, not observed bars",
+        "window_boundary": "start_exclusive_end_inclusive; UTC 1h source closes only",
+        "coverage_window": {"start_exclusive_ms": start_ms, "end_inclusive_ms": now_ms},
+    }
     path = Path(db_path).resolve()
     if not path.is_file():
         return result
     try:
-        with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=2)) as db:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)) as db:
             db.row_factory = sqlite3.Row
-            frozen = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='monitoring_frozen_tasks'").fetchone()
-            expression = ("json_extract(f.payload_json,'$.payload.frame.bars[0].ts_open')"
-                          if frozen else "NULL")
-            rows = db.execute(
-                f"SELECT j.asset_key,j.source,j.venue,j.symbol,j.timeframe,j.cohort_id,j.snapshot_hash,"
-                f"j.submission_status,j.completion_status,j.analysis_status,j.analysis_success,{expression} AS source_open "
-                "FROM monitoring_jobs j "
-                + ("LEFT JOIN monitoring_frozen_tasks f ON f.task_id=j.task_id " if frozen else "")
-                + "ORDER BY j.task_created_at_ms DESC LIMIT ?", (limit+1,)).fetchall()
+            db.execute("PRAGMA query_only=ON")
+            db.execute("BEGIN")  # one consistent snapshot of windows and jobs
+            tables = {
+                row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")
+            }
+            if not {"monitoring_jobs", "forward_slot_windows"} & tables:
+                return result
+            rows = _load_jobs(db, tables, limit)
+            windows = (
+                [
+                    dict(row)
+                    for row in db.execute(
+                        "SELECT * FROM forward_slot_windows WHERE started_at_ms <= ? "
+                        "AND (closed_at_ms IS NULL OR closed_at_ms > ? OR window_id IN "
+                        "(SELECT MAX(window_id) FROM forward_slot_windows GROUP BY asset_key,cohort_id)) "
+                        "ORDER BY window_id",
+                        (now_ms, start_ms),
+                    )
+                ]
+                if "forward_slot_windows" in tables
+                else []
+            )
         truncated = len(rows) > limit
-        grouped = defaultdict(list)
+        grouped_jobs, grouped_windows = defaultdict(list), defaultdict(list)
         for row in rows[:limit]:
-            grouped[(row['asset_key'], row['cohort_id'])].append(dict(row))
-        groups = []
-        for (asset, cohort), jobs in sorted(grouped.items()):
-            closes = defaultdict(list)
-            outcomes = Counter()
-            for job in jobs:
-                status = ('successful' if job['analysis_success'] == 1 else
-                          'expired' if job['analysis_status'] == 'decision_expired' else
-                          'failed' if job['completion_status'] else
-                          'pending' if job['submission_status'] == 'accepted' else 'admission_blocked')
-                outcomes[status] += 1
-                raw = job['source_open']
-                if raw is not None:
-                    ts = int(raw)
-                    closes[ts if ts >= 10**12 else ts*1000].append(status)
-            successful = sum('successful' in values for values in closes.values())
-            stamps = sorted(closes)
-            # Elapsed grid gaps are observable; whether each missing slot was eligible is not.
-            gaps = (sum(max(0, (b-a)//3_600_000-1) for a, b in zip(stamps, stamps[1:]))
-                    if jobs[0]['timeframe'] == '1h' else None)
-            groups.append(dict(asset_key=asset, cohort_id=cohort, task_count=len(jobs),
-                latest_task_outcomes=dict(outcomes), observed_source_closes=len(closes),
-                successful_source_closes=successful,
-                success_coverage=successful/len(closes) if closes else None,
-                unknown_source_close_tasks=sum(j['source_open'] is None for j in jobs),
-                snapshot_revisions=sum(max(0, len(v)-1) for v in closes.values()),
-                first_source_open_ms=stamps[0] if stamps else None,
-                last_source_open_ms=stamps[-1] if stamps else None,
-                elapsed_grid_gap_count=gaps))
-        return result | dict(status="available", groups=groups, truncated=truncated)
+            grouped_jobs[(row["asset_key"], row["cohort_id"])].append(row)
+        for window in windows:
+            grouped_windows[(window["asset_key"], window["cohort_id"])].append(window)
+        keys = grouped_jobs.keys() | grouped_windows.keys()
+        groups = [
+            _group(
+                asset,
+                cohort,
+                grouped_jobs[(asset, cohort)],
+                grouped_windows[(asset, cohort)],
+                start_ms=start_ms,
+                now_ms=now_ms,
+                truncated=truncated,
+            )
+            for asset, cohort in sorted(keys, key=lambda key: tuple(str(v) for v in key))
+        ]
+        return result | {"status": "available", "groups": groups, "truncated": truncated}
     except (OSError, sqlite3.Error, TypeError, ValueError):
         return result

@@ -6,6 +6,19 @@ from pa_agent.operations.forward_report import read_forward_report, probability_
 from tests.unit.test_independent_demo import runtime as runtime, plan
 
 
+def test_public_formal_and_counterfactual_statistics_are_separate_and_bounded():
+    from pa_agent.operations.forward_report import public_forward_summary
+    summary=dict(episode_count=2,known_count=1,missing_count=1,censored_count=0,
+        known_net_r_mean=.5,itt_net_r_mean=None,itt_ci_95=None,fee_r={'count':1,'mean':.1},secret='private')
+    public=public_forward_summary(dict(status='available',formal_groups=[dict(cohort_id='a',symbol='BTC',
+        summary=summary,episodes=[{'private':'raw'}],probability=probability_summary([]))],
+        counterfactual_statistics=[dict(cohort_id='a',symbol='BTC',assumption_version='v',summary=summary)]))
+    assert public['formal_groups'][0]['summary']['itt_net_r_mean'] is None
+    assert 'episodes' not in public['formal_groups'][0]
+    assert 'secret' not in public['formal_groups'][0]['summary']
+    assert public['counterfactual_statistics'][0]['assumption_version']=='v'
+
+
 def indices(tmp_path, p):
     analysis, monitoring = tmp_path/'analysis.sqlite3', tmp_path/'monitoring.sqlite3'
     with sqlite3.connect(analysis) as db:
@@ -13,6 +26,9 @@ def indices(tmp_path, p):
             'venue TEXT,symbol TEXT,timeframe TEXT,instrument_type TEXT)')
         db.execute('INSERT INTO analysis_runs VALUES (?,?,?,?,?,?,?)',
             (p.run_id,60,'binance_usdm','BINANCE','BTCUSDT','1h','perpetual'))
+        db.execute('ALTER TABLE analysis_runs ADD COLUMN order_type TEXT')
+        db.execute('ALTER TABLE analysis_runs ADD COLUMN snapshot_latest_ts_open INT')
+        db.execute('UPDATE analysis_runs SET order_type=?,snapshot_latest_ts_open=?', ('限价单',p.source_bar_ms))
         db.execute('CREATE TABLE counterfactual_outcomes (run_id TEXT,assumption_version TEXT,status TEXT,outcome TEXT)')
         db.execute('INSERT INTO counterfactual_outcomes VALUES (?,?,?,?)',
                    (p.run_id,'closed_ohlc_tp1_v1','completed','loss'))
@@ -61,6 +77,11 @@ def test_actual_closed_fills_net_r_and_raw_prior_are_separate_from_counterfactua
     assert 'account_key' not in json.dumps(report)
     assert before == [x.read_bytes() for x in paths]
     assert actual['outcome_known_at_ms'] >= ex.now
+    formal = report['formal_groups'][0]
+    assert formal['summary']['known_net_r_mean'] == 1.98
+    assert formal['summary']['itt_net_r_mean'] is None  # No registered eligibility window.
+    assert formal['probability']['bins'][0]['ci_upper'] == 1
+    assert formal['probability']['ece'] == .4
     with store.connect() as db:
         db.execute("DELETE FROM events WHERE kind='exchange_fill_observed_v1'")
     legacy = read_forward_report(w.paths.state_db, analysis, monitor)['actual_groups'][0]['plans'][0]
@@ -101,3 +122,28 @@ def test_public_summary_is_idempotent_bounded_and_strips_private_plan_fields():
     assert public['coverage_groups'][0]['below_observed_coverage_target'] is True
     assert 'PRIVATE' not in json.dumps(public)
     assert public_forward_summary({'actual_groups':123,'coverage':'bad'})['actual_groups'] == []
+
+
+def test_public_reliability_bins_are_visible_without_private_plan_payloads():
+    from pa_agent.operations.forward_report import public_forward_summary
+    raw=dict(status='available',actual_groups=[dict(symbol='BTC', probability=dict(sample_count=1,
+        brier_score=.16,ece=.4,bins=[dict(count=1,lower_percent=60,upper_percent=70,
+            mean_prior=.6,observed_tp_first_rate=1,ci_lower=.025,ci_upper=1,
+            sample_sufficient=False,private='PRIVATE')]))])
+    public=public_forward_summary(raw)
+    assert public['actual_groups'][0]['probability']['bins'][0]['ci_lower']==.025
+    assert public['actual_groups'][0]['probability']['ece']==.4
+    assert 'PRIVATE' not in json.dumps(public)
+
+
+def test_requestless_rejection_is_zero_only_with_a_pinned_consistent_own_ledger(runtime,tmp_path):
+    w, ex, store, spool = runtime
+    p=plan()
+    w.reconcile()
+    store.register_intent(p)
+    store.update(p.content_digest,trade_state='rejected',reason='tick_mismatch')
+    analysis,monitor=indices(tmp_path,p)
+    report=read_forward_report(w.paths.state_db,analysis,monitor)
+    actual=report['actual_groups'][0]['plans'][0]
+    assert actual['zero_entry_confirmed'] is True
+    assert report['formal_groups'][0]['summary']['status_counts']=={'entry_not_filled':1}

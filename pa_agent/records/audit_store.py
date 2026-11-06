@@ -507,14 +507,24 @@ class AnalysisAuditStore:
         }
         review = json.loads(row["review_context_json"] or "{}") if "review_context_json" in row.keys() else {}
         extension = review.get("counterfactual_execution")
-        if extension and plan["order_type"] in {"突破单", "breakout", "stop"}:
+        if extension and (plan["order_type"] in {"突破单", "breakout", "stop"}
+                or (extension.get("protocol_version") == "limit_ohlc_ttl_v1"
+                    and plan["order_type"] in {"限价单", "limit"})):
             plan.update(extension)
         return plan
 
     def _effective_horizon_for_row(self, row: sqlite3.Row) -> int:
         """Keep the origin snapshot inside the saved bar window during replay."""
+        plan = self._plan_from_row(row)
+        horizon = self._simulation_horizon_bars
+        if plan.get("protocol_version") == "limit_ohlc_ttl_v1":
+            available, expiry = plan.get("available_at_ms"), plan.get("expires_at_ms")
+            if isinstance(available, int) and isinstance(expiry, int) and expiry > available:
+                # TTL limits entry, not holding. Retain the configured post-entry
+                # observation span even when the order is eligible for 24 hours.
+                horizon += min(24, (expiry - available + 3_599_999) // 3_600_000)
         return min(
-            self._simulation_horizon_bars,
+            horizon,
             max(1, int(row["bar_count"]) - 1),
         )
 
@@ -1152,9 +1162,14 @@ class AnalysisAuditStore:
             "decision_review": decision_review,
         }
         from pa_agent.records.stop_limit_replay import freeze_replay_context
-        replay_context = freeze_replay_context(record)
+        from pa_agent.records.limit_ttl_replay import freeze_limit_replay_context
+        from pa_agent.records.forward_accounting import freeze_accounting_context
+        replay_context = freeze_replay_context(record) or freeze_limit_replay_context(record)
         if replay_context is not None:
             review_context["counterfactual_execution"] = replay_context
+        accounting = freeze_accounting_context(record)
+        if accounting is not None:
+            review_context["forward_execution"] = accounting
         from pa_agent.ai.provider_failures import runtime_failure_summary
         review_context["runtime_failure"] = runtime_failure_summary(exception)
         from pa_agent.ai.analysis_metrics import summarize_call_metrics

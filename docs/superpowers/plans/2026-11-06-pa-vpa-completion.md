@@ -40,9 +40,9 @@
 
 - 文件：新operations/forward_statistics.py及test_forward_statistics.py；主审随后接入forward_report.py。
 - 接口：`probability_summary(samples)`返回分箱样本/均值/真实率/95%精确二项区间、低样本标记、Brier/ECE；不拟合、不改p。`episode_summary(rows, *, bootstrap_samples=1000, seed=0)`消费episode_id/source_close_ms/status/net_r/fee_r；每个cohort与品种分别调用，合法未成交和明确no_trade才可0，不完整总体不输出伪ITT。
-- [ ] 数学、边界、稀疏/未知、去重与确定性区间先红后绿；无新增依赖。
-- [ ] 主审接入正式时段、反事实分路、等待/Gate分层、成本/R和公开摘要，保留旧输出字段兼容。
-- [ ] 三角色及三份原文核对后提交。
+- [x] 数学、边界、稀疏/未知、去重与确定性区间先红后绿；无新增依赖。
+- [x] 主审接入正式时段、反事实分路、等待/Gate分层、成本/R和公开摘要，保留旧输出字段兼容。应有时段需要C4 Host登记；未登记或有界截断不输出ITT。
+- [x] 三角色及三份原文核对见下方C2账本；本阶段独立提交。
 
 ## C3 网页执行设置与说明（R7/R8/R9；P0.2/P3.6）
 
@@ -88,3 +88,11 @@ Ruling：扩展使用现有record的版本化context命名空间，未改旧Task
 三份来源：简化方案保留的“已保存快照原样重放”，指南P1.1/P4.6/P4.7，审查#11/#13/#16。PA：结构/Router/判断不变，全部背景仍在；VPA：原catalog严格校验、不重建hash绕过；架构：保存/身份/reader/研究消费者贯通，旧任务兼容。聚焦命令覆盖test_record_market_roundtrip、aabb_replay、pa_vpa_aabb_protocol、backend_aabb_protocol、multiple_htf_forward、record_codec、monitoring_recovery、empty_htf_frozen_task，结果68 passed，17.14s，JUnit在.completion-proof/c1.xml，最终打包前保留证据。尚未做本轮整体验收、Linux或任何现场验收。
 
 Pre-flight：C1的完整快照是C2/C5 record统计/复盘的依据；C2纯数学独立，主审在接口固定后接入；C3只改交易页，不与Host/报表共享写集。C4观测资格先于C2时段ITT分母，C5冻结登记必须绑定C4的真实cohort，不从模板冒造。三份原文与既有基线冲突时，保留用户明确后置和长期不变量，其余补齐并记录裁决。
+
+### C2 / 2026-11-07
+
+接入正式source-close净R、已知/缺失/删失区分、模型等待/候选/执行请求及cycle/direction/Gate条件分层；只在应有时段资格已登记且所有结果可决时提供ITT，截断或资格缺失不冒充完整分母。同source-close修订不增加独立样本，首个已接受失败不能被后续成功洗掉。独立统计模块提供Clopper–Pearson精确95%区间、Brier/ECE、低样本标记和按source-close聚类的确定性bootstrap；原p不调整、不参与新交易Gate。
+
+另补实际调用链发现的P1.4子缺口：新版普通限价反事实冻结真实交付时间及TTL，限价TTL仅限制入场、不当作持仓期限；交付/到期跨棒触价保持ambiguous。新record保存有效价格和分腿费用快照，反事实佣金净R与实际成交严格分路；缺费率/历史缺快照不补零。只对新net_rr_v1记录选择limit_ohlc_ttl_v1，旧closed_ohlc/stop-limit和历史结果不迁移。
+
+三份来源：简化方案保留前向观察、事实统计，指南P1.4/P1.6/P3.1/P5.3及审查#1/#2/#6/#8。PA：统计不改Setup/结构和主观概率；VPA：不把量价关系变成机械Gate；架构：纯统计、账本绑定、公开投影分责，完整分母尚依赖C4接入。可重复证据：C2核心169项通过（11.07s），公开投影新增用例后聚焦11项通过；JUnit在.completion-proof/c2-core.xml。未运行模型、交易所或VPS，未开始四周窗口，不宣称已证明策略收益。C4纯观测窗口/覆盖reader一并作为C2分母基础纳入；Host生命周期与主动告警仍未完成。C5页面、逐笔复盘与冻结登记仍未完成，不能以本阶段统计完成替代。

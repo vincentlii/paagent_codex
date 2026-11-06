@@ -1,0 +1,90 @@
+"""Read adapters for formal episodes and separate, versioned OHLC outcomes."""
+import json
+import sqlite3
+from collections import defaultdict
+from decimal import Decimal
+
+from pa_agent.operations.forward_statistics import episode_summary, probability_summary
+
+
+def read_tasks(db, *, limit):
+    db.row_factory = sqlite3.Row
+    frozen = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='monitoring_frozen_tasks'").fetchone()
+    source = "json_extract(f.payload_json,'$.payload.frame.bars[0].ts_open')" if frozen else 'NULL'
+    return [dict(row) for row in db.execute(f'SELECT j.*,{source} AS source_open FROM monitoring_jobs j '
+        + ('LEFT JOIN monitoring_frozen_tasks f ON f.task_id=j.task_id ' if frozen else '')
+        + 'ORDER BY j.task_created_at_ms DESC,j.rowid DESC LIMIT ?', (limit,))]
+
+
+def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
+    """Use only bound canonical records; legacy gross assumptions stay separate."""
+    db.row_factory = sqlite3.Row
+    found = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='counterfactual_outcomes'").fetchone()
+    if not found:
+        return []
+    by_run = {r['run_id']:dict(r) for r in db.execute('SELECT * FROM counterfactual_outcomes '
+        + ("WHERE arm='official'" if 'arm' in {r[1] for r in db.execute('PRAGMA table_info(counterfactual_outcomes)')} else ''))}
+    groups = defaultdict(list)
+    seen = set()
+    for task in sorted(tasks,key=lambda t:(t.get('task_created_at_ms',0),t['task_id'])):
+        analysis = analyses.get(task['task_id'])
+        source = task.get('source_open')
+        if source is None and analysis:
+            source = analysis.get('snapshot_latest_ts_open')
+        if source is None:
+            continue
+        source = int(source) if int(source)>=10**12 else int(source)*1000
+        identity = (task['asset_key'],task['cohort_id'],source)
+        if identity in seen:
+            continue
+        seen.add(identity)
+        if not analysis or task.get('analysis_success') != 1:
+            continue
+        row = by_run.get(analysis['run_id'])
+        if not row:
+            continue
+        value = {"episode_id": ':'.join(map(str,identity)),"source_close_ms": source+3600000,
+                     "status": 'ambiguous',"net_r": None,"fee_r": None,
+                     "gross_return_r": row.get('realized_return_r'),"tp_first_label": None,
+                     "raw_prior": analysis.get('estimated_win_rate'),"cost_status": 'unavailable'}
+        if row['status'] == 'entry_not_triggered' and row.get('entry_status') == 'expired':
+            value.update(status='entry_not_filled',net_r='0',fee_r='0',cost_status='no_fill')
+        elif row['status'] == 'not_applicable' and analysis.get('order_type') in ('不下单','no_trade'):
+            value.update(status='no_trade',net_r='0',fee_r='0',cost_status='no_order')
+        elif row['status'] == 'completed' and row.get('entry_status') == 'filled' and row['outcome'] in ('win','loss'):
+            value['tp_first_label'] = int(row['outcome']=='win')
+            context = json.loads(analysis.get('review_json') or '{}').get('forward_execution')
+            if context:
+                value.update(_costed_outcome(context,row))
+        elif row['status'].startswith(('unsupported','invalid')):
+            value['status']='unsupported'
+        key=(task['cohort_id'],task['symbol'],row['assumption_version'])
+        groups[key].append(value)
+    return [{"cohort_id": cohort,"symbol": symbol,"assumption_version": version,
+        "summary": episode_summary(rows,bootstrap_samples=bootstrap_samples),
+        "probability": probability_summary([(r['raw_prior'],r['tp_first_label']) for r in rows
+            if r['tp_first_label'] is not None]), "episodes": rows,
+        "scope": 'hypothetical_ohlc_commission_only_not_actual_fills'}
+        for (cohort,symbol,version),rows in sorted(groups.items())]
+
+
+def _costed_outcome(context, outcome):
+    from pa_agent.ai.trade_execution_context import TradeExecutionContext
+    if context.get('protocol_version') != 'forward_accounting_v1':
+        return {}
+    policy = TradeExecutionContext.model_validate(context['trade_execution_context'])
+    candidate = context['effective_candidate']
+    check = policy.commission_check(candidate | {'estimated_win_rate':50})
+    if check.get('status') != 'available' or outcome.get('realized_return_r') is None:
+        return {}
+    won = outcome['outcome']=='win'
+    fee = Decimal(check['win_fee_risk_multiple' if won else 'loss_fee_risk_multiple'])
+    gross = Decimal(str(outcome['realized_return_r']))
+    risk = abs(Decimal(str(candidate['entry_price']))-Decimal(str(candidate['stop_loss_price'])))
+    tick = context.get('tick_size')
+    market_exit = not won and not policy.stop_limit_exit
+    sensitivity = [{"slippage_ticks": i,"net_r": str(gross-fee-Decimal(i)*Decimal(str(tick))/risk)}
+                   for i in (0,1,2)] if tick is not None and market_exit else []
+    return {"status": 'closed',"net_r": str(gross-fee),"fee_r": str(fee),
+        "cost_status": 'frozen_per_leg_commission_only',"slippage_sensitivity": sensitivity,
+        "uncovered": ['funding','unobserved_slippage','limit_exit_queue_fill']}
