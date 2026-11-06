@@ -70,7 +70,7 @@ function renderForward(data){
   const counts=value=>Object.entries(object(value)).slice(0,100).map(([key,count])=>`${label(key)}: ${number(count)}`).join(' · ')||'未知';
   const identity=g=>{const d={...object(g.dim),...g};return `${label(d.symbol??d.asset_key)} · cohort ${label(d.cohort_id)} · ${label(d.source)} / ${label(d.venue)} / ${label(d.timeframe)}`};
   const card=(title,g)=>{const node=add(box,'article','', 'forward-card');add(node,'h4',title+(g?' · '+identity(g):''));return node};
-  const alert=value=>{const node=add(box,'div',value,'notice show');node.setAttribute('role','alert');return node};
+  const banner=value=>{const node=add(box,'div',value,'notice show');node.setAttribute('role','alert');return node};
   const raw=(parent,value)=>add(parent,'pre',JSON.stringify(value,null,2));
   const disclosure=(parent,key,title,cls='')=>{const node=add(parent,'details','',cls),id=JSON.stringify(key);node.setAttribute('data-forward-key',id);node.open=opened.has(id);add(node,'summary',title);return node};
   const probability=(parent,value)=>{
@@ -82,10 +82,11 @@ function renderForward(data){
   const summary=(parent,value)=>{
     const s=object(value),fees=object(s.fee_r),ci=s.itt_ci_95;
     line(parent,`时段 ${number(s.episode_count)} · 已知 ${number(s.known_count)} · 删失 ${number(s.censored_count)} · 缺失 ${number(s.missing_count)}`);
+    line(parent,`已决平仓 ${number(s.known_closed_count)} · 扣费盈利 ${number(s.net_win_count)} / 亏损 ${number(s.net_loss_count)} / 持平 ${number(s.net_breakeven_count)} · 仅为描述统计`);
     line(parent,`ITT净R均值 ${number(s.itt_net_r_mean)} · 95%区间 ${Array.isArray(ci)&&ci.length===2?number(ci[0])+' – '+number(ci[1]):'未知'}`);
-    line(parent,`费用/R：样本 ${number(fees.count)} · 均值 ${number(fees.mean)} · 最小 ${number(fees.min)} · 最大 ${number(fees.max)} · 缺失 ${number(fees.missing_count)}`);
+    line(parent,`费用/R：样本 ${number(fees.count)} · 均值 ${number(fees.mean)} · 最小 ${number(fees.min)} · 最大 ${number(fees.max)} · 缺失 ${number(fees.missing_count)} · p50 ${number(fees.p50)} / p90 ${number(fees.p90)}`);
   };
-  for(const a of rows(data.alerts))alert(`${label(a.severity)} · ${label(a.code)} · ${label(a.message)} · ${identity(a)}`);
+  for(const a of rows(data.alerts))banner(`${label(a.severity)} · ${label(a.code)} · ${label(a.message)} · ${identity(a)}`);
   add(box,'h3','时段覆盖 · UTC 1h · 统计窗口左开右闭');
   const coverage=rows(data.coverage_groups);
   if(!coverage.length)line(box,'应有时段覆盖 未知 · 资格未登记或暂无覆盖投影。');
@@ -97,7 +98,7 @@ function renderForward(data){
     line(node,`限流 ${number(failures.rate_limited)} · 熔断 ${number(failures.circuit_open)} · 预算 ${number(failures.budget)} · 其他 ${number(failures.other)} · 排队 p90 ${number(g.queue_latency_p90_ms)} ms`);
     line(node,`取数失败分类：${counts(g.source_failure_classes)}`);
     line(node,`运行决策分类：${counts(g.runtime_decisions)}`);
-    if(g.below_scheduled_coverage_target===true)alert(`应有时段覆盖偏低 · ${identity(g)} · ${percent(g.scheduled_success_coverage)}`);
+    if(g.below_scheduled_coverage_target===true)banner(`应有时段覆盖偏低 · ${identity(g)} · ${percent(g.scheduled_success_coverage)}`);
   }
   add(box,'h3','实际执行 · 真实成交账本');
   if(data.status!=='available'||data.actual_status==='unavailable')line(box,'实际执行账本当前不可用，未知结果不计零。');

@@ -128,3 +128,7 @@ Host在真实新任务确定cohort后登记连续1h市场窗口；不倒填首�
 新golden保留六类固定假Provider的完整record gzip、输入、显式捕获/验证命令；只固定外部时钟/UUID、代码身份声明及离线token估算，完整知识、Schema摘要、事实/价格/引用/Prompt不删字段。先捕获ea26335行为，再将历史Shadow/soft实现移入orchestrator/legacy/；原模块保留薄兼容入口，原PA/off仍使用共享price-only步骤，不复制平行链。A股等已有optional extra继续隔离依赖，不删仍有factory调用者；独立ICT按授权排除。金标准与联合/历史相邻49项通过，独立审阅修复及统计/覆盖/冻结/因果聚焦84项通过（.completion-proof/c6-golden.xml、c6-review.xml）。整体clean源树、wheel与最终42项对照仍待完成，不据这些聚焦结果宣布完整验收。
 
 VPS暂停已实际完成：用户本人通过腾讯云国际版登录后，原Host控制接口设paused75；Host回报paused、applied75、running/queued/unfinished均0，四服务active，未部署本地候选。Demo既有blocked原因limit_exit_parameters_mismatch、1个活动计划、0持仓/0外部单，对账14.1秒、coverage七项全true。没有声明排空；保留Worker继续管理，未取消/重发/升级旧单。新SSH尝试失败根因是本机身份需口令解锁，不是用户缺密钥。此次只暂停、不以运维操作替代Linux/现场新协议验收。
+
+C6逐页复核追加P1.4子项：独立公共源观察先取服务器时钟再读固定cutoff的1h棒，无需再次模型record入库即可调用advance_forward_outcomes推进显式新回放；不重写旧版本/人工结果。结果已知时间用真实观察时间写入，未来/缺接收时间不进实际或反事实标签。普通限价同棒退出保留ambiguous、stop-limit越限不追入，是已校订的更保守成交假设；没有按原指南“穿越就成交/跳空追更差价”实施。正式费用/R补p50/p90和扣费盈亏计数，均不成为交易Gate。新增独立推进/网络Mock及邻接90项通过，后续合并事实/页面/金标准185项通过、页面/统计77项通过；关键静态通过。
+
+独立bc86012源树完整not-live首轮2698通过、2失败、7 deselected，342.63秒。一项前端局部辅助函数名含alert(触发既有安全静态标记，改为banner后测试通过；另一项Windows本机HTTP连接10053中止，同组9项单独复核全部通过，不据此改鉴权要求或删除用例。尚须最终source修订后的完整验证与wheel回执，不以这轮混合结果称最终全绿。

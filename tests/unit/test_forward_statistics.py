@@ -179,6 +179,8 @@ def test_unknown_fee_is_separate_from_an_explicit_known_net_result():
         "mean": None,
         "min": None,
         "max": None,
+        "p50": None,
+        "p90": None,
     }
 
 

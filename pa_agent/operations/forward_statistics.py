@@ -260,6 +260,8 @@ def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
         else None
     )
     mean = _mean(known)
+    closed_values=[_decimal_or_none(r.get('net_r')) for r in episodes if r['status']=='closed']
+    closed_values=[v for v in closed_values if v is not None]
     return {
         "episode_count": count,
         "status_counts": dict(statuses),
@@ -268,6 +270,10 @@ def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
         "known_count": results["known"],
         "censored_count": results["censored"],
         "missing_count": results["missing"],
+        "known_closed_count": len(closed_values),
+        "net_win_count": sum(v>0 for v in closed_values),
+        "net_loss_count": sum(v<0 for v in closed_values),
+        "net_breakeven_count": sum(v==0 for v in closed_values),
         "known_net_r_mean": mean,
         "itt_net_r_mean": mean if complete else None,
         "itt_ci_95": interval,
@@ -277,6 +283,8 @@ def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
             "mean": _mean(fees),
             "min": float(min(fees)) if fees else None,
             "max": float(max(fees)) if fees else None,
+            "p50": _percentile(sorted(Fraction(v) for v in fees),.5) if fees else None,
+            "p90": _percentile(sorted(Fraction(v) for v in fees),.9) if fees else None,
         },
         "bootstrap": {
             "samples": bootstrap_samples,

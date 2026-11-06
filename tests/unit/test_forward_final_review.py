@@ -78,6 +78,29 @@ def test_counterfactual_admission_rejection_does_not_hide_first_accepted_task():
     assert result[0]["summary"]["episode_count"] == 1
 
 
+def test_counterfactual_result_cannot_be_known_before_its_observation_time():
+    tasks=[_cf_task('good',0)]
+    analyses={'good':dict(run_id='good',order_type='限价单')}
+    with _cf_db() as db:
+        db.execute('ALTER TABLE counterfactual_outcomes ADD COLUMN updated_at_ms INTEGER')
+        db.execute('UPDATE counterfactual_outcomes SET updated_at_ms=?',(BASE+2*HOUR,))
+        early=counterfactual_groups(db,tasks,analyses,now_ms=BASE+HOUR)[0]
+        late=counterfactual_groups(db,tasks,analyses,now_ms=BASE+3*HOUR)[0]
+    assert early['summary']['known_count']==0
+    assert late['summary']['known_count']==1
+
+
+def test_versioned_stop_limit_unfilled_and_late_delivery_are_explicit_zero_outcomes():
+    tasks=[_cf_task('good',0)]
+    analyses={'good':dict(run_id='good',order_type='突破单')}
+    for status in ('entry_not_filled','entry_expired_before_available'):
+        with _cf_db() as db:
+            db.execute('UPDATE counterfactual_outcomes SET status=?',(status,))
+            result=counterfactual_groups(db,tasks,analyses)[0]
+        assert result['summary']['known_count']==1
+        assert result['summary']['known_net_r_mean']==0
+
+
 def _close_plan(runtime):
     from tests.unit.test_independent_demo import plan
 

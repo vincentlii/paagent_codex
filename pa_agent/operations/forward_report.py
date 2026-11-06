@@ -234,7 +234,7 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                 'GROUP BY m.cohort_id,c.assumption_version,c.status,c.outcome')] if has_counterfactual else []
             from pa_agent.operations.forward_ledger import counterfactual_groups
             report['counterfactual_statistics'] = counterfactual_groups(db,tasks,analyses,
-                                                                       bootstrap_samples=bootstrap_samples)
+                                                                       bootstrap_samples=bootstrap_samples,now_ms=now_ms)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         report['counterfactual_status']='unavailable'
     try:
@@ -348,9 +348,10 @@ def public_forward_summary(report):
 
 def _public_episode_summary(summary):
     item={k:summary[k] for k in ('episode_count','intents','filled','known_count','censored_count',
-        'missing_count','known_net_r_mean','itt_net_r_mean','itt_ci_95','status_counts') if k in summary}
+        'missing_count','known_closed_count','net_win_count','net_loss_count','net_breakeven_count',
+        'known_net_r_mean','itt_net_r_mean','itt_ci_95','status_counts') if k in summary}
     fees=summary.get('fee_r') or {}
-    item['fee_r']={k:fees[k] for k in ('count','missing_count','mean','min','max') if k in fees}
+    item['fee_r']={k:fees[k] for k in ('count','missing_count','mean','min','max','p50','p90') if k in fees}
     return item
 
 

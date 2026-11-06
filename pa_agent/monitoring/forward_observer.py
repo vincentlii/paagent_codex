@@ -16,10 +16,12 @@ logger=logging.getLogger(__name__)
 
 
 class PublicForwardObserver:
-    def __init__(self,path,*,now_ms=None,client_factory=None):
+    def __init__(self,path,*,now_ms=None,client_factory=None,analysis_db=None,horizon_bars=20):
         self.store=ForwardObservationStore(path)
         self.now_ms=now_ms or (lambda:int(time.time()*1000))
         self.client_factory=client_factory
+        self.analysis_db=analysis_db
+        self.horizon_bars=horizon_bars
         self._pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='pa-forward-public')
         self._future=None
         self._last_refresh=None
@@ -44,6 +46,34 @@ class PublicForwardObserver:
             for task in tasks:
                 inst=MAPPINGS[task.symbol]
                 self.store.append_source_path(task,observed_at_ms=self.now_ms())
+                try:
+                    clock=self._get(client,'https://fapi.binance.com/fapi/v1/time',params={})
+                    cutoff=clock.get('serverTime')
+                    if type(cutoff) is not int:
+                        raise ValueError('source_clock_unavailable')
+                    raw=self._get(client,'https://fapi.binance.com/fapi/v1/klines',
+                        params={'symbol':task.symbol,'interval':'1h','limit':100,'endTime':cutoff},list_response=True)
+                    observed=self.now_ms()
+                    source_bars=[]
+                    for row in raw:
+                        if not isinstance(row,list) or len(row)<7:
+                            raise ValueError('invalid_source_candle')
+                        start,closed=int(row[0]),int(row[6])
+                        if closed!=start+3_600_000-1:
+                            raise ValueError('invalid_source_interval')
+                        if closed<cutoff and start+3_600_000<=observed:
+                            source_bars.append(dict(ts_open=start,duration_ms=3_600_000,open=row[1],high=row[2],
+                                low=row[3],close=row[4],closed=True,observed_at_ms=observed))
+                    self.store.append_source_bars(symbol=task.symbol,venue=task.venue,bars=source_bars)
+                    if self.analysis_db is not None:
+                        from pa_agent.records.audit_store import AnalysisAuditStore
+                        result=AnalysisAuditStore(self.analysis_db,simulation_horizon_bars=self.horizon_bars).advance_forward_outcomes(
+                            source_identity=task.payload.frame.data_metadata.get('source_identity'),symbol=task.symbol,
+                            timeframe=task.timeframe,bars=source_bars,observed_at_ms=observed)
+                        if not result.ok:
+                            logger.warning('Forward OHLC outcome advancement unavailable for %s',task.symbol)
+                except (OSError,ValueError,KeyError,TypeError,httpx.HTTPError):
+                    logger.warning('Independent source outcome observation unavailable for %s',task.symbol)
                 try:
                     source=self._get(client,'https://fapi.binance.com/fapi/v1/ticker/bookTicker',
                         params={'symbol':task.symbol})
@@ -78,12 +108,16 @@ class PublicForwardObserver:
                     logger.warning('Forward target path unavailable for %s; excursions remain unknown',inst)
 
     @staticmethod
-    def _get(client,url,*,params,demo=False):
+    def _get(client,url,*,params,demo=False,list_response=False):
         response=client.get(url,params=params,headers={'x-simulated-trading':'1'} if demo else {})
         response.raise_for_status()
         if len(response.content)>2*1024*1024:
             raise ValueError('market_response_too_large')
         value=response.json()
+        if list_response:
+            if not isinstance(value,list):
+                raise ValueError('invalid_market_response')
+            return value
         if not isinstance(value,dict) or (demo and (str(value.get('code'))!='0' or not isinstance(value.get('data'),list))):
             raise ValueError('invalid_market_response')
         return value

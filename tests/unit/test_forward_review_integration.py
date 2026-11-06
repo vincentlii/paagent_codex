@@ -75,16 +75,26 @@ def test_public_projection_preserves_market_review_only_and_persists_explicitly(
         assert db.execute('SELECT COUNT(*) FROM forward_trade_reviews_v1').fetchone()[0]==1
 
 
-def test_public_collector_uses_demo_header_and_preserves_closed_confirmation(tmp_path):
+def test_public_collector_uses_demo_header_and_preserves_closed_confirmation(tmp_path,monkeypatch):
     import httpx
     from pa_agent.monitoring.forward_observer import PublicForwardObserver
     from tests.unit.test_forward_freeze import task
     calls=[]
+    advances=[]
+    from pa_agent.records.audit_store import AuditWriteResult
+    monkeypatch.setattr('pa_agent.records.audit_store.AnalysisAuditStore.advance_forward_outcomes',
+        lambda self,**kwargs:advances.append(kwargs) or AuditWriteResult(ok=True))
     job=task(p=__import__('tests.unit.test_forward_freeze',fromlist=['profile']).profile(symbols=('BTCUSDT',)))
     now=START+2*H
     def respond(request):
         calls.append(request)
         if 'binance.com' in request.url.host:
+            if request.url.path.endswith('/time'):
+                return httpx.Response(200,json=dict(serverTime=now))
+            if request.url.path.endswith('/klines'):
+                return httpx.Response(200,json=[
+                    [now-H,'100','105','99','102','1',now-1],
+                    [now,'100','105','99','102','1',now+H-1]])
             return httpx.Response(200,json=dict(symbol='BTCUSDT',time=now,bidPrice='100',askPrice='102'))
         assert request.headers['x-simulated-trading']=='1'
         if request.url.path.endswith('/ticker'):
@@ -93,14 +103,16 @@ def test_public_collector_uses_demo_header_and_preserves_closed_confirmation(tmp
             [str(now-H),'100','105','99','102','1','1','1','1'],
             [str(now),'100','105','99','102','1','1','1','0']]))
     observer=PublicForwardObserver(tmp_path/'observations.db',now_ms=lambda:now,
-        client_factory=lambda:httpx.Client(transport=httpx.MockTransport(respond)))
+        analysis_db=tmp_path/'analysis.db',client_factory=lambda:httpx.Client(transport=httpx.MockTransport(respond)))
     try:
         observer.refresh([job])
         observer._future.result(timeout=3)
-        assert len(calls)==3
+        assert len(calls)==5
         assert len(observer.store.read_path('BTC-USDT-SWAP'))==1
         assert observer.store.pair_summary()[0]['sample_count']==1
+        assert len(advances)==1 and len(advances[0]['bars'])==1
+        assert advances[0]['bars'][0]['ts_open']==now-H
         observer.refresh([job])
-        assert len(calls)==3
+        assert len(calls)==5
     finally:
         observer.close()

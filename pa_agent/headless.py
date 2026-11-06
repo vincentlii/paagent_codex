@@ -413,7 +413,8 @@ def build_headless_monitor(settings: Settings, paths: RuntimePaths):
         ),
         recovery_blocked_asset_keys=blocked_keys,
         recovery_tasks=recovery_tasks,
-        forward_observer_factory=PublicForwardObserver,
+        forward_observer_factory=lambda path:PublicForwardObserver(path,
+            analysis_db=paths.analysis_audit_db_path,horizon_bars=settings.general.counterfactual_horizon_bars),
     )
 
 

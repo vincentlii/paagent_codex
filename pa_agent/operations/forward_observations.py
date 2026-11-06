@@ -72,6 +72,13 @@ class ForwardObservationStore:
         self._append_bars('forward_source_bars_v1',task.symbol,
             dict(source='binance_usdm',venue=task.venue,symbol=task.symbol),bars)
 
+    def append_source_bars(self,*,symbol,venue,bars):
+        from pa_agent.execution.demo_contracts import MAPPINGS
+        if venue!='BINANCE' or symbol not in MAPPINGS:
+            raise ValueError('source_path_identity_mismatch')
+        self._append_bars('forward_source_bars_v1',symbol,
+            dict(source='binance_usdm',venue=venue,symbol=symbol),bars)
+
     def read_source_path(self,symbol):
         return self._rows('forward_source_bars_v1',symbol)
 

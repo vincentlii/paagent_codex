@@ -372,6 +372,7 @@ class AnalysisAuditStore:
         self,
         connection: sqlite3.Connection,
         current_record: AnalysisRecord,
+        *,forward_only: bool = False,observed_at_ms: int | None = None,
     ) -> None:
         """Advance pending plan replays using the latest closed-bar snapshot."""
         latest_ts = self._latest_closed_ts(current_record.kline_data)
@@ -386,7 +387,10 @@ class AnalysisAuditStore:
             "AND source_provider = ? AND venue = ? AND resolved_symbol = ? "
             "AND instrument_type = ? "
             "AND run_status = 'completed' AND snapshot_latest_ts_open IS NOT NULL "
-            "AND snapshot_latest_ts_open <= ?",
+            "AND snapshot_latest_ts_open <= ? "
+            + ("AND json_valid(review_context_json) AND json_extract(review_context_json,"
+               "'$.counterfactual_execution.protocol_version') IN ('limit_ohlc_ttl_v1','stop_limit_ohlc_bound_v1')"
+               if forward_only else ""),
             (
                 current_record.meta.symbol,
                 current_record.meta.timeframe,
@@ -419,7 +423,38 @@ class AnalysisAuditStore:
                 connection,
                 row,
                 future_bars=future_bars,
+                observed_at_ms=observed_at_ms,
             )
+
+    def advance_forward_outcomes(self, *,source_identity,symbol,timeframe,bars,observed_at_ms):
+        """Advance only opt-in replays from new closed data, without another AI run.
+
+        Host-only mutation. No original record, reviewed outcome or historical
+        simulation version is rewritten; absent DBs are never created here.
+        """
+        from types import SimpleNamespace
+        from pa_agent.records.counterfactual import _normalize_bar
+        identity=ResolvedInstrumentIdentity.from_value(dict(source_identity=source_identity))
+        if (not self._db_path.is_file() or identity is None or timeframe!='1h'
+                or identity.resolved_symbol!=symbol or type(observed_at_ms) is not int):
+            return AuditWriteResult(ok=False,error='forward_observation_identity_unavailable')
+        values=[]
+        for row in bars:
+            if row.get('closed') is not True:
+                continue
+            stamp=row.get('ts_open')
+            if (type(stamp) is not int or stamp<10**12 or stamp%3_600_000
+                    or stamp+3_600_000>observed_at_ms or _normalize_bar(row) is None):
+                return AuditWriteResult(ok=False,error='unconfirmed_forward_observation')
+            values.append(dict(row))
+        record=SimpleNamespace(meta=SimpleNamespace(symbol=symbol,timeframe=timeframe),
+            snapshot_context=dict(source_identity=identity.to_dict()),kline_data=values)
+        try:
+            with self._connect() as connection:
+                self._update_counterfactual_outcomes(connection,record,forward_only=True,observed_at_ms=observed_at_ms)
+            return AuditWriteResult(ok=True)
+        except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+            return AuditWriteResult(ok=False,error='forward_outcome_advance_unavailable')
 
     def _advance_counterfactual(
         self,
@@ -427,6 +462,7 @@ class AnalysisAuditStore:
         row: sqlite3.Row,
         *,
         future_bars: list[dict[str, Any]],
+        observed_at_ms: int | None = None,
     ) -> None:
         existing = connection.execute(
             "SELECT status, horizon_bars, assumption_version "
@@ -492,7 +528,7 @@ class AnalysisAuditStore:
                 payload.get("evaluated_through_ts"),
                 assumption_version,
                 payload.get("notes", ""),
-                self._now_ms(),
+                observed_at_ms if observed_at_ms is not None else self._now_ms(),
             ),
         )
 

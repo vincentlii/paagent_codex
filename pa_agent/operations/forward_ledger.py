@@ -17,7 +17,7 @@ def read_tasks(db, *, limit):
         + 'ORDER BY j.task_created_at_ms DESC,j.rowid DESC LIMIT ?', (limit,))]
 
 
-def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
+def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=None):
     """Use only bound canonical records; legacy gross assumptions stay separate."""
     db.row_factory = sqlite3.Row
     found = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='counterfactual_outcomes'").fetchone()
@@ -50,7 +50,7 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
                      "status": 'ambiguous',"net_r": None,"fee_r": None,
                      "gross_return_r": row.get('realized_return_r'),"tp_first_label": None,
                      "raw_prior": analysis.get('estimated_win_rate'),"cost_status": 'unavailable'}
-        if row['status'] == 'entry_not_triggered' and row.get('entry_status') == 'expired':
+        if row['status'] in {'entry_not_triggered','entry_not_filled','entry_expired_before_available'} and row.get('entry_status') == 'expired':
             value.update(status='entry_not_filled',net_r='0',fee_r='0',cost_status='no_fill')
         elif row['status'] == 'not_applicable' and analysis.get('order_type') in ('不下单','no_trade'):
             value.update(status='no_trade',net_r='0',fee_r='0',cost_status='no_order')
@@ -61,6 +61,11 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
                 value.update(_costed_outcome(context,row))
         elif row['status'].startswith(('unsupported','invalid')):
             value['status']='unsupported'
+        known=row.get('updated_at_ms')
+        value['outcome_known_at_ms']=known
+        if now_ms is not None and (type(known) is not int or known>now_ms):
+            value.update(status='ambiguous',net_r=None,fee_r=None,tp_first_label=None,
+                cost_status='unknown_at_report_time')
         key=(task['cohort_id'],task['symbol'],row['assumption_version'])
         groups[key].append(value)
     result=[]
