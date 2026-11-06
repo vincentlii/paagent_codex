@@ -37,8 +37,8 @@ def _bound_analyses(analysis_db, monitoring_db):
             'm.venue AS task_venue,m.symbol AS task_symbol,m.timeframe AS task_timeframe '
             'FROM analysis_runs a JOIN monitoring.monitoring_jobs m ON m.run_id=a.run_id').fetchall()
     counts = Counter(r['run_id'] for r in rows)
-    from pa_agent.operations.trading import _review
-    return {r['task_id']: dict(r, canonical_review=_review(r['review_json'])) for r in rows
+    from pa_agent.operations.forward_review_projection import canonical_review
+    return {r['task_id']: dict(r, canonical_review=canonical_review(r['review_json'])) for r in rows
             if counts[r['run_id']] == 1 and r['source_provider']==r['task_source']
             and r['venue']==r['task_venue'] and r['symbol']==r['task_symbol']
             and r['timeframe']==r['task_timeframe']}
@@ -53,8 +53,9 @@ def _is_bound(intent, row):
         and row['instrument_type'] == intent.source_identity['instrument_type'])
 
 
-def _actual_plan(db, row, intent, analysis):
+def _actual_plan(db, row, intent, analysis, *, observations=None, now_ms=None):
     output = {'task_id': intent.task_id, 'run_id': intent.run_id, 'symbol': intent.inst_id,
+        'intent_digest':intent.content_digest,
         'source_identity': intent.source_identity,
         'cohort_id': analysis['cohort_id'] if analysis else None, 'intent_protocol': intent.schema_version,
         'disposition': intent.disposition, 'state': row['trade_state'], 'reason': row['reason'],
@@ -68,7 +69,20 @@ def _actual_plan(db, row, intent, analysis):
     reference = db.execute("SELECT payload FROM events WHERE intent_id=? AND kind='execution_market_reference' "
                            "ORDER BY id DESC LIMIT 1", (intent.content_digest,)).fetchone()
     output['market_reference'] = json.loads(reference[0]) if reference else None
+    output['basis_near_snapshot']=output['basis_near_submission']=None
+    if observations is not None and analysis is not None:
+        at=intent.source_close_reference.observed_at_ms if intent.source_close_reference else None
+        if at is not None:
+            output['basis_near_snapshot']=observations.closest_pair(analysis['cohort_id'],
+                intent.source_identity['symbol'],intent.inst_id,at_ms=at,now_ms=now_ms)
+        output['basis_near_submission']=observations.closest_pair(analysis['cohort_id'],
+            intent.source_identity['symbol'],intent.inst_id,at_ms=intent.generated_at_ms,now_ms=now_ms)
     output['canonical_review'] = analysis.get('canonical_review', {}) if analysis else {}
+    output['review']=dict(protocol='trade_review_v1',metrics_status='unknown',
+        reasons=['no_reconciled_fill_path'],mae_r=None,mfe_r=None)
+    from pa_agent.operations.forward_review_projection import cross_venue_touches
+    output['cross_venue_touches']=cross_venue_touches(intent,observations,
+        now_ms=int(time.time()*1000) if now_ms is None else now_ms)
     if not row['request']:
         from pa_agent.execution.demo_contracts import client_id
         pinned = db.execute("SELECT value FROM metadata WHERE key='account'").fetchone()
@@ -88,6 +102,12 @@ def _actual_plan(db, row, intent, analysis):
         "SELECT body FROM fills WHERE json_extract(body,'$.instId')=? AND "
         "json_extract(body,'$.ordId') IN ("+','.join('?' for _ in ids)+')', (intent.inst_id, *ids))] if ids else []
     view = plan_view(intent, request, row, legs, children, fills, {}, intent.generated_at_ms)
+    from pa_agent.operations.forward_review_projection import fact_review
+    output['review']=fact_review(db,intent,legs,children,fills,observations=observations,
+        now_ms=int(time.time()*1000) if now_ms is None else now_ms,
+        ownership_verified=not view['sync_required'])
+    output.update(mae_r=output['review'].get('mae_r'),mfe_r=output['review'].get('mfe_r'),
+        excursion_status=output['review']['metrics_status'])
     if (row['trade_state'] in ('closed','rejected') and view['display_status']=='cancelled'
             and not view['sync_required'] and view['pnl']=='0'):
         output['zero_entry_confirmed']=True
@@ -134,67 +154,118 @@ def _actual_plan(db, row, intent, analysis):
 
 
 def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000, bootstrap_samples=1000,
-                        now_ms=None, lookback_hours=24):
+                        now_ms=None, lookback_hours=24, observations_db=None, freeze_db=None,spool_paths=None):
+    now_ms=int(time.time()*1000) if now_ms is None else now_ms
     report = {'protocol': "pa_vpa_forward_report_v1", 'status': "unavailable", 'actual_groups': [],
+        'actual_status':'unavailable','formal_groups':[],'counterfactual_statistics':[],
+        'reviews':[],'freeze_windows':[],'basis_groups':[],
         'counterfactual_groups': [], 'coverage': read_forward_coverage(monitoring_db,limit=limit,
             now_ms=now_ms,lookback_hours=lookback_hours),
         'costs_uncovered': ["plan_allocated_funding"],
         'slippage_attribution': "unavailable_without_synchronous_benchmark",
         'evidence': "local_ledger_observation_not_profitability_or_causal_vpa_evidence"}
+    from pa_agent.operations.forward_review_projection import freeze_windows
+    try:
+        report['freeze_windows']=freeze_windows(freeze_db,[],{},now_ms=now_ms,truncated=True)
+    except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+        report['freeze_status']='unavailable'
     try:
         analyses = _bound_analyses(analysis_db, monitoring_db)
+        from pa_agent.operations.forward_ledger import read_tasks
+        with _reader(monitoring_db) as tasks_db:
+            tasks = read_tasks(tasks_db,limit=limit+1)
+        tasks_truncated=len(tasks)>limit
+        tasks=tasks[:limit]
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
+        return report
+    observations=None
+    if observations_db is not None:
+        from pa_agent.operations.forward_observations import ForwardObservationStore
+        observations=ForwardObservationStore(observations_db)
+        try:
+            report['basis_groups']=observations.pair_summary()
+        except (OSError,sqlite3.Error,ValueError,TypeError):
+            report['basis_status']='unavailable'
+    plans,rows=[],[]
+    spool_incomplete=False
+    try:
         with _reader(execution_db) as db:
             db.row_factory = sqlite3.Row
             rows = db.execute('SELECT * FROM intents ORDER BY rowid DESC LIMIT ?', (limit+1,)).fetchall()
-            plans = []
             for row in rows[:limit]:
                 intent = DemoIntent.model_validate_json(row['body'])
                 analysis = analyses.get(intent.task_id)
-                plans.append(_actual_plan(db, dict(row), intent, analysis if _is_bound(intent, analysis) else None))
-        groups = defaultdict(list)
-        for p in plans:
-            groups[(p['cohort_id'] or 'unbound:'+p['task_id'], p['symbol'], p['intent_protocol'])].append(p)
-        for (cohort, symbol, protocol), values in sorted(groups.items(), key=lambda kv: str(kv[0])):
-            closed = [p for p in values if p['net_r'] is not None]
-            report['actual_groups'].append({'cohort_id': cohort, 'symbol': symbol, 'intent_protocol': protocol,
+                plans.append(_actual_plan(db, dict(row), intent, analysis if _is_bound(intent, analysis) else None,
+                    observations=observations,now_ms=now_ms))
+            if spool_paths is not None:
+                from pa_agent.operations.forward_unsubmitted import unsubmitted_intents
+                unsubmitted,spool_incomplete=unsubmitted_intents(db,spool_paths,now_ms=now_ms,limit=limit)
+                for intent,row in unsubmitted:
+                    analysis=analyses.get(intent.task_id)
+                    plans.append(_actual_plan(db,row,intent,analysis if _is_bound(intent,analysis) else None,
+                        observations=observations,now_ms=now_ms))
+        report['actual_status']='available'
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
+        # Partial enumeration cannot certify absence or a zero outcome.
+        plans=[]
+    groups = defaultdict(list)
+    for p in plans:
+        groups[(p['cohort_id'] or 'unbound:'+p['task_id'], p['symbol'], p['intent_protocol'])].append(p)
+    for (cohort, symbol, protocol), values in sorted(groups.items(), key=lambda kv: str(kv[0])):
+        closed = [p for p in values if p['net_r'] is not None]
+        report['actual_groups'].append({'cohort_id': cohort, 'symbol': symbol, 'intent_protocol': protocol,
                 'plan_count': len(values), 'known_closed_count': len(closed),
                 'states': dict(Counter(p['state'] for p in values)),
                 'sum_net_r': str(sum((Decimal(p['net_r']) for p in closed), Decimal(0))) if closed else None,
                 'probability': probability_summary([(p['raw_prior'], p['tp_first_label']) for p in closed
                                                 if p['tp_first_label'] is not None]), 'plans': values})
+    try:
         with _reader(analysis_db) as db:
             db.row_factory = sqlite3.Row
             db.execute('ATTACH DATABASE ? AS monitoring', (Path(monitoring_db).resolve().as_uri()+'?mode=ro',))
+            has_counterfactual=db.execute("SELECT 1 FROM sqlite_master WHERE name='counterfactual_outcomes'").fetchone()
             report['counterfactual_groups'] = [dict(r) for r in db.execute(
                 'SELECT m.cohort_id,c.assumption_version,c.status,c.outcome,COUNT(*) AS count '
                 'FROM counterfactual_outcomes c JOIN (SELECT DISTINCT cohort_id,run_id FROM monitoring.monitoring_jobs) m ON m.run_id=c.run_id '
-                'GROUP BY m.cohort_id,c.assumption_version,c.status,c.outcome')]
-            from pa_agent.operations.forward_ledger import counterfactual_groups, read_tasks
-            with _reader(monitoring_db) as tasks_db:
-                tasks = read_tasks(tasks_db,limit=limit+1)
-            tasks_truncated=len(tasks)>limit
-            tasks=tasks[:limit]
+                'GROUP BY m.cohort_id,c.assumption_version,c.status,c.outcome')] if has_counterfactual else []
+            from pa_agent.operations.forward_ledger import counterfactual_groups
             report['counterfactual_statistics'] = counterfactual_groups(db,tasks,analyses,
                                                                        bootstrap_samples=bootstrap_samples)
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
+        report['counterfactual_status']='unavailable'
+    try:
         from pa_agent.operations.forward_episodes import build_episode_groups
         report['formal_groups'] = build_episode_groups(tasks,analyses,plans,
             expected_groups=report['coverage'].get('groups'),bootstrap_samples=bootstrap_samples)
-        if tasks_truncated or len(rows)>limit:
+        if tasks_truncated or len(rows)>limit or spool_incomplete:
             for group in report['formal_groups']:
                 group['denominator_status']='truncated'
                 group['summary']['itt_net_r_mean']=group['summary']['itt_ci_95']=None
                 for stratum in group['strata']:
                     stratum['summary']['itt_net_r_mean']=stratum['summary']['itt_ci_95']=None
-        return report | {'status': "available", 'truncated': len(rows)>limit or tasks_truncated}
+        report['freeze_windows']=freeze_windows(freeze_db,tasks,analyses,now_ms=now_ms,truncated=tasks_truncated)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
-        return report
+        report['formal_status']='unavailable'
+    reviews=list(plans)
+    observed={p['task_id'] for p in plans}
+    for task in tasks:
+        analysis=analyses.get(task['task_id']) or {}
+        if task['task_id'] not in observed and analysis.get('order_type') in ('限价单','突破单','市价单','limit','breakout','market'):
+            reviews.append(dict(task_id=task['task_id'],run_id=analysis['run_id'],symbol=task['symbol'],
+                cohort_id=task['cohort_id'],state='execution_not_observed',reason='no_bound_execution_plan_or_receipt',
+                net_r=None,fees=None,raw_prior=analysis.get('estimated_win_rate'),
+                canonical_review=analysis.get('canonical_review') or {},
+                review=dict(protocol='trade_review_v1',metrics_status='unknown',mae_r=None,mfe_r=None,
+                    reasons=['execution_plan_missing_not_assumed_unsubmitted_or_zero'])))
+    report['reviews']=reviews[:100]
+    return report | {'status': "available", 'truncated': len(rows)>limit or tasks_truncated or spool_incomplete}
 
 
 def public_forward_summary(report):
     """Bound the Host report to public descriptive fields, stripping plan/account data."""
     if not isinstance(report, dict):
         return {'status': 'unavailable', 'actual_groups': [], 'coverage_groups': []}
-    result = {k: report[k] for k in ('status', 'protocol', 'truncated') if k in report
+    result = {k: report[k] for k in ('status', 'actual_status','formal_status','protocol', 'truncated') if k in report
               and isinstance(report[k], (str, bool))}
     result['actual_groups'] = []
     result['alerts']=[{k:a[k] for k in ('code','severity','message','asset_key','cohort_id','since_ms') if k in a}
@@ -241,6 +312,30 @@ def public_forward_summary(report):
                 | {'summary': _public_episode_summary(s.get('summary') or {})}
                 for s in (group.get('strata') or [])[:100] if isinstance(s,dict)]
             result[name].append(item)
+    result['reviews']=[]
+    for row in (report.get('reviews') if isinstance(report.get('reviews'),list) else [])[:100]:
+        if not isinstance(row,dict):
+            continue
+        item={k:row[k] for k in ('task_id','run_id','symbol','cohort_id','state','reason','net_r','fees',
+            'raw_prior','outcome_known_at_ms','tp_first_label','fee_r','net_pnl_after_commission','r_basis',
+            'cross_venue_touches','market_reference','basis_near_snapshot','basis_near_submission') if k in row}
+        review=row.get('review') or {}
+        item['review']={k:review[k] for k in ('protocol','observed_at_ms','metrics_status','reasons',
+            'source_close_ms','entry_time_ms','exit_time_ms','bars_to_entry','bars_to_exit','entry_avg_px',
+            'entry_time_known_at_ms','exit_time_known_at_ms','excursions_known_at_ms','review_known_at_ms',
+            'r_basis','r_unit_price_distance','mae_r','mfe_r','observed_coverage','post_exit') if k in review}
+        canonical=row.get('canonical_review') or {}
+        item['canonical_review']={k:canonical[k] for k in ('pa_evidence','entry_setup','support_levels',
+            'resistance_levels','pa_hypotheses','vpa_evidence','joint_analysis','decision_review') if k in canonical}
+        result['reviews'].append(item)
+    result['freeze_windows']=[{k:row[k] for k in ('freeze_id','status','recorded_at_ms','started_at_ms',
+        'ended_at_ms','end_reason','source_commit','runtime_assets_digest','profile','profile_fingerprint',
+        'execution_policy','fast_mode','first_review_after_days','cohort_ids','sample_count','known_completed_count',
+        'sample_unit') if k in row} for row in (report.get('freeze_windows') if isinstance(report.get('freeze_windows'),list) else [])[:100]
+        if isinstance(row,dict)]
+    result['basis_groups']=[{k:row[k] for k in ('cohort_id','source_symbol','target_inst_id','sample_count',
+        'unknown_count','unknown_reasons','p05_bps','p50_bps','p95_bps','scope','bounded_recent_limit','truncated') if k in row}
+        for row in (report.get('basis_groups') if isinstance(report.get('basis_groups'),list) else [])[:100] if isinstance(row,dict)]
     return result
 
 
@@ -268,9 +363,15 @@ def main():
     parser.add_argument('--analysis-db', type=Path, required=True)
     parser.add_argument('--monitoring-db', type=Path, required=True)
     parser.add_argument('--lookback-hours', type=int, default=24)
+    parser.add_argument('--observations-db',type=Path)
+    parser.add_argument('--freeze-db',type=Path)
+    parser.add_argument('--demo-spool-root',type=Path)
     args = parser.parse_args()
+    from pa_agent.execution.demo_contracts import DemoPaths
     print(json.dumps(read_forward_report(args.execution_db, args.analysis_db, args.monitoring_db,
-                                       lookback_hours=args.lookback_hours),
+                                       lookback_hours=args.lookback_hours,
+                                       observations_db=args.observations_db,freeze_db=args.freeze_db,
+                                       spool_paths=DemoPaths(args.demo_spool_root) if args.demo_spool_root else None),
                      ensure_ascii=False, indent=2, allow_nan=False))
 
 

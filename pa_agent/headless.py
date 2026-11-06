@@ -310,6 +310,7 @@ def build_headless_monitor(settings: Settings, paths: RuntimePaths):
     from pa_agent.monitoring.analysis_runner import IndependentAnalysisHandler
     from pa_agent.monitoring.audit import SchedulerAuditStore
     from pa_agent.monitoring.headless import HeadlessMonitor
+    from pa_agent.monitoring.forward_observer import PublicForwardObserver
     from pa_agent.monitoring.production import ProductionOrchestratorFactory
     from pa_agent.monitoring.recovery import reconcile_saved_tasks
     from pa_agent.monitoring.service import MultiAssetAnalysisService
@@ -412,6 +413,7 @@ def build_headless_monitor(settings: Settings, paths: RuntimePaths):
         ),
         recovery_blocked_asset_keys=blocked_keys,
         recovery_tasks=recovery_tasks,
+        forward_observer_factory=PublicForwardObserver,
     )
 
 

@@ -98,6 +98,7 @@ class HeadlessMonitor:
         codex_worker_status_path: Any | None = None,
         recovery_blocked_asset_keys: tuple[str, ...] = (),
         recovery_tasks: tuple[AnalysisTask, ...] = (),
+        forward_observer_factory=None,
     ) -> None:
         self._settings = settings
         self._paths = paths
@@ -119,6 +120,8 @@ class HeadlessMonitor:
         self._forward_slots = None
         self._forward_asset_keys = {}
         self._forward_warned = {}
+        self._forward_observer_factory=forward_observer_factory
+        self._forward_observer=None
         self._applied_control_generation = 0
         self._applied_backend = "deepseek_only"
         self._applied_codex_fast_mode = False
@@ -695,10 +698,20 @@ class HeadlessMonitor:
             if (getattr(self._paper_execution, 'demo_selected', False)
                     and self._applied_demo_execution_policy.min_net_rr is not None):
                 from pa_agent.operations.forward_report import read_forward_report, public_forward_summary
+                observation_path=self._paths.state_root/'forward-observations.sqlite3'
+                if self._forward_observer is None and self._forward_observer_factory is not None:
+                    self._forward_observer=self._forward_observer_factory(observation_path)
+                if self._forward_observer is not None:
+                    self._forward_observer.refresh([s.prepared_task for s in self._states if s.config.enabled])
                 if self._forward_projection is None or now_ms-self._forward_projection_at_ms >= 300_000:
                     self._forward_projection = public_forward_summary(read_forward_report(
                         self._paper_execution.spool.paths.state_db, self._paths.analysis_audit_db_path,
-                        self._paths.monitoring_audit_db_path, limit=2000,now_ms=now_ms))
+                        self._paths.monitoring_audit_db_path, limit=2000,now_ms=now_ms,
+                        observations_db=observation_path,freeze_db=self._paths.state_root/'forward-freeze.sqlite3',
+                        spool_paths=self._paper_execution.spool.paths))
+                    from pa_agent.operations.forward_observations import ForwardObservationStore
+                    for row in self._forward_projection.get('reviews',[]):
+                        ForwardObservationStore(observation_path).append_review(row)
                     self._forward_projection_at_ms = now_ms
                 review['forward_observation'] = self._forward_projection
                 from pa_agent.operations.forward_alerts import forward_alerts
@@ -850,6 +863,8 @@ class HeadlessMonitor:
                     len(unfinished),
                 )
         self._data_executor.shutdown(wait=False, cancel_futures=True)
+        if self._forward_observer is not None:
+            self._forward_observer.close()
         for state in self._states:
             source = state.source
             if source is None or not state.connected:

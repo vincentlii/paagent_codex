@@ -1,0 +1,33 @@
+# 前向事实观察与冻结登记
+
+这是本地已实现接口的使用说明，不是已发布、已开始观察或盈利的声明。首版范围仍以三份原文及[补齐计划](../superpowers/plans/2026-11-06-pa-vpa-completion.md)为准。
+
+Host在新net_rr_v1任务中登记真实cohort的运行资格。应有时段是配置允许运行的UTC小时网格，不是伪造的行情；首次cohort确定前不倒填，暂停/关闭/禁用品种关闭窗口，未关闭窗口跨重启保留停机缺口。近24小时应有覆盖与已登记任务成功率分列；任务/来源失败、限流、熔断、预算和排队延迟分别展示。低覆盖和真实已持续一小时的熔断产生Host WARN。冷启动无成功耗时样本时采用显式300秒运行预算，已有样本则用同资产/cohort最近20次成功耗时的nearest-rank p90；它是调度预算，不是市场交易Gate。
+
+## 数据与复盘
+
+新状态仅写入PA_AGENT_HOME：`forward-observations.sqlite3`保存目标闭盘路径、双边报价和`forward_trade_reviews_v1`事实投影；`forward-freeze.sqlite3`只存显式登记的冻结定义及开始/结束事件。原分析/成交/反事实表不混写；读取报表不创建这些数据库。
+
+公共观察器是独立、最多一条在途的后台任务，每五分钟最多采样三个品种；不在模型或订单管理线程中等待。每轮独立公共HTTP client，无账户或凭据读取。目标请求沿用Demo环境标记；接口不可用、无确认闭盘、来源/品种/时间不匹配时不补路径。不向普通PA Stage1/2提供这些量价/执行观察。端点/环境及实际Demo路径的现场验收仍未完成，不能以合成传输测试代替。
+
+双边quote只有原始exchange时间均真实、相对接收时钟不旧于5秒、互差不超过1秒且品种映射一致时才算时间可比；这是有限时间差的公共book比较，不是精确同时成交或实际滑点。源收盘与后来目标ticker保留原有异步偏差标签。逐笔原文含附近5秒内实际采到的快照/提交报价（缺失为空）、提交时异步偏差，以及同一完整小时两边OHLC是否包含entry/SL/TP价位；单边触价比例不证明真实下单、排队或成交。按cohort/产品导出基差p05/p50/p95；近期上限100000条，有界截断会标明。
+
+复盘只复述当时canonical Setup、失效、watch_points及VPA/联合解释。入场/退出棒数和结果已知时间来自归属已核对的成交及真实接收回执。可靠、连续且完整覆盖持仓的同执行产品路径可算MAE/MFE；柱内起止、分时建减仓、缺棒、冲突或未知归属均逐字段保留unknown/ambiguous。退出后从下一个完整小时开始观察5棒，未完整观察不补“未触及”。MAE/MFE的R是实际入场均价至冻结SL的价格距离；净R另以成交数量乘冻结候选entry–SL及合约乘数为风险单位，费用不重复扣除。
+
+已过期但未入执行库的计划从显式dispatch marker和绑定Worker回执复盘；只有已确认拒绝、无请求/归属冲突且账户账本已绑定才能确认零成交。只有marker、缺回执/缺账本或仅有分析候选时保持未知，不因时间经过自动算0R。实际成交、OHLC反事实和正式时段统计分路；原始概率只提供分箱、Clopper–Pearson精确95%区间、Brier/ECE与低样本提示，不拟合或回写模型概率。
+
+完整导出使用安装包内的`python -m pa_agent.operations.forward_report --help`，显式提供分析、监控、执行数据库路径，观察/冻结数据库和Demo spool根路径为可选参数。`--lookback-hours 672`查看四周应有时段；缺少执行数据库不妨碍已完成的等待分析进入正式时段统计。只有分母已登记、未截断且所有结果可决时才给完整ITT均值和区间。
+
+## 冻结窗口
+
+安装后使用`python -m pa_agent.operations.forward_freeze_cli --help`；仓库工具`tools/register_forward_freeze.py`是同一入口的薄封装。
+
+1. 从实际已冻结任务导出codec envelope列表（`payload_json`和`payload_digest`），同时准备完整Profile及执行政策JSON。每个Profile品种需要真实任务锚点，不能用模板猜cohort。
+2. 传入`--frozen-task-file`、`--profile-file`、`--execution-policy-file`、已核验候选的`--source-commit`与包含Runtime和知识的联合清单SHA-256 `--runtime-assets-digest`。默认只预检、输出prepared定义，不建库、不启动任务。Fast默认关闭且须和全部锚点一致。
+3. 明确登记才加`--register --registry-db <PA_AGENT_HOME下的forward-freeze.sqlite3>`；登记仍是prepared。commit与发布清单摘要由操作者对照候选manifest核验，CLI不把声明冒充现场验真。
+4. 实际开始观察时独立执行`--start <freeze_id> --registry-db ...`；默认为当时Host时钟，也可显式提供真实事件时间。更换版本/政策先以`--end <freeze_id> --reason ...`结束原窗口，再登记新定义；已结束同ID不可重开，重叠资产范围拒绝重叠窗口。
+5. `--list`只读；看板展示commit、完整Profile/政策、Runtime/知识摘要、cohort、登记/起止及去重已登记时段数。prepared不生成开始时间或样本数；锚点早于窗口开始不回填为前向样本。同收盘跨币的时段数不是独立市场样本数。首次复盘提示28天，不以天数代替有效样本证据。
+
+本轮未运行任何上述真实状态登记/开始命令。Linux、目标市场API现场、mixed-exit/trigger独立验收及四周真实观察仍按用户安排后续进行；账户风控、持仓复核、拟合、额外市场源和实盘仍保持后置。
+
+公共数据协议核对来源：[Binance USD-M Market Data](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data)、[OKX API文档](https://www.okx.com/docs-v5/en/#rest-api-market-data)。这些文档只支持接口实现，不能证明本机或VPS已获得真实可用数据。

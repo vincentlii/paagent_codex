@@ -1160,6 +1160,7 @@ class AnalysisAuditStore:
                 role_execution.get("backend_fallback")
             ),
             "decision_review": decision_review,
+            "joint_analysis": copy.deepcopy(stage2.get("joint_analysis")),
         }
         from pa_agent.records.stop_limit_replay import freeze_replay_context
         from pa_agent.records.limit_ttl_replay import freeze_limit_replay_context

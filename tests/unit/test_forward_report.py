@@ -19,6 +19,18 @@ def test_public_formal_and_counterfactual_statistics_are_separate_and_bounded():
     assert public['counterfactual_statistics'][0]['assumption_version']=='v'
 
 
+def test_formal_wait_is_visible_without_any_execution_ledger(tmp_path):
+    p=plan()
+    analysis,monitoring=indices(tmp_path,p)
+    with sqlite3.connect(analysis) as db:
+        db.execute("UPDATE analysis_runs SET order_type='不下单'")
+    report=read_forward_report(tmp_path/'absent-execution.db',analysis,monitoring)
+    assert report['formal_groups'][0]['model_wait_count']==1
+    assert report['formal_groups'][0]['summary']['known_net_r_mean']==0
+    assert report['actual_status']=='unavailable'
+    assert not (tmp_path/'absent-execution.db').exists()
+
+
 def indices(tmp_path, p):
     analysis, monitoring = tmp_path/'analysis.sqlite3', tmp_path/'monitoring.sqlite3'
     with sqlite3.connect(analysis) as db:
@@ -145,5 +157,25 @@ def test_requestless_rejection_is_zero_only_with_a_pinned_consistent_own_ledger(
     analysis,monitor=indices(tmp_path,p)
     report=read_forward_report(w.paths.state_db,analysis,monitor)
     actual=report['actual_groups'][0]['plans'][0]
+    assert actual['zero_entry_confirmed'] is True
+    assert report['formal_groups'][0]['summary']['status_counts']=={'entry_not_filled':1}
+
+
+def test_preaccept_expiry_keeps_a_review_after_spool_cleanup(runtime,tmp_path):
+    from pa_agent.execution.demo_contracts import digest
+    from pa_agent.execution.demo_spool import atomic_json
+    w,ex,store,spool=runtime
+    p=plan()
+    marker=spool.paths.intents/'dispatch'/(digest([p.cutover_id,p.task_id])+'.json')
+    atomic_json(marker,p.model_dump(mode='json'))
+    spool.publish(p)
+    ex.now=p.fresh_until_ms+1
+    w.tick()
+    assert store.row(p.content_digest) is None
+    spool.collect_acknowledged(before_ms=ex.now+1)
+    analysis,monitor=indices(tmp_path,p)
+    report=read_forward_report(w.paths.state_db,analysis,monitor,spool_paths=spool.paths,now_ms=ex.now)
+    actual=report['reviews'][0]
+    assert actual['state']=='rejected' and actual['reason']=='decision_expired'
     assert actual['zero_entry_confirmed'] is True
     assert report['formal_groups'][0]['summary']['status_counts']=={'entry_not_filled':1}

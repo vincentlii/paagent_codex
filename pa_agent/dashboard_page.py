@@ -20,6 +20,8 @@ main{position:relative;max-width:1560px;margin:auto;padding:16px 22px 36px}.noti
 .fast-note{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
 .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:940px}th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}th{position:sticky;top:0;background:#202a26;color:var(--muted);font:600 9px Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}tbody tr:hover{background:#202a26}tbody tr:last-child td{border-bottom:0}.mono{font-family:Consolas,monospace}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.empty{padding:18px;color:var(--muted)}.split{display:grid;grid-template-columns:2fr 1fr;gap:9px}.panel{padding:12px}.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)}.kv:last-child{border:0}.kv span{color:var(--muted)}@media(max-width:1100px){.profile-grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){header{align-items:flex-start;padding:10px 12px}main{padding:12px}.profile-grid,.split{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
 .run-filter{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line2)}.runs-table .run-status{position:sticky;left:0;z-index:1;background:#171f1b;box-shadow:1px 0 var(--line);min-width:108px}.runs-table th.run-status{z-index:2;background:#202a26}.run-outcome{min-width:160px;max-width:240px;white-space:normal;overflow-wrap:anywhere}.run-reason summary{cursor:pointer;color:var(--muted);font-size:11px}.run-reason div{max-width:240px;padding-top:5px}
+#forward-observation{overflow-wrap:anywhere}#forward-observation h3{margin:20px 0 9px;padding-top:12px;border-top:1px solid var(--line);color:var(--amber);font-size:13px}#forward-observation h4{margin:0 0 8px;color:var(--cyan);font-size:12px}#forward-observation h5{font-size:12px;margin:12px 0 5px}#forward-observation p{margin:6px 0;line-height:1.65;font-variant-numeric:tabular-nums}.forward-card,.forward-detail{margin:9px 0;padding:10px 12px;border:1px solid var(--line2);background:#141b18}#forward-observation summary{cursor:pointer;line-height:1.6}#forward-observation summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}#forward-observation pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;padding:10px;background:var(--bg);color:var(--muted);font:11px/1.6 Consolas,monospace}
+#forward-observation .forward-basis table{min-width:800px}#forward-observation .forward-basis td{white-space:normal;overflow-wrap:anywhere;max-width:240px;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header><div class="brand"><b>PA</b> // OPS TERMINAL<small>CREDENTIAL-FREE CONTROL PLANE</small></div><div class="toolbar"><span class="status"><i id="health-dot" class="dot"></i><span id="health-label">连接中</span></span><select id="backend" aria-label="Analysis Backend"><option value="deepseek_only">DeepSeek Direct</option><option value="auto">Codex + Cold Fallback</option><option value="codex_only">Codex Only</option></select><button id="pause" class="danger">Pause</button><button id="resume">Resume</button><button id="run-once" class="action">Run Once</button><button id="logout">退出登录</button></div></header>
 <main><nav aria-label="看板导航" style="display:flex;gap:18px;margin-bottom:14px;font-size:13px"><a href="/" aria-current="page" style="color:var(--muted)">运行控制</a><a href="/trading" style="color:var(--amber)">交易总览 →</a></nav><div id="notice" class="notice" role="status"></div>
@@ -52,7 +54,109 @@ renderRuns(runs);
 const summaryBody=$('analysis-summary'),summaries=data.analysis_summary||[];if(!summaries.length)empty(summaryBody,9,'No comparable analysis sample');else{summaryBody.replaceChildren();for(const summary of summaries){const row=document.createElement('tr'),pct=value=>value==null?'--':`${fmtNum(Number(value)*100)}%`;cell(row,summary.backend,'mono');cell(row,summary.analysis_pipeline||'unknown');cell(row,summary.run_count);cell(row,pct(summary.operational_success_rate));cell(row,`${pct(summary.first_pass_rate)} (${summary.first_pass_known_count??0}/${summary.run_count} known)`);cell(row,`${fmtNum(summary.latency_p50_ms)} / ${fmtNum(summary.latency_p95_ms)} ms`);cell(row,`${fmtNum(summary.mean_total_tokens)} (${summary.tokens_known_count??0}/${summary.run_count} known)`);cell(row,`${fmtNum(summary.mean_initial_context_tokens)} / ${fmtNum(summary.mean_retrieval_context_tokens)}`);cell(row,`${summary.evidence_call_count??'--'} / ${summary.evidence_denied_count??'--'}`);summaryBody.appendChild(row)}}const quality=$('quality'),qualityPairs=[['Recent sample',runs.length],['Completed',runs.filter(run=>run.run_status==='completed').length],['With repair',runs.filter(run=>Number(run.repair_count||0)>0).length],['Evidence denied (known)',runs.filter(run=>run.evidence_denied_count!=null).reduce((sum,run)=>sum+Number(run.evidence_denied_count),0)],['Trade candidates',runs.filter(run=>run.decision_kind==='trade_candidate').length],['No Trade',runs.filter(run=>run.decision_kind==='no_trade').length]];quality.replaceChildren();for(const [key,value] of qualityPairs){const row=document.createElement('div'),label=document.createElement('span'),strong=document.createElement('strong');row.className='kv';label.textContent=key;strong.textContent=string(value);row.append(label,strong);quality.appendChild(row)}const backendExperiments=data.backend_experiments||{},backendPanel=$('backend-experiments'),coverage=backendExperiments.arm_coverage==null?'--':`${fmtNum(Number(backendExperiments.arm_coverage)*100)}%`,backendPairs=[['Protocol',backendExperiments.protocol_version||'--'],['Experiments',backendExperiments.experiments??0],['Completed / valid',`${backendExperiments.completed_experiments??0} / ${backendExperiments.valid_experiments??0}`],['Unique snapshots',backendExperiments.unique_snapshots??0],['Cohorts',backendExperiments.cohort_count??0],['Arm coverage',coverage],['Failed arms',backendExperiments.failed_arms??0]];backendPanel.replaceChildren();for(const [key,value] of backendPairs){const row=document.createElement('div'),label=document.createElement('span'),strong=document.createElement('strong');row.className='kv';label.textContent=key;strong.textContent=string(value);row.append(label,strong);backendPanel.appendChild(row)}
 const accountsBody=$('accounts'),accounts=paper.accounts||[];if(!accounts.length)empty(accountsBody,6,'Paper ledger has no accounts');else{accountsBody.replaceChildren();for(const account of accounts){const row=document.createElement('tr');cell(row,account.account_id,'mono');cell(row,fmtNum(account.equity));cell(row,`${account.orders??0} (pending ${account.pending??0}, ambiguous ${account.ambiguous??0})`);cell(row,account.open);cell(row,`${account.closed??0} / cancelled ${account.cancelled??0}`);cell(row,fmtNum(account.realized_pnl),Number(account.realized_pnl)>=0?'ok':'bad');accountsBody.appendChild(row)}}const ops=$('ops'),research=paper.research||{},workerStale=!codex.updated_at_epoch||Date.now()-Number(codex.updated_at_epoch)*1000>90000,codexState=codex.worker_status_unreadable?'WORKER STATE ERROR':workerStale?'WORKER OFFLINE':codex.auth_state&&codex.auth_state!=='healthy'?String(codex.auth_state).toUpperCase():codex.auth_locked?'AUTH LOCKED':codex.opened_until*1000>Date.now()?'CIRCUIT OPEN':codex.probe_in_flight?'HALF OPEN':'READY';ops.replaceChildren();const pairs=[['Heartbeat',fmtTime(rt.updated_at_ms)],['Started',fmtTime(rt.started_at_ms)],['Task callbacks',q.completed||0],['Task exceptions',q.failed||0],['Audit failures',q.audit_failures||0],['Codex runtime',codex.state_unreadable?'STATE ERROR':codexState],['Codex failures',codex.failures??0],['A/A/B/B snapshots',research.complete_aabb_snapshots||0],['Control generation',control.generation||0]];for(const [key,value] of pairs){const row=document.createElement('div'),label=document.createElement('span'),strong=document.createElement('strong');row.className='kv';label.textContent=key;strong.textContent=string(value);row.append(label,strong);ops.appendChild(row)}updateActions()}
 async function refresh(){try{const response=await fetch('/api/status',{cache:'no-store'});if(response.status===401){location.replace('/login');return}if(!response.ok)throw new Error(`HTTP ${response.status}`);render(await response.json())}catch(error){text('health-label','连接失败');$('health-dot').className='dot offline';notify(`无法读取运行状态: ${error.message}`)}}async function post(path,payload){busy=true;updateActions();try{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-PA-Agent-Control':'1'},body:JSON.stringify(payload)});if(response.status===401){location.replace('/login');return}const result=await response.json();if(!response.ok)throw new Error(result.error||`HTTP ${response.status}`);dirty=false;await refresh()}catch(error){notify(`Control rejected: ${error.message}`);await refresh()}finally{busy=false;updateActions()}}function control(action,extra={}){return post('/api/control',{action,...extra})}
-function renderForward(data){const box=$('forward-observation');box.replaceChildren();const append=value=>{const row=document.createElement('p');row.textContent=value;box.appendChild(row)};if(!data||data.status!=='available'){append('尚无本版本的完整前向复盘数据。');return}for(const g of data.coverage_groups||[]){append(`${g.asset_key} · 版本 ${String(g.cohort_id||'未知').slice(0,8)}：已登记 ${g.observed_source_closes} 个收盘，成功 ${g.successful_source_closes}，覆盖 ${g.success_coverage==null?'未知':(100*g.success_coverage).toFixed(1)+'%'}。未观察时段资格未知。`)}for(const g of data.actual_groups||[]){append(`${g.symbol} · 版本 ${String(g.cohort_id||'未绑定').slice(0,8)}：${g.plan_count} 个计划，已核对平仓 ${g.known_closed_count}，佣金后净R合计 ${fmtNum(g.sum_net_r)}；明确TP/SL结果 ${g.probability?.sample_count||0}，Brier ${fmtNum(g.probability?.brier_score)}。资金费未按计划分摊。`)}if(data.truncated)append('本页为有界近期列表，完整复盘请导出报告。')}
+function renderForward(data){
+  const box=$('forward-observation'),opened=new Set(Array.from(box.querySelectorAll('details')).filter(n=>n.open).map(n=>n.getAttribute('data-forward-key')));box.replaceChildren();
+  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  data=object(data);
+  const rows=value=>Array.isArray(value)?value.slice(0,100).filter(v=>v!==null&&typeof v==='object'&&!Array.isArray(v)):[];
+  const label=value=>typeof value==='string'&&value.trim()?value:'未知';
+  const numeric=value=>(typeof value==='number'||typeof value==='string'&&value.trim()!=='')&&Number.isFinite(Number(value));
+  const number=value=>numeric(value)?Number(value).toLocaleString('en-US',{maximumSignificantDigits:10}):'未知';
+  const percent=value=>numeric(value)?number(Number(value)*100)+'%':'未知';
+  const yesNo=value=>value===true?'是':value===false?'否':'未知';
+  const time=value=>{if(!numeric(value))return '未知';const date=new Date(Number(value));return Number.isFinite(date.getTime())?date.toISOString():'未知'};
+  const add=(parent,tag,value,cls='')=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;parent.appendChild(node);return node};
+  const line=(parent,value)=>add(parent,'p',value);
+  const counts=value=>Object.entries(object(value)).slice(0,100).map(([key,count])=>`${label(key)}: ${number(count)}`).join(' · ')||'未知';
+  const identity=g=>{const d={...object(g.dim),...g};return `${label(d.symbol??d.asset_key)} · cohort ${label(d.cohort_id)} · ${label(d.source)} / ${label(d.venue)} / ${label(d.timeframe)}`};
+  const card=(title,g)=>{const node=add(box,'article','', 'forward-card');add(node,'h4',title+(g?' · '+identity(g):''));return node};
+  const alert=value=>{const node=add(box,'div',value,'notice show');node.setAttribute('role','alert');return node};
+  const raw=(parent,value)=>add(parent,'pre',JSON.stringify(value,null,2));
+  const disclosure=(parent,key,title,cls='')=>{const node=add(parent,'details','',cls),id=JSON.stringify(key);node.setAttribute('data-forward-key',id);node.open=opened.has(id);add(node,'summary',title);return node};
+  const probability=(parent,value)=>{
+    const p=object(value);add(parent,'h5','原始概率可靠性 · 未校准');
+    line(parent,`可靠性样本 ${number(p.sample_count)} · Brier ${number(p.brier_score)} · ECE ${number(p.ece)}`);
+    line(parent,'95% CI 为 Host 提供的 Clopper–Pearson 精确二项区间；低样本不证明校准或收益。');
+    for(const b of rows(p.bins))line(parent,`${number(b.lower_percent)}% – ${number(b.upper_percent)}%：样本 ${number(b.count)} · 均值 ${percent(b.mean_prior)} · 实际率 ${percent(b.observed_tp_first_rate)} · 95% CI ${percent(b.ci_lower)} – ${percent(b.ci_upper)} · ${b.sample_sufficient===false?'低样本':b.sample_sufficient===true?'样本充足标记（Host）':'样本充足性未知'}`);
+  };
+  const summary=(parent,value)=>{
+    const s=object(value),fees=object(s.fee_r),ci=s.itt_ci_95;
+    line(parent,`时段 ${number(s.episode_count)} · 已知 ${number(s.known_count)} · 删失 ${number(s.censored_count)} · 缺失 ${number(s.missing_count)}`);
+    line(parent,`ITT净R均值 ${number(s.itt_net_r_mean)} · 95%区间 ${Array.isArray(ci)&&ci.length===2?number(ci[0])+' – '+number(ci[1]):'未知'}`);
+    line(parent,`费用/R：样本 ${number(fees.count)} · 均值 ${number(fees.mean)} · 最小 ${number(fees.min)} · 最大 ${number(fees.max)} · 缺失 ${number(fees.missing_count)}`);
+  };
+  for(const a of rows(data.alerts))alert(`${label(a.severity)} · ${label(a.code)} · ${label(a.message)} · ${identity(a)}`);
+  add(box,'h3','时段覆盖 · UTC 1h · 统计窗口左开右闭');
+  const coverage=rows(data.coverage_groups);
+  if(!coverage.length)line(box,'应有时段覆盖 未知 · 资格未登记或暂无覆盖投影。');
+  for(const g of coverage){
+    const node=card('覆盖',g),failures=object(g.failure_classes);
+    line(node,`应有时段覆盖 ${percent(g.scheduled_success_coverage)} · 成功 ${number(g.scheduled_successful_closes)} / 应有 ${number(g.expected_source_closes)} · 未登记时段 ${number(g.unregistered_source_closes)}`);
+    line(node,`分母状态 ${label(g.scheduled_coverage_status)}${g.expected_source_closes==null?' · 资格未登记':''}`);
+    line(node,`已登记任务口径：覆盖 ${percent(g.success_coverage)} · 成功 ${number(g.successful_source_closes)} / 已登记 ${number(g.observed_source_closes)}；此口径不代表应有时段覆盖。`);
+    line(node,`限流 ${number(failures.rate_limited)} · 熔断 ${number(failures.circuit_open)} · 预算 ${number(failures.budget)} · 其他 ${number(failures.other)} · 排队 p90 ${number(g.queue_latency_p90_ms)} ms`);
+    line(node,`取数失败分类：${counts(g.source_failure_classes)}`);
+    line(node,`运行决策分类：${counts(g.runtime_decisions)}`);
+    if(g.below_scheduled_coverage_target===true)alert(`应有时段覆盖偏低 · ${identity(g)} · ${percent(g.scheduled_success_coverage)}`);
+  }
+  add(box,'h3','实际执行 · 真实成交账本');
+  if(data.status!=='available'||data.actual_status==='unavailable')line(box,'实际执行账本当前不可用，未知结果不计零。');
+  const actual=rows(data.actual_groups);
+  if(!actual.length)line(box,'暂无实际执行分组。');
+  for(const g of actual){
+    const node=card('实际执行',g);
+    line(node,`计划 ${number(g.plan_count)} · 已核对平仓 ${number(g.known_closed_count)} · 佣金后净R合计 ${number(g.sum_net_r)}`);
+    probability(node,g.probability);line(node,'资金费未按计划分摊。');
+  }
+  add(box,'h3','正式时段 ITT · Host 时段分母');
+  const formal=rows(data.formal_groups);
+  if(!formal.length)line(box,'暂无正式时段统计，分母依据未知。');
+  for(const g of formal){
+    const node=card('正式时段',g);
+    line(node,`分母依据 ${label(g.denominator_status)} · 候选 ${number(g.candidate_count)} · 模型等待 ${number(g.model_wait_count)} · 执行请求 ${number(g.execution_request_count)}`);
+    summary(node,g.summary);
+    for(const s of rows(g.strata)){
+      const detail=disclosure(node,['stratum',identity(g),s.cycle_position,s.direction,s.gate_result,s.scope],`条件分层 · ${label(s.cycle_position)} / ${label(s.direction)} / ${label(s.gate_result)} · ${label(s.scope)}`);summary(detail,s.summary);
+    }
+  }
+  add(box,'h3','反事实统计 · 非真实成交 · 独立研究口径');
+  const counterfactual=rows(data.counterfactual_statistics);
+  if(!counterfactual.length)line(box,'暂无反事实统计。');
+  for(const g of counterfactual){const node=card('反事实',g);line(node,`假设版本 ${label(g.assumption_version)}`);summary(node,g.summary);probability(node,g.probability)}
+  add(box,'h3','可比双边报价基差分布 · bps · 最多 100 组');
+  line(box,'时间可比的双边公开盘口报价统计，不是实际成交滑点；真实时间与产品可比性由 Host 校验。');
+  const basis=rows(data.basis_groups);
+  if(!basis.length)line(box,'暂无可比双边报价基差统计。');
+  else{
+    const wrap=add(box,'div','','table-wrap forward-basis'),table=add(wrap,'table',''),head=add(table,'thead',''),header=add(head,'tr','');
+    for(const title of ['cohort','源品种','目标产品','样本数','未知数','p05 bps','p50 bps','p95 bps','统计范围']){const th=add(header,'th',title);th.setAttribute('scope','col')}
+    const body=add(table,'tbody','');
+    for(const g of basis){const row=add(body,'tr','');for(const value of [label(g.cohort_id),label(g.source_symbol),label(g.target_inst_id),number(g.sample_count),number(g.unknown_count),number(g.p05_bps),number(g.p50_bps),number(g.p95_bps),label(g.scope)])add(row,'td',value)}
+  }
+  add(box,'h3','逐笔事实复盘 · 只读 · 最多 100 条');
+  const reviews=rows(data.reviews);
+  if(!reviews.length)line(box,'暂无逐笔事实复盘。');
+  for(const r of reviews){
+    const detail=disclosure(box,['review',r.task_id,r.run_id,r.cohort_id],`${identity(r)} · task ${label(r.task_id)} · run ${label(r.run_id)} · ${label(r.state)}`,'forward-detail'),v=object(r.review),post=object(v.post_exit);
+    line(detail,`原因 ${label(r.reason)} · 净R ${number(r.net_r)} · 费用 ${number(r.fees)} · 原始先验 ${numeric(r.raw_prior)?number(r.raw_prior)+'%':'未知'}（未校准）`);
+    line(detail,`MAE ${number(v.mae_r)} R · MFE ${number(v.mfe_r)} R · 入场棒数 ${number(v.bars_to_entry)} · 退出棒数 ${number(v.bars_to_exit)}`);
+    line(detail,`入场时间 ${time(v.entry_time_ms)} · 退出时间 ${time(v.exit_time_ms)} · 复盘状态 ${label(v.metrics_status)}`);
+    line(detail,`退出后 ${number(post.requested_bars??post.bars)} 棒 · TP1触达 ${yesNo(post.tp1_touched)} · SL触达 ${yesNo(post.stop_touched)} · 状态 ${label(post.status)}`);
+    if(r.cross_venue_touches!=null)line(detail,'cross_venue_touches：完整同小时 OHLC 价位包含比较，不是成交证据；配对、未知、边界不完整及待收盘小时和各价位统计见下方 Host 原文。');
+    line(detail,'事实复盘与 canonical_review · Host原文（只读，未知原因和证据原样保留）');raw(detail,r);
+  }
+  add(box,'h3','冻结窗口登记 · 只读 · 最多 100 条');
+  const freezes=rows(data.freeze_windows);
+  if(!freezes.length)line(box,'真实前向起点未登记。');
+  for(const f of freezes){
+    const detail=disclosure(box,['freeze',f.freeze_id],`冻结 ${label(f.freeze_id)} · 状态 ${label(f.status)} · 样本数 ${number(f.sample_count)}`,'forward-detail');
+    line(detail,`登记时间 ${time(f.recorded_at_ms)} · 前向起点 ${f.started_at_ms==null?'未登记':time(f.started_at_ms)} · 结束时间 ${f.ended_at_ms==null?'未登记':time(f.ended_at_ms)}`);
+    line(detail,`来源 commit ${label(f.source_commit)} · Runtime/知识摘要 ${label(f.runtime_assets_digest)}`);
+    line(detail,`cohort：${Array.isArray(f.cohort_ids)&&f.cohort_ids.length?f.cohort_ids.map(label).join(' / '):'未知'}`);
+    line(detail,'完整 Profile / 执行政策 / 冻结身份 · Host原文（只读；prepared 不代表真实前向已开始）');raw(detail,f);
+  }
+  if(data.truncated===true||[data.reviews,data.freeze_windows,data.basis_groups].some(v=>Array.isArray(v)&&v.length>100))line(box,'本页为有界近期列表，完整复盘请导出报告。');
+}
 setInterval(()=>renderForward(latest?.forward_observation),5000);
 $('runs-symbol').addEventListener('change',()=>{if(latest)renderRuns(latest.recent_runs||[])});
 $('logout').addEventListener('click',async()=>{try{const response=await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json','X-PA-Agent-Control':'1'},body:'{}'});if(response.ok||response.status===401)location.replace('/login');else notify('退出未成功，请重试。')}catch{notify('无法连接看板，退出未确认。')}});
