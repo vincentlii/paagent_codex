@@ -14,18 +14,20 @@ issue_status: monitoring
 
 # Codex Analysis North Star
 
+2026-11-06集成前向候选按[ADR-0029](../architecture/ADR-0029-integrated-forward-candidate.md)冻结新执行政策，用户已将逐变量多臂研究后置；本次只做一个集成版本的Demo观察准备，不主张单项增益。知识/事实完整交付、唯一Router与物化器、真实/反事实隔离及实盘权限边界保持。
+
 ## 结论
 
 Codex Agentic Analysis 是待验证的分析 Backend，不是新的交易系统或 authority。Direct LLM 保持对照组；两者只能在同一 Frozen Snapshot、同一 Provider Draft/Validator 链和同一角色权限内比较。任何 Dashboard、Runtime、Skills、部署或 Analysis Profile 改动都必须先读本文件，再回到 `CONTEXT.md`、ADR-0024 与当前实现确认细节。
 
 ## 不可协商的 authority
 
-2026-10-23用户明确授权新Demo限价的程序价格网格适配，见[ADR-0027增补](../architecture/ADR-0027-selectable-fixed-risk-reward.md)。
+2026-10-23用户明确授权新Demo限价的程序价格网格适配，见[ADR-0030增补](../architecture/ADR-0030-selectable-fixed-risk-reward.md)。
 模型结构原价保留；唯一Host materializer以冻结真实tick生成独立有效执行价并重算原方程，
 不改Setup/方向/概率、不迁移旧任务，Worker不在末端静默改价。代码167d482已发布VPS；
 安装、旧XAU可见性与离线价格复算现场通过，未补发旧单；自然成交质量另验。
 
-2026-10-21 新授权例外见 [ADR-0027](../architecture/ADR-0027-selectable-fixed-risk-reward.md)：
+2026-10-21 新授权例外见 [ADR-0030](../architecture/ADR-0030-selectable-fixed-risk-reward.md)：
 AnalysisProfile 可选择 PA 或 fixed_rr（1/1.5/2/2.5），固定目标进入分析身份。金额只影响执行；
 新任务TTL的分析身份按下述ADR-0028冻结，旧无marker协议不变。固定模式程序仅在唯一materializer中计算TP1，再做原方程；
 LLM仍拥有结构Entry/SL、机会判断及对应目标的主观先验，VPA与Codex权限不扩大。

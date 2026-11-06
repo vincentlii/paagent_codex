@@ -1,0 +1,103 @@
+from decimal import Decimal as D
+import json
+import sqlite3
+
+from pa_agent.operations.forward_report import read_forward_report, probability_summary
+from tests.unit.test_independent_demo import runtime as runtime, plan
+
+
+def indices(tmp_path, p):
+    analysis, monitoring = tmp_path/'analysis.sqlite3', tmp_path/'monitoring.sqlite3'
+    with sqlite3.connect(analysis) as db:
+        db.execute('CREATE TABLE analysis_runs (run_id TEXT,estimated_win_rate REAL,source_provider TEXT,'
+            'venue TEXT,symbol TEXT,timeframe TEXT,instrument_type TEXT)')
+        db.execute('INSERT INTO analysis_runs VALUES (?,?,?,?,?,?,?)',
+            (p.run_id,60,'binance_usdm','BINANCE','BTCUSDT','1h','perpetual'))
+        db.execute('CREATE TABLE counterfactual_outcomes (run_id TEXT,assumption_version TEXT,status TEXT,outcome TEXT)')
+        db.execute('INSERT INTO counterfactual_outcomes VALUES (?,?,?,?)',
+                   (p.run_id,'closed_ohlc_tp1_v1','completed','loss'))
+    with sqlite3.connect(monitoring) as db:
+        db.execute('CREATE TABLE monitoring_jobs (task_id TEXT,run_id TEXT,cohort_id TEXT,snapshot_hash TEXT,'
+                   'source TEXT,venue TEXT,symbol TEXT,timeframe TEXT,asset_key TEXT,submission_status TEXT,'
+                   'completion_status TEXT,analysis_status TEXT,analysis_success INT,task_created_at_ms INT)')
+        db.execute('INSERT INTO monitoring_jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            (p.task_id,p.run_id,'cohort',p.market_digest,'binance_usdm','BINANCE','BTCUSDT','1h',
+             'BTC1h','accepted','completed','completed',1,p.generated_at_ms))
+    return analysis, monitoring
+
+
+def test_actual_closed_fills_net_r_and_raw_prior_are_separate_from_counterfactual(runtime, tmp_path):
+    w, ex, store, spool = runtime
+    p = plan()
+    spool.publish(p)
+    w.tick()
+    ex.fill(store, p)
+    w.tick()
+    entry = next(l for l in store.legs(p.content_digest) if l['leg']=='entry')
+    oco = next(l for l in store.legs(p.content_digest) if l['leg']=='oco')
+    ex.algos[oco['client_id']]['actualSide'] = 'tp'
+    ex.trigger(store, p)
+    fills = [dict(instId=p.inst_id, ordId=json.loads(entry['response'])['ordId'],tradeId='1',
+        side='buy',fillSz='1',fillPx='50000',fee='-.1',feeCcy='USDT',fillTime=str(ex.now+1)),
+        dict(instId=p.inst_id,ordId='exit-'+oco['client_id'],tradeId='2',side='sell',fillSz='1',
+             fillPx='52000',fee='-.1',feeCcy='USDT',fillTime=str(ex.now+2))]
+    snapshot = ex.snapshot
+    ex.snapshot = lambda **kw: snapshot(**kw).model_copy(update={'fills': tuple(fills)})
+    w.tick()
+    ex.now += 3
+    w.tick()
+    assert store.row(p.content_digest)['trade_state'] == 'closed'
+    analysis, monitor = indices(tmp_path, p)
+    paths = (w.paths.state_db, analysis, monitor)
+    before = [x.read_bytes() for x in paths]
+    report = read_forward_report(w.paths.state_db, analysis, monitor)
+    assert report['status'] == 'available'
+    group = report['actual_groups'][0]
+    actual = group['plans'][0]
+    assert D(actual['net_r']) == D('1.98') and D(actual['fees']) == D('-.2')
+    assert actual['tp_first_label'] == 1 and actual['mae_r'] is None
+    assert group['probability']['brier_score'] == .16000000000000003
+    assert report['counterfactual_groups'][0]['outcome'] == 'loss'
+    assert 'account_key' not in json.dumps(report)
+    assert before == [x.read_bytes() for x in paths]
+    assert actual['outcome_known_at_ms'] >= ex.now
+    with store.connect() as db:
+        db.execute("DELETE FROM events WHERE kind='exchange_fill_observed_v1'")
+    legacy = read_forward_report(w.paths.state_db, analysis, monitor)['actual_groups'][0]['plans'][0]
+    assert legacy['outcome_known_at_ms'] is None and legacy['tp_first_label'] is None
+
+
+def test_unknown_fee_or_open_plan_is_not_a_calibration_loss(runtime, tmp_path):
+    w, ex, store, spool = runtime
+    p = plan()
+    spool.publish(p)
+    w.tick()
+    analysis, monitor = indices(tmp_path, p)
+    report = read_forward_report(w.paths.state_db, analysis, monitor)
+    group = report['actual_groups'][0]
+    assert group['known_closed_count'] == 0
+    assert group['probability']['sample_count'] == 0
+    assert group['plans'][0]['net_r'] is None
+
+
+def test_prior_100_enters_final_bin_and_missing_data_stays_unknown(tmp_path):
+    summary = probability_summary([(100, 1), (60, 0)])
+    assert summary['sample_count'] == 2 and summary['bins'][-1]['upper_percent'] == 100
+    assert probability_summary([])['brier_score'] is None
+    report = read_forward_report(tmp_path/'missing-exec', tmp_path/'missing-analysis', tmp_path/'missing-monitor')
+    assert report['status'] == 'unavailable'
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_public_summary_is_idempotent_bounded_and_strips_private_plan_fields():
+    from pa_agent.operations.forward_report import public_forward_summary
+    raw = dict(status='available', protocol='pa_vpa_forward_report_v1', secret='PRIVATE',
+        actual_groups=[dict(symbol='BTC',cohort_id='a',plan_count=1,known_closed_count=0,
+            plans=[{'account_key':'PRIVATE'}], probability=dict(sample_count=0,brier_score=None,secret='PRIVATE'))],
+        coverage=dict(groups=[dict(asset_key='BTC',cohort_id='a',observed_source_closes=2,
+            successful_source_closes=1,success_coverage=.5)]))
+    public = public_forward_summary(raw)
+    assert public_forward_summary(public) == public
+    assert public['coverage_groups'][0]['below_observed_coverage_target'] is True
+    assert 'PRIVATE' not in json.dumps(public)
+    assert public_forward_summary({'actual_groups':123,'coverage':'bad'})['actual_groups'] == []

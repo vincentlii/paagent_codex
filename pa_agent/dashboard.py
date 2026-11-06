@@ -33,7 +33,7 @@ from pa_agent.operations.runtime_state import (
     control_state_to_dict,
 )
 from pa_agent.operations.trading import safe_trading_projection
-from pa_agent.operations.demo_settings import DemoExecutionPolicy, validate_demo_settings
+from pa_agent.operations.demo_settings import DemoExecutionPolicy, validate_demo_settings, is_serialized_demo_policy
 
 _MAX_BODY_BYTES = 4096
 _SESSION_COOKIE = "pa_agent_dashboard_session"
@@ -298,7 +298,7 @@ def _demo_settings_projection(control, runtime):
     applied = None
     raw = (runtime or {}).get("applied_demo_execution_policy")
     try:
-        if isinstance(raw, dict) and set(raw) == set(DemoExecutionPolicy.model_fields):
+        if is_serialized_demo_policy(raw):
             applied = DemoExecutionPolicy.model_validate(raw)
     except (TypeError, ValueError):
         pass
@@ -334,6 +334,7 @@ def _safe_paper_projection(value: Any) -> dict[str, Any]:
 
 def build_dashboard_payload(paths: RuntimePaths, *, now_ms: int | None = None) -> dict[str, Any]:
     current_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
+    from pa_agent.operations.forward_report import public_forward_summary
     runtime = RuntimeStatusStore(paths.runtime_status_path).read()
     control = RuntimeControlStore(paths.runtime_control_path).read()
     runtime_view = _safe_runtime_projection(runtime)
@@ -375,6 +376,7 @@ def build_dashboard_payload(paths: RuntimePaths, *, now_ms: int | None = None) -
         "profile": profile_view,
         "demo_execution_settings": _demo_settings_projection(control, runtime),
         "recent_runs": recent,
+        "forward_observation": public_forward_summary((runtime or {}).get('forward_observation')),
         "analysis_summary": [
             _select_fields(item, _ANALYSIS_SUMMARY_FIELDS)
             for item in (runtime or {}).get("analysis_summary", [])

@@ -204,7 +204,7 @@ Stage 2 在同一调用中完成两个逻辑问题，无需引入新的 API 阶�
 - VPA 工具、必读交付、Schema、身份或预算失败时，当前显式链仍停止，不可伪造中性报告，也
   不可把半途失败换名为合法 wait。旧 Shadow 的失败保留 PA-only 规则不变。
 
-固定 RR 模式依 [ADR-0027](../architecture/ADR-0027-selectable-fixed-risk-reward.md)：LLM 仍须
+固定 RR 模式依 [ADR-0030](../architecture/ADR-0030-selectable-fixed-risk-reward.md)：LLM 仍须
 评价实际入场、结构 SL 和相应目标路径；不能把“允许 PA 依据决策”理解为不评价固定目标障碍，
 更不能移动止损或上调胜率来凑 1:1.5。原 PA 目标模式亦保持独立结构目标要求。
 

@@ -11,12 +11,21 @@ verification_scope:
   - docs/quality/runtime_reliability_vpa_remediation_20261021.md
   - docs/quality/desktop_retirement_20261021.md
   - docs/architecture/ADR-0025-joint-stage2-pipeline.md
-  - docs/architecture/ADR-0027-selectable-fixed-risk-reward.md
+  - docs/architecture/ADR-0030-selectable-fixed-risk-reward.md
   - docs/quality/engineering_handoff_release_20261026.md
   - docs/quality/stop_protection_completion_20261026.md
 ---
 
 # 当前状态
+
+## 2026-11-06：集成PA/VPA候选仅本地验收
+
+[本地验收与未验证边界](../quality/forward_candidate_acceptance_20261106.md)对应
+[42项实施基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)：冻结混合退出/净RR/stop-limit、
+候选相关VPA解释、neutral区间边界机会、核心编排拆分、4h+日线、8周量能缓存、覆盖/过期及只读复盘。
+Windows完整非live 2778通过，末次执行修正相关157通过。Fast关闭；候选生成器只输出paused配置，
+不改现有金额/TTL或运行状态。Linux验收按用户要求另行安排；本轮不操作VPS、不启动前向或交易。
+上述是新候选的本地状态；下方2026-10-29及更早的VPS发布证据仍只对应旧版本。
 
 ## 2026-10-29：同周期重复分析与等待歧义修复已发布
 

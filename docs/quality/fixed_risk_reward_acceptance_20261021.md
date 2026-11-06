@@ -4,7 +4,7 @@
 
 用户授权实现 PA / fixed_rr 两种退出模式及 1、1.5、2、2.5 倍选择；桌面 Qt GUI
 不在范围，网页控制面仍在范围。设计依据为
-[ADR-0027](../architecture/ADR-0027-selectable-fixed-risk-reward.md)。
+[ADR-0030](../architecture/ADR-0030-selectable-fixed-risk-reward.md)。
 
 初次本地验收时没有 commit、推送、VPS 发布或线上配置变更；用户后续授权的提交与
 正式发布回执见末节。没有额外调用真实模型、提交测试订单或修改历史。默认仍为 PA；

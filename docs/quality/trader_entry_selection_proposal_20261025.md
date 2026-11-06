@@ -125,7 +125,7 @@ Brooks在[Structuring limit and stop order trades](https://www.brookstradingcour
 交易员选择的是“在这个entry、这个结构SL和这个目标下，扣费后还值不值得做”，不是
 “用一个足够大的TP得到漂亮RR”。固定1.5R时，模型仍要判断达到该目标前的阻碍及相应
 未校准胜率；PA模式仍按结构目标。不能自动把1.5换成1，也不能扩大SL来降低成本/R。
-目标与概率事件的当前权限见`docs/architecture/ADR-0027-selectable-fixed-risk-reward.md:13`–`:26`。
+目标与概率事件的当前权限见`docs/architecture/ADR-0030-selectable-fixed-risk-reward.md:13`–`:26`。
 
 **验证与反证：**成本数学无需增加LLM轮次；净值Gate若影响可执行资格，须先批准新策略
 协议并保留旧毛方程对照。不能通过让模型把53%改成60%来“证明”净优势；主观概率是否

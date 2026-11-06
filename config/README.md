@@ -1,5 +1,10 @@
 # 本地配置说明
 
+2026-11-06 PA/VPA候选的本地检查入口为`python -m pa_agent.operations.forward_candidate`，
+只输出暂停配置，不写任何运行目录；可追加`--control-state <本地控制文件>`保留已有金额/TTL/代次。
+不提供时只是默认模板，不能视为当前账户配置。范围、只读复盘命令与Linux/现场待验项见
+[本地验收](../docs/quality/forward_candidate_acceptance_20261106.md)。当前不操作VPS。
+
 本目录下的**运行时文件**默认已被 `.gitignore` 忽略，不会进入 Git 仓库。
 
 仓库同样**不会上传**：`records/`（分析落盘）、`experience/`（经验库内容）、`logs/`、`trade_records/`（交易 CSV/截图）、`.env`、根目录临时图片与个人笔记等。仅源代码、`prompt_engineering/` 策略文本、`tests/` 与 `docs/` 说明文档会进入 GitHub。

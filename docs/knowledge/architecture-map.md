@@ -1,9 +1,9 @@
 ---
 lifecycle: active
-capability: no-go
-verification_scope: not-verified
-最后核验: 2026-09-01
-核验提交: 965f2df
+capability: integrated-forward-candidate
+verification_scope: local
+最后核验: 2026-11-06（集成候选；未发布）
+核验提交: 工作区，具体证据见forward_candidate_acceptance_20261106
 权威来源:
   - CONTEXT.md
   - docs/architecture/ADR-0001-analysis-authority.md
@@ -43,15 +43,21 @@ flowchart TD
     FACTS --> BACKEND[AnalysisRoleBackend]
     BACKEND -->|Direct or Codex| S1[PA Stage 1 Draft v2]
     S1 --> M1[Materialize + validate + Gate]
-    M1 -->|proceed| S2[PA Stage 2 Draft v2]
+    M1 -->|proceed| ROUTER[唯一 Brooks Router]
     M1 -->|stop| RECORD[Records + audit]
-    S2 --> M2[Materialize + validate + execution disposition]
-    M2 --> PA[Official PA Stage 2 result]
-    PA --> HANDOFF[compile_pa_handoff]
+    ROUTER --> HANDOFF[compile_pa_handoff]
     HANDOFF --> VPA[VPA Evidence Analyst]
-    VPA --> SHADOW[Shadow evidence / warning]
-    PA --> RECORD
-    SHADOW --> RECORD
+    VPA --> REPORT[Accepted 前置报告]
+    REPORT --> S2[联合 Stage 2 Draft]
+    ROUTER --> S2
+    S2 --> M2[唯一 materializer + Validator + execution disposition]
+    M2 --> RECORD
+    M2 --> INTENT[冻结 Demo Intent v2 或 trigger v3]
+    INTENT --> WORKER[独立 Worker / 每计划数量账]
+    WORKER --> EXCHANGE[Demo 条件单和普通子单 / 市价SL 限价TP]
+    EXCHANGE --> FACTLEDGER[实际成交 fills / bills]
+    FACTLEDGER --> REVIEW[只读前向复盘 / 净R与未知 / 原始p]
+    REVIEW --> PROJ
     RECORD --> SQLITE[SQLite projection]
     RECORD --> PAPER[Paper counterfactual / reporting]
     RECORD -. frozen sample .-> AABB[Independent A/A/B/B research]
@@ -65,7 +71,7 @@ flowchart TD
     SYSTEMD --> DASH
 ```
 
-虚线表示研究消费已落盘的冻结正式分析记录，不是正式 Headless 的同步调用。
+图示为显式联合候选链，当前只完成本地工程验证。旧off走原PA-only；旧Shadow与研究soft已隔离到legacy_vpa，不改变其正式结果或历史账户。虚线仍为独立研究消费，不进入Demo决策。实际成交与反事实分开；同期基差无同步数据时保持未知。
 
 ## 组件职责
 

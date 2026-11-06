@@ -1,5 +1,7 @@
 # PA Agent Domain Context
 
+本地集成前向候选（2026-11-06，未发布）见[ADR-0029](docs/architecture/ADR-0029-integrated-forward-candidate.md)及[阶段核对基线](docs/superpowers/plans/2026-11-06-pa-vpa-forward-release.md)。Fast关闭；新政策采用混合退出、净RR和stop-limit，历史任务原样处理。以下带日期发布记录仍仅证明其对应旧版本。
+
 分析最新发布后的低频、未成交或反复等待前读[43小时只读归因](docs/quality/post_release_low_trade_audit_20261028.md)：
 129个品种小时仅108个有完整结果，成功记录含同小时修订/seasonality更新/配置变更，不能重复计机会；
 128wait/1limit且0suppressed。唯一BTC限价正常到期未触价，Demo/实盘路径必须分开。确认要求
@@ -76,7 +78,7 @@ PA/VPA、共享取消/记录回放/模型用量及 OKX Demo，移除桌面入口
 原有Demo成交覆盖缺口仍安全阻断新入场，未在本次清理中修复；完整发布/恢复边界见上述验收末节。
 
 2026-10-21 用户授权可选固定盈亏比模式，本地设计见
-`docs/architecture/ADR-0027-selectable-fixed-risk-reward.md`，验收见
+`docs/architecture/ADR-0030-selectable-fixed-risk-reward.md`，验收见
 `docs/quality/fixed_risk_reward_acceptance_20261021.md`。新 AnalysisProfile 可选 PA / fixed_rr，
 固定倍数 1、1.5、2、2.5，默认保持 PA、固定初值1.5。固定模式模型保留 entry、结构SL、
 交易/等待与对应目标的未校准主观概率；不输出TP1/TP2，唯一materializer先用冻结真实
@@ -382,6 +384,6 @@ catalog 已存在的窗口，不补造缺失聚合或修改 catalog。完整原�
 
 迁移只新增 nullable `paper_orders.result_expires_at_ms`，旧行不回填。v3/v4 收益与流水分开投影，正式账户资本及风险仍共同管理。回退必须同时认识 v4 和历史冲突隔离审计，禁止旧引擎接管现库。
 
-VPA 保持一次前置调用，在 PA 已定义的位置分析接受、拒绝、Test 与反证；Joint Stage 2 在 Router 范围内说明这些证据对入场/等待的影响。无 Entry Attempt 表示 timing 不适用，不等于量价数据不可用。首稿 Stage 1 上限为 300s，repair 180s、VPA 180s、Stage 2 300s、整链共享 600s 不变。
+VPA 保持一次前置调用，在 PA 已定义的位置分析接受、拒绝、Test 与反证；Joint Stage 2 在 Router 范围内说明这些证据对入场/等待的影响。无 Entry Attempt 表示 timing 不适用，不等于量价数据不可用。当前Publisher首稿预算为Stage 1 300s、repair 180s、VPA 240s、Stage 2 300s；此处修正原VPA 180s的漂移，不代表改大代码预算，整链共享600s保持。
 
 详细验收与发布证据见 `docs/quality/v1_runtime_failure_paper_audit_20261012.md` 的 2026-10-13 修订；三棒是待观察初值，不证明收益、质量或性能改善。

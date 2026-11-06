@@ -66,7 +66,7 @@ issue_status: monitoring
 半开准入使用同一整链deadline，任务发布耗时也扣除；等待不计模型调用，取消/过期不物化为wait交易建议。
 
 可选固定RR退出的设置、冻结tick、旧任务兼容与回退边界先读
-[ADR-0027](../architecture/ADR-0027-selectable-fixed-risk-reward.md)和
+[ADR-0030](../architecture/ADR-0030-selectable-fixed-risk-reward.md)和
 [本地验收](../quality/fixed_risk_reward_acceptance_20261021.md)。缺tick不猜测，目标tick
 变更不静默改价；切换设置不重算旧单。新增Intent有policy字段，旧Worker不能接管。
 

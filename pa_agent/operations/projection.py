@@ -520,6 +520,8 @@ def build_review_projection(
         "codex": codex,
     }
     if monitoring_db_path is not None:
+        from pa_agent.operations.forward_coverage import read_forward_coverage
+        projection["forward_coverage"] = read_forward_coverage(monitoring_db_path)
         projection["trading"] = build_trading_projection(
             analysis_db_path, monitoring_db_path, paper_db_path,
         )

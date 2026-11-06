@@ -2,6 +2,8 @@
 
 本目录是 PA Agent 的项目大脑与长期记忆入口。仓库根目录可直接在 Obsidian 中作为 Vault 打开；笔记使用 Obsidian Properties 和标准 Markdown 相对链接，因此也能在 GitHub、Codex 与普通编辑器中使用。
 
+PA/VPA 集成前向版实施及维护先读[范围与阶段核对基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)，其中包含指南42项映射、当前参数选择和阶段完成证据。
+
 知识库负责导航、当前状态、问题经验和证据索引，不取代代码、`CONTEXT.md`、ADR、质量契约、Prompt 知识或原始运行记录，也不建立仓库外的第二份可编辑副本。
 
 ## 最短阅读路线

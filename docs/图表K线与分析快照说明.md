@@ -160,6 +160,6 @@ tvDatafeed 返回的 naive datetime 是运行主机的本地墙钟时间。Tradi
 
 ## 7. 相关文档
 
-- 整体用法：[`PA_Agent使用文档.md`](../PA_Agent使用文档.md)  
+- 当前Headless与网页用法：[README](../README.md)；旧桌面使用文档已随Qt退役移除。
 - 项目概述：[`README.md`](../README.md)  
 - 本地配置：[`config/README.md`](../config/README.md)

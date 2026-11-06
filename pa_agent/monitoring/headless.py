@@ -114,6 +114,8 @@ class HeadlessMonitor:
         self._started_at_ms = int(self._wall_time_ms())
         self._review_projection: dict[str, Any] | None = None
         self._review_projection_at_ms = 0
+        self._forward_projection = None
+        self._forward_projection_at_ms = 0
         self._applied_control_generation = 0
         self._applied_backend = "deepseek_only"
         self._applied_codex_fast_mode = False
@@ -685,6 +687,15 @@ class HeadlessMonitor:
             if callable(publish_control):
                 publish_control(running=not paused and service_state not in {"stopping", "stopped"})
             review = dict(self._review_projection)
+            if (getattr(self._paper_execution, 'demo_selected', False)
+                    and self._applied_demo_execution_policy.min_net_rr is not None):
+                from pa_agent.operations.forward_report import read_forward_report, public_forward_summary
+                if self._forward_projection is None or now_ms-self._forward_projection_at_ms >= 300_000:
+                    self._forward_projection = public_forward_summary(read_forward_report(
+                        self._paper_execution.spool.paths.state_db, self._paths.analysis_audit_db_path,
+                        self._paths.monitoring_audit_db_path, limit=2000))
+                    self._forward_projection_at_ms = now_ms
+                review['forward_observation'] = self._forward_projection
             compose = getattr(self._paper_execution, "compose_projection", None)
             if callable(compose):
                 review["trading"] = compose(review.get("trading", {}))
@@ -750,12 +761,13 @@ class HeadlessMonitor:
                     getattr(result, "retryable", False)
                 )
                 maximum_attempts = 1 + int(self._settings.monitoring.max_analysis_retries)
-                if retryable and state.attempts < maximum_attempts:
-                    exponent = max(0, state.attempts - 1)
-                    state.next_retry_at = self._monotonic() + min(
-                        float(self._settings.monitoring.retry_backoff_seconds) * (2**exponent),
-                        3600.0,
-                    )
+                delay = min(float(self._settings.monitoring.retry_backoff_seconds)
+                            * (2 ** max(0, state.attempts - 1)), 3600.0)
+                from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
+                deadline = forward_analysis_deadline_ms(completion.task)
+                fresh_retry = deadline is None or self._wall_time_ms() + delay * 1000 < deadline
+                if retryable and state.attempts < maximum_attempts and fresh_retry:
+                    state.next_retry_at = self._monotonic() + delay
                 else:
                     state.next_retry_at = float("inf")
         if paper_submission is not None:
@@ -853,9 +865,27 @@ class HeadlessMonitor:
             timeframe=asset.timeframe,
             indicator_warmup_bars=INDICATOR_WARMUP_BARS,
             vpa_enabled=vpa_is_enabled(self._settings.prompt),
+            context_version=self._settings.general.volume_context_version,
         )
+        identity = resolved_identity_for_source(asset.source, source, symbol=asset.symbol)
+        cache = None
+        if (identity is not None and vpa_is_enabled(self._settings.prompt)
+                and self._settings.general.volume_context_version):
+            from pa_agent.data.volume_history import VolumeHistoryStore
+            cache = VolumeHistoryStore(self._paths.state_root / "volume-history.sqlite3")
+            prior = cache.load(identity, asset.timeframe, before_ts_open=now_ms,
+                               as_of_ms=now_ms, history_bars=initial_fetch_count)
+            if not state.history_backfill_done and prior:
+                step = int(timeframe_to_seconds(asset.timeframe) * 1000)
+                stamps = sorted(int(b.ts_open) for b in prior)
+                full = (len(stamps) >= initial_fetch_count - 5
+                        and all(b-a == step for a, b in zip(stamps, stamps[1:]))
+                        and stamps[-1] >= now_ms-steady_fetch_count*step)
+                state.history_cache = prior
+                state.history_backfill_done = full
         fetch_count = steady_fetch_count if state.history_backfill_done else initial_fetch_count
         raw = source.latest_snapshot(fetch_count)
+        fetched = list(raw)
         if initial_fetch_count > steady_fetch_count and raw:
             raw = merge_bar_history(
                 raw,
@@ -864,11 +894,6 @@ class HeadlessMonitor:
             )
             state.history_cache = raw
             state.history_backfill_done = True
-        identity = resolved_identity_for_source(
-            asset.source,
-            source,
-            symbol=asset.symbol,
-        )
         metadata = volume_metadata_for_source(
             asset.source,
             source,
@@ -876,6 +901,10 @@ class HeadlessMonitor:
             symbol=asset.symbol,
         )
         metadata["analysis_as_of_ms"] = now_ms
+        if cache is not None:
+            from pa_agent.data.market_context import volume_metadata_for_snapshot
+            cache.append(identity, asset.timeframe, fetched, observed_at_ms=self._wall_time_ms())
+            metadata.update(volume_metadata_for_snapshot(identity, now_ms))
         if asset.enabled and self._settings.prompt.experience_max_entries > 0:
             from pa_agent.records.experience_reader import ExperienceReader
 
@@ -961,6 +990,7 @@ class HeadlessMonitor:
                 override=self._settings.general.higher_timeframe_override,
                 now_ms=now_ms,
                 resolved_identity=identity,
+                timeframes=self._settings.general.higher_timeframes,
             )
         else:
             htf_context = disabled_higher_timeframe_context(asset.timeframe)

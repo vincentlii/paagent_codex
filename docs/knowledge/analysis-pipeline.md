@@ -30,7 +30,7 @@ Headless既有闭盘轮询与上一份成功Stage 1诊断继续使用；新`deci
 不能核验的历史不交付，模型仍可wait。分析CSV兜底已删除，日志CSV审计保留。代码d9c9fe6已发布，模型质量未验。
 
 2026-10-21 新任务可显式选择固定RR退出，见
-[ADR-0027](../architecture/ADR-0027-selectable-fixed-risk-reward.md)：模型按冻结的目标协议
+[ADR-0030](../architecture/ADR-0030-selectable-fixed-risk-reward.md)：模型按冻结的目标协议
 评估Setup/Entry/结构SL及概率，唯一materializer计算TP1后校验原方程；普通PA和联合
 Stage2共用同一实现，无额外模型阶段。下述模型结构TP职责仍适用于PA模式和旧任务。
 
