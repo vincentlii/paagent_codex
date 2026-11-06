@@ -23,7 +23,13 @@ from pa_agent.ai.kline_features import (
 )
 from pa_agent.data.bar_close_wait import timeframe_to_seconds
 from pa_agent.data.base import KlineBar, KlineFrame
+from pa_agent.data.contracts import ResolvedInstrumentIdentity
 from pa_agent.data.datetime_ts import ts_open_to_ms
+from pa_agent.data.market_context import (
+    VOLUME_CONTEXT_VERSION,
+    volume_day_type,
+    volume_metadata_for_snapshot,
+)
 from pa_agent.data.snapshot_bundle import seasonality_context_hash
 from pa_agent.data.volume_context import resolve_volume_observation
 
@@ -159,6 +165,7 @@ def _time_context(
     *,
     timezone_basis: str,
     market_session: str,
+    frame: KlineFrame | None = None,
 ) -> dict[str, str]:
     """Return a factual clock context without guessing an asset's session."""
     try:
@@ -178,12 +185,21 @@ def _time_context(
             "day_of_week": "unknown",
             "timezone_basis": "invalid",
         }
-    return {
+    context = {
         "market_session": market_session or "unclassified",
         "time_bucket": f"{moment.hour:02d}:{moment.minute:02d}",
         "day_of_week": moment.strftime("%A"),
         "timezone_basis": timezone_basis,
     }
+    if frame is not None and _metadata_value(frame, "volume_context_version") == VOLUME_CONTEXT_VERSION:
+        identity = ResolvedInstrumentIdentity.from_value(_metadata_value(frame, "volume_identity"))
+        timestamp = int(ts_open_to_ms(ts_open))
+        context["seasonality_group"] = volume_day_type(
+            timestamp, timezone_basis=timezone_basis, identity=identity,
+        )
+        if identity is not None:
+            context["market_session"] = str(volume_metadata_for_snapshot(identity, timestamp)["market_session"])
+    return context
 
 
 def _seasonality_samples(frame: KlineFrame) -> dict[str, list[float]]:
@@ -221,10 +237,19 @@ def _seasonality_reference(
     best_count = 0
     best_key: str | None = None
     best_fallback: str | None = None
-    for key, fallback_level in (
+    candidates = (
         (f"{day}|{bucket}", "weekday_slot"),
         (bucket, "all_days_slot"),
-    ):
+    )
+    if "seasonality_group" in context:
+        group = context["seasonality_group"]
+        if group == "unknown":
+            return None, 0, None, None
+        candidates = (
+            (f"{group}|{day}|{bucket}", "weekday_slot"),
+            (f"{group}|{bucket}", "day_type_slot"),
+        )
+    for key, fallback_level in candidates:
         values = samples.get(key, [])
         if len(values) >= min_samples:
             return median(values), len(values), key, fallback_level
@@ -360,13 +385,14 @@ def _sequence_stats(
                 bar.ts_open,
                 timezone_basis=timezone_basis,
                 market_session=market_session,
+                frame=frame,
             )
             reference, count, _key, fallback_level = _seasonality_reference(
                 context,
                 seasonality_samples,
                 min_samples=min_seasonality_samples,
             )
-            if reference is None or reference <= 0:
+            if reference is None or reference < 0:
                 continue
             seasonal_references.append(reference)
             seasonal_sample_counts.append(count)
@@ -722,6 +748,7 @@ def compute_vpa_measurements(
             else {}
         ),
     }
+    provenance.update(_versioned_volume_provenance(frame))
     market_context = _metadata_value(frame, "market_context", {})
     if isinstance(market_context, Mapping) and market_context:
         provenance["market_context"] = dict(market_context)
@@ -806,6 +833,7 @@ def compute_vpa_measurements(
             bar.ts_open,
             timezone_basis=timezone_basis,
             market_session=market_session,
+            frame=frame,
         )
         seasonal_median: float | None = None
         seasonal_count = 0
@@ -969,6 +997,7 @@ def compute_vpa_measurements(
         seasonality_boundary_valid
         and recent
         and recent[0]["seasonality_sample_count"] >= min_seasonality_samples
+        and recent[0].get("seasonality_relative_volume") is not None
     )
     sample_key = recent[0].get("seasonality_sample_key") if recent else None
     sample_count = int(recent[0].get("seasonality_sample_count") or 0) if recent else 0
@@ -1028,12 +1057,28 @@ def compute_vpa_measurements(
     }
 
 
+def _versioned_volume_provenance(frame: KlineFrame) -> dict[str, Any]:
+    version = _metadata_value(frame, "volume_context_version")
+    if version is None:
+        return {}
+    if version != VOLUME_CONTEXT_VERSION:
+        raise ValueError("Unknown volume context version")
+    return {
+        key: copy.deepcopy(_metadata_value(frame, key))
+        for key in (
+            "volume_context_version", "volume_identity", "volume_scope", "volume_limitations",
+            "market_session", "seasonality_group_scheme", "seasonality_history_target_start_ts_open",
+        )
+    }
+
+
 def _snapshot_hash(frame: KlineFrame) -> str:
     """Return a deterministic raw-snapshot identity, ignoring local run time."""
     provenance = {
         key: _metadata_text(frame, key, "")
         for key in ("source", "venue", "volume_kind", "volume_quality", "timezone_basis")
     }
+    provenance.update(_versioned_volume_provenance(frame))
     volume_provenance = _metadata_value(frame, "volume_provenance", {})
     if isinstance(volume_provenance, Mapping) and volume_provenance:
         provenance["volume_provenance"] = dict(volume_provenance)

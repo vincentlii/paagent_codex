@@ -7,6 +7,7 @@ from typing import Any
 from pa_agent.data.bar_close_wait import has_forming_bar_at_head, timeframe_to_seconds
 from pa_agent.data.datetime_ts import ts_open_to_ms
 from pa_agent.data.base import IndicatorBundle, KlineBar, KlineFrame, normalize_kline_bar
+from pa_agent.data.contracts import ResolvedInstrumentIdentity
 from pa_agent.data.volume_context import build_seasonality_metadata
 from pa_agent.util.timefmt import now_local_ms
 
@@ -269,6 +270,8 @@ def build_analysis_frame(
                 timeframe=timeframe,
                 timezone_basis=str(metadata.get("timezone_basis") or "UTC"),
                 oldest_analysis_ts_open=rebased[-1].ts_open,
+                context_version=metadata.get("volume_context_version"),
+                identity=ResolvedInstrumentIdentity.from_value(metadata),
             )
         )
         metadata.setdefault("seasonality_min_samples", 8)

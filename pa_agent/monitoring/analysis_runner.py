@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
+import time
 
 from pa_agent.ai.decision_continuity import HISTORY_CONTEXT_VERSION
 from pa_agent.monitoring.identity import canonical_timeframe
@@ -62,16 +63,23 @@ class IndependentAnalysisHandler:
     def __init__(
         self,
         orchestrator_factory: Callable[[AnalysisTask], Any],
+        *, now_ms=None,
     ) -> None:
         if not callable(orchestrator_factory):
             raise TypeError("orchestrator_factory must be callable")
         self._orchestrator_factory = orchestrator_factory
+        self._now_ms = now_ms or (lambda: int(time.time() * 1000))
 
     def __call__(self, task: AnalysisTask, cancel_token: Any) -> Any:
         payload = task.payload
         if not isinstance(payload, FrozenAnalysisPayload):
             raise TypeError("task payload must be FrozenAnalysisPayload")
         self._validate_identity(task, payload.frame)
+        from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
+        deadline = forward_analysis_deadline_ms(task)
+        if deadline is not None and self._now_ms() >= deadline:
+            return AnalysisRunResult(record=None, analysis_status="decision_expired", analysis_success=False,
+                                     retryable=False, record_persisted=False, audit_ok=True)
         orchestrator = self._orchestrator_factory(task)
         if orchestrator is None or not callable(getattr(orchestrator, "submit", None)):
             raise TypeError("orchestrator_factory must return an orchestrator")

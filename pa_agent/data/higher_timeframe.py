@@ -69,12 +69,27 @@ def fetch_higher_timeframe_context(
     override: str = "",
     now_ms: int | None = None,
     resolved_identity: ResolvedInstrumentIdentity | dict[str, Any] | None = None,
+    timeframes: list[str] | tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """Fetch one optional background snapshot without changing chart subscription.
 
     Failure is intentionally non-fatal.  PA continues on the current timeframe
     and receives an explicit unavailable marker rather than fabricated HTF text.
     """
+    if timeframes:
+        from pa_agent.data.bar_close_wait import timeframe_to_seconds
+        current_duration = timeframe_to_seconds(current_timeframe)
+        selected = list(dict.fromkeys(timeframes))
+        if len(selected) > 3 or any(
+            timeframe_to_seconds(value) is None or current_duration is None
+            or timeframe_to_seconds(value) <= current_duration for value in selected
+        ):
+            raise ValueError("higher_timeframes must be up to three slower fixed-duration periods")
+        values = [fetch_higher_timeframe_context(
+            source=source, source_kind=source_kind, symbol=symbol,
+            current_timeframe=current_timeframe, bar_count=bar_count, override=value,
+            now_ms=now_ms, resolved_identity=resolved_identity) for value in selected]
+        return {**values[0], "protocol_version": "multi_htf_v1", "additional": values[1:]}
     target = resolve_higher_timeframe(current_timeframe, override)
     if target is None:
         return disabled_higher_timeframe_context(

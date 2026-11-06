@@ -104,6 +104,10 @@ def _snapshot_hash(
         ),
         "incremental_context": incremental_context,
     }
+    if isinstance(htf_context, dict) and htf_context.get("protocol_version") == "multi_htf_v1":
+        identity["additional_higher_frames"] = [
+            _frame_identity_payload(item["frame"]) if isinstance(item.get("frame"), KlineFrame) else None
+            for item in htf_context.get("additional", [])]
     from pa_agent.ai.trade_execution_context import frame_trade_context
     context = frame_trade_context(frame)
     if context is not None:
@@ -195,6 +199,9 @@ def _analysis_settings_payload(settings: Any) -> dict[str, Any]:
         "prompt": prompt,
         "validation": settings.validation.model_dump(),
     }
+    for name in ("higher_timeframes", "volume_context_version"):
+        if general.get(name):
+            payload["general"][name] = general[name]
     pipeline = getattr(settings, "analysis_pipeline", None)
     if pipeline is not None:
         payload["analysis_pipeline"] = _plain_value(pipeline)

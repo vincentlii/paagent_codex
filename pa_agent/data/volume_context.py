@@ -14,7 +14,9 @@ from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pa_agent.data.bar_close_wait import timeframe_to_seconds
+from pa_agent.data.contracts import ResolvedInstrumentIdentity
 from pa_agent.data.datetime_ts import ts_open_to_ms
+from pa_agent.data.market_context import VOLUME_CONTEXT_VERSION, volume_day_type
 
 VolumeState = Literal[
     "observed",
@@ -75,12 +77,15 @@ def resolve_volume_observation(bar: object) -> VolumeObservation:
     return VolumeObservation(None, "legacy_unknown")
 
 
-def seasonality_history_target_bars(timeframe: str) -> int:
+def seasonality_history_target_bars(timeframe: str, *, context_version: str | None = None) -> int:
     """Return a bounded initial backfill target for exact intraday slots."""
+    _validate_context_version(context_version)
     duration = timeframe_to_seconds(timeframe)
     if duration is None or duration >= 86_400:
         return 0
     bars_per_day = max(1, math.ceil(86_400 / duration))
+    if context_version == VOLUME_CONTEXT_VERSION:
+        return bars_per_day * 56
     return min(_MAX_HISTORY_BARS, bars_per_day * _INTRADAY_SAMPLE_PERIODS)
 
 
@@ -91,13 +96,14 @@ def snapshot_fetch_count(
     indicator_warmup_bars: int,
     vpa_enabled: bool,
     guard_bars: int = 5,
+    context_version: str | None = None,
 ) -> int:
     """Return the fetch size; VPA-off preserves the existing request size."""
     base = max(1, int(analysis_bars)) + max(0, int(indicator_warmup_bars))
     base += max(0, int(guard_bars))
     if not vpa_enabled:
         return base
-    seasonality = seasonality_history_target_bars(timeframe)
+    seasonality = seasonality_history_target_bars(timeframe, context_version=context_version)
     return max(base, max(1, int(analysis_bars)) + seasonality + max(0, int(guard_bars)))
 
 
@@ -129,8 +135,16 @@ def build_seasonality_metadata(
     timeframe: str,
     timezone_basis: str,
     oldest_analysis_ts_open: float | int,
+    context_version: str | None = None,
+    identity: ResolvedInstrumentIdentity | None = None,
 ) -> dict[str, Any]:
     """Build exact-slot samples strictly older than the analysis window."""
+    _validate_context_version(context_version)
+    if context_version == VOLUME_CONTEXT_VERSION:
+        return _build_versioned_seasonality(
+            history_bars, timeframe=timeframe, timezone_basis=timezone_basis,
+            oldest_analysis_ts_open=oldest_analysis_ts_open, identity=identity,
+        )
     duration = timeframe_to_seconds(timeframe)
     if duration is None or duration >= 86_400:
         return _empty_seasonality("not_applicable", causal=True)
@@ -166,6 +180,62 @@ def build_seasonality_metadata(
         "seasonality_history_start_ts_open": min(used_timestamps, default=None),
         "seasonality_history_end_ts_open": max(used_timestamps, default=None),
         "seasonality_history_is_causal": bool(not used_timestamps or max(used_timestamps) < cutoff),
+    }
+
+
+def _validate_context_version(context_version: str | None) -> None:
+    if context_version not in {None, VOLUME_CONTEXT_VERSION}:
+        raise ValueError("Unknown volume context version")
+
+
+def _build_versioned_seasonality(
+    history_bars: list[Any], *, timeframe: str, timezone_basis: str,
+    oldest_analysis_ts_open: float | int, identity: ResolvedInstrumentIdentity | None,
+) -> dict[str, Any]:
+    """Freeze one exact-slot sample per closed bar in the prior eight weeks."""
+    duration = timeframe_to_seconds(timeframe)
+    extra = {"volume_context_version": VOLUME_CONTEXT_VERSION}
+    if identity is not None:
+        extra["volume_identity"] = identity.to_dict()
+    if duration is None or duration >= 86_400:
+        return {**_empty_seasonality("not_applicable", causal=True), **extra}
+    try:
+        zone = UTC if timezone_basis.upper() == "UTC" else ZoneInfo(timezone_basis)
+    except (ZoneInfoNotFoundError, ValueError):
+        return {**_empty_seasonality("invalid_timezone", causal=False), **extra}
+    cutoff = int(ts_open_to_ms(oldest_analysis_ts_open))
+    start = cutoff - 56 * 86_400_000
+    unique: dict[int, float] = {}
+    for bar in history_bars:
+        timestamp = int(ts_open_to_ms(bar.ts_open))
+        if (not bar.closed or timestamp < start or timestamp >= cutoff
+                or timestamp + duration * 1000 > cutoff):
+            continue
+        observation = resolve_volume_observation(bar)
+        if not observation.available or observation.value is None:
+            continue
+        if timestamp in unique and unique[timestamp] != observation.value:
+            raise ValueError("Conflicting volume history at the same open time")
+        unique[timestamp] = observation.value
+    grouped: dict[str, list[float]] = defaultdict(list)
+    for timestamp, value in sorted(unique.items()):
+        moment = datetime.fromtimestamp(timestamp / 1000, tz=UTC).astimezone(zone)
+        day_type = volume_day_type(timestamp, timezone_basis=timezone_basis, identity=identity)
+        if day_type == "unknown":
+            continue
+        slot = f"{moment.hour:02d}:{moment.minute:02d}"
+        grouped[f"{day_type}|{moment.strftime('%A')}|{slot}"].append(value)
+        grouped[f"{day_type}|{slot}"].append(value)
+    return {
+        **extra,
+        "seasonality_samples": dict(grouped),
+        "seasonality_slot_scheme": "local_clock_exact",
+        "seasonality_group_scheme": "weekday_then_day_type_v2",
+        "seasonality_history_bars": len(unique),
+        "seasonality_history_start_ts_open": min(unique, default=None),
+        "seasonality_history_end_ts_open": max(unique, default=None),
+        "seasonality_history_is_causal": True,
+        "seasonality_history_target_start_ts_open": start,
     }
 
 

@@ -138,7 +138,7 @@ class BinanceUsdmSource(DataSource):
         return self._specs[self._symbol]
 
     def _fetch(self, symbol: str, timeframe: str, n: int) -> list[KlineBar]:
-        limit = max(1, min(int(n), 1500))
+        requested = max(1, int(n))
         # Freeze the observation boundary before fetching mutable candle data.
         # A request crossing a close cannot certify its earlier partial payload.
         clock = self._get("/fapi/v1/time")
@@ -146,12 +146,30 @@ class BinanceUsdmSource(DataSource):
             server_time = int(clock["serverTime"])
         except (KeyError, TypeError, ValueError) as exc:
             raise DataSourceTransientError("Binance server time is invalid") from exc
-        payload = self._get(
-            "/fapi/v1/klines",
-            params={"symbol": symbol, "interval": timeframe, "limit": limit},
-        )
-        if not isinstance(payload, list):
-            raise DataSourceTransientError("Binance kline response is not an array")
+        payload: list = []
+        end_time: int | None = None
+        while len(payload) < requested:
+            limit = min(requested - len(payload), 1500)
+            params = {"symbol": symbol, "interval": timeframe, "limit": limit}
+            if end_time is not None:
+                params["endTime"] = end_time
+            page = self._get("/fapi/v1/klines", params=params)
+            if not isinstance(page, list):
+                raise DataSourceTransientError("Binance kline response is not an array")
+            if not page:
+                break
+            if requested > 1500:
+                try:
+                    timestamps = [int(row[0]) for row in page]
+                except (IndexError, TypeError, ValueError) as exc:
+                    raise DataSourceTransientError("Binance returned a malformed kline") from exc
+                if (len(timestamps) != len(set(timestamps)) or len(page) > limit
+                        or (end_time is not None and max(timestamps) > end_time)):
+                    raise DataSourceTransientError("Binance pagination boundary made no progress")
+                end_time = min(timestamps) - 1
+            payload = page + payload
+            if len(page) < limit:
+                break
         chronological: list[KlineBar] = []
         for raw in payload:
             if not isinstance(raw, list) or len(raw) < 8:

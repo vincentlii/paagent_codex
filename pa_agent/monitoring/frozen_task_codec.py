@@ -38,13 +38,23 @@ def _frame_from_dict(value: dict[str, Any]) -> KlineFrame:
     )
 
 
+def _htf_codec(context, *, encode):
+    value = dict(context)
+    frame = value.get("frame")
+    if encode and isinstance(frame, KlineFrame):
+        value["frame"] = _frame_to_dict(frame)
+    elif not encode and isinstance(frame, dict):
+        value["frame"] = _frame_from_dict(frame)
+    if value.get("protocol_version") == "multi_htf_v1":
+        value["additional"] = [_htf_codec(item, encode=encode) for item in value.get("additional", [])]
+    return value
+
+
 def encode_task(task: AnalysisTask) -> tuple[str, str]:
     payload = task.payload
     if not isinstance(payload, FrozenAnalysisPayload):
         raise TypeError("frozen task requires FrozenAnalysisPayload")
-    htf = dict(payload.htf_context)
-    if isinstance(htf.get("frame"), KlineFrame):
-        htf["frame"] = _frame_to_dict(htf["frame"])
+    htf = _htf_codec(dict(payload.htf_context), encode=True)
     previous = payload.previous_record
     if previous is not None and not isinstance(previous, AnalysisRecord):
         raise TypeError("frozen previous record must be AnalysisRecord")
@@ -117,8 +127,7 @@ def decode_task(encoded: str, digest: str) -> AnalysisTask:
     htf = source["htf_context"]
     if not isinstance(htf, dict):
         raise ValueError("frozen higher-timeframe context must be an object")
-    if isinstance(htf.get("frame"), dict):
-        htf["frame"] = _frame_from_dict(htf["frame"])
+    htf = _htf_codec(htf, encode=False)
     previous = source["previous_record"]
     tick = source.get("take_profit_tick_size")
     if tick is not None:

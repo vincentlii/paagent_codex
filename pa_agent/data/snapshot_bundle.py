@@ -31,6 +31,9 @@ def seasonality_context_hash(metadata: object) -> str | None:
             "minimum_samples": int(values.get("seasonality_min_samples", 8) or 8),
             "timezone_basis": values.get("timezone_basis", "UTC"),
         }
+        if values.get("volume_context_version"):
+            payload.update({key: values.get(key) for key in (
+                "volume_context_version", "seasonality_group_scheme", "volume_identity")})
         encoded = json.dumps(
             payload,
             ensure_ascii=True,
@@ -85,6 +88,11 @@ def build_snapshot_bundle(
         expected_identity=identity,
         now_ms=captured,
     )
+    if isinstance(htf_context, dict) and htf_context.get("protocol_version") == "multi_htf_v1":
+        for item in htf_context.get("additional", []):
+            if item.get("status") == "available":
+                report = report.merged(validate_snapshot_identities(
+                    current_frame, item.get("frame"), expected_identity=identity, now_ms=captured))
     return AnalysisSnapshotBundle(
         current_frame=current_frame,
         higher_frame=higher_frame,
@@ -128,6 +136,9 @@ def compact_snapshot_context(frame: Any) -> dict[str, Any]:
         context["instrument_spec"] = dict(metadata["instrument_spec"])
     if isinstance(metadata.get("market_context"), Mapping):
         context["market_context"] = dict(metadata["market_context"])
+    if metadata.get("volume_context_version"):
+        context.update({key: metadata.get(key) for key in (
+            "volume_context_version", "volume_scope", "volume_limitations", "market_session")})
     if metadata.get("execution_price_policy") is not None:
         from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
         context["execution_price_policy"] = ExecutionPricePolicy.model_validate(

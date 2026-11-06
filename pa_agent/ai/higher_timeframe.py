@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import re
+from dataclasses import replace
 from typing import Any
 
 from pa_agent.ai.kline_references import extract_htf_reference_seqs
@@ -10,6 +11,24 @@ from pa_agent.data.base import KlineFrame
 from pa_agent.data.datetime_ts import format_epoch_for_display
 
 _MAX_DETAIL_BARS = 24
+
+
+def higher_timeframe_contexts(context):
+    """Yield disjoint citation frames, preserving historical primary HTF.H# IDs."""
+    if not isinstance(context, dict):
+        return []
+    if context.get("protocol_version") != "multi_htf_v1":
+        return [context]
+    primary = {k: v for k, v in context.items() if k not in {"additional", "protocol_version"}}
+    result = [primary]
+    for index, additional in enumerate(context.get("additional", []), start=1):
+        value = dict(additional)
+        frame = value.get("frame")
+        if isinstance(frame, KlineFrame):
+            value["frame"] = replace(frame, bars=tuple(
+                replace(bar, seq=index * 1000 + bar.seq) for bar in frame.bars))
+        result.append(value)
+    return result
 _HTF_FIELD_RE = re.compile(
     r"HTF\.H\s*(?P<seq>\d+).{0,16}?"
     r"(?P<field>open|high|low|close|开盘(?:价)?|最高(?:价|点)?|"
@@ -77,13 +96,16 @@ def _background_price_facts(frame: KlineFrame) -> str:
         change_pct = (float(latest.close) - float(oldest.close)) / float(oldest.close) * 100
     return (
         f"程序价格事实：窗口高={_number(window_high)}；窗口低={_number(window_low)}；"
-        f"HTF.H1 收盘={_number(latest.close)}；HTF.H{len(bars)} 收盘={_number(oldest.close)}；"
+        f"HTF.H{latest.seq} 收盘={_number(latest.close)}；HTF.H{oldest.seq} 收盘={_number(oldest.close)}；"
         f"窗口收盘变化={_number(change_pct, 2)}%。"
     )
 
 
-def render_higher_timeframe_context(context: dict[str, Any] | None) -> str:
+def render_higher_timeframe_context(context: dict[str, Any] | None, *, full_window=False) -> str:
     """Render HTF background with no volume field and no automatic gate effect."""
+    if isinstance(context, dict) and context.get("protocol_version") == "multi_htf_v1":
+        return "\n".join(render_higher_timeframe_context(item, full_window=True)
+                         for item in higher_timeframe_contexts(context))
     if not isinstance(context, dict) or context.get("status") == "disabled":
         return ""
     status = str(context.get("status") or "unavailable")
@@ -103,7 +125,7 @@ def render_higher_timeframe_context(context: dict[str, Any] | None) -> str:
         )
 
     bars = list(frame.bars)
-    detail_bars = bars[:_MAX_DETAIL_BARS]
+    detail_bars = bars if full_window else bars[:_MAX_DETAIL_BARS]
     lines = [
         "## 更高周期背景（程序提供，非独立硬 Gate）",
         "",
@@ -142,16 +164,17 @@ def validate_higher_timeframe_output(
     current_frame: KlineFrame | None = None,
 ) -> list[str]:
     """Reject only citations that contradict the injected HTF frame."""
-    if not isinstance(context, dict) or context.get("status") != "available":
+    if not isinstance(context, dict):
         return []
-    frame = context.get("frame")
-    if not isinstance(frame, KlineFrame) or not frame.bars:
+    frames = [item["frame"] for item in higher_timeframe_contexts(context)
+              if item.get("status") == "available" and isinstance(item.get("frame"), KlineFrame)]
+    if not frames:
         return []
     text = str(stage1.get("htf_context") or "")
     references = extract_htf_reference_seqs(text)
     if not references:
         return []
-    available = {int(bar.seq) for bar in frame.bars}
+    available = {int(bar.seq) for frame in frames for bar in frame.bars}
     invalid = sorted(references - available)
     if invalid:
         refs = ", ".join(f"HTF.H{value}" for value in invalid)
@@ -168,7 +191,7 @@ def validate_higher_timeframe_output(
     )
     if current is None:
         return []
-    htf_by_seq = {int(bar.seq): bar for bar in frame.bars}
+    htf_by_seq = {int(bar.seq): bar for frame in frames for bar in frame.bars}
     errors: list[str] = []
     for clause in _CLAUSE_SPLIT_RE.split(text):
         direction = (
@@ -217,6 +240,12 @@ def serialize_higher_timeframe_context(context: dict[str, Any] | None) -> dict[s
     """Persist compact HTF provenance while full prompt text remains in ``htf_text``."""
     if not isinstance(context, dict):
         return None
+    if context.get("protocol_version") == "multi_htf_v1":
+        values = higher_timeframe_contexts(context)
+        payload = serialize_higher_timeframe_context(values[0])
+        payload["protocol_version"] = "multi_htf_v1"
+        payload["additional"] = [serialize_higher_timeframe_context(item) for item in values[1:]]
+        return payload
     frame = context.get("frame")
     payload: dict[str, Any] = {
         "status": context.get("status"),
@@ -236,8 +265,17 @@ def serialize_higher_timeframe_context(context: dict[str, Any] | None) -> dict[s
 
 def serialize_agent_higher_timeframe_evidence(
     context: dict[str, Any] | None,
+    *, full_window=False,
 ) -> dict[str, Any] | None:
     """Freeze the same bounded HTF evidence that the mature Direct prompt exposes."""
+    if isinstance(context, dict) and context.get("protocol_version") == "multi_htf_v1":
+        parts = [serialize_agent_higher_timeframe_evidence(item, full_window=True) for item in higher_timeframe_contexts(context)]
+        payload = serialize_higher_timeframe_context(context)
+        payload["evidence"] = [dict(row, timeframe=part.get("timeframe"))
+                               for part in parts for row in (part or {}).get("evidence", [])]
+        payload["status"] = "available" if payload["evidence"] else "unavailable"
+        payload["primary_status"] = parts[0]["status"]
+        return payload
     payload = serialize_higher_timeframe_context(context)
     if payload is None or payload.get("status") != "available":
         return payload
@@ -245,7 +283,7 @@ def serialize_agent_higher_timeframe_evidence(
     if not isinstance(frame, KlineFrame) or not frame.bars:
         return {**payload, "status": "unavailable", "reason": "invalid_higher_timeframe_frame"}
     rows: list[dict[str, Any]] = []
-    for index, bar in enumerate(frame.bars[:_MAX_DETAIL_BARS]):
+    for index, bar in enumerate(frame.bars if full_window else frame.bars[:_MAX_DETAIL_BARS]):
         rows.append(
             {
                 "evidence_id": f"HTF.H{bar.seq}",

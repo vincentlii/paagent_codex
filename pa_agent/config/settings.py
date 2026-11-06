@@ -119,6 +119,8 @@ class GeneralSettings(BaseModel):
     #: Empty = universal default mapping; a supported timeframe explicitly overrides it.
     higher_timeframe_override: str = ""
     higher_timeframe_bar_count: int = Field(default=60, ge=20, le=300)
+    higher_timeframes: list[str] = Field(default_factory=list, max_length=3)
+    volume_context_version: Literal["volume_context_v2"] | None = None
     refresh_interval_ms: int = 1000
     context_warning_threshold_pct: float = 80.0
     last_data_source: DataSourceKind = "tradingview"
