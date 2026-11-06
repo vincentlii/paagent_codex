@@ -78,7 +78,7 @@ def test_actual_closed_fills_net_r_and_raw_prior_are_separate_from_counterfactua
     analysis, monitor = indices(tmp_path, p)
     paths = (w.paths.state_db, analysis, monitor)
     before = [x.read_bytes() for x in paths]
-    report = read_forward_report(w.paths.state_db, analysis, monitor)
+    report = read_forward_report(w.paths.state_db, analysis, monitor,now_ms=ex.now)
     assert report['status'] == 'available'
     group = report['actual_groups'][0]
     actual = group['plans'][0]
@@ -96,7 +96,7 @@ def test_actual_closed_fills_net_r_and_raw_prior_are_separate_from_counterfactua
     assert formal['probability']['ece'] == .4
     with store.connect() as db:
         db.execute("DELETE FROM events WHERE kind='exchange_fill_observed_v1'")
-    legacy = read_forward_report(w.paths.state_db, analysis, monitor)['actual_groups'][0]['plans'][0]
+    legacy = read_forward_report(w.paths.state_db, analysis, monitor,now_ms=ex.now)['actual_groups'][0]['plans'][0]
     assert legacy['outcome_known_at_ms'] is None and legacy['tp_first_label'] is None
 
 

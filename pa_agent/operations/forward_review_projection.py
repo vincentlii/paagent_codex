@@ -3,6 +3,8 @@ import json
 
 from pa_agent.execution.demo_contracts import digest
 from pa_agent.operations.forward_reviews import review_trade_path
+from pa_agent.operations.forward_selection import first_accepted
+from collections import defaultdict
 
 
 def canonical_review(raw):
@@ -64,6 +66,7 @@ def freeze_windows(path,tasks,analyses,*,now_ms,truncated):
             end=min(now_ms,window['ended_at_ms']) if window['ended_at_ms'] is not None else now_ms
             identities={(a['asset_key'],a['cohort_id']) for a in definition['assets']}
             selected,completed=set(),set()
+            versions=defaultdict(list)
             for task in tasks:
                 if (task['asset_key'],task['cohort_id']) not in identities:
                     continue
@@ -74,7 +77,11 @@ def freeze_windows(path,tasks,analyses,*,now_ms,truncated):
                     continue
                 stamp=stamp if stamp>=10**12 else stamp*1000
                 key=(task['asset_key'],task['cohort_id'],stamp)
-                if start<stamp+3_600_000<=end and task.get('submission_status')=='accepted':
+                if start<stamp+3_600_000<=end:
+                    versions[key].append(task)
+            for key,items in versions.items():
+                task=first_accepted(items)
+                if task.get('submission_status')=='accepted' or task.get('first_submission_status')=='accepted':
                     selected.add(key)
                     if task.get('analysis_success')==1:
                         completed.add(key)

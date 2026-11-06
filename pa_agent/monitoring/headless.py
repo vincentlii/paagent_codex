@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 import threading
 import time
 from collections.abc import Callable, Mapping
@@ -120,6 +121,7 @@ class HeadlessMonitor:
         self._forward_slots = None
         self._forward_asset_keys = {}
         self._forward_warned = {}
+        self._forward_window_status='available'
         self._forward_observer_factory=forward_observer_factory
         self._forward_observer=None
         self._applied_control_generation = 0
@@ -710,10 +712,22 @@ class HeadlessMonitor:
                         observations_db=observation_path,freeze_db=self._paths.state_root/'forward-freeze.sqlite3',
                         spool_paths=self._paper_execution.spool.paths))
                     from pa_agent.operations.forward_observations import ForwardObservationStore
-                    for row in self._forward_projection.get('reviews',[]):
-                        ForwardObservationStore(observation_path).append_review(row)
+                    try:
+                        for row in self._forward_projection.get('reviews',[]):
+                            ForwardObservationStore(observation_path).append_review(row)
+                    except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+                        self._forward_projection['review_storage_status']='unavailable'
+                        logger.warning('Optional forward review storage unavailable; runtime continues')
                     self._forward_projection_at_ms = now_ms
                 review['forward_observation'] = self._forward_projection
+                review['forward_observation']['coverage_storage_status']=self._forward_window_status
+                if self._forward_window_status=='unavailable':
+                    for group in review['forward_observation'].get('coverage_groups',[]):
+                        group.update(scheduled_success_coverage=None,scheduled_coverage_status='storage_unavailable',
+                            below_scheduled_coverage_target=False)
+                    for group in review['forward_observation'].get('formal_groups',[]):
+                        group['denominator_status']='storage_unavailable'
+                        group.get('summary',{}).update(itt_net_r_mean=None,itt_ci_95=None)
                 from pa_agent.operations.forward_alerts import forward_alerts
                 alerts=forward_alerts(self._forward_projection.get('coverage_groups',[]),
                     review.get('codex',{}),now_ms=now_ms)
@@ -1247,6 +1261,13 @@ class HeadlessMonitor:
             return "accepted"
 
     def _observe_forward_task(self, task):
+        try:
+            self._write_forward_task(task)
+        except (OSError,sqlite3.Error,ValueError):
+            self._forward_window_status='unavailable'
+            logger.warning('Forward eligibility observation unavailable; task semantics unchanged')
+
+    def _write_forward_task(self, task):
         from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
         if (forward_analysis_deadline_ms(task) is None or task.source!='binance_usdm'
                 or task.venue!='BINANCE' or task.timeframe!='1h'):
@@ -1263,6 +1284,13 @@ class HeadlessMonitor:
             self._forward_asset_keys[(task.symbol,task.timeframe)]=task.asset_key
 
     def _sync_forward_windows(self, *, paused):
+        try:
+            self._write_forward_windows(paused=paused)
+        except (OSError,sqlite3.Error,ValueError):
+            self._forward_window_status='unavailable'
+            logger.warning('Forward eligibility lifecycle unavailable; runtime continues')
+
+    def _write_forward_windows(self, *, paused):
         with self._lock:
             if self._forward_slots is None:
                 from pa_agent.monitoring.forward_runtime import existing_slot_store
@@ -1290,8 +1318,12 @@ class HeadlessMonitor:
 
     def _record_forward_runtime(self, task, status, deadline, estimate):
         from pa_agent.monitoring.forward_runtime import record_runtime_decision
-        record_runtime_decision(self._paths.monitoring_audit_db_path,task,status=status,
-            at_ms=int(self._wall_time_ms()),deadline_ms=deadline,estimate=estimate)
+        try:
+            record_runtime_decision(self._paths.monitoring_audit_db_path,task,status=status,
+                at_ms=int(self._wall_time_ms()),deadline_ms=deadline,estimate=estimate)
+        except (OSError,sqlite3.Error,ValueError):
+            self._forward_window_status='unavailable'
+            logger.warning('Forward runtime observation unavailable; stale retry remains stopped')
 
     def _record_fetch_failure(self, state: _AssetState, exc: Exception) -> None:
         with self._lock:
@@ -1300,8 +1332,11 @@ class HeadlessMonitor:
                 from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
                 if forward_analysis_deadline_ms(task) is not None:
                     from pa_agent.monitoring.forward_runtime import record_source_failure
-                    record_source_failure(self._paths.monitoring_audit_db_path,task,
-                        at_ms=int(self._wall_time_ms()),error=exc)
+                    try:
+                        record_source_failure(self._paths.monitoring_audit_db_path,task,
+                            at_ms=int(self._wall_time_ms()),error=exc)
+                    except (OSError,sqlite3.Error,ValueError):
+                        self._forward_window_status='unavailable'
             state.fetch_failures += 1
             delay = min(
                 float(self._settings.monitoring.retry_backoff_seconds)

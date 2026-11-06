@@ -5,6 +5,7 @@ from collections import defaultdict
 from decimal import Decimal
 
 from pa_agent.operations.forward_statistics import episode_summary, probability_summary
+from pa_agent.operations.forward_selection import first_accepted
 
 
 def read_tasks(db, *, limit):
@@ -25,7 +26,7 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
     by_run = {r['run_id']:dict(r) for r in db.execute('SELECT * FROM counterfactual_outcomes '
         + ("WHERE arm='official'" if 'arm' in {r[1] for r in db.execute('PRAGMA table_info(counterfactual_outcomes)')} else ''))}
     groups = defaultdict(list)
-    seen = set()
+    selections=defaultdict(list)
     for task in sorted(tasks,key=lambda t:(t.get('task_created_at_ms',0),t['task_id'])):
         analysis = analyses.get(task['task_id'])
         source = task.get('source_open')
@@ -35,9 +36,11 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
             continue
         source = int(source) if int(source)>=10**12 else int(source)*1000
         identity = (task['asset_key'],task['cohort_id'],source)
-        if identity in seen:
-            continue
-        seen.add(identity)
+        selections[identity].append(task)
+    for identity,versions in sorted(selections.items()):
+        task=first_accepted(versions)
+        analysis=analyses.get(task['task_id'])
+        source=identity[-1]
         if not analysis or task.get('analysis_success') != 1:
             continue
         row = by_run.get(analysis['run_id'])
@@ -60,12 +63,20 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000):
             value['status']='unsupported'
         key=(task['cohort_id'],task['symbol'],row['assumption_version'])
         groups[key].append(value)
-    return [{"cohort_id": cohort,"symbol": symbol,"assumption_version": version,
-        "summary": episode_summary(rows,bootstrap_samples=bootstrap_samples),
+    result=[]
+    for (cohort,symbol,version),rows in sorted(groups.items()):
+        summary=episode_summary(rows,bootstrap_samples=bootstrap_samples)
+        # Missing/failed tasks have no provable version assignment. Report the
+        # known subset; it cannot establish the complete eligible population.
+        summary['itt_net_r_mean']=summary['itt_ci_95']=None
+        result.append({"cohort_id": cohort,"symbol": symbol,"assumption_version": version,
+        "summary": summary,'denominator_status':'conditional_versioned_outcomes_only',
+        'unassigned_or_missing_registered_closes':sum(1 for identity,items in selections.items()
+            if identity[1]==cohort and first_accepted(items).get('symbol')==symbol)-len(rows),
         "probability": probability_summary([(r['raw_prior'],r['tp_first_label']) for r in rows
             if r['tp_first_label'] is not None]), "episodes": rows,
-        "scope": 'hypothetical_ohlc_commission_only_not_actual_fills'}
-        for (cohort,symbol,version),rows in sorted(groups.items())]
+        "scope": 'hypothetical_ohlc_commission_only_not_actual_fills'})
+    return result
 
 
 def _costed_outcome(context, outcome):

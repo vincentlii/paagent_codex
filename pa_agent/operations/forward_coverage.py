@@ -14,6 +14,7 @@ import time
 from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
+from pa_agent.operations.forward_selection import first_accepted
 
 HOUR_MS = 3_600_000
 _IDENTITY = ("source", "venue", "symbol", "timeframe")
@@ -83,6 +84,8 @@ def _load_jobs(db, tables, limit):
         return []
     columns = _columns(db, "monitoring_jobs")
     names = (
+        "task_id",
+        "first_submission_status",
         "asset_key",
         "source",
         "venue",
@@ -200,14 +203,17 @@ def _scheduled_fields(windows, jobs, *, start_ms, now_ms, truncated):
         result["scheduled_coverage_status"] = "truncated"
         return result
     registered, successful = set(), set()
+    versions=defaultdict(list)
     for job in jobs:
         if job["source_open"] is None or job["timeframe"] != "1h" or job["source_open"] % HOUR_MS:
             continue
         key = (tuple(job[name] for name in _IDENTITY), job["source_open"] + HOUR_MS)
         if key in expected:
             registered.add(key)
-            if job["analysis_success"] == 1:
-                successful.add(key)
+            versions[key].append(job)
+    for key,items in versions.items():
+        if first_accepted(items).get('analysis_success')==1:
+            successful.add(key)
     result.update(
         scheduled_successful_closes=len(successful),
         scheduled_success_coverage=len(successful) / len(expected) if expected else None,
@@ -232,7 +238,7 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         if source_open is None:
             unknown += 1
         else:
-            closes[source_open].append(outcome)
+            closes[source_open].append(job)
         event_ms = (
             source_open + HOUR_MS
             if source_open is not None and job["timeframe"] == "1h"
@@ -244,7 +250,9 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
             latency = job.get("queue_latency_ms")
             if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:
                 latencies.append(latency)
-    successful = sum("successful" in values for values in closes.values())
+    successful = sum(first_accepted(values).get('analysis_success')==1 for values in closes.values())
+    recovered = sum(first_accepted(values).get('analysis_success')!=1 and any(v.get('analysis_success')==1 for v in values)
+        for values in closes.values())
     stamps = sorted(closes)
     gaps = (
         sum(max(0, (b - a) // HOUR_MS - 1) for a, b in itertools.pairwise(stamps))
@@ -261,6 +269,7 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         latest_task_outcomes=dict(outcomes),
         observed_source_closes=len(closes),
         successful_source_closes=successful,
+        later_revision_success_closes=recovered,
         success_coverage=successful / len(closes) if closes else None,
         unknown_source_close_tasks=unknown,
         snapshot_revisions=sum(max(0, len(values) - 1) for values in closes.values()),

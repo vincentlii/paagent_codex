@@ -82,7 +82,7 @@ from pa_agent.orchestrator.pipeline_support import (
 from pa_agent.orchestrator.diagnosis_steps import run_diagnosis, AnalysisInputs, AnalysisCallbacks
 from pa_agent.orchestrator.persistence import persist_full, persist_partial
 from pa_agent.orchestrator.vpa_steps import run_predecision_vpa
-from pa_agent.orchestrator.legacy_vpa import run_legacy_vpa_roles
+from pa_agent.orchestrator.legacy.vpa_roles import run_legacy_vpa_roles
 
 class TwoStageOrchestrator:
     """Orchestrates the two-stage AI analysis pipeline.

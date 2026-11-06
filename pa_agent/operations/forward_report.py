@@ -136,6 +136,10 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, now_ms=None):
         times.append(int(receipt))
     if terminal and len(times) == len(dedup) and times and min(times) >= intent.generated_at_ms:
         output['outcome_known_at_ms'] = max(*times, int(terminal))
+    if now_ms is not None and (output['outcome_known_at_ms'] is None or output['outcome_known_at_ms']>now_ms):
+        output.update(net_pnl_after_commission=None,net_r=None,fee_r=None,fees=None,
+            outcome_status='unknown_at_report_time')
+        return output
     labels = []
     for leg in legs:
         if leg['leg'] == 'entry':
@@ -265,7 +269,8 @@ def public_forward_summary(report):
     """Bound the Host report to public descriptive fields, stripping plan/account data."""
     if not isinstance(report, dict):
         return {'status': 'unavailable', 'actual_groups': [], 'coverage_groups': []}
-    result = {k: report[k] for k in ('status', 'actual_status','formal_status','protocol', 'truncated') if k in report
+    result = {k: report[k] for k in ('status', 'actual_status','formal_status','protocol', 'truncated',
+              'review_storage_status','coverage_storage_status') if k in report
               and isinstance(report[k], (str, bool))}
     result['actual_groups'] = []
     result['alerts']=[{k:a[k] for k in ('code','severity','message','asset_key','cohort_id','since_ms') if k in a}
@@ -289,7 +294,8 @@ def public_forward_summary(report):
                 'success_coverage','elapsed_grid_gap_count','unknown_source_close_tasks',
                 'expected_source_closes','scheduled_successful_closes','scheduled_success_coverage',
                 'unregistered_source_closes','scheduled_coverage_status','denominator_basis',
-                'failure_classes','source_failure_classes','runtime_decisions','queue_latency_p50_ms','queue_latency_p90_ms') if k in group})
+                'failure_classes','source_failure_classes','runtime_decisions','queue_latency_p50_ms','queue_latency_p90_ms',
+                'later_revision_success_closes') if k in group})
     for group in result['coverage_groups']:
         coverage = group.get('success_coverage')
         group['below_observed_coverage_target'] = (
@@ -305,7 +311,8 @@ def public_forward_summary(report):
                 continue
             item={k:group[k] for k in ('asset_key','cohort_id','source','venue','symbol','timeframe',
                 'denominator_status','assumption_version','scope','candidate_count','model_wait_count',
-                'execution_request_count','snapshot_revision_count','unknown_source_close_tasks') if k in group}
+                'execution_request_count','snapshot_revision_count','unknown_source_close_tasks',
+                'unassigned_or_missing_registered_closes') if k in group}
             item['summary']=_public_episode_summary(group.get('summary') or {})
             item['probability']=_public_probability(group.get('probability') or {})
             item['strata']=[{k:s[k] for k in ('cycle_position','direction','gate_result','scope') if k in s}

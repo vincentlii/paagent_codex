@@ -3,6 +3,7 @@ from collections import defaultdict
 from decimal import Decimal
 
 from pa_agent.operations.forward_statistics import episode_summary, probability_summary
+from pa_agent.operations.forward_selection import first_accepted
 
 
 def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootstrap_samples=1000):
@@ -46,7 +47,7 @@ def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootst
             if expected_slots is not None and source not in expected_slots:
                 continue
             versions = sorted(versions, key=lambda t:(t.get('task_created_at_ms',0),t['task_id']))
-            task = next((t for t in versions if t.get('submission_status') == 'accepted'), versions[0] if versions else {})
+            task = first_accepted(versions)
             revisions += max(0,len(versions)-1)
             analysis = analyses.get(task.get('task_id')) or {}
             candidates = by_task.get(task.get('task_id')) or []
