@@ -197,6 +197,8 @@ def public_forward_summary(report):
     result = {k: report[k] for k in ('status', 'protocol', 'truncated') if k in report
               and isinstance(report[k], (str, bool))}
     result['actual_groups'] = []
+    result['alerts']=[{k:a[k] for k in ('code','severity','message','asset_key','cohort_id','since_ms') if k in a}
+        for a in (report.get('alerts') if isinstance(report.get('alerts'),list) else [])[:100] if isinstance(a,dict)]
     raw_groups = report.get('actual_groups')
     for group in (raw_groups if isinstance(raw_groups, list) else [])[:100]:
         if not isinstance(group, dict):
@@ -213,12 +215,18 @@ def public_forward_summary(report):
         if isinstance(group, dict):
             result['coverage_groups'].append({k: group[k] for k in (
                 'asset_key','cohort_id','observed_source_closes','successful_source_closes',
-                'success_coverage','elapsed_grid_gap_count','unknown_source_close_tasks') if k in group})
+                'success_coverage','elapsed_grid_gap_count','unknown_source_close_tasks',
+                'expected_source_closes','scheduled_successful_closes','scheduled_success_coverage',
+                'unregistered_source_closes','scheduled_coverage_status','denominator_basis',
+                'failure_classes','source_failure_classes','runtime_decisions','queue_latency_p50_ms','queue_latency_p90_ms') if k in group})
     for group in result['coverage_groups']:
         coverage = group.get('success_coverage')
         group['below_observed_coverage_target'] = (
             isinstance(coverage, (int, float)) and not isinstance(coverage, bool)
             and math.isfinite(coverage) and coverage < .95)
+        scheduled=group.get('scheduled_success_coverage')
+        group['below_scheduled_coverage_target']=(type(scheduled) in (int,float)
+            and math.isfinite(scheduled) and scheduled<.95)
     for name in ('formal_groups','counterfactual_statistics'):
         result[name]=[]
         for group in (report.get(name) if isinstance(report.get(name),list) else [])[:100]:

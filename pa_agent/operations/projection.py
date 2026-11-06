@@ -484,6 +484,7 @@ def build_review_projection(
                 for key in (
                     "failures",
                     "opened_until",
+                    "opened_since",
                     "cooldown_level",
                     "probe_in_flight",
                     "auth_locked",

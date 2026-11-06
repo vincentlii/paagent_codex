@@ -335,7 +335,9 @@ def build_headless_monitor(settings: Settings, paths: RuntimePaths):
         logger=logging.getLogger("pa_agent"),
         codex_backend_factory=codex_backend_factory,
     )
-    handler = IndependentAnalysisHandler(orchestrator_factory)
+    from pa_agent.monitoring.forward_runtime import runtime_estimate
+    handler = IndependentAnalysisHandler(orchestrator_factory, minimum_runtime_ms=lambda task:
+        runtime_estimate(paths.monitoring_audit_db_path,task)['runtime_ms'])
     scheduler_audit = SchedulerAuditStore(
         paths.monitoring_audit_db_path, require_frozen_payload=True,
     )

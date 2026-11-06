@@ -116,6 +116,9 @@ class HeadlessMonitor:
         self._review_projection_at_ms = 0
         self._forward_projection = None
         self._forward_projection_at_ms = 0
+        self._forward_slots = None
+        self._forward_asset_keys = {}
+        self._forward_warned = {}
         self._applied_control_generation = 0
         self._applied_backend = "deepseek_only"
         self._applied_codex_fast_mode = False
@@ -305,6 +308,7 @@ class HeadlessMonitor:
                 )
             if paused:
                 self._expire_paper_pending()
+            self._sync_forward_windows(paused=paused)
             self._publish_runtime_status(paused=paused, control_error=control_error)
             wait_seconds = heartbeat_interval
             if not paused:
@@ -671,6 +675,7 @@ class HeadlessMonitor:
     ) -> None:
         try:
             now_ms = int(self._wall_time_ms())
+            self._sync_forward_windows(paused=paused or service_state in {'stopping','stopped'})
             if (
                 self._review_projection is None
                 or now_ms - self._review_projection_at_ms >= 30_000
@@ -693,9 +698,18 @@ class HeadlessMonitor:
                 if self._forward_projection is None or now_ms-self._forward_projection_at_ms >= 300_000:
                     self._forward_projection = public_forward_summary(read_forward_report(
                         self._paper_execution.spool.paths.state_db, self._paths.analysis_audit_db_path,
-                        self._paths.monitoring_audit_db_path, limit=2000))
+                        self._paths.monitoring_audit_db_path, limit=2000,now_ms=now_ms))
                     self._forward_projection_at_ms = now_ms
                 review['forward_observation'] = self._forward_projection
+                from pa_agent.operations.forward_alerts import forward_alerts
+                alerts=forward_alerts(self._forward_projection.get('coverage_groups',[]),
+                    review.get('codex',{}),now_ms=now_ms)
+                review['forward_observation']['alerts']=alerts
+                for alert in alerts:
+                    key=(alert['code'],alert.get('asset_key'),alert.get('cohort_id'))
+                    if key not in self._forward_warned or now_ms-self._forward_warned[key]>=3_600_000:
+                        logger.warning('Forward availability: %s [%s]',alert['message'],alert.get('asset_key') or 'model')
+                        self._forward_warned[key]=now_ms
             compose = getattr(self._paper_execution, "compose_projection", None)
             if callable(compose):
                 review["trading"] = compose(review.get("trading", {}))
@@ -765,11 +779,15 @@ class HeadlessMonitor:
                             * (2 ** max(0, state.attempts - 1)), 3600.0)
                 from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
                 deadline = forward_analysis_deadline_ms(completion.task)
-                fresh_retry = deadline is None or self._wall_time_ms() + delay * 1000 < deadline
+                estimate=self._forward_runtime_estimate(completion.task) if deadline is not None else None
+                fresh_retry = deadline is None or self._wall_time_ms() + delay * 1000 + estimate['runtime_ms'] < deadline
                 if retryable and state.attempts < maximum_attempts and fresh_retry:
                     state.next_retry_at = self._monotonic() + delay
                 else:
                     state.next_retry_at = float("inf")
+                    if retryable and state.attempts < maximum_attempts and not fresh_retry:
+                        state.last_analysis_status='stale_before_retry'
+                        self._record_forward_runtime(completion.task,'stale_before_retry',deadline,estimate)
         if paper_submission is not None:
             record, spec, task_id = paper_submission
             try:
@@ -1051,6 +1069,7 @@ class HeadlessMonitor:
                 and self._settings.analysis_pipeline is not None else None
             ),
         )
+        self._observe_forward_task(task)
         with self._lock:
             state.fetch_failures = 0
             state.next_fetch_at = 0.0
@@ -1178,6 +1197,16 @@ class HeadlessMonitor:
             maximum_attempts = 1 + int(self._settings.monitoring.max_analysis_retries)
             if state.attempts >= maximum_attempts:
                 return "attempts_exhausted"
+            from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
+            deadline=forward_analysis_deadline_ms(task)
+            if deadline is not None:
+                estimate=self._forward_runtime_estimate(task)
+                if self._wall_time_ms()+estimate['runtime_ms']>=deadline:
+                    status='stale_before_retry' if state.attempts else 'stale_before_submit'
+                    state.last_analysis_status=status
+                    state.next_retry_at=float('inf')
+                    self._record_forward_runtime(task,status,deadline,estimate)
+                    return status
             state.attempts += 1
             state.in_flight_task_id = task.task_id
             self._task_to_state[task.task_id] = state
@@ -1202,8 +1231,62 @@ class HeadlessMonitor:
                 return submission.status
             return "accepted"
 
+    def _observe_forward_task(self, task):
+        from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
+        if (forward_analysis_deadline_ms(task) is None or task.source!='binance_usdm'
+                or task.venue!='BINANCE' or task.timeframe!='1h'):
+            return
+        from pa_agent.monitoring.forward_slots import ForwardSlotStore
+        with self._lock:
+            if self._closed:
+                return
+            if self._forward_slots is None:
+                self._forward_slots=ForwardSlotStore(self._paths.monitoring_audit_db_path)
+            self._forward_slots.set_active(asset_key=task.asset_key,cohort_id=task.cohort_id,
+                source=task.source,venue=task.venue,symbol=task.symbol,timeframe=task.timeframe,
+                at_ms=int(self._wall_time_ms()))
+            self._forward_asset_keys[(task.symbol,task.timeframe)]=task.asset_key
+
+    def _sync_forward_windows(self, *, paused):
+        with self._lock:
+            if self._forward_slots is None:
+                from pa_agent.monitoring.forward_runtime import existing_slot_store
+                self._forward_slots=existing_slot_store(self._paths.monitoring_audit_db_path)
+                if self._forward_slots is None:
+                    return
+            now=int(self._wall_time_ms())
+            if paused or self._closed:
+                self._forward_slots.close_active(at_ms=now,reason='stopped' if self._closed else 'paused')
+            else:
+                allowed={'|'.join((s.config.source,s.config.exchange,s.config.symbol,s.config.timeframe))
+                    for s in self._states if s.config.enabled}
+                self._forward_slots.close_unconfigured(allowed,at_ms=now)
+                enabled={(s.config.symbol,s.config.timeframe) for s in self._states if s.config.enabled}
+                for identity,key in self._forward_asset_keys.items():
+                    if identity not in enabled:
+                        self._forward_slots.close_active(asset_key=key,at_ms=now,reason='disabled')
+                for state in self._states:
+                    if state.config.enabled and state.prepared_task is not None:
+                        self._observe_forward_task(state.prepared_task)
+
+    def _forward_runtime_estimate(self, task):
+        from pa_agent.monitoring.forward_runtime import runtime_estimate
+        return runtime_estimate(self._paths.monitoring_audit_db_path,task)
+
+    def _record_forward_runtime(self, task, status, deadline, estimate):
+        from pa_agent.monitoring.forward_runtime import record_runtime_decision
+        record_runtime_decision(self._paths.monitoring_audit_db_path,task,status=status,
+            at_ms=int(self._wall_time_ms()),deadline_ms=deadline,estimate=estimate)
+
     def _record_fetch_failure(self, state: _AssetState, exc: Exception) -> None:
         with self._lock:
+            task=state.prepared_task
+            if task is not None:
+                from pa_agent.monitoring.freshness import forward_analysis_deadline_ms
+                if forward_analysis_deadline_ms(task) is not None:
+                    from pa_agent.monitoring.forward_runtime import record_source_failure
+                    record_source_failure(self._paths.monitoring_audit_db_path,task,
+                        at_ms=int(self._wall_time_ms()),error=exc)
             state.fetch_failures += 1
             delay = min(
                 float(self._settings.monitoring.retry_backoff_seconds)

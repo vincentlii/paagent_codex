@@ -156,3 +156,11 @@ class ForwardSlotStore:
                 [(at_ms, reason, row["window_id"]) for row in rows],
             )
             return len(rows)
+
+    def close_unconfigured(self, allowed_asset_keys, *, at_ms):
+        """Removed/disabled scopes cannot remain open after a Host restart."""
+        allowed=set(allowed_asset_keys)
+        with closing(self._connect()) as db:
+            keys=[r[0] for r in db.execute('SELECT asset_key FROM forward_slot_windows WHERE closed_at_ms IS NULL')]
+        return sum(self.close_active(asset_key=key,at_ms=at_ms,reason='disabled')
+                   for key in keys if key not in allowed)

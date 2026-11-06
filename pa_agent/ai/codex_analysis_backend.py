@@ -67,6 +67,7 @@ class CodexCircuitBreaker:
         self._clock = clock
         self._failures = 0
         self._opened_until = 0.0
+        self._opened_since = None
         self._cooldown_level = 0
         self._probe_in_flight = False
         self._auth_locked = False
@@ -113,6 +114,7 @@ class CodexCircuitBreaker:
                 return
             self._failures = 0
             self._opened_until = 0.0
+            self._opened_since = None
             self._cooldown_level = 0
             self._probe_in_flight = False
             self._auth_locked = False
@@ -138,6 +140,8 @@ class CodexCircuitBreaker:
                 self._opened_until = self._clock() + cooldown
                 self._cooldown_level += 1
             if self._opened_until:
+                if self._opened_since is None:
+                    self._opened_since = self._clock()
                 self._generation += 1
             self._save()
             self._condition.notify_all()
@@ -148,6 +152,7 @@ class CodexCircuitBreaker:
             self._auth_locked = False
             self._failures = 0
             self._opened_until = 0.0
+            self._opened_since = None
             self._probe_in_flight = False
             self._cooldown_level = 0
             self._save()
@@ -162,6 +167,7 @@ class CodexCircuitBreaker:
             "schema_version": 1,
             "failures": self._failures,
             "opened_until": self._opened_until,
+            "opened_since": self._opened_since,
             "cooldown_level": self._cooldown_level,
             "probe_in_flight": self._probe_in_flight,
             "auth_locked": self._auth_locked,
@@ -176,12 +182,15 @@ class CodexCircuitBreaker:
                 return
             self._failures = max(0, int(raw.get("failures") or 0))
             self._opened_until = max(0.0, float(raw.get("opened_until") or 0.0))
+            since=raw.get('opened_since')
+            self._opened_since = float(since) if type(since) in (int,float) and 0<=since<=self._clock() else None
             self._cooldown_level = max(0, int(raw.get("cooldown_level") or 0))
             self._probe_in_flight = False
             self._auth_locked = bool(raw.get("auth_locked"))
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             self._failures = 0
             self._opened_until = 0.0
+            self._opened_since = None
             self._cooldown_level = 0
             self._probe_in_flight = False
             self._auth_locked = False

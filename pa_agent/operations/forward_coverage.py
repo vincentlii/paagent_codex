@@ -40,7 +40,7 @@ def _outcome(job):
         "successful"
         if job.get("analysis_success") == 1
         else "expired"
-        if job.get("analysis_status") == "decision_expired"
+        if job.get("analysis_status") in {"decision_expired","stale_before_start"}
         else "failed"
         if job.get("completion_status")
         else "pending"
@@ -251,7 +251,10 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         if jobs and all(job["timeframe"] == "1h" for job in jobs)
         else None
     )
+    identities={tuple(r.get(k) for k in _IDENTITY) for r in (windows or jobs)}
+    identity=dict(zip(_IDENTITY,next(iter(identities)),strict=True)) if len(identities)==1 else {}
     return dict(
+        **identity,
         asset_key=asset,
         cohort_id=cohort,
         task_count=len(jobs),
@@ -334,6 +337,13 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
                 if "forward_slot_windows" in tables
                 else []
             )
+            decisions = ([dict(row) for row in db.execute('SELECT asset_key,cohort_id,status,COUNT(*) AS count '
+                'FROM forward_runtime_decisions WHERE at_ms>? AND at_ms<=? '
+                'GROUP BY asset_key,cohort_id,status',(start_ms,now_ms))]
+                if 'forward_runtime_decisions' in tables else [])
+            source_failures = ([dict(row) for row in db.execute('SELECT asset_key,cohort_id,category,COUNT(*) AS count '
+                'FROM forward_source_failures WHERE at_ms>? AND at_ms<=? GROUP BY asset_key,cohort_id,category',
+                (start_ms,now_ms))] if 'forward_source_failures' in tables else [])
         truncated = len(rows) > limit
         grouped_jobs, grouped_windows = defaultdict(list), defaultdict(list)
         for row in rows[:limit]:
@@ -353,6 +363,11 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
             )
             for asset, cohort in sorted(keys, key=lambda key: tuple(str(v) for v in key))
         ]
+        for group in groups:
+            group['runtime_decisions']={r['status']:r['count'] for r in decisions
+                if r['asset_key']==group['asset_key'] and r['cohort_id']==group['cohort_id']}
+            group['source_failure_classes']={r['category']:r['count'] for r in source_failures
+                if r['asset_key']==group['asset_key'] and r['cohort_id']==group['cohort_id']}
         return result | {"status": "available", "groups": groups, "truncated": truncated}
     except (OSError, sqlite3.Error, TypeError, ValueError):
         return result

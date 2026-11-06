@@ -63,12 +63,13 @@ class IndependentAnalysisHandler:
     def __init__(
         self,
         orchestrator_factory: Callable[[AnalysisTask], Any],
-        *, now_ms=None,
+        *, now_ms=None, minimum_runtime_ms=None,
     ) -> None:
         if not callable(orchestrator_factory):
             raise TypeError("orchestrator_factory must be callable")
         self._orchestrator_factory = orchestrator_factory
         self._now_ms = now_ms or (lambda: int(time.time() * 1000))
+        self._minimum_runtime_ms = minimum_runtime_ms
 
     def __call__(self, task: AnalysisTask, cancel_token: Any) -> Any:
         payload = task.payload
@@ -80,6 +81,13 @@ class IndependentAnalysisHandler:
         if deadline is not None and self._now_ms() >= deadline:
             return AnalysisRunResult(record=None, analysis_status="decision_expired", analysis_success=False,
                                      retryable=False, record_persisted=False, audit_ok=True)
+        if deadline is not None:
+            from pa_agent.monitoring.forward_runtime import COLD_RUNTIME_MS
+            needed = (self._minimum_runtime_ms(task) if self._minimum_runtime_ms is not None
+                      else COLD_RUNTIME_MS)
+            if self._now_ms() + needed >= deadline:
+                return AnalysisRunResult(record=None, analysis_status="stale_before_start", analysis_success=False,
+                                         retryable=False, record_persisted=False, audit_ok=True)
         orchestrator = self._orchestrator_factory(task)
         if orchestrator is None or not callable(getattr(orchestrator, "submit", None)):
             raise TypeError("orchestrator_factory must return an orchestrator")
