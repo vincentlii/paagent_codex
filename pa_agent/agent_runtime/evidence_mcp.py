@@ -531,7 +531,8 @@ class EvidenceMcpServer:
             elif name == "get_stage1_decision_packet":
                 if arguments:
                     raise ValueError("Stage 1 decision packet accepts no arguments")
-                payload = {"decision_packet": self._gateway.get_stage1_decision_packet()}
+                from pa_agent.agent_runtime.decision_packet import stable_packet_transport
+                payload = {"decision_packet": stable_packet_transport(self._gateway.get_stage1_decision_packet())}
             elif name == "measure_price_window":
                 payload = {"measurement": self._gateway.measure_price_window(**arguments)}
             elif name == "project_price_leg":

@@ -187,7 +187,7 @@ def test_actual_joint_frozen_baseline_delivers_consistent_role_schema_and_all_kn
     assert all(item["loading_policy"] == "mandatory" for item in job.knowledge_manifest["modules"])
     for module_id, payload in delivered.items():
         selected = select_agent_knowledge_text(role="stage2", module_id=module_id,
-            text=(PROMPT_DIR / module_id).read_text(encoding="utf-8"), joint_stage2=True)
+            text=(PROMPT_DIR / module_id).read_text(encoding="utf-8"), joint_stage2=True, prompt_dir=PROMPT_DIR)
         assert "".join(section["text"] for section in payload["sections"]) == selected
         assert payload["sections"] == job.knowledge_documents[module_id]["sections"]
     persona = "".join(section["text"] for section in delivered["提示词大纲_人设与思维方式.txt"]["sections"])

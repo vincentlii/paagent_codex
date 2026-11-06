@@ -16,13 +16,13 @@ description: Use when the Host selects price-only PA Stage 2 after Brooks routin
 目标是在已验证 Stage 1 artifact 与 Brooks Router manifest 内形成交易决策 Provider Draft。校验通过不证明专业解释唯一正确；保留反证及合法等待，不改写冻结上游或扩大 Router 权限。
 
 调用下面的唯一入口后，先阅读随包交付角色协议的 `runtime_guidance`；调查限制和唯一输出/失败模式以本次冻结合同为准。扩展未交付时不采用其流程。
-1. 首先调用一次 `get_role_baseline`。定位基线末尾的 `stage2_handoff_receipt`：`stage2_handoff_receipt.read_plan_complete` 和 `stage2_handoff_receipt.terminal_resource` 确认本轮读取已结束，精确路径指向 Provider Contract、角色协议、Role Skill、validated Stage 1 与 Router；按路径读取实际值，再按 resources 顺序阅读其余材料。不要在最后一个模块结束处臆测后面还有未交付内容。cycle、direction、Gate 与既有PA执行契约是不可扩张边界；router_manifest 是知识选择集合，不等于所有文件均授予交易策略。有冻结经验时完整阅读随包交付的 experience_entries，保持反锚定。`mandatory_baseline_v1` 是 fresh 全量基线；`mandatory_pa_delta_v1` 只可用于 Host 已验证的同 Snapshot PA resume，并必须给出 parent job 与继承清单。版本或机械身份不合由 Host fail-closed，模型不复审投影或继承授权。
-2. 新基线的 `mandatory_modules` 全部是 `loading_policy=mandatory`；按 `stage2_handoff_receipt.mandatory_knowledge_sources` 分清本轮 `resources` 的完整原文与同 Snapshot Stage 1 已验证继承的完整原文，不要求继承模块再次出现在本轮资源中。按 ID 与 `load_order` 阅读本轮模块，Role Skill 原文另位于 `locations.role_skill`。digest 是 Host 的冻结校验身份，不要求你重新计算。此简短清单替代重复的章节目录，不减少授权知识。这些材料包含主路径依据、竞争解释复核及成熟Stage 2规则；按manifest的purpose/hypothesis_ids理解用途。review 不独立授予 Setup，只复核风险与等待，primary_and_review 是共享用途；最终候选依冻结primary与既有PA执行契约。不跳过、截断或自行扩张权限。
-3. 按回执 `market_context_sources` 定位价格与 HTF：fresh 基线阅读本轮完整 price_frame 分块和全部冻结 HTF evidence；delta 仅在对应继承标记为 true 时使用本 PA 会话已读全量材料。`experience_entries` 标明冻结经验的数量与本轮路径，存在时完整阅读。无论何种交付都不能只看信号棒，必须保留背景、位置、结构和即时触发的全图关系。新增必读资源若由工具明确报错，不用部分内容继续判断或伪造 Draft；Host 根据审计 fail-closed，也不为形式完整而重复拉取已验证继承资源。
+1. 调用一次 `get_role_baseline`，按末尾 `stage2_handoff_receipt` 的精确路径读取角色协议、Provider Contract、validated Stage 1、Router 与本 Skill；`stage2_handoff_receipt.read_plan_complete` 和 `terminal_resource` 标明交付结束。阅读实际值，身份、digest、继承权限和交付完整性由 Host 校验，不重复执行这些手续。
+2. 完整阅读 `mandatory_knowledge_sources` 指定的 `loading_policy=mandatory` 原文和案例，按 `load_order` 理解知识用途；同快照已验证继承的完整原文无需重取。`review` 用于复核，Setup 权限由 primary 与本轮产品策略决定；知识选择不扩张交易权限。
+3. 按 `market_context_sources` 读取完整 price_frame、全部 HTF 与存在的 experience_entries，保留背景到触发的全图关系。fresh 基线完整读取；delta 仅继承 Host 明确授权的同 Snapshot 材料。工具失败按本轮 runtime_guidance 处理，不能用部分材料冒充完整判断。
 4. 在冻结Stage 1/Router内识别真实候选，比较最多三项有意义方案与等待，不强凑数量；分别说明背景、位置、即时信号或未来触价、结构失效和TP1障碍。读取完整竞争假设；review 不独立授予 Setup，复核知识不授予反向下单权限，最终候选依冻结primary与既有PA执行契约，不改方向/Gate。只有runtime_guidance.stage_challenge明确存在时按该研究扩展处理实质争议，否则不启动挑战。
 5. 根据当前证据判断候选资格与结构失效，按本轮退出协议评估目标路径；已成立的合法挂单只等未来触价。旧条件已满足后不自动追加确认，若仍等待，说明当前具体反证；资格确实依赖未来新增闭盘证据时仍等待。
 6. 只按 ID/小区间复核必要的冻结价格；HTF 只能从 `evidence_index.htf_evidence_ids` 选择；Brooks 理论只读授权 section。历史案例只能对照，不能因表面相似覆盖当前图的独立判断。正式 PA Stage 2 不读取 VPA evidence。
-7. 综合已读证据和研究扩展允许的意见，保留反证。比较交易、等待与拒绝当前尝试。证据支持且满足协议才输出 Trade；市场条件不满足或专业解释有矛盾时输出有依据的合法 No Trade，说明等待或失效条件。必要资源缺失、预算耗尽是 Host 运行故障，不是市场 No Trade；不得重写 Stage 1/Router 或返回模型停止对象。
+7. 综合已读证据和研究扩展允许的意见，保留反证。比较交易、等待与拒绝当前尝试。比较反证对候选资格、风险与目标路径的实际影响；支持交易时输出 Trade，条件不成立或风险不值得承担时合法 No Trade，并说明等待或失效条件。竞争解释并存不自动否定候选。必要资源缺失、预算耗尽是 Host 运行故障，不是市场 No Trade；不得重写 Stage 1/Router 或返回模型停止对象。
 8. Stop 回答 Setup 在何处失效；不得用固定 tick/ATR 或凑 RR 替代结构判断。TP2 没有独立依据时保持 null。
 9. 不计算或修改 position size、Risk、Trader Equation、execution disposition，也不改变 Stage 1 方向和胜率语义。
 

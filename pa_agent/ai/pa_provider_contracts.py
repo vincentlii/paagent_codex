@@ -804,7 +804,11 @@ def materialize_stage2_draft(
     if intent == "trade" and not executable:
         raise ValueError("trade intent requires an executable PA candidate")
     effective = decision
-    if executable and execution_price_policy is not None and decision.get("order_type") == "限价单":
+    if executable and execution_price_policy is not None and (
+        decision.get("order_type") == "限价单" or (decision.get("order_type") == "突破单"
+            and execution_price_policy.protocol_version == "execution_price_grid_v2"
+            and trade_execution_context is not None and trade_execution_context.stop_entry_policy is not None)
+    ):
         adjustment = execution_price_policy.adjustment(decision, take_profit_policy)
         result["execution_disposition"] = {"price_adjustment": adjustment}
         from pa_agent.ai.execution_policy import effective_decision

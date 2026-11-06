@@ -39,10 +39,12 @@ def build_knowledge_bundle(
         if root not in path.parents or not path.is_file():
             raise ValueError(f"unknown knowledge document: {raw_id}")
         source_text = path.read_text(encoding="utf-8")
+        from pa_agent.ai.product_policy import resolve_product_policy
+        composed_text = resolve_product_policy(root, raw_id, source_text)
         text = select_agent_knowledge_text(
             role=role,
             module_id=raw_id,
-            text=source_text,
+            text=composed_text,
             joint_stage2=joint_stage2,
         )
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()

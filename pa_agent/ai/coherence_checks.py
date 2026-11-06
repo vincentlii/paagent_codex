@@ -1354,26 +1354,31 @@ def _validate_ema_claim(
 ) -> list[str]:
     """Check direct EMA predicates, never other numbers or market direction."""
     from pa_agent.ai.market_features import compute_simple_market_features
+    from pa_agent.ai.higher_timeframe import higher_timeframe_contexts
+    from pa_agent.ai.kline_references import extract_htf_reference_seqs
 
     errors: list[str] = []
-    htf = (
-        (htf_context or {}).get("frame")
-        if (htf_context or {}).get("status") == "available"
-        else None
-    )
+    higher_frames = [item["frame"] for item in higher_timeframe_contexts(htf_context)
+                     if item.get("status") == "available" and item.get("frame") is not None]
+    htf = higher_frames[0] if len(higher_frames) == 1 else None
     for match in _EMA_SLOPE_WORD_RE.finditer(text):
         prefix = _FACT_CLAUSE_SPLIT_RE.split(text[: match.start()])[-1]
-        periods = list(re.finditer(r"(\d+)\s*(小时|分钟|[hm])", prefix, re.I))
+        periods = list(re.finditer(r"(\d+)\s*(小时|分钟|天|日|[hmd])", prefix, re.I))
         source = htf if path == "htf_context" or "HTF.H" in prefix.upper() else frame
+        refs = extract_htf_reference_seqs(prefix)
+        referenced = [f for f in higher_frames if refs & {int(b.seq) for b in f.bars}]
+        if refs:
+            source = referenced[0] if len(referenced) == 1 else None
         if re.search(r"(?:若|如果|假如|一旦|等待|\bif\b)", prefix, re.I):
             errors.append(f"{path} unverified EMA slope claim: conditional predicate")
             continue
         if periods:
             timeframes = {
-                p[1] + {"小时": "h", "分钟": "m"}.get(p[2], p[2].lower()) for p in periods
+                p[1] + {"小时": "h", "分钟": "m", "天": "d", "日": "d"}.get(p[2], p[2].lower()) for p in periods
             }
             source = next(
-                (f for f in (frame, htf) if f is not None and timeframes == {f.timeframe}), None
+                (f for f in (frame, *higher_frames) if f is not None and timeframes == {f.timeframe}
+                 and (not refs or f in referenced)), None
             )
         if source is None:
             errors.append(f"{path} unverified EMA slope claim: timeframe evidence unavailable")

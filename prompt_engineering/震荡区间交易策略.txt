@@ -1,13 +1,13 @@
 <!-- knowledge: overview; aliases: 震荡区间交易策略 -->
-【文件定位】本文件职责：在已确认震荡区间中，给出**顺 direction 一侧**边界入场的具体方案。在诊断结果为震荡区间（trading_range）或趋势型交易区间（trending_tr）时加载。
+【文件定位】本文件职责：在已确认震荡区间中，评估产品政策获准的单侧边界方案。在诊断结果为震荡区间（trading_range）或趋势型交易区间（trending_tr）时加载。neutral 区间边界权限的完整条件只在人设文件定义，不由本专篇另建权限。
 
-⚠️ **PA Agent 硬约束**：禁止双边刮头皮、禁止逆势、禁止追高潮、禁止仓位管理、不依赖成交量。
+⚠️ **PA Agent 硬约束**：单次只选一侧，不同时挂双边；禁止趋势逆势、追高潮和仓位管理，PA 保持 price-only。
 
 ⚠️ 【trending_tr vs trading_range】
 | 特征 | trading_range | trending_tr |
 |---|---|---|
 | 方向 | 常 neutral | 有偏多/偏空 |
-| 交易策略 | neutral 按 §9.0P 既有例外，否则 wait | **仅顺 direction 一侧** |
+| 交易策略 | neutral 按人设边界权限及 §9 选择单侧；资格不成立才 wait | **仅顺 direction 一侧** |
 | 逆势 | **禁止** | **禁止** |
 
 当 cycle_position="trending_tr" 时：
@@ -22,11 +22,11 @@
 一、核心策略（仅顺 direction）
 <!-- knowledge: chapter-002 -->
 
-**废止**「低买高卖双边刮头皮」作为默认策略。
+不把「低买高卖」理解为同时提交双边订单；符合人设 neutral 区间边界权限时，比较两侧已有机会后只选一笔，不强凑候选。
 
 - direction=bullish：仅下边界/回撤**做多**
 - direction=bearish：仅上边界/反弹**做空**
-- direction=neutral：按 §9.0P 既有单侧例外评估，不做双边
+- direction=neutral：按人设 neutral 区间边界权限或既有 AIL/AIS 单侧路径评估，不同时挂双边
 - 中间 1/3：不交易
 
 二、止损单入场策略
@@ -36,7 +36,7 @@
 
 【策略1：区间底部High 2买入】
 <!-- knowledge: chapter-004 -->
-适用场景：价格在区间下边界附近，且 **direction=bullish**（或 §2.4 AIL）
+适用场景：价格在区间下边界附近，且 **direction=bullish**（或 §2.4 AIL）；也适用于人设授权的 neutral 边界 H2。
 操作步骤：
 1. 确认当前处于交易区间状态
 2. 等待价格到达区间下边界
@@ -49,7 +49,7 @@
 
 【策略2：区间顶部Low 2卖出】
 <!-- knowledge: chapter-005 -->
-适用场景：价格在区间上边界附近，且 **direction=bearish**（或 §2.4 AIS）
+适用场景：价格在区间上边界附近，且 **direction=bearish**（或 §2.4 AIS）；也适用于人设授权的 neutral 边界 L2。
 操作步骤：
 1. 确认当前处于交易区间状态
 2. 等待价格到达区间上边界
@@ -83,7 +83,7 @@
 三、限价单入场策略
 <!-- knowledge: chapter-008 -->
 
-⚠️ **PA Agent**：下列限价单仅当与 `direction` / Always In **同向**时评估；`direction=neutral` 且非 AIL/AIS → wait。
+⚠️ **PA Agent**：下列限价单须顺 `direction` / Always In，或满足人设 neutral 区间边界权限；无二次入场/失败突破依据的 neutral 盲挂边界限价不获授权。§9.0P 不要求额外独立信号棒，但已有 Setup 资格不能靠未来补造。
 
 【策略1：空头尖峰后顺空侧回撤做多】——**已废止**（逆势）。仅当 direction 仍偏多且为区间下沿 SPS 时，用 §9.0P 评估做多。
 
@@ -94,7 +94,7 @@
 ⚠️ **PA Agent direction 门控**：
 - 区间**向上突破**后的 MM 目标位：仅 `direction=bullish` 或 AIL 时，可将该 MM 作 **TP2 候选**（顺突破方向做多 setup）；**禁止**在 MM 目标位挂逆势做空限价
 - 区间**向下突破**后的 MM 目标位：仅 `direction=bearish` 或 AIS 时，可将该 MM 作 **TP2 候选**（顺突破方向做空 setup）；**禁止**在 MM 目标位挂逆势做多限价
-- `direction=neutral` 且无 AIL/AIS → 不下单
+- 此 MM 目标位策略不授予 neutral 盲挂权限；合格 neutral 边界二次入场/失败突破另按人设与 §9，不以 MM 代替入场依据。
 
 操作（Brooks 背景，须与上列门控一致）：
 1. 计算区间前的运动幅度（从起涨点到区间的距离）
@@ -265,7 +265,7 @@ Barbwire交易的具体流程：
 
 步骤2：确定交易方向
 <!-- knowledge: chapter-033 -->
-- **仅顺 direction 一侧**：direction=bullish → 只评估下边界做多；direction=bearish → 只评估上边界做空；neutral 按 §9.0P 既有例外
+- direction=bullish → 只评估下边界做多；direction=bearish → 只评估上边界做空；neutral 按人设边界权限及 §9，单次只选一侧。
 - 是否有反转信号？（仅作 `reversal_attempt` 诊断，**不下逆势单**）
 - 长程结构窗口作风险提示，不否决近期 direction（§2.2）
 
@@ -308,7 +308,7 @@ Barbwire是方向最不明确的状态。在Barbwire中交易等于在黑暗中�
 
 规则4：突破后等测试
 <!-- knowledge: chapter-041 -->
-"追突破"是区间交易中最常见的亏损模式。正确的做法：突破后不追（**禁止 SCS**），等待回踩测试。若测试成功且突破方向与 direction 一致 → 顺势入场；若测试失败 → wait 或仅写 `breakout_failure` 诊断，**禁止反手逆势三价**。
+"追突破"是区间交易中最常见的亏损模式。突破后不追（**禁止 SCS**），等待回踩测试。测试成功且突破方向与 direction 一致时评估顺势入场；测试失败则保留 `breakout_failure` 证据，符合人设 neutral 区间边界权限时可评估回区间的一侧，否则等待或仅作诊断。趋势反手仍禁止。
 
 规则5：刮头皮止盈须满足结构与 §10.3
 <!-- knowledge: chapter-042 -->

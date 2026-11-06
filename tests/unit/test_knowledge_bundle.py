@@ -50,7 +50,7 @@ def test_actual_knowledge_is_delivered_without_section_loss(role):
     modules, manifest = build_knowledge_bundle(prompt_dir=ROOT, knowledge_ids=ids, role=role)
     assert len(modules) == len(paths)
     for path, module_id, entry in zip(paths, ids, manifest["modules"], strict=True):
-        selected = select_agent_knowledge_text(role=role, module_id=module_id, text=path.read_text(encoding="utf-8"))
+        selected = select_agent_knowledge_text(role=role, module_id=module_id, text=path.read_text(encoding="utf-8"), prompt_dir=ROOT)
         sections = modules[module_id]["sections"]
         assert "".join(s["text"] for s in sections) == selected, module_id
         assert len({s["section_id"] for s in sections}) == len(sections)

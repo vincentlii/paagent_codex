@@ -21,6 +21,13 @@ def _canonical_bytes(value: Any) -> bytes:
                       separators=(",", ":"), sort_keys=True).encode("utf-8")
 
 
+def stable_packet_transport(packet: Mapping[str, Any]) -> dict[str, Any]:
+    """Put unchanged instructions/knowledge first without changing canonical identity."""
+    order = ("packet_version", "role_skill", "knowledge", "investigation_envelope", "role_contract")
+    return {**{key: packet[key] for key in order if key in packet},
+            **{key: value for key, value in packet.items() if key not in order}}
+
+
 def _measurement_tables(facts: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Lossless tabular encoding: share repeated keys, never round or summarize."""
     groups: dict[tuple[str, str, tuple[str, ...]], dict[str, Any]] = {}

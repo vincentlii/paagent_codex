@@ -540,6 +540,7 @@ def _joint_stage2_persona_text(text: str) -> str:
 
 def select_agent_knowledge_text(
     *, role: str, module_id: str, text: str, joint_stage2: bool = False,
+    prompt_dir: Path | None = None,
 ) -> str:
     """Apply the same role boundaries used by the mature Direct prompt.
 
@@ -548,6 +549,11 @@ def select_agent_knowledge_text(
     Stage 2 task.  Custom prompt packs without the stable headings retain their
     complete document, matching PromptAssembler's compatibility behavior.
     """
+    from pa_agent.ai.product_policy import POLICY_INCLUDE, resolve_product_policy
+    if POLICY_INCLUDE in text:
+        if prompt_dir is None:
+            raise ValueError('product_policy_requires_explicit_prompt_dir')
+        text = resolve_product_policy(prompt_dir, module_id, text)
     if role in {"stage1", "stage2"} and module_id == "提示词大纲_人设与思维方式.txt":
         # Keep the source intact. Direct and Codex share the explicit joint
         # role semantics; the Codex transport projection remains separate.
@@ -676,6 +682,8 @@ def _stage2_output_rules(*, joint_stage2: bool = False, take_profit_policy=None)
         joint_analysis_rule=(
             "`joint_analysis` 必须论证支持、挑战、方案与等待、限价可达性、目标阻力和结构失效；"
             "在 entry_reachability / selection_vs_wait 说明已存 VPA 位置证据是否影响入场锚点或等待；"
+            "挑战须说明对具体候选的影响：否定资格、降低把握或无关；降低把握和无关不自动要求等待。"
+            "selection_vs_wait 说明等待的代价、可能失去的价位与结构；Setup确实缺少事实时仍可等待。"
             "无相关证据不强求影响。前置 VPA 不评价订单时机不是待确认缺口，无需复述 not_applicable；"
             "next_confirmation 只区分量价假设，不默认成为入场条件；保留真实量价反证，不增加后置调用；"
             "`vpa_evidence_refs` 只引用已验收报告中的证据，数据不足时可明确仅以价格依据决策。\n"
@@ -954,6 +962,8 @@ class PromptAssembler:
         except OSError as exc:
             logger.error("Failed to load prompt file %s: %s", filename, exc)
             content = f"[ERROR: could not load {filename}]"
+        from pa_agent.ai.product_policy import resolve_product_policy
+        content = resolve_product_policy(self._prompt_dir, filename, content)
         self._txt_cache[filename] = content
         return content
 

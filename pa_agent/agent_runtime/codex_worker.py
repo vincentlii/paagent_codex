@@ -1259,10 +1259,9 @@ class CodexCliWorker:
             "Do not try shell, apply_patch, or invented skill:// resources to read Skills. "
         )
         skill_instruction = (
-            f"Execute the Host-selected {skill_name} Skill delivered verbatim by pa_evidence "
-            f"for frozen job {job.manifest.job_digest}. "
+            f"Execute the Host-selected {skill_name} Skill delivered verbatim by pa_evidence. "
             if job.core_context.get("analysis_execution_policy") == ANALYSIS_EXECUTION_POLICY
-            else f"Use ${skill_name} for frozen job {job.manifest.job_digest}. "
+            else f"Use ${skill_name}. "
         )
         continuation = job.core_context.get("pa_session_continuation")
         continuation_instruction = ""
@@ -1296,6 +1295,7 @@ class CodexCliWorker:
             )
             + "\n\n"
             + f"CORE_CONTEXT={messages}"
+            + f"\nFROZEN_JOB={job.manifest.job_digest}"
         )
 
     def _environment(self) -> dict[str, str]:
