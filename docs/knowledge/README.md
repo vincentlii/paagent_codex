@@ -3,9 +3,10 @@
 本目录是 PA Agent 的项目大脑与长期记忆入口。仓库根目录可直接在 Obsidian 中作为 Vault 打开；笔记使用 Obsidian Properties 和标准 Markdown 相对链接，因此也能在 GitHub、Codex 与普通编辑器中使用。
 
 PA/VPA 集成前向版实施及维护先读[范围与阶段核对基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)，其中包含指南42项映射、当前参数选择和阶段完成证据。
+[完整简化方案与确认记录](../../实施指南简化.md)已按2026-11-09用户要求恢复，包含最初路线、42项范围原文、14项确认附录、最终参数及实施证据入口。
 当前Windows候选、原文逐项对照与现场边界见[2026-11-09最终验收](../quality/forward_candidate_acceptance_20261109.md)，运行接口见[前向事实观察与冻结登记](../quality/forward_observation_usage.md)。
 
-同日[三份原文二次复核](../quality/forward_scope_recheck_20261106.md)已撤回“本地整版完成”结论：多HTF/新版量能record往返及覆盖、统计、复盘、冻结等仍有缺口。当前状态以复核结果为准，不能仅凭旧测试总数或勾选判断可启用。
+2026-11-06[三份原文二次复核](../quality/forward_scope_recheck_20261106.md)撤回了当时“本地整版完成”的结论，记录多HTF/新版量能record往返及覆盖、统计、复盘、冻结缺口。随后修复与验证见上方2026-11-09最终验收，现场能力及发布仍有各自未验证边界。
 
 知识库负责导航、当前状态、问题经验和证据索引，不取代代码、`CONTEXT.md`、ADR、质量契约、Prompt 知识或原始运行记录，也不建立仓库外的第二份可编辑副本。
 
