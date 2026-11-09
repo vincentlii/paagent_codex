@@ -12,6 +12,7 @@ from pa_agent.ai.client_factory import create_ai_client
 from pa_agent.ai.json_validator import JsonValidator
 from pa_agent.ai.prompt_assembler import PromptAssembler
 from pa_agent.ai.router import route_strategy_files
+from pa_agent.config.analysis_pipeline import AnalysisPipelineIdentity
 from pa_agent.config.settings import provider_api_key_configured
 from pa_agent.monitoring.scheduler import AnalysisTask
 from pa_agent.operations.analysis_profile import (
@@ -19,6 +20,7 @@ from pa_agent.operations.analysis_profile import (
     profile_fingerprint,
     profile_identity_payload,
     validate_analysis_profile,
+    validate_frozen_codex_treatment,
 )
 from pa_agent.orchestrator.backend_fallback import FullChainFallbackOrchestrator
 from pa_agent.orchestrator.two_stage import TwoStageOrchestrator
@@ -68,6 +70,9 @@ class ProductionOrchestratorFactory:
         """
         try:
             validated = validate_analysis_profile(profile)
+            if (validated.stage2_session_mode == "fresh"
+                    and getattr(self._settings.analysis_pipeline, "pipeline", None) != "pa_vpa_joint"):
+                raise ValueError("fresh session requires explicit joint Settings")
             candidate = self._settings_for_profile(validated)
         except (TypeError, ValueError) as exc:
             self._logger.warning("Analysis profile rejected: %s", exc)
@@ -87,6 +92,8 @@ class ProductionOrchestratorFactory:
 
     def _settings_for_profile(self, profile: AnalysisProfile) -> Any:
         settings = self._settings.model_copy(deep=True)
+        if profile.stage2_session_mode == "fresh":
+            settings.analysis_pipeline = AnalysisPipelineIdentity(pipeline="pa_vpa_joint")
         provider = settings.provider
         provider.model = profile.deepseek_model
         provider.thinking = profile.deepseek_thinking
@@ -118,6 +125,9 @@ class ProductionOrchestratorFactory:
         if not self.activate_backend_mode(mode):
             raise RuntimeError(f"analysis backend is not configured: {mode}")
         frozen_profile = self._frozen_profile_for_task(task)
+        validate_frozen_codex_treatment(
+            frozen_profile, mode, getattr(task.payload, "analysis_backend_identity", {}) or {},
+        )
         settings = self._settings_for_profile(frozen_profile)
         frozen_identity = dict(getattr(task.payload, "analysis_profile_identity", {}) or {})
         profile_identity = frozen_identity or self._profile_identity_for(frozen_profile)
@@ -159,6 +169,8 @@ class ProductionOrchestratorFactory:
     def _frozen_profile_for_task(self, task: AnalysisTask) -> AnalysisProfile:
         identity = getattr(task.payload, "analysis_profile_identity", {}) or {}
         if not identity:
+            if self._analysis_profile.stage2_session_mode == "fresh":
+                return AnalysisProfile()
             return self._analysis_profile
         values = dict(identity)
         expected = str(values.pop("profile_fingerprint", "") or "")

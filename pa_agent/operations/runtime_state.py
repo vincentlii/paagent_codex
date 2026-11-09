@@ -56,6 +56,9 @@ class RuntimeControlState:
     error: str | None = None
 
     def __post_init__(self) -> None:
+        if (self.analysis_profile.stage2_session_mode == "fresh"
+                and (self.desired_backend != "codex_only" or self.codex_fast_mode)):
+            raise ValueError("fresh joint session requires Codex-only with Fast disabled")
         if not self.profile_fingerprint:
             object.__setattr__(
                 self,

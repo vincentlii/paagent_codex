@@ -15,6 +15,12 @@ from pa_agent.monitoring.task_factory import (
     _incremental_identity_payload,
     _snapshot_hash,
 )
+from pa_agent.operations.analysis_profile import (
+    CODEX_TREATMENT_FIELDS,
+    profile_fingerprint,
+    validate_analysis_profile,
+    validate_frozen_codex_treatment,
+)
 from pa_agent.records.schema import AnalysisRecord
 
 
@@ -113,6 +119,19 @@ def decode_task(encoded: str, digest: str) -> AnalysisTask:
         raise ValueError("unsupported frozen task version")
     identity = value["identity"]
     source = value["payload"]
+    profile_identity = source["analysis_profile_identity"]
+    backend_identity = source["analysis_backend_identity"]
+    if not isinstance(profile_identity, dict) or not isinstance(backend_identity, dict):
+        raise ValueError("frozen profile and backend identities must be objects")
+    if CODEX_TREATMENT_FIELDS & (profile_identity.keys() | backend_identity.keys()):
+        profile_values = dict(profile_identity)
+        expected = profile_values.pop("profile_fingerprint", None)
+        profile = validate_analysis_profile(profile_values)
+        if (expected != profile_fingerprint(profile)
+                or expected != source["analysis_profile_fingerprint"]
+                or expected != backend_identity.get("profile_fingerprint")):
+            raise ValueError("frozen role profile fingerprint mismatch")
+        validate_frozen_codex_treatment(profile, source["analysis_backend_mode"], backend_identity)
     if source.get("execution_policy") not in {None, "limit_3bar_v1"}:
         raise ValueError("unknown frozen execution policy")
     target, epoch = source.get("execution_target"), source.get("execution_epoch")

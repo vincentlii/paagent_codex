@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | F1a 知识与产品政策实际交付 | 本地下述修复及263项聚焦回归通过 | fresh链的最终交付依F2复核，真实模型专业表现依V03，不能据此关闭整个I01 |
 | F1b 编排与治理 | 诊断初始化、两阶段请求组装、Router与因果经验读取已分离，134项本地回归通过 | 大步骤仍需进一步核对失败/验证职责，依赖、孤儿及治理尚需全量复核。I06未完成 |
-| F2 Runtime变量 | 方案已有fresh与high/high/xhigh | 尚未实现新冻结字段、实际参数链、恢复与验收 |
+| F2 Runtime变量 | F2a已贯通fresh、high/high/xhigh、Fast关、恢复与CLI参数 | F2b需核对E11/E12传输排序、无损去重与指标，供应方能力和真实成本/耗时依V02 |
 | I07错误分类子项 | CLI、隔离Spool、Host审计、时段覆盖与看板的安全分类通过159项本地回归 | E13时效、完整覆盖告警和原受理到恢复的证据仍需按I07核对 |
 | F3其他执行/数据/统计 | 原C1–C6证据保留 | 按v1逐子项重新核对，包括episode统计、概率事件、提交报价、门槛守卫 |
 | F4本地/Linux/网络/凭据 | 当前仅局部回归 | 完整新候选、Linux、出站控制及本人凭据操作依赖 |
@@ -59,3 +59,13 @@ PA复核确认Router输入、Gate语义与决策字段一致。VPA复核确认�
 PA与VPA复核确认失败没有改变交易候选、经验或正式收益口径。架构复核确认原retry/circuit/fallback分类与身份不变，缺状态的单独`rate_limit_exceeded`仍保持原有未知；有429佐证时才进入该细分。合成CLI事件经真实Spool、SQLite与公开JSON往返，验证已知限流、额度、未知和伪造文本。看板DOM断言新增分类先红后绿。初跑两项旧研究回归受本机沙箱回环限制，允许本地回环后159项全部通过，包含旧Spool、Worker、研究和看板回归。[本地回执](evidence/pa_vpa_v1_i07_diagnostic.xml)
 
 本子项只验证分类传递。E13提交/启动/重试预算、资格时段分母、告警完整性、首次受理与修订恢复的全链仍按I07逐项核对。没有连接实际Provider或修改额度。
+
+## F2a 独立会话与角色推理档位
+
+按简化v1的E01–E03、I05.1–I05.3、完整指南P4.2/P4.3（第31–32页）、审查报告Runtime成本与吞吐（第11–12页）核对。前向候选显式选择`fresh`、`gpt-6-luna`与三角色`high / high / xhigh`。Profile绑定Settings的显式联合协议，并把选择写入任务、backend identity、cohort和前向冻结登记。Codec恢复先核对Profile摘要及backend镜像，再按冻结身份构建联合链。无选择的Profile省略新字段，旧记录和六类金标准原样比较。控制面拒绝在该Profile开启Fast或切换至Direct/auto。
+
+PA复核确认只有已验证Stage 1与唯一Router进入独立联合Stage 2，结构判断和产品权限不变。VPA复核确认独立VPA完成验收后才交接，联合读取验收报告，不复用VPA会话。架构复核确认Publisher、Frozen Job、Spool、Worker与record对角色档位一致，任何续接或不符的结果身份被拒绝。选定角色的修复使用同一档位和独立指针修复会话。原普通PA、Direct与旧受控续接契约保持独立。
+
+本地合成Draft经过真实Host、冻结恢复、Publisher、Spool、Worker命令生成与MCP读工具，验证三角色及Stage 1修复的档位、独立会话、Fast关、双HTF、验收VPA、联合mandatory知识顺序和call ledger。CLI进程和模型输出由测试替身提供。record分别记录请求及本地CLI配置证据，供应方实际接受档位、真实输入与缓存命中仍依V02。E11/E12的全量传输与性能复核属于F2b。
+
+扩大回归暴露旧前向登记器要求Profile所有模型字段，现已按旧形状或完整新形状验证。新增登记拒绝把新冻结任务重标为旧Profile的回归。最终366项通过，含前向登记、恢复、双HTF、六类完整记录、原Codex续接、Direct/联合、看板与本地回环。关键静态与diff空白检查通过。[本地回执](evidence/pa_vpa_v1_f2a.xml)

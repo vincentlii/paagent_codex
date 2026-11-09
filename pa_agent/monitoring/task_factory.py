@@ -19,9 +19,11 @@ from pa_agent.monitoring.analysis_runner import FrozenAnalysisPayload
 from pa_agent.monitoring.scheduler import AnalysisTask
 from pa_agent.operations.analysis_profile import (
     AnalysisProfile,
+    CODEX_TREATMENT_FIELDS,
     profile_fingerprint,
     profile_identity_payload,
     validate_analysis_profile,
+    validate_frozen_codex_treatment,
 )
 from pa_agent.quality.runtime_fingerprint import (
     analysis_runtime_fingerprint as _analysis_runtime_fingerprint,
@@ -268,6 +270,8 @@ def create_frozen_analysis_task(
         raise ValueError("limit_3bar_v1 requires an explicit 1h pipeline")
     profile_identity: dict[str, Any] = {}
     profile_fp = str(analysis_profile_fingerprint or "").strip().lower()
+    if analysis_profile is None and not CODEX_TREATMENT_FIELDS.isdisjoint(analysis_backend_identity or {}):
+        raise ValueError("fresh session requires an explicit frozen profile")
     if analysis_profile is not None:
         validated_profile = validate_analysis_profile(analysis_profile)
         computed_fp = profile_fingerprint(validated_profile)
@@ -278,6 +282,16 @@ def create_frozen_analysis_task(
             **profile_identity_payload(validated_profile),
             "profile_fingerprint": computed_fp,
         }
+        runtime = dict(analysis_backend_identity or {})
+        treatment = validated_profile.codex_treatment()
+        if treatment:
+            if getattr(getattr(settings, "analysis_pipeline", None), "pipeline", None) != "pa_vpa_joint":
+                raise ValueError("fresh session requires explicit joint Settings")
+            for key, value in treatment.items():
+                runtime.setdefault(key, value)
+        validate_frozen_codex_treatment(validated_profile, analysis_backend_mode, runtime)
+        if runtime:
+            analysis_backend_identity = runtime
     elif profile_fp:
         if len(profile_fp) != 64 or any(
             character not in "0123456789abcdef" for character in profile_fp

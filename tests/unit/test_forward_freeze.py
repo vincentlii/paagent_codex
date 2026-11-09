@@ -89,7 +89,7 @@ def task(
     frozen = create_frozen_analysis_task(
         frame,
         {},
-        Settings(),
+        Settings(analysis_pipeline={"pipeline": "pa_vpa_joint"}) if "stage2_session_mode" in p else Settings(),
         source=source,
         venue=venue,
         analysis_fingerprint="a" * 64,
@@ -151,6 +151,21 @@ def test_builder_binds_real_cohort_and_payload_without_mutating_task(api):
     assert d["profile"] == profile() and d["execution_policy"] == policy()
     assert encode_task(t) == before
     assert "payload_json" not in json.dumps(d) and "sample_count" not in d
+
+
+def test_freeze_registers_fresh_treatment_and_refuses_legacy_profile_relabel(api):
+    from pa_agent.operations.forward_candidate import candidate_definition
+
+    selected = candidate_definition()["runtime_control"]["analysis_profile"]
+    selected["symbols"] = [selected["symbol"]]
+    frozen = task(p=selected)
+    d = definition(api, [frozen], profile=selected)
+    assert d["profile"]["stage2_session_mode"] == "fresh"
+    assert d["profile"]["role_reasoning_effort"] == selected["role_reasoning_effort"]
+    assert d["assets"][0]["cohort_id"] == frozen.cohort_id
+    legacy = {k: v for k, v in selected.items() if k not in {"stage2_session_mode", "role_reasoning_effort"}}
+    with pytest.raises(ValueError, match="frozen_profile_mismatch"):
+        definition(api, [frozen], profile=legacy)
 
 
 @pytest.mark.parametrize(

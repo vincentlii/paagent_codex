@@ -79,6 +79,16 @@ class CodexJobPublisher:
             if request.schema != PREDECISION_VPA_SCHEMA:
                 raise ValueError("VPA Provider Contract does not match frozen report scope")
         raw_continuation = context.pop("pa_session_continuation", None)
+        from pa_agent.operations.analysis_profile import frozen_codex_role_effort
+
+        effort = frozen_codex_role_effort(self._runtime_identity, request.role)
+        if effort is not None:
+            from pa_agent.agent_runtime.execution_contract import JOINT_PROTOCOL
+
+            if raw_continuation is not None or request.reasoning_effort != effort:
+                raise ValueError("fresh job cannot resume or change frozen role effort")
+            if request.role == "stage2" and context["role_protocol"].get("contract_version") != JOINT_PROTOCOL:
+                raise ValueError("fresh session treatment requires the joint Stage 2 protocol")
         if raw_continuation is not None and (
             request.role != "stage2" or int(attempt) != 1
         ):

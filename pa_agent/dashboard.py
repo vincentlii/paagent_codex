@@ -657,10 +657,11 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
                 ):
                     self._json(409, {"error": "direct_backend_unavailable"})
                     return
-                state = control_store.set_desired_backend(
-                    backend,
-                    actor="dashboard",
-                )
+                try:
+                    state = control_store.set_desired_backend(backend, actor="dashboard")
+                except ValueError:
+                    self._json(409, {"error": "profile_backend_conflict"})
+                    return
             else:
                 state = control_store.set_desired_state(
                     "paused" if action == "pause" else "running",
@@ -742,6 +743,9 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
             except RuntimeControlConflict:
                 self._json(409, {"error": "generation_conflict"})
                 return
+            except ValueError:
+                self._json(409, {"error": "profile_backend_or_fast_conflict"})
+                return
             except OSError:
                 self._json(503, {"error": "control_state_unavailable"})
                 return
@@ -799,6 +803,9 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
                 )
             except RuntimeControlConflict:
                 self._json(409, {"error": "generation_conflict"})
+                return
+            except ValueError:
+                self._json(409, {"error": "profile_fast_conflict"})
                 return
             except OSError:
                 self._json(503, {"error": "control_state_unavailable"})

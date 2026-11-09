@@ -17,7 +17,7 @@ from pa_agent.agent_runtime.runtime_identity import (
 )
 from pa_agent.agent_runtime.spool_worker import CodexSpoolClient, CodexSpoolConfig
 from pa_agent.ai.codex_analysis_backend import CodexAnalysisRoleBackend, CodexCircuitBreaker
-from pa_agent.operations.analysis_profile import codex_model_effort_supported
+from pa_agent.operations.analysis_profile import CODEX_TREATMENT_FIELDS, codex_model_effort_supported
 
 
 @dataclass(frozen=True)
@@ -152,22 +152,15 @@ def build_codex_backend_factory(
             getattr(payload, "analysis_backend_identity", {}) or {}
         )
         expected_runtime = dict(runtime_identity)
-        for key in (
-            "model",
-            "reasoning_effort",
-            "profile_fingerprint",
-            "analysis_profile_fingerprint",
-            "service_tier",
-        ):
-            if key in task_identity:
-                expected_runtime[key] = task_identity[key]
         selection_keys = {
             "model",
             "reasoning_effort",
             "profile_fingerprint",
             "analysis_profile_fingerprint",
             "service_tier",
-        }
+        } | CODEX_TREATMENT_FIELDS
+        for key in selection_keys & task_identity.keys():
+            expected_runtime[key] = task_identity[key]
         if task_identity.get("service_tier") not in {None, "fast"}:
             raise ValueError("unsupported Codex service tier")
         frozen_immutable = {

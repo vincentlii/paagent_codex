@@ -344,6 +344,11 @@ def _call_attempt_entry(
     if reply is not None or type(model_call_meta.get("model_call_started")) is bool:
         call["model_call_started"] = reply is not None or model_call_meta["model_call_started"]
     if call["analysis_backend"] == "codex_agent":
+        if model_call_meta.get("stage2_session_mode") == "fresh":
+            call["stage2_session_mode"] = "fresh"
+            call["requested_service_tier"] = _audit_text(model_call_meta.get("requested_service_tier"))
+            if model_call_meta.get("configured_service_tier") == "standard":
+                call["configured_service_tier"] = "standard"
         if failed_codex_call:
             call["worker_error_type"] = _audit_text(model_call_meta.get("worker_error_type"))
             call["worker_failure_reason"] = _audit_text(model_call_meta.get("worker_failure_reason"))

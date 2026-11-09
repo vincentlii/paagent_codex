@@ -41,7 +41,7 @@ from pa_agent.agent_runtime.runtime_assets import load_codex_runtime_assets
 from pa_agent.ai.deepseek_client import AIUsage
 from pa_agent.ai.provider_capabilities import project_strict_output_schema
 from pa_agent.ai.role_contracts import AnalysisRoleStop
-from pa_agent.operations.analysis_profile import codex_model_effort_supported
+from pa_agent.operations.analysis_profile import codex_model_effort_supported, frozen_codex_role_effort
 
 _ROLE_SKILL_NAMES = SKILL_NAMES
 _EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max", "ultra"})
@@ -730,6 +730,15 @@ class CodexCliWorker:
         manifest_effort = str(job.manifest.reasoning_effort or "").strip()
         runtime_model = str(runtime.get("model") or "").strip()
         runtime_effort = str(runtime.get("reasoning_effort") or "").strip()
+        try:
+            selected_effort = frozen_codex_role_effort(runtime, job.manifest.role)
+        except ValueError as exc:
+            raise CodexWorkerOutputError("invalid frozen Codex role controls") from exc
+        if selected_effort is not None:
+            if (manifest_effort != selected_effort or job.runtime.get("reasoning_effort") != selected_effort
+                    or not manifest_model or not job.manifest.profile_fingerprint):
+                raise CodexWorkerOutputError("frozen role manifest identity mismatch")
+            runtime_effort = selected_effort
         profile_fp = str(
             job.manifest.profile_fingerprint
             or runtime.get("profile_fingerprint")
@@ -899,6 +908,11 @@ class CodexCliWorker:
         parent_job_digest: str | None,
     ) -> None:
         continuation = job.core_context.get("pa_session_continuation")
+        runtime = job.runtime.get("backend_runtime_identity") or {}
+        if runtime.get("stage2_session_mode") == "fresh":
+            if persist_session or resume_thread_id is not None or parent_job_digest is not None or continuation is not None:
+                raise CodexWorkerOutputError("frozen fresh jobs require independent ephemeral sessions")
+            return
         if persist_session:
             if (
                 job.manifest.role != "stage1"
@@ -1096,6 +1110,8 @@ class CodexCliWorker:
             raise CodexWorkerOutputError("frozen job service tier is unsupported")
         if requested_tier == "fast":
             config_values.extend(('service_tier="fast"', "features.fast_mode=true"))
+        elif (job.runtime.get("backend_runtime_identity") or {}).get("stage2_session_mode") == "fresh":
+            config_values.append("features.fast_mode=false")
         if child_access is not None:
             config_values.append('mcp_servers.pa_evidence.env_vars=["PA_AGENT_CHILD_EVIDENCE_TOKEN"]')
         if analysis_only:

@@ -133,6 +133,7 @@ class CodexSpoolClient:
                         job_digest=job.manifest.job_digest,
                         runtime_identity=expected_runtime,
                         acceptance_key=job.manifest.acceptance_key,
+                        expected_reasoning_effort=job.manifest.reasoning_effort or None,
                     )
                     self._accept_once(
                         acceptance_key=job.manifest.acceptance_key,
@@ -464,6 +465,7 @@ def _decode_result(
     job_digest: str,
     runtime_identity: dict[str, Any],
     acceptance_key: str,
+    expected_reasoning_effort: str | None = None,
 ) -> CodexWorkerResult:
     if raw.get("schema_version") != 1:
         raise CodexWorkerOutputError("isolated result schema is unsupported")
@@ -514,7 +516,7 @@ def _decode_result(
     if not _runtime_identity_matches(result_runtime, runtime_identity):
         raise CodexWorkerOutputError("isolated result runtime identity does not match job")
     expected_model = str(runtime_identity.get("model") or "")
-    expected_effort = str(runtime_identity.get("reasoning_effort") or "")
+    expected_effort = expected_reasoning_effort or str(runtime_identity.get("reasoning_effort") or "")
     if runtime_identity.get("profile_fingerprint") or runtime_identity.get(
         "analysis_profile_fingerprint"
     ):
@@ -556,6 +558,8 @@ def _runtime_identity_matches(
     expected: dict[str, Any],
 ) -> bool:
     """Compare immutable runtime assets while letting jobs select the model."""
+    from pa_agent.operations.analysis_profile import CODEX_TREATMENT_FIELDS
+
     if not expected.get("profile_fingerprint") and not expected.get(
         "analysis_profile_fingerprint"
     ):
@@ -568,7 +572,7 @@ def _runtime_identity_matches(
         "service_tier",
         "investigation_policy",
         "stage_subagents",
-    }
+    } | CODEX_TREATMENT_FIELDS
     if expected.get("investigation_policy", "agentic") not in {"fixed", "agentic"}:
         return False
     if expected.get("service_tier") not in {None, "fast"}:

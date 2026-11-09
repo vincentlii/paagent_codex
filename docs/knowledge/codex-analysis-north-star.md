@@ -53,6 +53,8 @@ AGENTS 固化不可变 authority、no-lookahead、Evidence grounding、阶段协
 
 ## Frozen Evidence 与角色隔离
 
+ADR-0029前向候选通过Profile显式选择`stage2_session_mode=fresh`与`role_reasoning_effort`，只适用于显式联合、Codex-only及Fast关闭的新任务。Profile、cohort和冻结任务绑定选择，恢复沿冻结协议。三个角色及repair均独立启动，修复沿被修角色档位。下述同快照受控续接适用于保留该行为的旧任务和普通PA。当前证据见[F2阶段台账](../quality/pa_vpa_v1_implementation.md)。
+
 一个 Frozen Snapshot 是完整分析的唯一事实边界。Evidence-on-demand 在该边界内替换一次性拼接全部 Prompt：Codex 只读当前 Job、role allowlist、call/byte budget 内的事实与知识，并把每次读取写入审计。它不读取未来 K 线、实时行情、Web、数据库、外部 App、Plugin 或未授权文件。
 
 不同 Frozen Snapshot 使用独立会话。同一 Snapshot 内仅 PA Stage 1 首稿验证通过后允许 PA Stage 2

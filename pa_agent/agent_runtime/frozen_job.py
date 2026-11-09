@@ -263,7 +263,9 @@ class FrozenAgentJobBuilder:
         if runtime_identity.get("stage_subagents", "off") not in STAGE_SUBAGENT_POLICIES:
             raise ValueError("unsupported stage subagent policy")
         model = str(runtime_identity.get("model") or "").strip()
-        reasoning_effort = str(
+        from pa_agent.operations.analysis_profile import frozen_codex_role_effort
+
+        reasoning_effort = frozen_codex_role_effort(runtime_identity, role) or str(
             runtime_identity.get("reasoning_effort") or ""
         ).strip()
         profile_fingerprint = str(

@@ -25,6 +25,7 @@ from typing import Any
 from pa_agent.monitoring.frozen_task_codec import decode_task, encode_task
 from pa_agent.monitoring.scheduler import AnalysisTask
 from pa_agent.operations.analysis_profile import (
+    CODEX_TREATMENT_FIELDS,
     AnalysisProfile,
     profile_fingerprint,
     profile_identity_payload,
@@ -47,7 +48,7 @@ _BACKEND_FIELDS = {
     "profile_fingerprint",
     "analysis_profile_fingerprint",
     "service_tier",
-}
+} | CODEX_TREATMENT_FIELDS
 _ASSET_FIELDS = {
     "asset_key",
     "source",
@@ -152,7 +153,10 @@ def _reject_secret_fields(value: Any) -> None:
 def _profile(value: Any) -> tuple[dict, str]:
     if isinstance(value, AnalysisProfile):
         value = value.model_dump(mode="json")
-    _keys(value, set(AnalysisProfile.model_fields))
+    fields = set(AnalysisProfile.model_fields)
+    if isinstance(value, dict) and CODEX_TREATMENT_FIELDS.isdisjoint(value):
+        fields -= CODEX_TREATMENT_FIELDS
+    _keys(value, fields)
     try:
         p = AnalysisProfile.model_validate(value)
         # Pydantic's bool coercion is unsuitable for a frozen identity.

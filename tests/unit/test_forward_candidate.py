@@ -12,6 +12,10 @@ def test_complete_candidate_selects_user_choices_without_activating_runtime():
     policy = DemoExecutionPolicy.model_validate(control['demo_execution_policy'])
     assert control['codex_fast_mode'] is False and control['desired_state'] == 'paused'
     assert profile.take_profit_mode == 'pa' and len(profile.symbols) == 3
+    assert profile.stage2_session_mode == 'fresh'
+    assert profile.role_reasoning_effort.model_dump() == {
+        'stage1': 'high', 'vpa_evidence': 'high', 'stage2': 'xhigh',
+    }
     assert settings.general.higher_timeframes == ['4h','1d']
     assert settings.general.volume_context_version == 'volume_context_v2'
     assert settings.analysis_pipeline.pipeline == 'pa_vpa_joint'

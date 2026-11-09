@@ -105,6 +105,23 @@ def test_builder_is_deterministic_and_binds_all_runtime_inputs(monkeypatch) -> N
     assert first.core_context["experience_entries"][0]["summary"] == "bounded history"
 
 
+def test_fresh_runtime_freezes_stage1_effort_and_rejects_persisted_sessions(tmp_path):
+    from pa_agent.agent_runtime.codex_worker import CodexCliConfig, CodexCliWorker, CodexWorkerOutputError
+
+    runtime = {"model": "gpt-6-luna", "reasoning_effort": "xhigh", "profile_fingerprint": "b" * 64,
+               "stage2_session_mode": "fresh",
+               "role_reasoning_effort": {"stage1": "high", "vpa_evidence": "high", "stage2": "xhigh"}}
+    job = _job(runtime_identity=runtime)
+    path = FrozenAgentJobStore(tmp_path / "jobs").publish(job)
+    job = FrozenAgentJobStore(path.parent).open(path.name)
+    worker = CodexCliWorker(CodexCliConfig(codex_home=tmp_path / "home", runtime_root=tmp_path / "runtime",
+        outbox_root=tmp_path / "outbox", model="gpt-6-luna", reasoning_effort="xhigh"))
+    assert worker._execution_identity(job) == ("gpt-6-luna", "high", "b" * 64)
+    with pytest.raises(CodexWorkerOutputError, match="fresh"):
+        worker._validate_session_options(job, persist_session=True,
+            resume_thread_id=None, parent_job_digest=None)
+
+
 def test_digest_changes_when_schema_knowledge_or_runtime_changes() -> None:
     baseline = _job()
     changed_runtime = FrozenAgentJobBuilder(

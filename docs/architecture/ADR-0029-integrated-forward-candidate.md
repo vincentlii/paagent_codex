@@ -10,7 +10,7 @@
 
 ## 2026-11-10 v1方案收口
 
-v1将“省去对照实验”落实为显式选择并实现变量。新联合任务目标选`stage2_session_mode=fresh`，`gpt-6-luna`的Stage 1和VPA选high、联合Stage 2选xhigh，repair沿被修角色档位，Fast关闭。理由和验收分别见v1的E02/E03与I05，全部属于新冻结任务/cohort，尚未实现，不改旧任务或旧候选。fresh使用完整已验证artifact与角色基线，不继承未授权会话，PA-only与旧续接语义保留。
+v1将“省去对照实验”落实为显式选择并实现变量。新联合任务选`stage2_session_mode=fresh`，`gpt-6-luna`的Stage 1和VPA选high、联合Stage 2选xhigh，repair沿被修角色档位，Fast关闭。理由和验收分别见v1的E02/E03与I05。F2a已在本地贯通Profile、任务/cohort、恢复、冻结Job、CLI与record，见[阶段验收台账](../quality/pa_vpa_v1_implementation.md)。fresh的全部角色都独立启动，Stage 2使用完整已验证artifact与角色基线。PA-only、旧续接语义和旧冻结身份保留。实际供应方支持与运行代价仍需V02。
 
 v1还要求逐角色交付冲突核查、代码级概率门槛守卫、安全失败子类及Worker域名感知出站控制。所有未完成问题必须挂本轮I包、明确D项、保留B边界、历史X事实或本轮V验收。Linux/现场/运行效果不因旧Windows测试通过而关闭。指标未过不得自动豁免，收益和VPA独立贡献不作无证据承诺。
 

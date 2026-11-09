@@ -20,7 +20,9 @@ def candidate_definition(existing_control: RuntimeControlState | None = None):
                          timeframe="1h") for symbol in ("XAUUSDT", "BTCUSDT", "ETHUSDT")]),
         paper_trading=dict(enabled=False)))
     profile = AnalysisProfile(symbols=("XAUUSDT", "BTCUSDT", "ETHUSDT"),
-                              codex_model="gpt-6-luna", codex_reasoning_effort="xhigh", take_profit_mode="pa")
+        codex_model="gpt-6-luna", codex_reasoning_effort="xhigh", take_profit_mode="pa",
+        stage2_session_mode="fresh",
+        role_reasoning_effort={"stage1": "high", "vpa_evidence": "high", "stage2": "xhigh"})
     base = existing_control.demo_execution_policy if existing_control else DemoExecutionPolicy()
     execution = DemoExecutionPolicy.model_validate({**base.model_dump(mode='json'),
         'stop_exit_mode':'market', 'min_net_rr':'1',

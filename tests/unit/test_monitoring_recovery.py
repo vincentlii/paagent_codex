@@ -200,6 +200,52 @@ def test_codex_factory_uses_task_frozen_profile_after_restart(tmp_path):
     assert frozen.codex_reasoning_effort == "xhigh"
 
 
+def test_forward_runtime_choices_bind_task_cohort_and_survive_recovery(tmp_path):
+    import pytest
+
+    from pa_agent.monitoring.frozen_task_codec import decode_task, encode_task
+
+    old_profile = AnalysisProfile(codex_model="gpt-6-luna", codex_reasoning_effort="xhigh")
+    choices = {"stage1": "high", "vpa_evidence": "high", "stage2": "xhigh"}
+    profile = AnalysisProfile.model_validate({**old_profile.model_dump(mode="json"),
+        "stage2_session_mode": "fresh", "role_reasoning_effort": choices})
+    assert "stage2_session_mode" not in old_profile.model_dump(mode="json")
+    assert "role_reasoning_effort" not in old_profile.model_dump(mode="json")
+    original = _task()
+    settings = Settings(analysis_pipeline={"pipeline": "pa_vpa_joint"})
+    common = dict(source="binance", venue="BINANCE", analysis_fingerprint="a" * 64,
+        analysis_backend_mode="codex_only", analysis_backend_identity={
+            "runtime_asset_digest": "b" * 64, "model": "gpt-6-luna", "reasoning_effort": "xhigh"})
+    old, task = [create_frozen_analysis_task(
+        original.payload.frame, original.payload.htf_context, settings, analysis_profile=p, **common,
+    ) for p in (old_profile, profile)]
+    assert old.snapshot_hash == task.snapshot_hash
+    assert old.cohort_id != task.cohort_id and old.task_id != task.task_id
+    encoded = encode_task(task)
+    restored = decode_task(*encoded)
+    assert encode_task(restored) == encoded
+    assert restored.payload.analysis_backend_identity["stage2_session_mode"] == "fresh"
+    assert restored.payload.analysis_backend_identity["role_reasoning_effort"] == choices
+
+    factory = ProductionOrchestratorFactory(
+        settings=Settings(), pending_writer=object(), prompt_dir=tmp_path,
+        experience_dir=tmp_path, codex_backend_factory=lambda *_args: object(),
+    )
+    runner = factory(restored)
+    assert runner._settings.analysis_pipeline.pipeline == "pa_vpa_joint"
+    assert runner._profile_identity["role_reasoning_effort"] == choices
+
+    for bad_settings, bad_common in (
+        (Settings(), common),
+        (settings, {**common, "analysis_backend_mode": "auto"}),
+        (settings, {**common, "analysis_backend_identity": {
+            **common["analysis_backend_identity"], "service_tier": "fast"}}),
+    ):
+        with pytest.raises(ValueError, match="fresh"):
+            create_frozen_analysis_task(original.payload.frame, original.payload.htf_context,
+                bad_settings, analysis_profile=profile, **bad_common)
+
+
 def test_process_exit_after_accept_recovers_exact_frozen_task(tmp_path):
     path = tmp_path / "monitoring.sqlite3"
     code = (

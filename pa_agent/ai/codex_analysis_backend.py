@@ -36,6 +36,7 @@ from pa_agent.ai.deepseek_client import AIReply, CancelledError
 from pa_agent.ai.provider_capabilities import normalize_strict_output_instance
 from pa_agent.ai.provider_failures import ModelCallFailure, ProviderFailure
 from pa_agent.ai.token_counter import estimate_tokens
+from pa_agent.operations.analysis_profile import frozen_codex_role_effort
 
 
 class FullChainFallbackRequired(ModelCallFailure):
@@ -325,6 +326,9 @@ class CodexAnalysisRoleBackend:
                 },),
             )
         try:
+            selected_effort = frozen_codex_role_effort(self._runtime_identity, request.role)
+            if selected_effort is not None:
+                request = replace(request, reasoning_effort=selected_effort, thinking=True)
             published = self._publish_job(request, attempt)
             job = FrozenAgentJobStore(published.parent).open(published.name)
             _verify_job_request(job, request, attempt=attempt)
@@ -396,6 +400,9 @@ class CodexAnalysisRoleBackend:
             ),
             "stage_subagents": frozen_runtime_identity.get("stage_subagents", "off"),
         }
+        if selected_effort is not None:
+            attempt_meta.update(stage2_session_mode="fresh", session_mode="ephemeral",
+                                requested_service_tier="standard")
         try:
             remaining_cycle_seconds = self._cycle_wall_seconds - (
                 self._monotonic() - self._cycle_started_at
@@ -409,6 +416,12 @@ class CodexAnalysisRoleBackend:
                 resume_thread_id=session_options["resume_thread_id"],
                 parent_job_digest=session_options["parent_job_digest"],
             )
+            if selected_effort is not None and (
+                result.model != job.manifest.model
+                or result.reasoning_effort != selected_effort
+                or result.profile_fingerprint != job.manifest.profile_fingerprint
+            ):
+                raise CodexWorkerOutputError("worker result changed frozen role controls")
         except CodexWorkerError as exc:
             failure = _worker_failure(exc)
             attempt_meta["latency_ms"] = (time.monotonic() - started) * 1000
@@ -450,6 +463,8 @@ class CodexAnalysisRoleBackend:
             effective_reasoning_effort=result.reasoning_effort or job.manifest.reasoning_effort,
             latency_ms=result.latency_ms, timings=dict(result.timings),
         )
+        if selected_effort is not None:
+            attempt_meta["configured_service_tier"] = "standard"
         if result.collaboration:
             attempt_meta["collaboration"] = dict(result.collaboration)
         repair_context = extract_repair_context(request.messages)
@@ -608,6 +623,8 @@ class CodexAnalysisRoleBackend:
         runtime["timings"] = result.timings
         runtime["admission_wait_ms"] = self._admission_wait_ms
         runtime["model_call_started"] = True
+        if selected_effort is not None:
+            runtime.update(stage2_session_mode="fresh", configured_service_tier="standard")
         runtime["metrics"] = call_metrics(result.usage, runtime, wall_ms=(time.monotonic() - started) * 1000)
         reply = AIReply(
             content=content,
@@ -695,6 +712,8 @@ class CodexAnalysisRoleBackend:
             "resume_thread_id": None,
             "parent_job_digest": None,
         }
+        if self._runtime_identity.get("stage2_session_mode") == "fresh":
+            return replace(request, agent_context=context), options
         with self._attempt_lock:
             if request.role == "stage1":
                 # A new Stage 1 or any Stage 1 repair invalidates the previous

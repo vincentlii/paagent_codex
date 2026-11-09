@@ -228,3 +228,21 @@ def test_status_store_rejects_invalid_nested_dashboard_rows(tmp_path) -> None:
         except TypeError:
             continue
         raise AssertionError(f"invalid nested status was accepted: {payload}")
+def test_fresh_candidate_rejects_fast_and_backend_switch_without_writing(tmp_path):
+    import json
+
+    import pytest
+
+    from pa_agent.operations.forward_candidate import candidate_definition
+    from pa_agent.operations.runtime_state import RuntimeControlStore
+
+    path = tmp_path / "control.json"
+    path.write_text(json.dumps(candidate_definition()["runtime_control"]), encoding="utf-8")
+    original = path.read_bytes()
+    store = RuntimeControlStore(path)
+    assert not store.read().error
+    with pytest.raises(ValueError, match="fresh"):
+        store.set_codex_fast_mode(True, expected_generation=0, actor="test")
+    with pytest.raises(ValueError, match="fresh"):
+        store.set_desired_backend("auto", actor="test")
+    assert path.read_bytes() == original
