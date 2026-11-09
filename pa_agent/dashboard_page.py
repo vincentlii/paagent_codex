@@ -96,6 +96,13 @@ function renderForward(data){
     line(node,`分母状态 ${label(g.scheduled_coverage_status)}${g.expected_source_closes==null?' · 资格未登记':''}`);
     line(node,`已登记任务口径：覆盖 ${percent(g.success_coverage)} · 成功 ${number(g.successful_source_closes)} / 已登记 ${number(g.observed_source_closes)}；此口径不代表应有时段覆盖。`);
     line(node,`限流 ${number(failures.rate_limited)} · 熔断 ${number(failures.circuit_open)} · 预算 ${number(failures.budget)} · 其他 ${number(failures.other)} · 排队 p90 ${number(g.queue_latency_p90_ms)} ms`);
+    const reasons=object(g.failure_reasons),reasonLabels={quota_exhausted:'额度耗尽',
+      transient_rate_limit:'普通限流',rate_limit_unspecified:'限流类型未确定',
+      unknown_execution:'CLI 异常原因未确定',output_or_request:'契约或请求拒绝',
+      authentication:'认证失败',rate_limited:'限流',timeout:'调用超时',unavailable:'服务不可用'};
+    const details=Object.entries(reasonLabels).filter(([key])=>Number.isSafeInteger(reasons[key])&&reasons[key]>0)
+      .map(([key,name])=>`${name} ${number(reasons[key])}`);
+    if(details.length)line(node,details.join(' · '));
     line(node,`取数失败分类：${counts(g.source_failure_classes)}`);
     line(node,`运行决策分类：${counts(g.runtime_decisions)}`);
     if(g.below_scheduled_coverage_target===true)banner(`应有时段覆盖偏低 · ${identity(g)} · ${percent(g.scheduled_success_coverage)}`);

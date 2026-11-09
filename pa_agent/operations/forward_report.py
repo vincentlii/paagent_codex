@@ -296,6 +296,13 @@ def public_forward_summary(report):
                 'unregistered_source_closes','scheduled_coverage_status','denominator_basis',
                 'failure_classes','source_failure_classes','runtime_decisions','queue_latency_p50_ms','queue_latency_p90_ms',
                 'later_revision_success_closes') if k in group})
+            raw_reasons = group.get('failure_reasons')
+            reasons = {key: count for key, count in raw_reasons.items()
+                if key in {'quota_exhausted','transient_rate_limit','rate_limit_unspecified',
+                    'unknown_execution','output_or_request','authentication','rate_limited','timeout','unavailable'}
+                and type(count) is int and 0 < count < 2**63} if isinstance(raw_reasons,dict) else {}
+            if reasons:
+                result['coverage_groups'][-1]['failure_reasons'] = reasons
     for group in result['coverage_groups']:
         coverage = group.get('success_coverage')
         group['below_observed_coverage_target'] = (

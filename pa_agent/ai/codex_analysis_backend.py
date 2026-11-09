@@ -410,6 +410,7 @@ class CodexAnalysisRoleBackend:
                 parent_job_digest=session_options["parent_job_digest"],
             )
         except CodexWorkerError as exc:
+            failure = _worker_failure(exc)
             attempt_meta["latency_ms"] = (time.monotonic() - started) * 1000
             attempt_meta["worker_error_type"] = type(exc).__name__
             diagnostic = safe_worker_diagnostic(getattr(exc, "diagnostic", None))
@@ -418,7 +419,7 @@ class CodexAnalysisRoleBackend:
             # Worker messages are bounded Host classifications, not raw provider
             # stderr, credentials, prompts or model reasoning.
             if not isinstance(exc, CodexWorkerStopped):
-                attempt_meta["worker_failure_reason"] = str(exc)[:512]
+                attempt_meta["worker_failure_reason"] = failure.message
             if getattr(exc, "observed_usage", None) is not None:
                 attempt_meta.update(usage=asdict(exc.observed_usage),
                                     usage_observation=dict(getattr(exc, "usage_observation", {})),
@@ -433,7 +434,6 @@ class CodexAnalysisRoleBackend:
             exc.analysis_attempt = dict(attempt_meta)
             if on_attempt_error is not None:
                 on_attempt_error(exc)
-            failure = _worker_failure(exc)
             if isinstance(exc, CodexWorkerAvailabilityError):
                 self._circuit.record_availability_failure(
                     authentication=isinstance(exc, CodexWorkerAuthenticationError), generation=admission_generation

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import sqlite3
 import threading
@@ -116,6 +117,7 @@ class SchedulerAuditStore:
         analysis_status = self._analysis_status(completion)
         analysis_success = self._analysis_success(completion)
         error_type, error_message = completion.error_type, completion.error_message
+        diagnostic = {}
         if completion.status == "completed" and not analysis_success:
             record = getattr(completion.result, "record", None)
             failure = getattr(record, "exception", None)
@@ -132,6 +134,13 @@ class SchedulerAuditStore:
                             error_message, attempt["worker_failure_reason"],
                         )))
                         break
+            from pa_agent.ai.provider_failures import runtime_failure_summary
+
+            summary = runtime_failure_summary(failure)
+            diagnostic = summary.get("diagnostic") or {}
+            if diagnostic:
+                # Only the fixed Host projection may accompany a Worker failure.
+                error_message = summary["label"]
         try:
             with self._lock, self._connect() as connection:
                 connection.execute(
@@ -143,7 +152,7 @@ class SchedulerAuditStore:
                         submission_count, submitted_at_ms, completion_status,
                         run_id, error_type, error_message, queue_latency_ms,
                         execution_latency_ms, completed_at_ms, updated_at_ms,
-                        analysis_status, analysis_success
+                        analysis_status, analysis_success, worker_diagnostic_json
                     ) VALUES (
                         :task_id, :asset_key, :source, :venue, :symbol, :timeframe,
                         :snapshot_hash, :cohort_id, :task_created_at_ms,
@@ -151,7 +160,7 @@ class SchedulerAuditStore:
                         :completion_status, :run_id, :error_type, :error_message,
                         :queue_latency_ms, :execution_latency_ms,
                         :completed_at_ms, :updated_at_ms,
-                        :analysis_status, :analysis_success
+                        :analysis_status, :analysis_success, :worker_diagnostic_json
                     )
                     ON CONFLICT(task_id) DO UPDATE SET
                         completion_status = excluded.completion_status,
@@ -163,6 +172,7 @@ class SchedulerAuditStore:
                         completed_at_ms = excluded.completed_at_ms,
                         analysis_status = excluded.analysis_status,
                         analysis_success = excluded.analysis_success,
+                        worker_diagnostic_json = excluded.worker_diagnostic_json,
                         updated_at_ms = excluded.updated_at_ms
                     """,
                     {
@@ -177,6 +187,7 @@ class SchedulerAuditStore:
                         "completed_at_ms": now_ms,
                         "analysis_status": analysis_status,
                         "analysis_success": int(analysis_success),
+                        "worker_diagnostic_json": json.dumps(diagnostic, separators=(",", ":")) if diagnostic else None,
                         "updated_at_ms": now_ms,
                     },
                 )
@@ -234,6 +245,7 @@ class SchedulerAuditStore:
             )
             self._ensure_column(connection, "analysis_status", "TEXT")
             self._ensure_column(connection, "analysis_success", "INTEGER")
+            self._ensure_column(connection, "worker_diagnostic_json", "TEXT")
             connection.execute(
                 "CREATE TABLE IF NOT EXISTS monitoring_frozen_tasks ("
                 "task_id TEXT PRIMARY KEY, payload_json TEXT NOT NULL, "
@@ -303,7 +315,7 @@ class SchedulerAuditStore:
                 cursor = connection.execute(
                     "UPDATE monitoring_jobs SET completion_status = 'completed', "
                     "run_id = ?, analysis_status = ?, analysis_success = 1, "
-                    "error_type = NULL, error_message = NULL, "
+                    "error_type = NULL, error_message = NULL, worker_diagnostic_json = NULL, "
                     "queue_latency_ms = NULL, execution_latency_ms = NULL, "
                     "completed_at_ms = ?, updated_at_ms = ? WHERE task_id = ?",
                     (run_id, status, int(time.time() * 1000), int(time.time() * 1000), task_id),

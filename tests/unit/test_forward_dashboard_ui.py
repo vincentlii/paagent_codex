@@ -132,6 +132,27 @@ def test_scheduled_coverage_precedes_separate_registered_denominator():
     )
 
 
+def test_coverage_displays_distinct_quota_and_throttle_reasons():
+    _run_js(
+        {"status": "available", "coverage_groups": [{
+            "failure_reasons": {
+                "quota_exhausted": 2,
+                "transient_rate_limit": 3,
+                "rate_limit_unspecified": 1,
+                "unknown_execution": 4,
+                "PRIVATE": 5,
+            },
+        }]},
+        r"""
+        assert.match(text(),/额度耗尽 2/);
+        assert.match(text(),/普通限流 3/);
+        assert.match(text(),/限流类型未确定 1/);
+        assert.match(text(),/CLI 异常原因未确定 4/);
+        assert.doesNotMatch(text(),/PRIVATE/);
+        """,
+    )
+
+
 def test_unregistered_eligibility_cannot_claim_registered_success_as_target_met():
     _run_js(
         {

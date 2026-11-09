@@ -22,6 +22,7 @@ from pa_agent.agent_runtime.codex_worker import (
     CodexWorkerOutputError,
     CodexWorkerExecutionError,
     safe_worker_diagnostic,
+    safe_worker_error_message,
     CodexWorkerRateLimited,
     CodexWorkerResult,
     CodexWorkerStopped,
@@ -404,7 +405,7 @@ class CodexSpoolService:
                 "runtime_identity": dict(locals().get("actual_runtime") or {}),
                 "status": "error",
                 "error_type": type(exc).__name__,
-                "message": str(exc),
+                "message": safe_worker_error_message(type(exc).__name__),
             }
             diagnostic = safe_worker_diagnostic(getattr(exc, "diagnostic", None))
             if diagnostic:
@@ -502,7 +503,7 @@ def _decode_result(
             "CodexWorkerExecutionError": CodexWorkerExecutionError,
         }
         error = error_types.get(str(raw.get("error_type")), CodexWorkerOutputError)
-        failure = error(str(raw.get("message") or "isolated Codex worker failed"))
+        failure = error(safe_worker_error_message(error.__name__))
         failure.collaboration = collaboration
         failure.diagnostic = safe_worker_diagnostic(raw.get("diagnostic"))
         if raw.get("observed_usage") is not None:

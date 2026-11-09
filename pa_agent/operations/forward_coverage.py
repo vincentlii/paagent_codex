@@ -7,6 +7,7 @@ market evidence. Only source-bound analysis_success=1 can satisfy a slot.
 """
 
 import itertools
+import json
 import math
 import re
 import sqlite3
@@ -14,6 +15,8 @@ import time
 from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
+
+from pa_agent.agent_runtime.codex_worker import safe_worker_diagnostic
 from pa_agent.operations.forward_selection import first_accepted
 
 HOUR_MS = 3_600_000
@@ -51,6 +54,11 @@ def _outcome(job):
 
 
 def _failure_class(job):
+    diagnostic = _job_diagnostic(job)
+    if diagnostic:
+        if diagnostic["category"] == "rate_limited":
+            return "rate_limited"
+        return "budget" if diagnostic["phase"] == "process_budget" else "other"
     # Classify internally; never return any raw exception or error message.
     text = " ".join(
         str(job.get(key) or "").lower()
@@ -63,6 +71,13 @@ def _failure_class(job):
     if re.search(r"rate[_ -]?limit|ratelimit|too many requests|\b429\b", text):
         return "rate_limited"
     return "other"
+
+
+def _job_diagnostic(job):
+    try:
+        return safe_worker_diagnostic(json.loads(job.get("worker_diagnostic_json") or "null"))
+    except (ValueError, TypeError):
+        return {}
 
 
 def _percentile(values, fraction):
@@ -102,6 +117,7 @@ def _load_jobs(db, tables, limit):
         "source_open",
         "error_type",
         "error_message",
+        "worker_diagnostic_json",
         "queue_latency_ms",
     )
     selection = [f"j.{name}" if name in columns else f"NULL AS {name}" for name in names]
@@ -227,6 +243,7 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
     closes = defaultdict(list)
     outcomes = Counter()
     failures = Counter(dict.fromkeys(_FAILURES, 0))
+    reasons = Counter()
     latencies = []
     unknown = 0
     for job in jobs:
@@ -247,6 +264,9 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         if type(event_ms) is int and start_ms < event_ms <= now_ms:
             if outcome in {"failed", "expired", "admission_blocked"}:
                 failures[_failure_class(job)] += 1
+                diagnostic = _job_diagnostic(job)
+                if diagnostic:
+                    reasons[diagnostic.get("rate_limit_reason") or diagnostic["category"]] += 1
             latency = job.get("queue_latency_ms")
             if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:
                 latencies.append(latency)
@@ -277,6 +297,7 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         last_source_open_ms=stamps[-1] if stamps else None,
         elapsed_grid_gap_count=gaps,
         failure_classes=dict(failures),
+        **({"failure_reasons": dict(reasons)} if reasons else {}),
         queue_latency_p50_ms=_percentile(latencies, 0.5),
         queue_latency_p90_ms=_percentile(latencies, 0.9),
         **_scheduled_fields(windows, jobs, start_ms=start_ms, now_ms=now_ms, truncated=truncated),

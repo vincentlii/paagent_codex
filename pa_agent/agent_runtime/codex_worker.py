@@ -1694,10 +1694,21 @@ def _classify_failed_process(
         token in detail for token in ("unauthorized", "login required", "authentication")
     ):
         return diagnosed(CodexWorkerAuthenticationError("Codex authentication failed" + suffix), "authentication")
-    if status in {402, 429} or any(
-        token in detail for token in ("rate limit", "insufficient_quota", "usage limit")
-    ):
-        return diagnosed(CodexWorkerRateLimited("Codex was rate limited" + suffix), "rate_limited")
+    quota = status == 402 or any(
+        token in detail for token in ("insufficient_quota", "usage limit")
+    )
+    if quota or status == 429 or "rate limit" in detail:
+        error = diagnosed(CodexWorkerRateLimited("Codex was rate limited" + suffix), "rate_limited")
+        # A bare 429 cannot distinguish subscription exhaustion from throttling.
+        # These observations never change the availability/retry classification.
+        error.diagnostic["rate_limit_reason"] = (
+            "quota_exhausted" if quota else
+            "transient_rate_limit" if any(token in detail for token in (
+                "rate_limit_exceeded", "rate limit reached", "rate limit exceeded",
+                "requests per minute", "tokens per minute", "requests per second",
+            )) else "rate_limit_unspecified"
+        )
+        return error
     if status in {408, 504} or "timed out" in detail or "timeout" in detail:
         return diagnosed(CodexWorkerTimeout("Codex execution timed out" + suffix), "timeout")
     if status in {400, 404, 409, 422} or any(
@@ -1744,7 +1755,24 @@ def safe_worker_diagnostic(value: Any) -> dict[str, Any]:
         result["errno"] = value["errno"]
     if value.get("budget_source") in {"cycle", "role"}:
         result["budget_source"] = value["budget_source"]
+    if value["category"] == "rate_limited" and value.get("rate_limit_reason") in (
+        "quota_exhausted", "transient_rate_limit", "rate_limit_unspecified",
+    ):
+        result["rate_limit_reason"] = value["rate_limit_reason"]
     return result
+
+
+def safe_worker_error_message(error_type: str) -> str:
+    """Fixed transport text; exception strings are never a disclosure authority."""
+    return {
+        "CodexWorkerAuthenticationError": "Codex authentication failed",
+        "CodexWorkerRateLimited": "Codex was rate limited",
+        "CodexWorkerTimeout": "Codex execution timed out",
+        "CodexWorkerUnavailable": "Codex execution unavailable",
+        "CodexWorkerOutputError": "Codex output rejected before PA validation",
+        "CodexWorkerExecutionError": "Codex execution failed; cause is unknown",
+        "CodexWorkerStopped": "Codex role stopped",
+    }.get(error_type, "Codex worker failed")
 
 
 def _failure_detail(
