@@ -1,8 +1,6 @@
 <!-- knowledge: overview; aliases: 震荡区间交易策略 -->
 【文件定位】本文件职责：在已确认震荡区间中，评估产品政策获准的单侧边界方案。在诊断结果为震荡区间（trading_range）或趋势型交易区间（trending_tr）时加载。neutral 区间边界权限的完整条件只在人设文件定义，不由本专篇另建权限。
 
-⚠️ **PA Agent 硬约束**：单次只选一侧，不同时挂双边；禁止趋势逆势、追高潮和仓位管理，PA 保持 price-only。
-
 ⚠️ 【trending_tr vs trading_range】
 | 特征 | trading_range | trending_tr |
 |---|---|---|

@@ -1,8 +1,6 @@
 <!-- knowledge: overview; aliases: 下跌通道交易策略 -->
 【文件定位】在已确认下跌通道中，给出**顺势做空**方案。仅在 direction=bearish（或 AIS）时加载。
 
-⚠️ **PA Agent 硬约束**：**禁止逆势做多**、禁止追高潮、禁止仓位管理、不依赖成交量。
-
 【核心知识】
 <!-- knowledge: chapter-001 -->
 

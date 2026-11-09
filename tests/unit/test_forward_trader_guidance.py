@@ -10,15 +10,19 @@ from pa_agent.ai.pa_provider_contracts import schema_for_joint_stage2_draft
 from pa_agent.ai.prompt_assembler import PromptAssembler, stage2_prompt_txt_files
 from pa_agent.ai.router import route_strategy_files
 from pa_agent.config.paths import PROMPT_DIR
+from pa_agent.config.settings import PromptSettings
 from tests.integration.conftest import VALID_STAGE1, make_frame
 
 
-def _delivered(backend: str, joint: bool) -> tuple[str, str]:
+def _delivered(backend: str, joint: bool, *, full_library: bool = False) -> tuple[str, str]:
     stage1 = copy.deepcopy(VALID_STAGE1)
     stage1.update(cycle_position="trading_range", direction="neutral",
                   detected_patterns=["h2", "breakout_failure"])
     stage1["bar_analysis"]["always_in"] = "neutral"
-    assembler = PromptAssembler(PROMPT_DIR)
+    assembler = PromptAssembler(
+        PROMPT_DIR,
+        prompt_settings=PromptSettings(stage2_load_full_strategy_library=full_library),
+    )
     frame = make_frame()
     strategies = route_strategy_files(stage1)
     if backend == "direct":
@@ -30,7 +34,9 @@ def _delivered(backend: str, joint: bool) -> tuple[str, str]:
         return messages[0]["content"], messages[-1]["content"]
     modules, manifest = build_knowledge_bundle(
         prompt_dir=PROMPT_DIR,
-        knowledge_ids=stage2_prompt_txt_files(strategies, direction="neutral"),
+        knowledge_ids=stage2_prompt_txt_files(
+            strategies, direction="neutral", load_full_strategy_library=full_library,
+        ),
         role="stage2", joint_stage2=joint,
     )
     assert all(item["loading_policy"] == "mandatory" for item in manifest["modules"])
@@ -112,3 +118,32 @@ def test_single_policy_file_is_resolved_identically_and_missing_policy_fails_clo
     direct = PromptAssembler(tmp_path)._load(PERSONA)
     modules, _ = build_knowledge_bundle(prompt_dir=tmp_path, knowledge_ids=[PERSONA], role='stage1')
     assert ''.join(s['text'] for s in modules[PERSONA]['sections']) == direct
+
+
+@pytest.mark.parametrize("backend", ["direct", "codex"])
+def test_joint_full_library_has_one_product_policy_without_price_only_revocations(backend):
+    policy, delivered = _delivered(backend, True, full_library=True)
+    assert "Host 已验收的 VPA 报告" in policy
+    assert "neutral 区间边界权限" in policy
+    for stale_rule in (
+        "**PA Agent 硬约束**",
+        "4. **不依赖成交量**：成交量不作为识别或下单必要条件。",
+        "禁止仓位管理。不依赖成交量。",
+        "**PA Agent 不依赖成交量**识别或决策",
+        "**PA Agent 不依赖成交量**",
+        "PA Agent 不依赖成交量",
+    ):
+        assert stale_rule not in delivered, stale_rule
+    # Keep both directions and the actual Brooks examples, including context
+    # that the current execution policy does not authorize as a new order.
+    for concept in ("High 1/High 2", "Low 1/Low 2", "MTR", "SPS", "微型通道"):
+        assert concept in delivered
+
+
+@pytest.mark.parametrize("backend", ["direct", "codex"])
+def test_price_only_full_library_keeps_its_own_role_and_single_product_policy(backend):
+    policy, delivered = _delivered(backend, False, full_library=True)
+    assert "只依赖 K 线与 EMA20" in policy
+    assert "neutral 区间边界权限" in policy
+    assert "Host 已验收的 VPA 报告" not in policy + delivered
+    assert "**PA Agent 硬约束**" not in delivered

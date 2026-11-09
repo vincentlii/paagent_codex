@@ -1,0 +1,134 @@
+{
+  "protocol": "pa_v1_f1_golden_change_review_v1",
+  "before_commit": "e760382d364096542d03c1bc0729969f9eefafa6",
+  "cases": {
+    "original_pa": {
+      "before_sha256": "42f82be89b9c0324b71677afea931ddcc58f04cc689c5822751104f8481e4c32",
+      "after_sha256": "25b31897c2e01c631787c0df8f2e77399677153af429df3c20c935919854a774",
+      "changed_leaf_paths": [
+        "/record/call_attempts/0/initial_context_bytes",
+        "/record/call_attempts/0/initial_context_tokens",
+        "/record/call_attempts/0/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/0/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/0/request_hash",
+        "/record/call_attempts/1/initial_context_bytes",
+        "/record/call_attempts/1/initial_context_tokens",
+        "/record/call_attempts/1/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/1/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/1/request_hash",
+        "/record/role_runtime/metrics/values/initial_context_bytes/actual_sum",
+        "/record/role_runtime/metrics/values/initial_context_tokens/estimated_sum",
+        "/record/stage1_messages/0/content",
+        "/record/stage1_messages/1/content",
+        "/record/stage2_messages/0/content",
+        "/record/stage2_messages/1/content",
+        "/record/stage2_messages/3/content"
+      ],
+      "other_record_fields_equal": true
+    },
+    "vpa_off": {
+      "before_sha256": "e29942e1206c6227501e45e097385c45a68cf51dc13b7ddfd704d47dc1295248",
+      "after_sha256": "890349f02338bed17b5a5be447ca1db009c0cc31aec849fcf7d9791bc1fca940",
+      "changed_leaf_paths": [
+        "/record/call_attempts/0/initial_context_bytes",
+        "/record/call_attempts/0/initial_context_tokens",
+        "/record/call_attempts/0/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/0/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/0/request_hash",
+        "/record/call_attempts/1/initial_context_bytes",
+        "/record/call_attempts/1/initial_context_tokens",
+        "/record/call_attempts/1/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/1/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/1/request_hash",
+        "/record/role_runtime/metrics/values/initial_context_bytes/actual_sum",
+        "/record/role_runtime/metrics/values/initial_context_tokens/estimated_sum",
+        "/record/stage1_messages/0/content",
+        "/record/stage1_messages/1/content",
+        "/record/stage2_messages/0/content",
+        "/record/stage2_messages/1/content",
+        "/record/stage2_messages/3/content"
+      ],
+      "other_record_fields_equal": true
+    },
+    "shadow": {
+      "before_sha256": "0660f2efbb73cf20ad639462140d1f52dffe98bda2c61c226cc32150b5a3b21e",
+      "after_sha256": "5659a097478e127e995b1bfe124de58c39e623e7c4fbd0e2d0a556efd0ec9e24",
+      "changed_leaf_paths": [
+        "/record/call_attempts/0/initial_context_bytes",
+        "/record/call_attempts/0/initial_context_tokens",
+        "/record/call_attempts/0/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/0/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/0/request_hash",
+        "/record/call_attempts/1/initial_context_bytes",
+        "/record/call_attempts/1/initial_context_tokens",
+        "/record/call_attempts/1/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/1/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/1/request_hash",
+        "/record/role_runtime/metrics/values/initial_context_bytes/actual_sum",
+        "/record/role_runtime/metrics/values/initial_context_tokens/estimated_sum",
+        "/record/stage1_messages/0/content",
+        "/record/stage1_messages/1/content",
+        "/record/stage2_messages/0/content",
+        "/record/stage2_messages/1/content",
+        "/record/stage2_messages/3/content"
+      ],
+      "other_record_fields_equal": true
+    },
+    "joint": {
+      "before_sha256": "5f8b144ea9df7e193b5f03f24f782834119f8dda9f5bb42db493ac258894380b",
+      "after_sha256": "c207875d8d7f0286f393df5c5c32d6b03d64a85278c96423ad98eb99d3160605",
+      "changed_leaf_paths": [
+        "/record/call_attempts/0/initial_context_bytes",
+        "/record/call_attempts/0/initial_context_tokens",
+        "/record/call_attempts/0/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/0/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/0/request_hash",
+        "/record/call_attempts/2/initial_context_bytes",
+        "/record/call_attempts/2/initial_context_tokens",
+        "/record/call_attempts/2/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/2/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/2/request_hash",
+        "/record/role_runtime/metrics/values/initial_context_bytes/actual_sum",
+        "/record/role_runtime/metrics/values/initial_context_tokens/estimated_sum",
+        "/record/stage1_messages/0/content",
+        "/record/stage1_messages/1/content",
+        "/record/stage2_messages/0/content",
+        "/record/stage2_messages/1/content",
+        "/record/stage2_messages/4/content"
+      ],
+      "other_record_fields_equal": true
+    },
+    "gate_stop": {
+      "before_sha256": "04989a7f7fb91a48e1ef030b23ade9ec067840e925376e6ced3262384d64b0b3",
+      "after_sha256": "c24723e1a280fa447b8cd4ab2c387c2ab08f9a5f9218d9e2506e01f7b579df6a",
+      "changed_leaf_paths": [
+        "/record/call_attempts/0/initial_context_bytes",
+        "/record/call_attempts/0/initial_context_tokens",
+        "/record/call_attempts/0/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/0/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/0/request_hash",
+        "/record/role_runtime/metrics/values/initial_context_bytes/actual_sum",
+        "/record/role_runtime/metrics/values/initial_context_tokens/estimated_sum",
+        "/record/stage1_messages/0/content",
+        "/record/stage1_messages/1/content"
+      ],
+      "other_record_fields_equal": true
+    },
+    "vpa_failure": {
+      "before_sha256": "0bb5a0fe2c4e7172be367a473d050e5c03723f6afc14eca4c6f320a5d42ddc09",
+      "after_sha256": "bd540731c9c7f7cc50062f8bf21490fa2b6bf8e585bb0a59521872a2e46a09e4",
+      "changed_leaf_paths": [
+        "/record/call_attempts/0/initial_context_bytes",
+        "/record/call_attempts/0/initial_context_tokens",
+        "/record/call_attempts/0/metrics/values/initial_context_bytes/value",
+        "/record/call_attempts/0/metrics/values/initial_context_tokens/value",
+        "/record/call_attempts/0/request_hash",
+        "/record/role_runtime/metrics/values/initial_context_bytes/actual_sum",
+        "/record/role_runtime/metrics/values/initial_context_tokens/estimated_sum",
+        "/record/stage1_messages/0/content",
+        "/record/stage1_messages/1/content"
+      ],
+      "other_record_fields_equal": true
+    }
+  }
+}

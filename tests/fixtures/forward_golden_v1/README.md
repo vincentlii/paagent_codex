@@ -7,3 +7,5 @@
 JSON使用明确canonical序列化后gzip压缩（mtime=0），解压即完整可读record、调用顺序和保存分支。测试逐字节比较完整解压内容；关键市场字段、分支改变会失败。gzip用于保存完整知识原文，不是摘要。
 
 验证命令：`python -m pytest tests/unit/test_forward_golden_records.py`或`python tools/capture_forward_golden.py`。不自动接受新输出；只有明确审阅行为变化时才用`--write`重新捕获并检查差异。该工具、fixture及输入一并进入源码版本，不再依赖被删除的一次性比较脚本。真实耗时、缓存命中率和收益仍须另行观察。
+
+2026-11-10简化v1的F1a已清理教材中的重复产品硬约束和无角色范围的量能禁令。重新捕获前对六类完整record逐叶审阅，差异仅消息原文、请求摘要及对应输入字节/token估计，其余字段和调用/保存分支不变。[差异回执](../../../docs/quality/evidence/pa_vpa_v1_f1_golden_delta.json)保存修改前后的完整内容摘要与全部差异路径，阶段核对见[实施账本](../../../docs/quality/pa_vpa_v1_implementation.md)。
