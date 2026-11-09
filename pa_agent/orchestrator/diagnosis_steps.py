@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import copy
 import logging
-from typing import TYPE_CHECKING, Any, Callable
-
-if TYPE_CHECKING:
-    pass
+from dataclasses import dataclass
+from typing import Any, Callable
 
 from pa_agent.ai.codex_analysis_backend import FullChainFallbackRequired
 from pa_agent.ai.json_validator import Ok, ValidationError
@@ -34,9 +32,6 @@ from pa_agent.orchestrator.pipeline_support import (
 from pa_agent.orchestrator.call_ledger import CallAttemptLedger
 from pa_agent.orchestrator.decision_steps import run_decision, ValidatedDiagnosis, DecisionContext, DecisionCallbacks
 
-
-from dataclasses import dataclass
-
 @dataclass(frozen=True)
 class AnalysisInputs:
     mode: str
@@ -62,24 +57,16 @@ class AnalysisCallbacks:
     on_stage2_files: Callable | None
 
 
-def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
-                  callbacks: AnalysisCallbacks) -> AnalysisRecord:
-    mode, pipeline, joint_enabled = inputs.mode, inputs.pipeline, inputs.joint_enabled
-    previous_record, incremental_new_bar_count = inputs.previous_record, inputs.incremental_new_bar_count
-    htf_context, frozen_vpa_catalog = inputs.htf_context, inputs.frozen_vpa_catalog
-    backend_fallback_context, monitoring_task_id = inputs.backend_fallback_context, inputs.monitoring_task_id
-    history_context_version = inputs.history_context_version
-    cancel_token, on_event = callbacks.cancel_token, callbacks.on_event
-    on_stage1_reasoning, on_stage1_content = callbacks.on_stage1_reasoning, callbacks.on_stage1_content
-    on_stage2_reasoning, on_stage2_content = callbacks.on_stage2_reasoning, callbacks.on_stage2_content
-    on_stage_prompt, on_stage2_files = callbacks.on_stage_prompt, callbacks.on_stage2_files
-    # ── Step 1: Build partial record ──────────────────────────────────────
+def _initialize_record(
+    self, frame: KlineFrame, inputs: AnalysisInputs,
+) -> AnalysisRecord:
+    """Bind the partial record to the settings and actual backend identity."""
     record = _build_empty_record(
         frame,
         self._settings,
-        htf_context=htf_context,
+        htf_context=inputs.htf_context,
         prompt_dir=self._runtime_prompt_dir(),
-        monitoring_task_id=monitoring_task_id,
+        monitoring_task_id=inputs.monitoring_task_id,
         take_profit_policy=self.take_profit_policy,
     )
     backend_runtime_identity = getattr(
@@ -100,17 +87,90 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
         }
     )
     record.role_runtime.update(analysis_model_identity(record))
-    if backend_fallback_context:
+    if inputs.backend_fallback_context:
         record = record.model_copy(
             update={
                 "role_runtime": {
                     **copy.deepcopy(record.role_runtime),
                     "backend_fallback": copy.deepcopy(
-                        backend_fallback_context
+                        inputs.backend_fallback_context
                     ),
                 }
             }
         )
+    return record
+
+
+def _build_diagnosis_request(
+    self, frame: KlineFrame, run_assembler, record: AnalysisRecord, inputs: AnalysisInputs,
+) -> tuple[list[dict], dict[str, Any]]:
+    """Prepare price-only messages and role input for the frozen snapshot."""
+    previous_record = inputs.previous_record
+    incremental_new_bar_count = inputs.incremental_new_bar_count
+    htf_context = inputs.htf_context
+    # Resolve analysis mode from settings (default: original)
+    analysis_mode = "original"
+    if self._settings is not None:
+        analysis_mode = str(
+            getattr(self._settings.general, "analysis_mode", "original") or "original"
+        )
+
+    if self._analysis_backend.backend_id == "codex_agent":
+        messages_s1 = []
+    elif previous_record is not None and incremental_new_bar_count is not None:
+        messages_s1 = run_assembler.build_incremental_stage1(
+            frame,
+            previous_record,
+            incremental_new_bar_count,
+            analysis_mode=analysis_mode,
+            provider_settings=getattr(self._settings, "provider", None),
+            htf_context=htf_context,
+        )
+    else:
+        messages_s1 = run_assembler.build_stage1(
+            frame,
+            analysis_mode=analysis_mode,
+            htf_context=htf_context,
+        )
+    from pa_agent.ai.higher_timeframe import serialize_agent_higher_timeframe_evidence
+    from pa_agent.ai.prompt_assembler import stage1_prompt_txt_files
+
+    previous_context = None
+    if previous_record is not None:
+        from pa_agent.ai.vpa_sanitizer import price_only_history
+        previous_context = {
+            "stage1_diagnosis": price_only_history(previous_record.stage1_diagnosis),
+            "stage2_decision": price_only_history(previous_record.stage2_decision),
+        }
+    stage1_agent_context = {
+        "task_id": record.meta.run_id,
+        "symbol": frame.symbol,
+        "timeframe": frame.timeframe,
+        "analysis_mode": analysis_mode,
+        "higher_timeframe": serialize_agent_higher_timeframe_evidence(htf_context),
+        "previous_analysis": previous_context,
+        "incremental_new_bar_count": incremental_new_bar_count,
+        "role_protocol": run_assembler.build_stage1_agent_protocol(
+            frame,
+            analysis_mode=analysis_mode,
+            incremental_new_bar_count=incremental_new_bar_count,
+        ),
+        "allowed_knowledge_ids": stage1_prompt_txt_files(),
+    }
+    return messages_s1, stage1_agent_context
+
+
+def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
+                  callbacks: AnalysisCallbacks) -> AnalysisRecord:
+    mode, pipeline, joint_enabled = inputs.mode, inputs.pipeline, inputs.joint_enabled
+    previous_record, incremental_new_bar_count = inputs.previous_record, inputs.incremental_new_bar_count
+    htf_context, frozen_vpa_catalog = inputs.htf_context, inputs.frozen_vpa_catalog
+    history_context_version = inputs.history_context_version
+    cancel_token, on_event = callbacks.cancel_token, callbacks.on_event
+    on_stage1_reasoning, on_stage1_content = callbacks.on_stage1_reasoning, callbacks.on_stage1_content
+    on_stage2_reasoning, on_stage2_content = callbacks.on_stage2_reasoning, callbacks.on_stage2_content
+    on_stage_prompt, on_stage2_files = callbacks.on_stage_prompt, callbacks.on_stage2_files
+    record = _initialize_record(self, frame, inputs)
     call_arm = self._call_arm
     ledger = CallAttemptLedger(backend_id=self._analysis_backend.backend_id, arm=call_arm,
                                calls=record.call_attempts)
@@ -172,56 +232,9 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
     # ── Step 3: Stage 1 started ───────────────────────────────────────────
     on_event(OrchestratorEvent.Stage1Started)
 
-    # Resolve analysis mode from settings (default: original)
-    analysis_mode = "original"
-    if self._settings is not None:
-        analysis_mode = str(
-            getattr(self._settings.general, "analysis_mode", "original") or "original"
-        )
-
-    # ── Step 4: Build Stage 1 messages ───────────────────────────────────
-    if self._analysis_backend.backend_id == "codex_agent":
-        messages_s1 = []
-    elif previous_record is not None and incremental_new_bar_count is not None:
-        messages_s1 = run_assembler.build_incremental_stage1(
-            frame,
-            previous_record,
-            incremental_new_bar_count,
-            analysis_mode=analysis_mode,
-            provider_settings=getattr(self._settings, "provider", None),
-            htf_context=htf_context,
-        )
-    else:
-        messages_s1 = run_assembler.build_stage1(
-            frame,
-            analysis_mode=analysis_mode,
-            htf_context=htf_context,
-        )
-    from pa_agent.ai.higher_timeframe import serialize_agent_higher_timeframe_evidence
-    from pa_agent.ai.prompt_assembler import stage1_prompt_txt_files
-
-    previous_context = None
-    if previous_record is not None:
-        from pa_agent.ai.vpa_sanitizer import price_only_history
-        previous_context = {
-            "stage1_diagnosis": price_only_history(previous_record.stage1_diagnosis),
-            "stage2_decision": price_only_history(previous_record.stage2_decision),
-        }
-    stage1_agent_context = {
-        "task_id": record.meta.run_id,
-        "symbol": frame.symbol,
-        "timeframe": frame.timeframe,
-        "analysis_mode": analysis_mode,
-        "higher_timeframe": serialize_agent_higher_timeframe_evidence(htf_context),
-        "previous_analysis": previous_context,
-        "incremental_new_bar_count": incremental_new_bar_count,
-        "role_protocol": run_assembler.build_stage1_agent_protocol(
-            frame,
-            analysis_mode=analysis_mode,
-            incremental_new_bar_count=incremental_new_bar_count,
-        ),
-        "allowed_knowledge_ids": stage1_prompt_txt_files(),
-    }
+    messages_s1, stage1_agent_context = _build_diagnosis_request(
+        self, frame, run_assembler, record, inputs,
+    )
 
     # ── Step 5: Call AI for Stage 1 ───────────────────────────────────────
     logger.debug("\n" + "="*80)
