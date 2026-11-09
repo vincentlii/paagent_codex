@@ -1,12 +1,18 @@
 # ADR-0029 集成前向候选版
 
-状态为已接受，首版授权范围已完成Windows本地验收。2026-11-06用户确认Fast关闭，其余未定参数授权实现者判断。[二次原文复核](../quality/forward_scope_recheck_20261106.md)记录原候选缺口，[补齐阶段账本](../superpowers/plans/2026-11-06-pa-vpa-completion.md)记录修复与复测，[最终逐项验收](../quality/forward_candidate_acceptance_20261109.md)记录交付及校订。用户指定先本地、最后VPS，Linux与现场能力验收另行安排。新候选尚未发布，真实前向尚未开始。
+状态为方案已接受，2026-11-10按用户要求收口为[简化方案v1](../../实施指南简化.md)，新增要求尚待实现和验收。旧候选`d0fe197`的Windows本地证据保留，[二次原文复核](../quality/forward_scope_recheck_20261106.md)、[C1–C6账本](../superpowers/plans/2026-11-06-pa-vpa-completion.md)及[旧候选验收](../quality/forward_candidate_acceptance_20261109.md)分别记录发现、修复和旧交付，不能证明v1全部完成。用户指定先本地、最后VPS。Linux、现场与真实前向为v1必经阶段，顺序另行安排。
 
 ## 依据与范围
 
-具体42项范围、步骤、阶段核对和后置内容以[实施基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)为准，来源为用户简化方案、46页实施指南及21页审查报告。
+当前42项范围、原实验变量选择、D项后置、报告原章节子问题及V项验收以[简化方案v1](../../实施指南简化.md)为准。旧[实施基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)保留先前范围和阶段历史，来源仍为用户确认、46页完整指南及21页审查报告。
 
 本版采用一次集成改造后固定Demo前向观察。逐变量A/A/B/B、历史大样本和盲评作为本次Demo观察的前置要求予以后置；原研究协议身份和研究结论口径保留。此例外不授权实盘晋级，不证明单项增益。
+
+## 2026-11-10 v1方案收口
+
+v1将“省去对照实验”落实为显式选择并实现变量。新联合任务目标选`stage2_session_mode=fresh`，`gpt-6-luna`的Stage 1和VPA选high、联合Stage 2选xhigh，repair沿被修角色档位，Fast关闭。理由和验收分别见v1的E02/E03与I05，全部属于新冻结任务/cohort，尚未实现，不改旧任务或旧候选。fresh使用完整已验证artifact与角色基线，不继承未授权会话，PA-only与旧续接语义保留。
+
+v1还要求逐角色交付冲突核查、代码级概率门槛守卫、安全失败子类及Worker域名感知出站控制。所有未完成问题必须挂本轮I包、明确D项、保留B边界、历史X事实或本轮V验收。Linux/现场/运行效果不因旧Windows测试通过而关闭。指标未过不得自动豁免，收益和VPA独立贡献不作无证据承诺。
 
 ## 冻结执行政策
 

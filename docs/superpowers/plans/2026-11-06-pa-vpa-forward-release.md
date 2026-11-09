@@ -1,6 +1,6 @@
 # PA/VPA 集成前向版实施基线
 
-> 2026-11-09，授权首版范围已完成Windows本地验收。当前交付以[42项逐项验收](../../quality/forward_candidate_acceptance_20261109.md)和[C1–C6补齐账本](2026-11-06-pa-vpa-completion.md)为准。[11月6日缺口](../../quality/forward_scope_recheck_20261106.md)为历史复核。Linux、现场新能力验收及真实前向按用户安排另行进行。
+> 2026-11-10，当前实施范围改由根[简化方案v1](../../../实施指南简化.md)的I/E/D/B/V/X台账定义，用户要求未明确后置的问题全部本轮闭环。本页保留旧范围、决定与阶段历史。旧候选`d0fe197`的[Windows验收](../../quality/forward_candidate_acceptance_20261109.md)和[C1–C6账本](2026-11-06-pa-vpa-completion.md)仍有效，但不能证明v1新增fresh会话、角色effort、全量交付核对和安全要求已实现。Linux、现场和真实前向为v1待完成阶段。
 
 > 执行采用 `superpowers:executing-plans`，独立任务可委托实现。每阶段由 PA、Wyckoff VPA、量化软件架构三个视角核对。只有本页勾选并附验证证据的阶段才算完成。
 

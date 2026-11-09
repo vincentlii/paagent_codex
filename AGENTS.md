@@ -1,7 +1,7 @@
 # AGENTS
 
 - 回复与长期文档优先中文。工作前读 `.agents/skills/paagent-change-guardrails/SKILL.md`、`docs/knowledge/README.md`，按改动类型读 `docs/knowledge/task-entry-reference.md` 的适用专项契约及其源码、测试、ADR；索引不替代原始证据。
-- 当前PA/VPA集成候选以 `docs/superpowers/plans/2026-11-06-pa-vpa-forward-release.md` 和 `docs/architecture/ADR-0029-integrated-forward-candidate.md` 为实施范围；每阶段核对简化方案、实施指南、审查报告，记录三角色判断、验证和偏离。
+- 当前PA/VPA以根 `实施指南简化.md` 的v1契约及 `docs/architecture/ADR-0029-integrated-forward-candidate.md` 为实施范围。旧 `docs/superpowers/plans/2026-11-06-pa-vpa-forward-release.md` 与C1–C6仅为旧候选证据。每阶段核对简化v1、完整指南与审查报告，逐问题记录实现、后置、三角色判断、验证和偏离，未归属后置的缺口必须本轮闭环。
 - Codex Backend、Dashboard、Runtime、Skills和部署先读 `docs/knowledge/codex-analysis-north-star.md`；改PA/VPA融合先读 `CONTEXT.md`、`docs/wyckoff_vpa_integration.md` 及相关ADR。长期不变量优先，历史状态不能覆盖新授权。
 - 独立Zeussy ICT先读 `ict_bot/AGENTS.md`、`ict_bot/IMPLEMENTATION_PLAN.md`、`ict_bot/DOCUMENTATION.md`，采用ICT专业＋软件工程审阅；它与PA+ICT辅助研究分属不同范围，不据一方状态否定或扩大另一方权限。用户已有ICT改动必须保留。
 - 程序拥有确定性事实、引用范围、Schema、订单数学和执行安全；LLM拥有背景、周期、Setup、位置、结构失效、信号与量价解释。Brooks Router唯一，`pa_provider_contracts.py`是唯一Draft v2物化器；normalizer不得补市场语义或价格。
