@@ -7,7 +7,7 @@ import json
 
 from pa_agent.ai.trade_execution_context import TradeExecutionContext
 from pa_agent.execution.demo_contracts import MAPPINGS
-from pa_agent.operations.forward_statistics import _decimal_or_none, cost_distribution
+from pa_agent.operations.forward_statistics import _decimal_or_none, cost_distribution, public_cost_distribution
 
 
 _REASONS = frozenset({'commission_net_equation_failed','commission_unavailable','confidence_below_threshold',
@@ -107,9 +107,7 @@ def public_expected_cost_groups(groups):
         for metric in _METRICS:
             distribution = group.get(metric)
             if isinstance(distribution,dict):
-                item[metric] = {key:distribution[key] for key in ('known_count','unknown_count','mean','p05','p50','p95')
-                    if key in distribution and (distribution[key] is None or _decimal_or_none(distribution[key]) is not None)
-                    and type(distribution[key]) in (int,float,type(None))}
+                item[metric] = public_cost_distribution(distribution)
         cases = group.get('near_threshold')
         item['near_threshold'] = [_public_case(value) for value in (cases[:3] if isinstance(cases,list) else [])
                                   if isinstance(value,dict)]
@@ -129,3 +127,42 @@ def _public_case(value):
         for row in (cases[:3] if isinstance(cases,list) else []) if isinstance(row,dict)
         and type(row.get('slippage_ticks')) is int and row['slippage_ticks'] in (0,1,2)]
     return item
+
+
+def market_stop_deviation(intent, request, children, fills, classifications, *, outcome_known_at_ms):
+    """Compare classified market SL fills with the frozen trigger, including any price improvement."""
+    mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else 'market'
+    if mode not in ('market','stop_market_tp_limit') or request.stop != intent.stop:
+        return None
+    stops = {oid:received for oid,(side,received) in classifications.items() if side=='sl'}
+    if not stops:
+        return None
+    child_types = {str(child['order_id']):json.loads(child['body']).get('ordType') for child in children
+                   if str(child['order_id']) in stops}
+    if set(child_types)!=set(stops) or any(kind!='market' for kind in child_types.values()):
+        return None
+    with localcontext() as arithmetic:
+        arithmetic.prec = 64
+        exit_fills = [f for f in fills if str(f['ordId']) in stops]
+        quantity = sum(Decimal(f['fillSz']) for f in exit_fills)
+        stop_notional = quantity*intent.stop
+        fill_notional = sum(Decimal(f['fillSz'])*Decimal(f['fillPx']) for f in exit_fills)
+        adverse = stop_notional-fill_notional if intent.side=='buy' else fill_notional-stop_notional
+        multiplier = request.notional/(request.px*request.sz)
+        policy = (intent.price_adjustment or {}).get('policy')
+        tick = _decimal_or_none(policy.get('tick_size')) if isinstance(policy,dict) else None
+        risk_distance = abs(intent.entry-intent.stop)
+        entered = sum(Decimal(f['fillSz']) for f in fills if f['side']==intent.side)
+        return dict(scope='market_stop_fill_vs_frozen_trigger',known_at_ms=max(outcome_known_at_ms,*stops.values()),
+            filled_quantity=str(quantity),planned_stop_price=str(intent.stop),fill_avg_price=str(fill_notional/quantity),
+            adverse_price_delta=str(adverse/quantity),adverse_usdt=str(adverse*multiplier),
+            adverse_ticks=str(adverse/(quantity*tick)) if tick is not None and tick>0 else None,
+            adverse_r=str(adverse/(risk_distance*entered)) if risk_distance>0 and entered>0 else None)
+
+
+def public_market_stop_deviation(value):
+    if not isinstance(value,dict) or value.get('scope')!='market_stop_fill_vs_frozen_trigger':
+        return None
+    return {k:value[k] for k in ('scope','known_at_ms','filled_quantity','planned_stop_price','fill_avg_price',
+            'adverse_price_delta','adverse_usdt','adverse_ticks','adverse_r') if k in value
+            and (value[k] is None or type(value[k]) in (int,str))}

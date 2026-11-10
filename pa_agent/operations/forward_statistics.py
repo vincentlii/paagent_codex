@@ -210,6 +210,14 @@ def cost_distribution(samples):
                 **{f'p{p:02}':_percentile(ordered,p/100) if ordered else None for p in (5,50,95)})
 
 
+def public_cost_distribution(distribution):
+    if not isinstance(distribution,dict):
+        return {}
+    return {key:distribution[key] for key in ('known_count','unknown_count','mean','p05','p50','p95')
+            if key in distribution and type(distribution[key]) in (int,float,type(None))
+            and (distribution[key] is None or _decimal_or_none(distribution[key]) is not None)}
+
+
 def _cluster_interval(clusters, samples, seed):
     """每次抽取相同数量的收盘组; 保留组内全部 episode, 再求总体均值。"""
     groups = [

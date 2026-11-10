@@ -6,22 +6,22 @@ import json
 EXIT_CLASSIFICATION = 'exit_trigger_classification_v1'
 
 
-def actual_tp_first(db,intent,legs,children,fills,*,outcome_known_at_ms,now_ms):
+def actual_exit_classifications(db,intent,legs,children,fills,*,now_ms):
     """Require every owned exit to have one consistent, already received TP/SL classification."""
     entries = {str(json.loads(leg['response']).get('ordId')) for leg in legs if leg['leg']=='entry'}
     exits = {str(fill['ordId']) for fill in fills if str(fill['ordId']) not in entries}
     if not exits:
-        return None,None,'no_reconciled_exit_fills'
+        return {},'no_reconciled_exit_fills'
     parents = {leg['client_id'] for leg in legs if leg['leg']=='oco'}
     mappings = {}
     for child in children:
         oid = str(child['order_id'])
         if oid in exits and child['parent_client_id'] in parents:
             if oid in mappings and mappings[oid] != child['parent_client_id']:
-                return None,None,'exit_order_parent_conflict'
+                return {},'exit_order_parent_conflict'
             mappings[oid] = child['parent_client_id']
     if set(mappings)!=exits:
-        return None,None,'exit_fills_without_tp_sl_classification'
+        return {},'exit_fills_without_tp_sl_classification'
 
     classifications = {oid:{} for oid in exits}
     for raw,received in db.execute('SELECT payload,at_ms FROM events WHERE intent_id=? AND kind=? '
@@ -30,22 +30,28 @@ def actual_tp_first(db,intent,legs,children,fills,*,outcome_known_at_ms,now_ms):
         try:
             event = json.loads(raw)
         except (ValueError,TypeError):
-            return None,None,'invalid_exit_classification_receipt'
+            return {},'invalid_exit_classification_receipt'
         if (not isinstance(event,dict) or type(received) is not int
                 or any(not isinstance(event.get(key),str) for key in
                        ('order_id','actual_side','inst_id','parent_client_id'))):
-            return None,None,'invalid_exit_classification_receipt'
+            return {},'invalid_exit_classification_receipt'
         oid = event.get('order_id')
         side = event.get('actual_side')
         if (event.get('inst_id')==intent.inst_id and oid in mappings
                 and event.get('parent_client_id')==mappings[oid] and side in ('tp','sl')):
             classifications[oid].setdefault(side,received)
     if any(len(values)!=1 for values in classifications.values()):
-        return None,None,'exit_classification_missing_or_conflicting_at_report_time'
-    sides = {next(iter(values)) for values in classifications.values()}
+        return {},'exit_classification_missing_or_conflicting_at_report_time'
+    return {oid:next(iter(values.items())) for oid,values in classifications.items()},None
+
+
+def actual_tp_first(classifications,reason,*,outcome_known_at_ms):
+    if reason:
+        return None,None,reason
+    sides = {side for side,_ in classifications.values()}
     if len(sides)!=1:
         return None,None,'mixed_exits_without_confirmed_tp_sl_order'
-    known = max(outcome_known_at_ms, *(next(iter(values.values())) for values in classifications.values()))
+    known = max(outcome_known_at_ms, *(received for _,received in classifications.values()))
     return int(sides=={'tp'}),known,None
 
 

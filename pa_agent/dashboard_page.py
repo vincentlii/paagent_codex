@@ -115,8 +115,12 @@ function renderForward(data){
   if(!actual.length)line(box,'暂无实际执行分组。');
   for(const g of actual){
     const node=card('实际执行',g);
-    line(node,`计划 ${number(g.plan_count)} · 已核对平仓 ${number(g.known_closed_count)} · 佣金后净R合计 ${number(g.sum_net_r)}`);
-    probability(node,g.probability);line(node,'资金费未按计划分摊。');
+    line(node,`计划 ${number(g.plan_count)} · 有成交的账本平仓 ${number(g.closed_fill_plan_count)} · 佣金后R已知 ${number(g.known_closed_count)} · 佣金后R合计 ${number(g.sum_net_r)}`);
+    for(const [field,title] of [['gross_r','毛R'],['net_r','佣金后R'],['fee_r','佣金/R'],['market_stop_adverse_r','市价止损偏离/R']]){
+      if(!g[field])continue;
+      const d=object(g[field]);line(node,`${title} · 已知 ${number(d.known_count)} · 未知或不适用 ${number(d.unknown_count)} · p05 / p50 / p95 ${number(d.p05)} / ${number(d.p50)} / ${number(d.p95)}`);
+    }
+    probability(node,g.probability);line(node,'止损偏离以冻结触发价为基准。资金费见交易总览的模拟账户账单，逐笔归属未知。');
   }
   add(box,'h3','正式时段 ITT · Host 时段分母');
   const formal=rows(data.formal_groups);
@@ -185,7 +189,8 @@ function renderForward(data){
   if(!reviews.length)line(box,'暂无逐笔事实复盘。');
   for(const r of reviews){
     const detail=disclosure(box,['review',r.task_id,r.run_id,r.cohort_id],`${identity(r)} · task ${label(r.task_id)} · run ${label(r.run_id)} · ${label(r.state)}`,'forward-detail'),v=object(r.review),post=object(v.post_exit);
-    line(detail,`原因 ${label(r.reason)} · 净R ${number(r.net_r)} · 费用 ${number(r.fees)} · 原始先验 ${numeric(r.raw_prior)?number(r.raw_prior)+'%':'未知'}（未校准）`);
+    line(detail,`原因 ${label(r.reason)} · 毛R ${number(r.gross_r)} · 佣金后R ${number(r.net_r)} · 费用 ${number(r.fees)} · 原始先验 ${numeric(r.raw_prior)?number(r.raw_prior)+'%':'未知'}（未校准）`);
+    if(r.market_stop_deviation){const sl=object(r.market_stop_deviation);line(detail,`市价止损 · 冻结触发价 ${number(sl.planned_stop_price)} · 实际均价 ${number(sl.fill_avg_price)} · 不利偏离 ${number(sl.adverse_price_delta)} / ${number(sl.adverse_ticks)} tick · ${number(sl.adverse_r)} R`);}
     line(detail,`MAE ${number(v.mae_r)} R · MFE ${number(v.mfe_r)} R · 入场棒数 ${number(v.bars_to_entry)} · 退出棒数 ${number(v.bars_to_exit)}`);
     line(detail,`入场时间 ${time(v.entry_time_ms)} · 退出时间 ${time(v.exit_time_ms)} · 复盘状态 ${label(v.metrics_status)}`);
     line(detail,`退出后 ${number(post.requested_bars??post.bars)} 棒 · TP1触达 ${yesNo(post.tp1_touched)} · SL触达 ${yesNo(post.stop_touched)} · 状态 ${label(post.status)}`);

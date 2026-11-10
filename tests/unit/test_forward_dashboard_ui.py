@@ -381,6 +381,7 @@ def test_null_numbers_are_unknown_and_real_zero_is_preserved():
                     "plan_count": None,
                     "known_closed_count": None,
                     "sum_net_r": None,
+                    "gross_r": {"known_count": 0, "unknown_count": 1, "p05": None, "p50": None, "p95": None},
                     "probability": {"sample_count": None, "brier_score": None, "ece": None},
                 }
             ],
@@ -399,8 +400,9 @@ def test_null_numbers_are_unknown_and_real_zero_is_preserved():
                 }
             ],
         },
-        """
-      assert.match(text(),/计划 未知.*已核对平仓 未知.*净R合计 未知/);
+        r"""
+      assert.match(text(),/计划 未知.*有成交的账本平仓 未知.*佣金后R已知 未知.*佣金后R合计 未知/);
+      assert.match(text(),/毛R.*已知 0.*未知或不适用 1.*p05 \/ p50 \/ p95 未知 \/ 未知 \/ 未知/);
       assert.match(text(),/可靠性样本 未知.*Brier 未知.*ECE 未知/);
       assert.match(text(),/时段 未知.*已知 0.*删失 未知.*缺失 未知/);
       assert.match(text(),/ITT净R均值 未知.*95%区间 未知/);

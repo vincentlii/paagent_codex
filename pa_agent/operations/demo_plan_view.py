@@ -131,10 +131,10 @@ def plan_view(intent, request, row, legs, children, fills, quote, now_ms):
             result.update(pnl="0", sync_required=False)
             return result
         result['owned_fills_reconciled'] = True
-        if not fees_known:
-            return result
         value = sum((amounts.get(oid, Decimal(0)) for oid in exits), Decimal(0)) - amounts[entry_id]
         if remaining:
+            if not fees_known:
+                return result
             timestamp = int(quote["ts"])
             if not 0 <= now_ms - timestamp <= 30000:
                 return result
@@ -142,8 +142,11 @@ def plan_view(intent, request, row, legs, children, fills, quote, now_ms):
             value += remaining * mark
             result["valuation_at_ms"] = timestamp
         multiplier = request.notional / (request.px * request.sz)
-        pnl = (value if intent.side == "buy" else -value) * multiplier + fees
-        result.update(pnl=str(pnl), sync_required=False)
+        gross = (value if intent.side == "buy" else -value) * multiplier
+        if not remaining:
+            result['gross_pnl_usdt'] = str(gross)
+        if fees_known:
+            result.update(pnl=str(gross+fees), fees=str(fees), sync_required=False)
         return result
     except (KeyError, ValueError, TypeError, StopIteration, InvalidOperation, ArithmeticError):
         return result

@@ -23,26 +23,29 @@ def cross_venue_touches(intent,observations,*,now_ms):
         available_at_ms=intent.generated_at_ms,expires_at_ms=intent.expires_at_ms,observed_at_ms=now_ms)
 
 
-def fact_review(db,intent,legs,children,fills,*,observations,now_ms,ownership_verified):
+def observed_fills(db,fills):
+    received=[]
+    for fill in fills:
+        receipt=db.execute("SELECT MIN(at_ms) FROM events WHERE kind='exchange_fill_observed_v1' "
+            "AND json_extract(payload,'$.inst_id')=? AND json_extract(payload,'$.trade_id')=? "
+            "AND json_extract(payload,'$.payload_digest')=?",
+            (fill['instId'],fill['tradeId'],digest(fill))).fetchone()[0]
+        received.append(dict(fill,observed_at_ms=receipt))
+    return received
+
+
+def fact_review(intent,legs,children,received,*,observations,now_ms,ownership_verified):
     entries,exits=set(),set()
     for leg in legs:
         ids={str(v) for v in [json.loads(leg['response']).get('ordId'),
             *[c['order_id'] for c in children if c['parent_client_id']==leg['client_id']]] if v}
         (entries if leg['leg']=='entry' else exits).update(ids)
-    received=[]
-    if ownership_verified:
-        for fill in fills:
-            receipt=db.execute("SELECT MIN(at_ms) FROM events WHERE kind='exchange_fill_observed_v1' "
-                "AND json_extract(payload,'$.inst_id')=? AND json_extract(payload,'$.trade_id')=? "
-                "AND json_extract(payload,'$.payload_digest')=?",
-                (fill['instId'],fill['tradeId'],digest(fill))).fetchone()[0]
-            received.append(dict(fill,observed_at_ms=receipt))
     bars=observations.read_path(intent.inst_id) if observations is not None else []
     plan=dict(side=intent.side,entry=str(intent.entry),stop=str(intent.stop),tp1=str(intent.tp1),
         source_bar_ms=intent.source_bar_ms,generated_at_ms=intent.generated_at_ms,inst_id=intent.inst_id,
         execution_venue='OKX_DEMO',timeframe=intent.timeframe,
         entry_order_ids=sorted(entries),exit_order_ids=sorted(exits))
-    result=review_trade_path(plan,received,bars,
+    result=review_trade_path(plan,received if ownership_verified else [],bars,
         path_identity=dict(verified=bool(bars),execution_venue='OKX_DEMO',inst_id=intent.inst_id),observed_at_ms=now_ms)
     if not ownership_verified:
         result['reasons'].append('owned_fill_ledger_not_reconciled')

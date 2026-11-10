@@ -2,6 +2,8 @@ from decimal import Decimal as D
 import json
 import sqlite3
 
+import pytest
+
 from pa_agent.operations.forward_report import read_forward_report, probability_summary
 from tests.unit.test_independent_demo import runtime as runtime, plan
 
@@ -274,6 +276,101 @@ def test_unknown_fee_or_open_plan_is_not_a_calibration_loss(runtime, tmp_path):
     assert group['known_closed_count'] == 0
     assert group['probability']['sample_count'] == 0
     assert group['plans'][0]['net_r'] is None
+
+
+@pytest.mark.parametrize('exit_kind,fee_known,side', [('sl', True, 'buy'), ('sl', False, 'buy'),
+    ('tp', True, 'buy'), ('sl', True, 'sell')])
+def test_realized_costs_use_reconciled_fills_and_classified_market_stop(runtime, tmp_path, exit_kind, fee_known, side):
+    from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
+    from pa_agent.operations.forward_report import public_forward_summary
+    from tests.unit.test_mixed_demo_exits import mixed_plan, setup_mixed
+
+    w, ex, store, spool = setup_mixed(runtime)
+    stop, tp1 = ('49000','52000') if side=='buy' else ('51000','48000')
+    adjustment = ExecutionPricePolicy(inst_id='BTC-USDT-SWAP', tick_size='.1').adjustment(
+        dict(order_type='限价单',order_direction='做多' if side=='buy' else '做空',entry_price='50000',
+             stop_loss_price=stop,take_profit_price=tp1)) if fee_known else None
+    p = mixed_plan(side=side,stop=stop,tp1=tp1,price_adjustment=adjustment)
+    if side=='sell':
+        original_snapshot = ex.snapshot
+        def sell_snapshot(**kw):
+            value = original_snapshot(**kw)
+            return value.model_copy(update={'quotes': {p.inst_id: {'askPx':'49901','bidPx':'49900','ts':str(ex.now)}}})
+        ex.snapshot = sell_snapshot
+    spool.publish(p)
+    w.tick()
+    ex.fill(store, p)
+    w.tick()
+    legs = {leg['leg']: leg for leg in store.legs(p.content_digest)}
+    oco = legs['oco']['client_id']
+    oid = 'exit-' + oco
+    ex.algos[oco]['actualSide'] = exit_kind
+    ex.trigger(store, p)
+    ex.position = '0'
+    exit_side = 'sell' if side=='buy' else 'buy'
+    ex.orders[oid].update(side=exit_side, reduceOnly='true', sz='1',
+        ordType='market' if exit_kind == 'sl' else 'limit', px=str(p.tp1))
+    at = ex.now
+    entry_id = json.loads(legs['entry']['response'])['ordId']
+    def fill(order_id, trade_id, side, px, *, fee='-.1'):
+        return dict(instId=p.inst_id,ordId=order_id,tradeId=trade_id,side=side,fillSz='1',
+                    fillPx=px,fee=fee,feeCcy='USDT',fillTime=str(at))
+
+    exit_px = ('48980' if side=='buy' else '50980') if exit_kind=='sl' else tp1
+    fills = (fill(entry_id,'1',side,'50000'),fill(oid,'2',exit_side,exit_px,fee='-.1' if fee_known else ''))
+    snap = ex.snapshot
+    ex.snapshot = lambda **kw: snap(**kw).model_copy(update={'fills': fills})
+    ex.now += 1
+    w.tick()
+    assert store.row(p.content_digest)['trade_state'] == 'closed'
+    analysis, monitor = indices(tmp_path, p)
+
+    def report(now):
+        return read_forward_report(w.paths.state_db, analysis, monitor, now_ms=now)
+
+    raw = report(ex.now)
+    group = raw['actual_groups'][0]
+    actual = group['plans'][0]
+    gross_r = (D('-1.02') if side=='buy' else D('-.98')) if exit_kind=='sl' else D('2')
+    assert D(actual['gross_r']) == gross_r
+    assert D(actual['gross_pnl_usdt']) == gross_r*10
+    assert actual['funding_usdt'] is None
+    assert (actual['net_r'] is not None) == fee_known
+    if fee_known:
+        assert D(actual['net_r']) == gross_r-D('.02')
+    if exit_kind == 'sl':
+        deviation = actual['market_stop_deviation']
+        assert D(deviation['fill_avg_price']) == D(exit_px)
+        assert D(deviation['planned_stop_price']) == p.stop
+        adverse = D('20') if side=='buy' else D('-20')
+        assert D(deviation['adverse_price_delta']) == adverse
+        assert D(deviation['adverse_r']) == adverse/1000
+        if adjustment:
+            assert D(deviation['adverse_ticks']) == adverse*10
+        else:
+            assert deviation['adverse_ticks'] is None
+    else:
+        assert actual['market_stop_deviation'] is None
+    public = public_forward_summary(raw)
+    assert public['reviews'][0]['gross_r'] == actual['gross_r']
+    assert public['reviews'][0]['market_stop_deviation'] == actual['market_stop_deviation']
+    assert public['actual_groups'][0]['gross_r']['known_count'] == 1
+    assert public['actual_groups'][0]['fee_r']['known_count'] == int(fee_known)
+    assert public['actual_groups'][0]['market_stop_adverse_r']['known_count'] == int(exit_kind=='sl')
+    early = report(at)['actual_groups'][0]['plans'][0]
+    assert early['gross_r'] is None and early['market_stop_deviation'] is None
+    if exit_kind=='sl':
+        store.record_observation(p.content_digest,'exit_trigger_classification_v1',
+            dict(inst_id=p.inst_id,order_id=oid,parent_client_id=oco,actual_side='tp'),observed_at_ms=ex.now+1)
+        assert report(ex.now)['actual_groups'][0]['plans'][0]['market_stop_deviation'] == deviation
+        conflicting = report(ex.now+1)['actual_groups'][0]['plans'][0]
+        assert conflicting['gross_r'] == actual['gross_r']
+        assert conflicting['market_stop_deviation'] is None and conflicting['tp_first_label'] is None
+    with store.connect() as db:
+        db.execute("DELETE FROM events WHERE kind='exit_trigger_classification_v1'")
+    unclassified = report(ex.now)['actual_groups'][0]['plans'][0]
+    assert unclassified['gross_r'] == actual['gross_r']
+    assert unclassified['market_stop_deviation'] is None
 
 
 def test_prior_100_enters_final_bin_and_missing_data_stays_unknown(tmp_path):

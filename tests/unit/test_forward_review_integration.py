@@ -6,7 +6,7 @@ import pytest
 
 from pa_agent.execution.demo_contracts import digest
 from pa_agent.operations.forward_observations import ForwardObservationStore
-from pa_agent.operations.forward_review_projection import fact_review,freeze_windows
+from pa_agent.operations.forward_review_projection import fact_review,freeze_windows,observed_fills
 
 H=3_600_000
 START=1_800_000_000_000
@@ -29,13 +29,14 @@ def test_owned_fill_receipts_and_saved_target_path_produce_reproducible_review(t
         for fill in fills:
             db.execute('INSERT INTO events VALUES (?,?,?)',('exchange_fill_observed_v1',int(fill['fillTime'])+1,
                 json.dumps(dict(inst_id=fill['instId'],trade_id=fill['tradeId'],payload_digest=digest(fill)))))
-        review=fact_review(db,intent,legs,[],fills,observations=store,now_ms=START+7*H+10,ownership_verified=True)
+        received=observed_fills(db,fills)
+        review=fact_review(intent,legs,[],received,observations=store,now_ms=START+7*H+10,ownership_verified=True)
         assert review['metrics_status']=='available'
         assert review['mae_r']==.2 and review['mfe_r']==.8
         assert review['bars_to_entry']==1 and review['bars_to_exit']==2
         assert review['post_exit']['tp1_touched'] is False
         assert review['review_known_at_ms']==START+7*H+1
-        bad=fact_review(db,intent,legs,[],fills,observations=store,now_ms=START+7*H+10,ownership_verified=False)
+        bad=fact_review(intent,legs,[],received,observations=store,now_ms=START+7*H+10,ownership_verified=False)
         assert bad['mae_r'] is None and 'owned_fill_ledger_not_reconciled' in bad['reasons']
 
 

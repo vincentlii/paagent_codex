@@ -10,8 +10,9 @@ from pathlib import Path
 
 from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, DemoReceipt, digest
 from pa_agent.operations.demo_plan_view import order_ids, plan_view
+from pa_agent.operations.forward_costs import market_stop_deviation, public_market_stop_deviation
 from pa_agent.operations.forward_coverage import read_forward_coverage
-from pa_agent.operations.forward_statistics import probability_summary
+from pa_agent.operations.forward_statistics import cost_distribution, probability_summary, public_cost_distribution
 
 
 _FROZEN_BASIS_FIELDS = ('protocol','source_venue','target_venue','source_symbol','target_inst_id',
@@ -120,7 +121,8 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         'filled_quantity': row['filled'],'zero_entry_confirmed': False,'zero_entry_known_at_ms':None,'fee_r': None,
         'raw_prior': analysis['estimated_win_rate'] if analysis else None,
         'prediction_known_by_ms': intent.generated_at_ms, 'net_pnl_after_commission': None,
-        'net_r': None, 'fees': None, 'outcome_known_at_ms': None, 'tp_first_label': None,
+        'gross_pnl_usdt': None, 'gross_r': None, 'net_r': None, 'fees': None,
+        'funding_usdt': None, 'market_stop_deviation': None, 'outcome_known_at_ms': None, 'tp_first_label': None,
         'tp_first_label_known_at_ms':None,'tp_first_label_reason':'no_reconciled_closed_outcome',
         'mae_r': None, 'mfe_r': None, 'excursion_status': "unavailable_without_verified_fill_path",
         'pnl_scope': "owned_fills_commission_only_funding_unallocated"}
@@ -175,10 +177,12 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         "SELECT body FROM fills WHERE json_extract(body,'$.instId')=? AND "
         "json_extract(body,'$.ordId') IN ("+','.join('?' for _ in ids)+')', (intent.inst_id, *ids))] if ids else []
     view = plan_view(intent, request, row, legs, children, fills, {}, intent.generated_at_ms)
-    from pa_agent.operations.forward_review_projection import fact_review
-    output['review']=fact_review(db,intent,legs,children,fills,observations=observations,
+    from pa_agent.operations.forward_review_projection import fact_review, observed_fills
+    ownership_verified = view.get('owned_fills_reconciled',False)
+    received = observed_fills(db,fills) if ownership_verified else []
+    output['review']=fact_review(intent,legs,children,received,observations=observations,
         now_ms=int(time.time()*1000) if now_ms is None else now_ms,
-        ownership_verified=view.get('owned_fills_reconciled',False))
+        ownership_verified=ownership_verified)
     output.update(mae_r=output['review'].get('mae_r'),mfe_r=output['review'].get('mfe_r'),
         excursion_status=output['review']['metrics_status'])
     if (row['trade_state'] in ('closed','rejected') and view['display_status']=='cancelled'
@@ -187,41 +191,45 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         if Decimal(row.get('terminal_filled') or 'NaN') == 0:
             _record_zero_clock(output, generated_at=intent.generated_at_ms,
                                known_at=row.get('terminal_at_ms'), now_ms=now_ms)
-    if row['trade_state'] != 'closed' or view['display_status'] != 'closed' or not view.get('owned_fills_reconciled'):
+    if row['trade_state'] != 'closed' or view['display_status'] != 'closed' or not ownership_verified:
         return output
-    dedup = {(f['instId'], f['tradeId']): f for f in fills}
     terminal = db.execute("SELECT MAX(at_ms) FROM events WHERE intent_id=? AND kind='plan_terminal_observed_v1'",
                           (intent.content_digest,)).fetchone()[0]
     times = []
-    for f in dedup.values():
-        receipt = db.execute("SELECT MIN(at_ms) FROM events WHERE kind='exchange_fill_observed_v1' "
-            "AND json_extract(payload,'$.inst_id')=? AND json_extract(payload,'$.trade_id')=? "
-            "AND json_extract(payload,'$.payload_digest')=?", (f['instId'], f['tradeId'], digest(f))).fetchone()[0]
-        if receipt is None or int(receipt) < int(f.get('fillTime') or 0):
+    for f in received:
+        receipt = f['observed_at_ms']
+        try:
+            fill_at = int(f.get('fillTime') or f.get('ts') or 0)
+        except (TypeError,ValueError):
             break
-        times.append(int(receipt))
-    if terminal and len(times) == len(dedup) and times and min(times) >= intent.generated_at_ms:
-        output['outcome_known_at_ms'] = max(*times, int(terminal))
-    if now_ms is not None and (output['outcome_known_at_ms'] is None or output['outcome_known_at_ms']>now_ms):
-        output.update(net_pnl_after_commission=None,net_r=None,fee_r=None,fees=None,
-            outcome_status='unknown_at_report_time')
+        if type(receipt) is not int or not intent.generated_at_ms <= fill_at <= receipt:
+            break
+        times.append(receipt)
+    if type(terminal) is int and terminal>=intent.generated_at_ms and times and len(times)==len(received):
+        output['outcome_known_at_ms'] = max(*times, terminal)
+    report_at_ms = int(time.time()*1000) if now_ms is None else now_ms
+    if output['outcome_known_at_ms'] is None or output['outcome_known_at_ms']>report_at_ms:
+        output['outcome_status'] = 'unknown_at_report_time'
         return output
-    if output['outcome_known_at_ms']:
-        from pa_agent.operations.forward_labels import actual_tp_first
-        label,known,reason = actual_tp_first(db,intent,legs,children,list(dedup.values()),
-            outcome_known_at_ms=output['outcome_known_at_ms'],
-            now_ms=int(time.time()*1000) if now_ms is None else now_ms)
-        output.update(tp_first_label=label,tp_first_label_known_at_ms=known,tp_first_label_reason=reason)
+    from pa_agent.operations.forward_labels import actual_exit_classifications, actual_tp_first
+    owned_fills = list({(f['instId'],f['tradeId']):f for f in fills}.values())
+    classifications,reason = actual_exit_classifications(db,intent,legs,children,owned_fills,now_ms=report_at_ms)
+    label,known,reason = actual_tp_first(classifications,reason,outcome_known_at_ms=output['outcome_known_at_ms'])
+    output.update(tp_first_label=label,tp_first_label_known_at_ms=known,tp_first_label_reason=reason)
+    output['market_stop_deviation'] = market_stop_deviation(intent,request,children,owned_fills,classifications,
+        outcome_known_at_ms=output['outcome_known_at_ms'])
+    entered = Decimal(row['filled'])
+    multiplier = request.notional/(request.px*request.sz)
+    risk = entered * abs(intent.entry-intent.stop) * multiplier
+    if view.get('gross_pnl_usdt') is not None:
+        gross = Decimal(view['gross_pnl_usdt'])
+        output.update(gross_pnl_usdt=str(gross),gross_r=str(gross/risk) if risk>0 else None,
+            structural_risk_usdt=str(risk),r_basis="filled_quantity_times_frozen_candidate_entry_stop_distance")
     if view['pnl'] is not None and not view['sync_required']:
-        entered = Decimal(row['filled'])
-        multiplier = request.notional/(request.px*request.sz)
-        risk = entered * abs(intent.entry-intent.stop) * multiplier
         pnl = Decimal(view['pnl'])
-        fees = sum((Decimal(f['fee']) for f in dedup.values()), Decimal(0))
+        fees = Decimal(view['fees'])
         output.update(net_pnl_after_commission=str(pnl), fees=str(fees),
-            net_r=str(pnl/risk) if risk > 0 else None, structural_risk_usdt=str(risk),
-            fee_r=str(-fees/risk) if risk > 0 else None,
-            r_basis="filled_quantity_times_frozen_candidate_entry_stop_distance")
+            net_r=str(pnl/risk) if risk > 0 else None, fee_r=str(-fees/risk) if risk > 0 else None)
     return output
 
 
@@ -291,11 +299,14 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     for p in plans:
         groups[(p['cohort_id'] or 'unbound:'+p['task_id'], p['symbol'], p['intent_protocol'])].append(p)
     for (cohort, symbol, protocol), values in sorted(groups.items(), key=lambda kv: str(kv[0])):
-        closed = [p for p in values if p['net_r'] is not None]
+        closed = [p for p in values if p['state']=='closed' and Decimal(p['filled_quantity'])>0]
+        net = [Decimal(p['net_r']) for p in closed if p['net_r'] is not None]
         report['actual_groups'].append({'cohort_id': cohort, 'symbol': symbol, 'intent_protocol': protocol,
-                'plan_count': len(values), 'known_closed_count': len(closed),
+                'plan_count': len(values), 'known_closed_count': len(net),'closed_fill_plan_count':len(closed),
                 'states': dict(Counter(p['state'] for p in values)),
-                'sum_net_r': str(sum((Decimal(p['net_r']) for p in closed), Decimal(0))) if closed else None,
+                'sum_net_r': str(sum(net, Decimal(0))) if net else None,
+                **{metric:cost_distribution([p[metric] for p in closed]) for metric in ('gross_r','net_r','fee_r')},
+                'market_stop_adverse_r':cost_distribution([(p['market_stop_deviation'] or {}).get('adverse_r') for p in closed]),
                 'probability': probability_summary([(p['raw_prior'], p['tp_first_label']) for p in values
                                                 if p['tp_first_label'] is not None]), 'plans': values})
     try:
@@ -369,8 +380,12 @@ def public_forward_summary(report):
     for group in (raw_groups if isinstance(raw_groups, list) else [])[:100]:
         if not isinstance(group, dict):
             continue
-        item = {k: group[k] for k in ('cohort_id','symbol','intent_protocol','plan_count','known_closed_count','sum_net_r')
+        item = {k: group[k] for k in ('cohort_id','symbol','intent_protocol','plan_count','known_closed_count',
+                'closed_fill_plan_count','sum_net_r')
                 if k in group and (group[k] is None or isinstance(group[k], (str,int,float)))}
+        for metric in ('gross_r','net_r','fee_r','market_stop_adverse_r'):
+            if metric in group:
+                item[metric] = public_cost_distribution(group[metric])
         probability = group.get('probability') if isinstance(group.get('probability'), dict) else {}
         item['probability'] = _public_probability(probability)
         result['actual_groups'].append(item)
@@ -427,8 +442,9 @@ def public_forward_summary(report):
             continue
         item={k:row[k] for k in ('task_id','run_id','symbol','cohort_id','state','reason','net_r','fees',
             'raw_prior','outcome_known_at_ms','tp_first_label','tp_first_label_known_at_ms','tp_first_label_reason',
-            'fee_r','net_pnl_after_commission','r_basis',
+            'gross_r','gross_pnl_usdt','fee_r','net_pnl_after_commission','structural_risk_usdt','r_basis','pnl_scope',
             'cross_venue_touches','market_reference','basis_near_submission') if k in row}
+        item['market_stop_deviation'] = public_market_stop_deviation(row.get('market_stop_deviation'))
         item['basis_near_snapshot'] = _public_frozen_basis(row.get('basis_near_snapshot'))
         from pa_agent.execution.submission_quote import public_submission_quote
         item['submission_quote'] = public_submission_quote(row.get('submission_quote'))
