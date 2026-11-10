@@ -132,7 +132,11 @@ function renderForward(data){
   add(box,'h3','反事实统计 · 非真实成交 · 独立研究口径');
   const counterfactual=rows(data.counterfactual_statistics);
   if(!counterfactual.length)line(box,'暂无反事实统计。');
-  for(const g of counterfactual){const node=card('反事实',g);line(node,`假设版本 ${label(g.assumption_version)}`);summary(node,g.summary);probability(node,g.probability)}
+  for(const g of counterfactual){
+    const node=card('反事实',g);line(node,`假设版本 ${label(g.assumption_version)} · 分母依据 ${label(g.denominator_status)}`);
+    if(g.component_versions)line(node,`组成版本 ${counts(g.component_versions)}`);
+    summary(node,g.summary);probability(node,g.probability)
+  }
   add(box,'h3','可比双边报价基差分布 · bps · 最多 100 组');
   line(box,'时间可比的双边公开盘口报价统计，不是实际成交滑点；真实时间与产品可比性由 Host 校验。');
   const basis=rows(data.basis_groups);

@@ -65,7 +65,12 @@ def test_registered_report_uses_frozen_policy_and_requires_full_scope(tmp_path):
     def report(now, hours):
         raw = read_forward_report(tmp_path/'no-execution.db',analysis,monitoring,freeze_db=registry.path,
             now_ms=now,lookback_hours=hours,bootstrap_samples=2)
-        groups = public_forward_summary(raw)['formal_groups']
+        public = public_forward_summary(raw)
+        groups = public['formal_groups']
+        counterfactual = next(g for g in public['counterfactual_statistics'] if g.get('freeze_id')==frozen['freeze_id'])
+        formal = next(g for g in groups if g['freeze_id']==frozen['freeze_id'])
+        assert counterfactual['summary']==formal['summary']
+        assert counterfactual['assumption_version']=='bounded_entry_ohlc_family_v1'
         assert all(g['summary']['itt_ci_95'] is None for g in groups if g['freeze_id'] is None)
         return next(g['summary'] for g in groups if g['freeze_id']==frozen['freeze_id'])
 

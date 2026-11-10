@@ -138,7 +138,10 @@ def test_builder_binds_real_cohort_and_payload_without_mutating_task(api):
     d = definition(api, [t])
     assert d["status"] == "prepared"
     assert d["first_review_after_days"] == 28
-    assert d['protocol']=='forward_freeze_v2'
+    assert d['protocol']=='forward_freeze_v3'
+    assert d['counterfactual_policy']['protocol']=='bounded_entry_ohlc_family_v1'
+    assert d['counterfactual_policy']['limit']=='limit_ohlc_ttl_v1'
+    assert d['counterfactual_policy']['trigger']=='stop_limit_ohlc_bound_v1'
     assert d['statistics_policy']['protocol']=='overlapping_opportunities_v1'
     assert (d['statistics_policy']['seed'],d['statistics_policy']['samples'],
             d['statistics_policy']['minimum_blocks'])==(0,1000,10)
@@ -157,10 +160,13 @@ def test_builder_binds_real_cohort_and_payload_without_mutating_task(api):
     assert "payload_json" not in json.dumps(d) and "sample_count" not in d
 
 
-def test_legacy_freeze_stays_readable_and_new_statistics_policy_cannot_be_relabelled(api, tmp_path):
+@pytest.mark.parametrize('protocol',['forward_freeze_v1','forward_freeze_v2'])
+def test_legacy_freeze_stays_readable_and_new_statistics_policy_cannot_be_relabelled(api, tmp_path, protocol):
     legacy = definition(api)
-    legacy['protocol'] = 'forward_freeze_v1'
-    del legacy['statistics_policy']
+    legacy['protocol'] = protocol
+    if protocol=='forward_freeze_v1':
+        del legacy['statistics_policy']
+    del legacy['counterfactual_policy']
     for asset in legacy['assets']:
         asset['configuration_fingerprint'] = api._configuration(legacy,asset)
     legacy['freeze_id'] = api._digest({k:v for k,v in legacy.items() if k!='freeze_id'})
@@ -170,6 +176,10 @@ def test_legacy_freeze_stays_readable_and_new_statistics_policy_cannot_be_relabe
     new = definition(api)
     new['statistics_policy']['seed'] = 17
     with pytest.raises(ValueError,match='invalid_forward_statistics_policy'):
+        api.validate_freeze(new)
+    new = definition(api)
+    new['counterfactual_policy']['trigger']='closed_ohlc_tp1_v1'
+    with pytest.raises(ValueError,match='invalid_forward_counterfactual_policy'):
         api.validate_freeze(new)
 
 

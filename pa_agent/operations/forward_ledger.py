@@ -17,26 +17,37 @@ def read_tasks(db, *, limit):
         + 'ORDER BY j.task_created_at_ms DESC,j.rowid DESC LIMIT ?', (limit,))]
 
 
-def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=None):
+def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=None,
+                          expected_groups=None,dependency_windows=(),coverage_start_ms=None,truncated=False):
     """Use only bound canonical records; legacy gross assumptions stay separate."""
     db.row_factory = sqlite3.Row
     found = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='counterfactual_outcomes'").fetchone()
-    if not found:
-        return []
     by_run = {r['run_id']:dict(r) for r in db.execute('SELECT * FROM counterfactual_outcomes '
-        + ("WHERE arm='official'" if 'arm' in {r[1] for r in db.execute('PRAGMA table_info(counterfactual_outcomes)')} else ''))}
+        + ("WHERE arm='official'" if 'arm' in {r[1] for r in db.execute('PRAGMA table_info(counterfactual_outcomes)')} else ''))} if found else {}
     groups = defaultdict(list)
     selections=defaultdict(list)
+    unknown_source_scopes=set()
     for task in sorted(tasks,key=lambda t:(t.get('task_created_at_ms',0),t['task_id'])):
         analysis = analyses.get(task['task_id'])
         source = task.get('source_open')
         if source is None and analysis:
             source = analysis.get('snapshot_latest_ts_open')
         if source is None:
+            unknown_source_scopes.add((task['asset_key'],task['cohort_id']))
             continue
         source = int(source) if int(source)>=10**12 else int(source)*1000
         identity = (task['asset_key'],task['cohort_id'],source)
         selections[identity].append(task)
+    from pa_agent.operations.forward_counterfactual import registered_counterfactual_groups
+    registered,claimed = registered_counterfactual_groups(selections,analyses,by_run,
+        windows=dependency_windows,expected_groups=expected_groups,unknown_source_scopes=unknown_source_scopes,
+        coverage_start_ms=coverage_start_ms,now_ms=now_ms,cost_outcome=_costed_outcome)
+    if truncated:
+        for group in registered:
+            group['denominator_status']='truncated'
+            group['summary']['itt_net_r_mean']=group['summary']['itt_ci_95']=None
+            group['summary']['bootstrap']['status']='truncated'
+    selections={key:versions for key,versions in selections.items() if key not in claimed}
     for identity,versions in sorted(selections.items()):
         task=first_accepted(versions)
         analysis=analyses.get(task['task_id'])
@@ -83,7 +94,7 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=
         "probability": probability_summary([(r['raw_prior'],r['tp_first_label']) for r in rows
             if r['tp_first_label'] is not None]), "episodes": rows,
         "scope": 'hypothetical_ohlc_commission_only_not_actual_fills'})
-    return result
+    return registered+result
 
 
 def _costed_outcome(context, outcome):

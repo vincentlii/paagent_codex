@@ -1,5 +1,6 @@
 """Fixed forward bootstrap rule and dependency blocks for one observation scope."""
 
+from collections import defaultdict
 
 def statistics_policy():
     return dict(protocol='overlapping_opportunities_v1', method='cluster_percentile', seed=0,
@@ -56,3 +57,48 @@ def assign_dependency_blocks(rows):
         key = root(i)
         row.update(dependency_block_id=ordered[key]['episode_id'],
             dependency_block_start_ms=ordered[key]['source_close_ms'], dependency_block_end_ms=bounds[key])
+
+
+def assign_episode_dependencies(groups, windows, *, coverage_start_ms, now_ms):
+    """Use complete preregistered asset scopes for a single result lane."""
+    by_asset = defaultdict(list)
+    by_id = {}
+    for window in windows:
+        start = window.get('started_at_ms')
+        if window.get('statistics_policy') is None or start is None or now_ms is None or start > now_ms:
+            continue
+        end = window.get('ended_at_ms')
+        window_id = window['freeze_id']
+        scopes = {tuple(pair) for pair in window['statistics_asset_scopes']}
+        by_id[window_id] = (start, scopes)
+        for scope in scopes:
+            by_asset[scope].append((start, min(end,now_ms) if end is not None else now_ms,window_id))
+
+    partitions = defaultdict(list)
+    memberships = []
+    for index,group in enumerate(groups):
+        scope = (group['asset_key'],group['cohort_id'])
+        keys = set()
+        for row in group['episodes']:
+            close = row['source_close_ms']
+            key = next((window_id for start,end,window_id in by_asset[scope] if start < close <= end),index)
+            row['dependency_freeze_id'] = key if isinstance(key,str) else None
+            if row['dependency_freeze_id'] and row['dependency_end_ms'] is None and row['status'] in (
+                    'no_trade','entry_not_filled'):
+                row.update(status='ambiguous',net_r=None,fee_r=None)
+            partitions[key].append(row)
+            keys.add(key)
+        memberships.append(keys)
+    for rows in partitions.values():
+        assign_dependency_blocks(rows)
+
+    statuses = {}
+    for window_id,(start,scopes) in by_id.items():
+        if coverage_start_ms is None or coverage_start_ms > start:
+            statuses[window_id] = 'partial_frozen_window_coverage'
+            continue
+        complete_scopes = {(g['asset_key'],g['cohort_id']) for g,keys in zip(groups,memberships,strict=True)
+            if window_id in keys and g['denominator_status']=='registered_active_window'}
+        bounds = all(row['dependency_end_ms'] is not None for row in partitions[window_id])
+        statuses[window_id] = 'registered' if scopes==complete_scopes and bounds else 'dependency_scope_incomplete'
+    return statuses

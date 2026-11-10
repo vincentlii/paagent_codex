@@ -32,8 +32,10 @@ from pa_agent.operations.analysis_profile import (
 )
 from pa_agent.operations.demo_settings import DemoExecutionPolicy
 from pa_agent.operations.forward_dependencies import statistics_policy
+from pa_agent.operations.forward_counterfactual import counterfactual_policy
 
-PROTOCOL = "forward_freeze_v2"
+PROTOCOL = "forward_freeze_v3"
+_STATISTICS_PROTOCOL = "forward_freeze_v2"
 _LEGACY_PROTOCOL = "forward_freeze_v1"
 _DEFINITIONS = "forward_freeze_definitions_v1"
 _EVENTS = "forward_freeze_events_v1"
@@ -200,6 +202,7 @@ def _configuration(definition: dict, asset: dict) -> str:
             "execution_policy": definition["execution_policy"],
             "fast_mode": definition["fast_mode"],
             **({"statistics_policy": definition["statistics_policy"]} if "statistics_policy" in definition else {}),
+            **({"counterfactual_policy": definition["counterfactual_policy"]} if "counterfactual_policy" in definition else {}),
             "asset": {
                 k: v
                 for k, v in asset.items()
@@ -236,6 +239,7 @@ def prepare_freeze(
         "execution_policy": policy,
         "fast_mode": fast_mode,
         "statistics_policy": statistics_policy(),
+        "counterfactual_policy": counterfactual_policy(),
         "assets": [],
     }
     expected_profile = {
@@ -328,17 +332,22 @@ def prepare_freeze(
 def validate_freeze(value: dict) -> dict:
     """校验 prepare_freeze 的安全定义;不接受额外字段、不升级旧定义。"""
     protocol = value.get('protocol') if isinstance(value,dict) else None
-    _keys(value, _DEFINITION_FIELDS | ({'statistics_policy'} if protocol==PROTOCOL else set()))
+    extension = {'statistics_policy'} if protocol in (PROTOCOL,_STATISTICS_PROTOCOL) else set()
+    if protocol==PROTOCOL:
+        extension.add('counterfactual_policy')
+    _keys(value, _DEFINITION_FIELDS | extension)
     if (
-        protocol not in (PROTOCOL,_LEGACY_PROTOCOL)
+        protocol not in (PROTOCOL,_STATISTICS_PROTOCOL,_LEGACY_PROTOCOL)
         or value["status"] != "prepared"
         or type(value["first_review_after_days"]) is not int
         or value["first_review_after_days"] != 28
         or type(value["fast_mode"]) is not bool
     ):
         raise ValueError("invalid_freeze_protocol")
-    if protocol == PROTOCOL and _canonical(value['statistics_policy']) != _canonical(statistics_policy()):
+    if protocol in (PROTOCOL,_STATISTICS_PROTOCOL) and _canonical(value['statistics_policy']) != _canonical(statistics_policy()):
         raise ValueError('invalid_forward_statistics_policy')
+    if protocol==PROTOCOL and _canonical(value['counterfactual_policy']) != _canonical(counterfactual_policy()):
+        raise ValueError('invalid_forward_counterfactual_policy')
     _hex(value["source_commit"], 40)
     _hex(value["runtime_assets_digest"])
     _time(value["recorded_at_ms"])

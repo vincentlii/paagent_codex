@@ -2,7 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal
 
-from pa_agent.operations.forward_dependencies import assign_dependency_blocks, dependency_end_ms
+from pa_agent.operations.forward_dependencies import assign_episode_dependencies, dependency_end_ms
 from pa_agent.operations.forward_statistics import episode_summary, probability_summary
 from pa_agent.operations.forward_selection import first_accepted
 
@@ -97,7 +97,7 @@ def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootst
             denominator_status='registered_active_window' if denominator_known else 'registered_closes_only',
             episodes=rows), strata))
 
-    statuses = _assign_blocks([group for group,_ in pending], dependency_windows,
+    statuses = assign_episode_dependencies([group for group,_ in pending], dependency_windows,
                               coverage_start_ms=coverage_start_ms, now_ms=now_ms)
     result = []
     for group,strata in pending:
@@ -128,48 +128,3 @@ def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootst
                 probability=probability_summary([(r['raw_prior'],r['tp_first_label']) for r in rows if 'tp_first_label' in r]),
                 snapshot_revision_count=sum(r['snapshot_revision_count'] for r in rows)))
     return result
-
-
-def _assign_blocks(groups, windows, *, coverage_start_ms, now_ms):
-    """Keep unrelated windows separate and conservatively require their full scope for inference."""
-    by_asset = defaultdict(list)
-    by_id = {}
-    for window in windows:
-        start = window.get('started_at_ms')
-        if window.get('statistics_policy') is None or start is None or now_ms is None or start > now_ms:
-            continue
-        end = window.get('ended_at_ms')
-        window_id = window['freeze_id']
-        scopes = {tuple(pair) for pair in window['statistics_asset_scopes']}
-        by_id[window_id] = (start, scopes)
-        for scope in scopes:
-            by_asset[scope].append((start, min(end,now_ms) if end is not None else now_ms,window_id))
-
-    partitions = defaultdict(list)
-    memberships = []
-    for index,group in enumerate(groups):
-        scope = (group['asset_key'],group['cohort_id'])
-        keys = set()
-        for row in group['episodes']:
-            close = row['source_close_ms']
-            key = next((window_id for start,end,window_id in by_asset[scope] if start < close <= end),index)
-            row['dependency_freeze_id'] = key if isinstance(key,str) else None
-            if row['dependency_freeze_id'] and row['dependency_end_ms'] is None and row['status'] in (
-                    'no_trade','entry_not_filled'):
-                row.update(status='ambiguous',net_r=None,fee_r=None)
-            partitions[key].append(row)
-            keys.add(key)
-        memberships.append(keys)
-    for rows in partitions.values():
-        assign_dependency_blocks(rows)
-
-    statuses = {}
-    for window_id,(start,scopes) in by_id.items():
-        if coverage_start_ms is None or coverage_start_ms > start:
-            statuses[window_id] = 'partial_frozen_window_coverage'
-            continue
-        complete_scopes = {(g['asset_key'],g['cohort_id']) for g,keys in zip(groups,memberships,strict=True)
-            if window_id in keys and g['denominator_status']=='registered_active_window'}
-        bounds = all(row['dependency_end_ms'] is not None for row in partitions[window_id])
-        statuses[window_id] = 'registered' if scopes==complete_scopes and bounds else 'dependency_scope_incomplete'
-    return statuses

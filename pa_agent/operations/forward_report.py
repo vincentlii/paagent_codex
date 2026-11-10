@@ -309,7 +309,10 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                 'GROUP BY m.cohort_id,c.assumption_version,c.status,c.outcome')] if has_counterfactual else []
             from pa_agent.operations.forward_ledger import counterfactual_groups
             report['counterfactual_statistics'] = counterfactual_groups(db,tasks,analyses,
-                                                                       bootstrap_samples=bootstrap_samples,now_ms=now_ms)
+                bootstrap_samples=bootstrap_samples,now_ms=now_ms,expected_groups=report['coverage'].get('groups'),
+                dependency_windows=report['freeze_windows'],
+                coverage_start_ms=(report['coverage'].get('coverage_window') or {}).get('start_exclusive_ms'),
+                truncated=tasks_truncated)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         report['counterfactual_status']='unavailable'
     try:
@@ -403,6 +406,11 @@ def public_forward_summary(report):
                 'denominator_status','assumption_version','scope','candidate_count','model_wait_count',
                 'execution_request_count','snapshot_revision_count','unknown_source_close_tasks',
                 'unassigned_or_missing_registered_closes') if k in group}
+            components = group.get('component_versions')
+            if isinstance(components,dict):
+                item['component_versions'] = {k:v for k,v in components.items() if k in (
+                    'no_order_v1','limit_ohlc_ttl_v1','stop_limit_ohlc_bound_v1','unassigned')
+                    and type(v) is int and 0 <= v < 2**63}
             item['summary']=_public_episode_summary(group.get('summary') or {})
             item['probability']=_public_probability(group.get('probability') or {})
             item['strata']=[{k:s[k] for k in ('cycle_position','direction','gate_result','scope') if k in s}
@@ -431,7 +439,7 @@ def public_forward_summary(report):
         result['reviews'].append(item)
     result['freeze_windows']=[{k:row[k] for k in ('freeze_id','status','recorded_at_ms','started_at_ms',
         'ended_at_ms','end_reason','source_commit','runtime_assets_digest','profile','profile_fingerprint',
-        'execution_policy','statistics_policy','fast_mode','first_review_after_days','cohort_ids','sample_count','known_completed_count',
+        'execution_policy','statistics_policy','counterfactual_policy','fast_mode','first_review_after_days','cohort_ids','sample_count','known_completed_count',
         'sample_unit') if k in row} for row in (report.get('freeze_windows') if isinstance(report.get('freeze_windows'),list) else [])[:100]
         if isinstance(row,dict)]
     result['basis_groups']=[{k:row[k] for k in ('cohort_id','source_symbol','target_inst_id','protocol','sample_count',

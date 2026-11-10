@@ -63,6 +63,10 @@ def freeze_windows(path,tasks,analyses,*,now_ms,truncated):
         if definition.get('statistics_policy') is not None:
             item['statistics_policy']=definition['statistics_policy']
             item['statistics_asset_scopes']=[[a['asset_key'],a['cohort_id']] for a in definition['assets']]
+        if definition.get('counterfactual_policy') is not None:
+            item['counterfactual_policy']=definition['counterfactual_policy']
+            item['statistics_assets']=[{k:a[k] for k in ('asset_key','cohort_id','source','venue','symbol','timeframe')}
+                                       for a in definition['assets']]
         item['sample_count']=item['known_completed_count']=None
         start=window['started_at_ms']
         if start is not None and not truncated:
