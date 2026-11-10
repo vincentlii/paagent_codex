@@ -68,8 +68,8 @@ def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootst
                     row.update(status='no_trade', net_r='0', fee_r='0')
                 elif plan is not None:
                     row['requested'] = bool(plan.get('requested'))
-                    if plan.get('net_r') is not None:
-                        row.update(status='closed', net_r=plan['net_r'], fee_r=plan.get('fee_r'))
+                    if plan.get('net_r') is not None or plan.get('tp_first_label') in (0,1):
+                        row.update(status='closed', net_r=plan.get('net_r'), fee_r=plan.get('fee_r'))
                     elif plan.get('zero_entry_confirmed'):
                         row.update(status='entry_not_filled', net_r='0', fee_r='0')
                     elif Decimal(str(plan.get('filled_quantity','0'))) > 0:
@@ -77,7 +77,8 @@ def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootst
                     else:
                         row['status']='ambiguous'
                     if row['status']=='closed' and plan.get('tp_first_label') in (0,1):
-                        row.update(raw_prior=plan.get('raw_prior'),tp_first_label=plan['tp_first_label'])
+                        row.update(raw_prior=plan.get('raw_prior'),tp_first_label=plan['tp_first_label'],
+                                   tp_first_label_known_at_ms=plan.get('tp_first_label_known_at_ms'))
             expires = plan.get('expires_at_ms') if plan else None
             exit_ms = (plan.get('review') or {}).get('exit_time_ms') if plan else None
             row['dependency_end_ms'] = dependency_end_ms(row['source_close_ms'],row['status'],

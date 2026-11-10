@@ -288,6 +288,13 @@ class DemoWorker:
                         complete = False
                         continue
                 self.store.observe_triggered(leg["client_id"], child["order_id"], result)
+                parent_side = json.loads(leg['response']).get('actualSide')
+                if parent_side in ('tp','sl'):
+                    from pa_agent.operations.forward_labels import EXIT_CLASSIFICATION
+                    self._record_observation(intent,EXIT_CLASSIFICATION,
+                        dict(inst_id=intent.inst_id,order_id=child['order_id'],
+                            parent_client_id=leg['client_id'],actual_side=parent_side),
+                        observed_at_ms=self.now_ms(),once=True)
                 if result.get("state") not in ENTRY_TERMINAL:
                     complete = False
         return complete
@@ -621,7 +628,7 @@ class DemoWorker:
         if intent.source_close_reference is not None:
             from pa_agent.execution.market_comparison import compare_execution_reference
             observed_at = self.now_ms()
-            self._record_entry_observation(intent, "execution_market_reference",
+            self._record_observation(intent, "execution_market_reference",
                 compare_execution_reference(intent.source_close_reference, quote, observed_at_ms=observed_at),
                 observed_at_ms=observed_at)
         if (intent.side == "buy" and ask <= intent.stop) or (
@@ -695,12 +702,13 @@ class DemoWorker:
             self.store.update(intent.content_digest, entry_state="submitted")
         finally:
             if observation is not None:
-                self._record_entry_observation(intent, observation["protocol"],
+                self._record_observation(intent, observation["protocol"],
                     observation, observed_at_ms=self.now_ms())
 
-    def _record_entry_observation(self, intent, kind, payload, *, observed_at_ms):
+    def _record_observation(self, intent, kind, payload, *, observed_at_ms, once=False):
         try:
-            self.store.record_observation(intent.content_digest, kind, payload, observed_at_ms=observed_at_ms)
+            self.store.record_observation(intent.content_digest, kind, payload, observed_at_ms=observed_at_ms,
+                                          **({'once':True} if once else {}))
         except (OSError, sqlite3.Error, TypeError, ValueError):
             # Market telemetry has no authority over the order state machine.
             pass

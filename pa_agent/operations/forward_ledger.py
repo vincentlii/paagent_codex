@@ -55,7 +55,9 @@ def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=
         elif row['status'] == 'not_applicable' and analysis.get('order_type') in ('不下单','no_trade'):
             value.update(status='no_trade',net_r='0',fee_r='0',cost_status='no_order')
         elif row['status'] == 'completed' and row.get('entry_status') == 'filled' and row['outcome'] in ('win','loss'):
-            value['tp_first_label'] = int(row['outcome']=='win')
+            from pa_agent.operations.forward_labels import counterfactual_tp_first
+            label,known,reason = counterfactual_tp_first(row,source_close_ms=source+3600000,now_ms=now_ms)
+            value.update(tp_first_label=label,tp_first_label_known_at_ms=known,tp_first_label_reason=reason)
             context = json.loads(analysis.get('review_json') or '{}').get('forward_execution')
             if context:
                 value.update(_costed_outcome(context,row))

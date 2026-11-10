@@ -57,6 +57,7 @@ class DemoStore:
                     UNIQUE(intent_id,leg,generation));
                 CREATE TABLE IF NOT EXISTS watermarks(key TEXT PRIMARY KEY,bar_ms INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,intent_id TEXT,kind TEXT,payload TEXT,at_ms INTEGER);
+                CREATE INDEX IF NOT EXISTS demo_events_intent_kind_clock ON events(intent_id,kind,at_ms);
                 CREATE TABLE IF NOT EXISTS fills(key TEXT PRIMARY KEY,body TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS bills(key TEXT PRIMARY KEY,body TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS triggered_orders(
@@ -386,12 +387,18 @@ class DemoStore:
                 )
             )
 
-    def record_observation(self, intent_id, kind, payload, *, observed_at_ms):
+    def record_observation(self, intent_id, kind, payload, *, observed_at_ms, once=False):
         with self.connect() as db:
-            db.execute(
-                "INSERT INTO events(intent_id,kind,payload,at_ms) VALUES(?,?,?,?)",
-                (intent_id, kind, canonical(payload), observed_at_ms),
-            )
+            body = canonical(payload)
+            if once:
+                db.execute('INSERT INTO events(intent_id,kind,payload,at_ms) SELECT ?,?,?,? '
+                    'WHERE NOT EXISTS (SELECT 1 FROM events WHERE intent_id=? AND kind=? AND payload=?)',
+                    (intent_id,kind,body,observed_at_ms,intent_id,kind,body))
+            else:
+                db.execute(
+                    "INSERT INTO events(intent_id,kind,payload,at_ms) VALUES(?,?,?,?)",
+                    (intent_id, kind, body, observed_at_ms),
+                )
 
     def apply_snapshot(self, snapshot, *, started_at_ms=None, observed_at_ms=None):
         self.pin_account(snapshot.account_key)

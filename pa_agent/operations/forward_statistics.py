@@ -133,6 +133,7 @@ def probability_summary(samples):
         "ece": ece,
         "interpretation": "descriptive_uncalibrated_prior_only",
         "sample_unit": "closed_plan_not_independent_episode",
+        "event": "tp1_before_sl_after_confirmed_entry",
     }
 
 

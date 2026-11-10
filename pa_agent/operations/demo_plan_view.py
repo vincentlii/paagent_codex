@@ -93,6 +93,7 @@ def plan_view(intent, request, row, legs, children, fills, quote, now_ms):
         elif row["entry_state"] in TERMINAL:
             result["display_status"] = "closed" if entered > 0 else "cancelled"
         quantities, amounts, fees, seen = {}, {}, Decimal(0), {}
+        fees_known = True
         for fill in fills:
             oid = fill.get("ordId")
             if fill.get("instId") != intent.inst_id or oid not in {entry_id, *exits}:
@@ -106,17 +107,21 @@ def plan_view(intent, request, row, legs, children, fills, quote, now_ms):
             expected_side = (
                 intent.side if oid == entry_id else ("sell" if intent.side == "buy" else "buy")
             )
-            if fill.get("side") != expected_side or fill.get("feeCcy") != "USDT":
+            if fill.get("side") != expected_side:
                 return result
             quantity = _number(fill["fillSz"], positive=True)
             quantities[oid] = quantities.get(oid, Decimal(0)) + quantity
             amounts[oid] = amounts.get(oid, Decimal(0)) + quantity * _number(
                 fill["fillPx"], positive=True
             )
-            fee = Decimal(fill["fee"])
-            if not fee.is_finite():
-                return result
-            fees += fee
+            try:
+                fee = Decimal(fill['fee'])
+                if fill.get('feeCcy')!='USDT' or not fee.is_finite():
+                    fees_known = False
+                else:
+                    fees += fee
+            except (KeyError,TypeError,ValueError,ArithmeticError):
+                fees_known = False
         if any(
             quantities.get(oid, Decimal(0)) != q for oid, q in {entry_id: entered, **exits}.items()
         ):
@@ -124,6 +129,9 @@ def plan_view(intent, request, row, legs, children, fills, quote, now_ms):
             return result
         if entered == 0 and not exits:
             result.update(pnl="0", sync_required=False)
+            return result
+        result['owned_fills_reconciled'] = True
+        if not fees_known:
             return result
         value = sum((amounts.get(oid, Decimal(0)) for oid in exits), Decimal(0)) - amounts[entry_id]
         if remaining:

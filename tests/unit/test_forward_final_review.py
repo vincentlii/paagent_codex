@@ -4,6 +4,8 @@ import json
 import sqlite3
 from types import SimpleNamespace
 
+import pytest
+
 from pa_agent.operations.forward_ledger import counterfactual_groups
 from tests.unit.test_forward_slots import BASE, HOUR, group, job, jobs_db, store_at
 from tests.unit.test_independent_demo import runtime as runtime
@@ -101,7 +103,27 @@ def test_versioned_stop_limit_unfilled_and_late_delivery_are_explicit_zero_outco
         assert result['summary']['known_net_r_mean']==0
 
 
-def _close_plan(runtime):
+@pytest.mark.parametrize('exit_offset,known_offset,version,expected', [
+    (2,3,'limit_ohlc_ttl_v1',1),
+    (1,3,'limit_ohlc_ttl_v1',0),
+    (2,2,'limit_ohlc_ttl_v1',0),
+    (2,3,'unknown_protocol',0),
+    (2,3,'stop_limit_ohlc_bound_v1',0),
+])
+def test_counterfactual_probability_requires_supported_chronological_tp_path(exit_offset, known_offset, version, expected):
+    tasks = [_cf_task('good',0)]
+    analyses = {'good':dict(run_id='good',order_type='限价单',estimated_win_rate=60)}
+    with _cf_db() as db:
+        for key in ('entry_bar_ts','exit_bar_ts','evaluated_through_ts','updated_at_ms'):
+            db.execute(f'ALTER TABLE counterfactual_outcomes ADD COLUMN {key} INTEGER')
+        db.execute("UPDATE counterfactual_outcomes SET assumption_version=?,status='completed',entry_status='filled',"
+            "outcome='win',entry_bar_ts=?,exit_bar_ts=?,evaluated_through_ts=?,updated_at_ms=?",
+            (version,BASE+HOUR,BASE+exit_offset*HOUR,BASE+2*HOUR,BASE+known_offset*HOUR))
+        result = counterfactual_groups(db,tasks,analyses,now_ms=BASE+4*HOUR)[0]
+    assert result['probability']['sample_count']==expected
+
+
+def _close_plan(runtime, *, fee='-.1'):
     from tests.unit.test_independent_demo import plan
 
     worker, exchange, store, spool = runtime
@@ -115,10 +137,10 @@ def _close_plan(runtime):
     exchange.algos[oco["client_id"]]["actualSide"] = "tp"
     exchange.trigger(store, p)
     fills = [dict(instId=p.inst_id, ordId=json.loads(entry["response"])["ordId"],
-                  tradeId="1", side="buy", fillSz="1", fillPx="50000", fee="-.1",
+                  tradeId="1", side="buy", fillSz="1", fillPx="50000", fee=fee,
                   feeCcy="USDT", fillTime=str(exchange.now + 1)),
              dict(instId=p.inst_id, ordId="exit-" + oco["client_id"], tradeId="2",
-                  side="sell", fillSz="1", fillPx="52000", fee="-.1", feeCcy="USDT",
+                  side="sell", fillSz="1", fillPx="52000", fee=fee, feeCcy="USDT",
                   fillTime=str(exchange.now + 2))]
     snapshot = exchange.snapshot
     exchange.snapshot = lambda **kw: snapshot(**kw).model_copy(update={"fills": tuple(fills)})
@@ -141,6 +163,81 @@ def test_report_cannot_publish_future_known_outcome_as_current(runtime, tmp_path
     assert actual["outcome_known_at_ms"] > p.generated_at_ms
     assert actual["net_r"] is None
     assert actual["tp_first_label"] is None
+
+
+def test_tp_first_label_requires_exit_classification_known_by_report_clock(runtime, tmp_path):
+    from pa_agent.operations.forward_report import read_forward_report
+    from tests.unit.test_forward_report import indices
+
+    p = _close_plan(runtime)
+    worker,exchange,store,_ = runtime
+    analysis,monitor = indices(tmp_path,p)
+
+    def label():
+        return read_forward_report(worker.paths.state_db,analysis,monitor,
+            now_ms=exchange.now)['actual_groups'][0]['plans'][0]['tp_first_label']
+
+    assert label()==1
+    with store.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM events WHERE kind='exit_trigger_classification_v1'").fetchone()[0]==1
+        db.execute("UPDATE events SET at_ms=? WHERE kind='exit_trigger_classification_v1'", (exchange.now+1,))
+    assert label() is None
+    exchange.now+=1
+    assert label()==1
+    with store.connect() as db:
+        db.execute("DELETE FROM events WHERE kind='exit_trigger_classification_v1'")
+    assert label() is None
+
+
+def test_confirmed_tp_event_is_visible_while_commission_is_unknown(runtime, tmp_path):
+    from pa_agent.operations.forward_report import read_forward_report
+    from tests.unit.test_forward_report import indices
+
+    p = _close_plan(runtime, fee=None)
+    worker,exchange,_,_ = runtime
+    analysis,monitor = indices(tmp_path,p)
+    report = read_forward_report(worker.paths.state_db,analysis,monitor,now_ms=exchange.now)
+    actual = report['actual_groups'][0]['plans'][0]
+    assert actual['net_r'] is None and actual['fees'] is None
+    assert actual['tp_first_label']==1
+    assert report['actual_groups'][0]['probability']['sample_count']==1
+    assert report['formal_groups'][0]['probability']['sample_count']==1
+
+
+def test_exit_classification_write_failure_keeps_owned_trade_management(runtime, tmp_path, monkeypatch):
+    from pa_agent.operations.forward_report import read_forward_report
+    from tests.unit.test_forward_report import indices
+
+    worker,exchange,store,_ = runtime
+    write = store.record_observation
+
+    def failure(intent_id,kind,payload,*,observed_at_ms,once=False):
+        if kind=='exit_trigger_classification_v1':
+            raise sqlite3.OperationalError('injected classification audit failure')
+        return write(intent_id,kind,payload,observed_at_ms=observed_at_ms,once=once)
+
+    monkeypatch.setattr(store,'record_observation',failure)
+    p = _close_plan(runtime)
+    analysis,monitor = indices(tmp_path,p)
+    report = read_forward_report(worker.paths.state_db,analysis,monitor,now_ms=exchange.now)
+    actual = report['actual_groups'][0]['plans'][0]
+    assert actual['net_r']=='1.98' and actual['tp_first_label'] is None
+    assert actual['tp_first_label_reason']=='exit_classification_missing_or_conflicting_at_report_time'
+
+
+def test_bad_classification_receipt_does_not_hide_net_outcome(runtime,tmp_path):
+    from pa_agent.operations.forward_report import read_forward_report
+    from tests.unit.test_forward_report import indices
+
+    p = _close_plan(runtime)
+    worker,exchange,store,_ = runtime
+    analysis,monitor = indices(tmp_path,p)
+    with store.connect() as db:
+        db.execute("UPDATE events SET payload='[]' WHERE kind='exit_trigger_classification_v1'")
+    actual = read_forward_report(worker.paths.state_db,analysis,monitor,
+        now_ms=exchange.now)['actual_groups'][0]['plans'][0]
+    assert actual['net_r']=='1.98' and actual['tp_first_label'] is None
+    assert actual['tp_first_label_reason']=='invalid_exit_classification_receipt'
 
 
 def test_optional_review_storage_failure_does_not_break_host_publication(tmp_path, monkeypatch):

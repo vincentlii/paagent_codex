@@ -121,6 +121,7 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         'raw_prior': analysis['estimated_win_rate'] if analysis else None,
         'prediction_known_by_ms': intent.generated_at_ms, 'net_pnl_after_commission': None,
         'net_r': None, 'fees': None, 'outcome_known_at_ms': None, 'tp_first_label': None,
+        'tp_first_label_known_at_ms':None,'tp_first_label_reason':'no_reconciled_closed_outcome',
         'mae_r': None, 'mfe_r': None, 'excursion_status': "unavailable_without_verified_fill_path",
         'pnl_scope': "owned_fills_commission_only_funding_unallocated"}
     reference = db.execute("SELECT payload FROM events WHERE intent_id=? AND kind='execution_market_reference' "
@@ -177,7 +178,7 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
     from pa_agent.operations.forward_review_projection import fact_review
     output['review']=fact_review(db,intent,legs,children,fills,observations=observations,
         now_ms=int(time.time()*1000) if now_ms is None else now_ms,
-        ownership_verified=not view['sync_required'])
+        ownership_verified=view.get('owned_fills_reconciled',False))
     output.update(mae_r=output['review'].get('mae_r'),mfe_r=output['review'].get('mfe_r'),
         excursion_status=output['review']['metrics_status'])
     if (row['trade_state'] in ('closed','rejected') and view['display_status']=='cancelled'
@@ -186,19 +187,9 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         if Decimal(row.get('terminal_filled') or 'NaN') == 0:
             _record_zero_clock(output, generated_at=intent.generated_at_ms,
                                known_at=row.get('terminal_at_ms'), now_ms=now_ms)
-    if row['trade_state'] != 'closed' or view['display_status'] != 'closed' or view['sync_required'] or view['pnl'] is None:
+    if row['trade_state'] != 'closed' or view['display_status'] != 'closed' or not view.get('owned_fills_reconciled'):
         return output
-    entered = Decimal(row['filled'])
-    multiplier = request.notional/(request.px*request.sz)
-    risk = entered * abs(intent.entry-intent.stop) * multiplier
-    pnl = Decimal(view['pnl'])
-    # plan_view already verifies exact fill quantities, sides, deduplication and fee currency.
     dedup = {(f['instId'], f['tradeId']): f for f in fills}
-    fees = sum((Decimal(f['fee']) for f in dedup.values()), Decimal(0))
-    output.update(net_pnl_after_commission=str(pnl), fees=str(fees),
-        net_r=str(pnl/risk) if risk > 0 else None, structural_risk_usdt=str(risk),
-        fee_r=str(-fees/risk) if risk > 0 else None,
-        r_basis="filled_quantity_times_frozen_candidate_entry_stop_distance")
     terminal = db.execute("SELECT MAX(at_ms) FROM events WHERE intent_id=? AND kind='plan_terminal_observed_v1'",
                           (intent.content_digest,)).fetchone()[0]
     times = []
@@ -215,20 +206,22 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         output.update(net_pnl_after_commission=None,net_r=None,fee_r=None,fees=None,
             outcome_status='unknown_at_report_time')
         return output
-    labels = []
-    for leg in legs:
-        if leg['leg'] == 'entry':
-            continue
-        active_children = [c for c in children if c['parent_client_id'] == leg['client_id']
-                           and Decimal(json.loads(c['body']).get('accFillSz', '0')) > 0]
-        if leg['leg'] != 'oco':
-            if Decimal(json.loads(leg['response']).get('accFillSz', '0')) > 0:
-                labels.append(None)
-        elif active_children:
-            side = json.loads(leg['response']).get('actualSide')
-            labels.extend([1 if side == 'tp' else 0 if side == 'sl' else None] * len(active_children))
-    if labels and None not in labels and len(set(labels)) == 1 and output['outcome_known_at_ms']:
-        output['tp_first_label'] = labels[0]
+    if output['outcome_known_at_ms']:
+        from pa_agent.operations.forward_labels import actual_tp_first
+        label,known,reason = actual_tp_first(db,intent,legs,children,list(dedup.values()),
+            outcome_known_at_ms=output['outcome_known_at_ms'],
+            now_ms=int(time.time()*1000) if now_ms is None else now_ms)
+        output.update(tp_first_label=label,tp_first_label_known_at_ms=known,tp_first_label_reason=reason)
+    if view['pnl'] is not None and not view['sync_required']:
+        entered = Decimal(row['filled'])
+        multiplier = request.notional/(request.px*request.sz)
+        risk = entered * abs(intent.entry-intent.stop) * multiplier
+        pnl = Decimal(view['pnl'])
+        fees = sum((Decimal(f['fee']) for f in dedup.values()), Decimal(0))
+        output.update(net_pnl_after_commission=str(pnl), fees=str(fees),
+            net_r=str(pnl/risk) if risk > 0 else None, structural_risk_usdt=str(risk),
+            fee_r=str(-fees/risk) if risk > 0 else None,
+            r_basis="filled_quantity_times_frozen_candidate_entry_stop_distance")
     return output
 
 
@@ -303,7 +296,7 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                 'plan_count': len(values), 'known_closed_count': len(closed),
                 'states': dict(Counter(p['state'] for p in values)),
                 'sum_net_r': str(sum((Decimal(p['net_r']) for p in closed), Decimal(0))) if closed else None,
-                'probability': probability_summary([(p['raw_prior'], p['tp_first_label']) for p in closed
+                'probability': probability_summary([(p['raw_prior'], p['tp_first_label']) for p in values
                                                 if p['tp_first_label'] is not None]), 'plans': values})
     try:
         with _reader(analysis_db) as db:
@@ -421,7 +414,8 @@ def public_forward_summary(report):
         if not isinstance(row,dict):
             continue
         item={k:row[k] for k in ('task_id','run_id','symbol','cohort_id','state','reason','net_r','fees',
-            'raw_prior','outcome_known_at_ms','tp_first_label','fee_r','net_pnl_after_commission','r_basis',
+            'raw_prior','outcome_known_at_ms','tp_first_label','tp_first_label_known_at_ms','tp_first_label_reason',
+            'fee_r','net_pnl_after_commission','r_basis',
             'cross_venue_touches','market_reference','basis_near_submission') if k in row}
         item['basis_near_snapshot'] = _public_frozen_basis(row.get('basis_near_snapshot'))
         from pa_agent.execution.submission_quote import public_submission_quote
@@ -476,7 +470,7 @@ def _public_episode_summary(summary):
 
 
 def _public_probability(probability):
-    result = {k:probability[k] for k in ('sample_count','brier_score','ece','interpretation','sample_unit') if k in probability}
+    result = {k:probability[k] for k in ('sample_count','brier_score','ece','interpretation','sample_unit','event') if k in probability}
     bins = probability.get('bins')
     result['bins'] = [{k:b[k] for k in ('lower_percent','upper_percent','count','mean_prior',
         'observed_tp_first_rate','ci_lower','ci_upper','sample_sufficient') if k in b}

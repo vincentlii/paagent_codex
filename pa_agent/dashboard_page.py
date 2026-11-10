@@ -75,6 +75,7 @@ function renderForward(data){
   const disclosure=(parent,key,title,cls='')=>{const node=add(parent,'details','',cls),id=JSON.stringify(key);node.setAttribute('data-forward-key',id);node.open=opened.has(id);add(node,'summary',title);return node};
   const probability=(parent,value)=>{
     const p=object(value);add(parent,'h5','原始概率可靠性 · 未校准');
+    line(parent,'事件为已成交后 TP1 先于 SL。按已决且顺序可确认的标签统计，费用未知可单独保留事件标签。');
     line(parent,`可靠性样本 ${number(p.sample_count)} · Brier ${number(p.brier_score)} · ECE ${number(p.ece)}`);
     line(parent,'95% CI 为 Host 提供的 Clopper–Pearson 精确二项区间；低样本不证明校准或收益。');
     for(const b of rows(p.bins))line(parent,`${number(b.lower_percent)}% – ${number(b.upper_percent)}%：样本 ${number(b.count)} · 均值 ${percent(b.mean_prior)} · 实际率 ${percent(b.observed_tp_first_rate)} · 95% CI ${percent(b.ci_lower)} – ${percent(b.ci_upper)} · ${b.sample_sufficient===false?'低样本':b.sample_sufficient===true?'样本充足标记（Host）':'样本充足性未知'}`);
