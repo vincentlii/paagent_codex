@@ -63,6 +63,7 @@ def build_episode_groups(tasks, analyses, plans, *, expected_groups=None, bootst
             visible = task.get('analysis_success') == 1 and (now_ms is None or 'completed_at_ms' not in task
                 or type(completed) is int and row['source_close_ms'] <= completed <= now_ms)
             row['candidate'] = visible and candidate
+            row['task_id'] = task.get('task_id') if visible else None
             if visible:
                 if order in ('不下单','no_trade'):
                     row.update(status='no_trade', net_r='0', fee_r='0')

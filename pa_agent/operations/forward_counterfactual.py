@@ -107,7 +107,8 @@ def _project_outcome(analysis,outcome,asset,*,source_close_ms,completed_at_ms,no
         candidate = accounting['effective_candidate']
         if not isinstance(candidate,dict):
             return dict(reason='invalid_frozen_counterfactual_context')
-        if candidate.get('order_type') in ('不下单','no_trade'):
+        qualification = accounting.get('qualification') or {}
+        if isinstance(qualification,dict) and (qualification.get('status'),qualification.get('effective_order_type'))==('suppressed','不下单'):
             return dict(status='no_trade',net_r='0',fee_r='0',dependency_end_ms=source_close_ms,
                 outcome_known_at_ms=completed_at_ms,component_version='no_order_v1',reason='effective_execution_suppressed')
         if replay.get('protocol_version')!=version or replay.get('bar_duration_ms')!=HOUR:

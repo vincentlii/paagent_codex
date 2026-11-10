@@ -137,6 +137,21 @@ function renderForward(data){
     if(g.component_versions)line(node,`组成版本 ${counts(g.component_versions)}`);
     summary(node,g.summary);probability(node,g.probability)
   }
+  add(box,'h3','候选成本与执行资格');
+  const costGroups=rows(data.expected_cost_groups);
+  if(!costGroups.length)line(box,'暂无已知候选成本统计。');
+  for(const g of costGroups){
+    const node=card('冻结费用估计',g);
+    line(node,`候选 ${number(g.candidate_count)} · 已核算处置 ${number(g.qualification_known_count)} · 未知 ${number(g.qualification_unknown_count)} · 抑制 ${number(g.suppressed_count)}`);
+    if(g.suppressed_count)line(node,`抑制原因 ${counts(g.suppressed_reasons)}`);
+    for(const [field,title] of [['net_rr','净RR'],['net_reward_r','目标净收益/R'],['win_fee_risk_multiple','达到目标费用/R'],['loss_fee_risk_multiple','止损费用/R']]){
+      const d=object(g[field]);line(node,`${title} · 已知 ${number(d.known_count)} · 未知 ${number(d.unknown_count)} · p05 / p50 / p95 ${number(d.p05)} / ${number(d.p50)} / ${number(d.p95)}`);
+    }
+    for(const c of rows(g.near_threshold).slice(0,3)){
+      const detail=disclosure(node,['cost',g.cohort_id,g.symbol,g.freeze_id,c.source_close_ms],`近阈值 · ${time(c.source_close_ms)} · 净RR ${number(c.net_rr)} / 最低 ${number(c.min_net_rr)}`);
+      line(detail,'冻结核算 · 价格、分腿费用及市价止损额外滑点情景');raw(detail,c);
+    }
+  }
   add(box,'h3','可比双边报价基差分布 · bps · 最多 100 组');
   line(box,'时间可比的双边公开盘口报价统计，不是实际成交滑点；真实时间与产品可比性由 Host 校验。');
   const basis=rows(data.basis_groups);

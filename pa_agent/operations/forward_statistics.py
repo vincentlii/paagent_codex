@@ -203,6 +203,13 @@ def basis_percentiles(values):
             for percent in (5, 50, 95)}
 
 
+def cost_distribution(samples):
+    known = [value for sample in samples if (value:=_decimal_or_none(sample)) is not None]
+    ordered = sorted(Fraction(value) for value in known)
+    return dict(known_count=len(known),unknown_count=len(samples)-len(known),mean=_mean(known),
+                **{f'p{p:02}':_percentile(ordered,p/100) if ordered else None for p in (5,50,95)})
+
+
 def _cluster_interval(clusters, samples, seed):
     """每次抽取相同数量的收盘组; 保留组内全部 episode, 再求总体均值。"""
     groups = [

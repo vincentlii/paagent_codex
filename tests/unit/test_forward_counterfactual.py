@@ -115,7 +115,8 @@ def test_later_revision_cannot_replace_failed_first_accepted_registered_outcome(
 def test_effective_suppression_is_a_confirmed_no_order_despite_raw_candidate():
     tasks,analyses,outcomes,window,expected = scenario()
     frozen = json.loads(analyses['1']['review_json'])
-    frozen['forward_execution']['effective_candidate']={'order_type':'不下单'}
+    frozen['forward_execution']['qualification']=dict(status='suppressed',effective_order_type='不下单',
+        reason_codes=['commission_net_equation_failed'])
     del frozen['counterfactual_execution']
     analyses['1']['review_json']=json.dumps(frozen)
     group = report(tasks,analyses,outcomes,window,expected)[0]

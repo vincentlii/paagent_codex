@@ -230,7 +230,7 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     now_ms=int(time.time()*1000) if now_ms is None else now_ms
     report = {'protocol': "pa_vpa_forward_report_v1", 'status': "unavailable", 'actual_groups': [],
         'actual_status':'unavailable','formal_groups':[],'counterfactual_statistics':[],
-        'reviews':[],'freeze_windows':[],'basis_groups':[],'basis_touch_groups':[],
+        'reviews':[],'freeze_windows':[],'basis_groups':[],'basis_touch_groups':[],'expected_cost_groups':[],
         'counterfactual_groups': [], 'coverage': read_forward_coverage(monitoring_db,limit=limit,
             now_ms=now_ms,lookback_hours=lookback_hours),
         'costs_uncovered': ["plan_allocated_funding"],
@@ -336,6 +336,8 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                     stratum['summary']['bootstrap']['status']='truncated'
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         report['formal_status']='unavailable'
+    from pa_agent.operations.forward_costs import expected_cost_groups
+    report['expected_cost_groups']=expected_cost_groups(report['formal_groups'],analyses)
     reviews=list(plans)
     observed={p['task_id'] for p in plans}
     for task in tasks:
@@ -358,6 +360,8 @@ def public_forward_summary(report):
     result = {k: report[k] for k in ('status', 'actual_status','formal_status','protocol', 'truncated',
               'review_storage_status','coverage_storage_status','snapshot_quote_status','basis_status') if k in report
               and isinstance(report[k], (str, bool))}
+    from pa_agent.operations.forward_costs import public_expected_cost_groups
+    result['expected_cost_groups']=public_expected_cost_groups(report.get('expected_cost_groups'))
     result['actual_groups'] = []
     result['alerts']=[{k:a[k] for k in ('code','severity','message','asset_key','cohort_id','since_ms') if k in a}
         for a in (report.get('alerts') if isinstance(report.get('alerts'),list) else [])[:100] if isinstance(a,dict)]

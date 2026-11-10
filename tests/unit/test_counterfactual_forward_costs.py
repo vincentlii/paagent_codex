@@ -48,3 +48,47 @@ def test_versioned_limit_dispatch_uses_expiry_not_arbitrary_replay_horizon():
     result=evaluate_trade_plan(plan(),[bar(i) for i in range(2)],horizon_bars=20)
     assert result.status=='entry_not_triggered'
     assert result.entry_status=='expired'
+
+
+def test_indexed_forward_cost_keeps_suppressed_candidate_math_and_effective_disposition(tmp_path):
+    import json
+    import sqlite3
+
+    from pa_agent.ai.execution_policy import apply_stage2_execution_policy
+    from pa_agent.records.audit_store import AnalysisAuditStore
+    from pa_agent.operations.forward_report import read_forward_report,public_forward_summary
+    from tests.unit.test_analysis_audit_store import _record
+    from tests.unit.test_forward_report import indices
+    from tests.unit.test_independent_demo import plan
+
+    record = _record(order_type='限价单')
+    policy = context(commission_gate='net_rr_v1',min_net_rr='1',inst_id='BTC-USDT-SWAP',fee_schedule=dict(
+        inst_id='BTC-USDT-SWAP',maker='-.0002',taker='-.0005',observed_at_ms=1800003600000)).model_dump(mode='json')
+    record.role_runtime={'trade_execution_context':policy}
+    record.stage2_decision['decision'].update(order_direction='做多',entry_price=100,
+        stop_loss_price=99,take_profit_price=101.05,take_profit_price_2=None,estimated_win_rate=60)
+    record.stage2_decision['execution_disposition']={'trade_execution_context':policy}
+    record.stage2_decision=apply_stage2_execution_policy(record.stage2_decision)
+    fields=AnalysisAuditStore._run_fields(record,record_path=Path('synthetic.json'),partial_reason=None)
+    accounting=json.loads(fields['review_context_json'])['forward_execution']
+    assessment=accounting['qualification']
+    assert fields['order_type']=='限价单' and accounting['effective_candidate']['order_type']=='限价单'
+    assert assessment['effective_order_type']=='不下单'
+    assert assessment['reason_codes']==['commission_net_equation_failed']
+    assert Decimal(assessment['commission']['net_rr'])<1
+    intent=plan()
+    analysis,monitoring=indices(tmp_path,intent)
+    with sqlite3.connect(analysis) as db,sqlite3.connect(monitoring) as jobs:
+        db.execute('ALTER TABLE analysis_runs ADD COLUMN review_context_json TEXT')
+        db.execute('UPDATE analysis_runs SET review_context_json=?',(fields['review_context_json'],))
+        jobs.execute('ALTER TABLE monitoring_jobs ADD COLUMN completed_at_ms INTEGER')
+        jobs.execute('UPDATE monitoring_jobs SET completed_at_ms=?',(intent.generated_at_ms,))
+    raw=read_forward_report(tmp_path/'no-execution.sqlite3',analysis,monitoring,now_ms=intent.generated_at_ms)
+    public=public_forward_summary(raw)
+    costs=public['expected_cost_groups'][0]
+    assert costs['candidate_count']==costs['qualification_known_count']==1
+    assert costs['suppressed_reasons']=={'commission_net_equation_failed':1}
+    assert costs['net_rr']['p50']==float(assessment['commission']['net_rr'])
+    assert costs['near_threshold'][0]['source_close_ms']==policy['source_close_ms']
+    assert Decimal(costs['near_threshold'][0]['commission_entry_price'])==100
+    assert 'estimated_win_rate' not in json.dumps(costs)
