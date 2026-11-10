@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from decimal import Decimal
 from typing import Any
 
 from pa_agent.util.trade_metrics import validate_order_trade_metrics
@@ -52,13 +53,37 @@ def apply_stage2_execution_policy(stage2: dict[str, Any]) -> dict[str, Any]:
         disposition = out["execution_disposition"]
         disposition["trade_execution_context"] = context.model_dump(mode="json")
         if not errors:
-            check = context.commission_check(adjusted_decision(out))
+            check = _commission_check(context,adjusted_decision(out),adjustment)
             disposition["checks"]["commission_net"] = check
             if not check["passed"]:
                 disposition.update(status="suppressed", effective_order_type=_NO_ORDER)
-                disposition["reason_codes"].append(
-                    "commission_net_equation_failed" if check["status"] == "available" else "commission_unavailable")
+                disposition["reason_codes"].append(check.get('reason_code') or (
+                    "commission_net_equation_failed" if check["status"] == "available" else "commission_unavailable"))
     return out
+
+
+def _commission_check(context,decision,adjustment):
+    if context.commission_entry_basis is None or decision.get('order_type')!='突破单':
+        return context.commission_check(decision)
+    from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
+    if adjustment is None:
+        return dict(passed=False,status='unavailable',entry_price_basis=context.commission_entry_basis,
+                    reason_code='trigger_cost_basis_unavailable')
+    policy = ExecutionPricePolicy.model_validate(adjustment['policy'])
+    if policy.inst_id!=context.inst_id or policy.protocol_version!='execution_price_grid_v2':
+        raise ValueError('trigger_cost_price_policy_mismatch')
+    trigger,stop,target = (Decimal(str(decision[key])) for key in
+                          ('entry_price','stop_loss_price','take_profit_price'))
+    side = 'buy' if decision['order_direction']=='做多' else 'sell'
+    limit = context.stop_entry_policy.limit_price(trigger,stop,side,Decimal(policy.tick_size))
+    basis = dict(entry_price_basis=context.commission_entry_basis,trigger_price=str(trigger),
+                 commission_entry_price=str(limit))
+    if not (stop<limit<target if side=='buy' else target<limit<stop):
+        return basis|dict(passed=False,status='available',reason_code='trigger_worst_price_geometry_failed')
+    result = context.commission_check(decision|dict(entry_price=str(limit)))|basis
+    if result['status']=='available' and not result['passed']:
+        result['reason_code']='trigger_worst_price_net_rr_failed'
+    return result
 
 
 def apply_confidence_execution_policy(

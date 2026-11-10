@@ -134,6 +134,8 @@ class OfficialExecutionDispatcher:
             commission_gate="net_rr_v1" if self.execution_policy.min_net_rr is not None else None,
             min_net_rr=self.execution_policy.min_net_rr,
             stop_entry_policy=self.execution_policy.stop_entry_policy,
+            commission_entry_basis=('worst_stop_limit_v1' if self.execution_policy.stop_entry_policy is not None
+                                    and self.execution_policy.min_net_rr is not None else None),
             protection_binding="entry_attached" if inst in self.config.attached_accepted_symbols else None).model_dump(mode="json")
 
     @property

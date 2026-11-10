@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.327" timestamp="2026-11-10T20:02:25.128196+08:00" hostname="GOD"><testcase classname="tests.unit.test_fixed_risk_reward" name="test_profile_http_cas_and_old_host_cannot_accept_fixed_mode" time="0.560" /></testsuite></testsuites>

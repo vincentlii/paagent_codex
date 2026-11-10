@@ -33,6 +33,53 @@ def test_net_rr_gate_is_independent_of_subjective_probability():
                                                     "estimated_win_rate": 99})["passed"]
 
 
+@pytest.mark.parametrize('side,stop,target', [('做多',99,101.25),('做空',101,98.75)])
+@pytest.mark.parametrize('bounded', [False,True])
+def test_breakout_net_rr_uses_new_frozen_worst_price_basis_and_preserves_original_candidate(side,stop,target,bounded):
+    from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
+    from pa_agent.ai.execution_policy import apply_stage2_execution_policy, verify_commission_projection
+    from pa_agent.ai.stop_entry_policy import StopLimitEntryPolicy
+
+    extra = {'commission_entry_basis':'worst_stop_limit_v1'} if bounded else {}
+    policy = context(commission_gate='net_rr_v1',min_net_rr='1',stop_entry_policy=StopLimitEntryPolicy(),**extra)
+    candidate = dict(order_type='突破单',order_direction=side,entry_price=100,
+        stop_loss_price=stop,take_profit_price=target,take_profit_price_2=None,estimated_win_rate=60)
+    grid = ExecutionPricePolicy(inst_id=policy.inst_id,tick_size='.01',protocol_version='execution_price_grid_v2')
+    stage2 = dict(decision=candidate,execution_disposition=dict(
+        trade_execution_context=policy.model_dump(mode='json'),price_adjustment=grid.adjustment(candidate)))
+    output = apply_stage2_execution_policy(stage2)
+    assert output['decision']==candidate
+    check = output['execution_disposition']['checks']['commission_net']
+    assert check['passed'] is not bounded
+    assert output['execution_disposition']['status']==('suppressed' if bounded else 'eligible')
+    if bounded:
+        assert check['entry_price_basis']=='worst_stop_limit_v1'
+        assert Decimal(check['commission_entry_price'])==Decimal('100.05' if side=='做多' else '99.95')
+        assert Decimal(check['net_rr'])<1
+    verify_commission_projection(output)
+
+
+@pytest.mark.parametrize('missing_tick',[False,True])
+def test_worst_entry_never_guesses_tick_or_crosses_frozen_target(missing_tick):
+    from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
+    from pa_agent.ai.execution_policy import apply_stage2_execution_policy
+    from pa_agent.ai.stop_entry_policy import StopLimitEntryPolicy
+
+    policy = context(commission_gate='net_rr_v1',min_net_rr='.01',stop_entry_policy=StopLimitEntryPolicy(),
+        commission_entry_basis='worst_stop_limit_v1')
+    candidate = dict(order_type='突破单',order_direction='做多',entry_price=100,
+        stop_loss_price=99,take_profit_price=100.03,take_profit_price_2=None,estimated_win_rate=99)
+    stage2 = dict(decision=candidate,execution_disposition={'trade_execution_context':policy.model_dump(mode='json')})
+    if not missing_tick:
+        grid = ExecutionPricePolicy(inst_id=policy.inst_id,tick_size='.01',protocol_version='execution_price_grid_v2')
+        stage2['execution_disposition']['price_adjustment']=grid.adjustment(candidate)
+    output = apply_stage2_execution_policy(stage2)
+    assert output['decision']==candidate
+    assert output['execution_disposition']['status']=='suppressed'
+    assert output['execution_disposition']['reason_codes']==[
+        'trigger_cost_basis_unavailable' if missing_tick else 'trigger_worst_price_geometry_failed']
+
+
 @pytest.mark.parametrize("target,expected", [(102, True), (101, False)])
 def test_forward_net_rr_qualification_is_constant_across_every_supported_prior(target, expected):
     policy = context(commission_gate="net_rr_v1", min_net_rr="1")
@@ -59,6 +106,8 @@ def test_forward_fees_do_not_assume_plain_limits_are_maker():
     {"commission_gate": "net_rr_v1"}, {"min_net_rr": "1"},
     {"commission_gate": "net_rr_v1", "min_net_rr": True},
     {"commission_gate": "net_rr_v1", "min_net_rr": "NaN"},
+    {'commission_entry_basis':'worst_stop_limit_v1'},
+    {'commission_gate':'net_rr_v1','min_net_rr':'1','commission_entry_basis':'worst_stop_limit_v1'},
 ])
 def test_incomplete_forward_gate_never_defaults_to_free_execution(fields):
     with pytest.raises(ValueError):
@@ -70,6 +119,7 @@ def test_legacy_context_and_settings_keep_exact_serialized_shape():
         "schema_version", "notional_usdt", "limit_validity_hours", "generation"}
     assert "commission_gate" not in context().model_dump(mode="json")
     assert "min_net_rr" not in context().model_dump(mode="json")
+    assert 'commission_entry_basis' not in context().model_dump(mode='json')
 
 
 def test_forward_settings_survive_restart_and_legacy_amount_only_updates(tmp_path):
@@ -97,16 +147,32 @@ def test_host_freezes_forward_policy_before_analysis(tmp_path):
     from pa_agent.execution.demo_spool import DemoSpool
     from tests.integration.conftest import make_frame
     from tests.unit.test_demo_execution_flow import config, NOW
+    from pa_agent.ai.stop_entry_policy import StopLimitEntryPolicy
 
     dispatcher = OfficialExecutionDispatcher(None, DemoSpool(DemoPaths(tmp_path)), config(),
                                               now_ms=lambda: NOW)
     dispatcher.apply_execution_settings(DemoExecutionPolicy(
-        stop_exit_mode="market", min_net_rr="1"))
+        stop_exit_mode="market", min_net_rr="1",stop_entry_policy=StopLimitEntryPolicy()))
     frame = replace(make_frame(), symbol="XAUUSDT")
     frozen = dispatcher.trade_execution_context(frame)
     assert frozen["exit_order_type"] == "stop_market_tp_limit"
     assert frozen["commission_gate"] == "net_rr_v1"
     assert Decimal(frozen["min_net_rr"]) == 1
+    assert frozen['commission_entry_basis']=='worst_stop_limit_v1'
+    from pa_agent.config.settings import Settings
+    from pa_agent.monitoring.frozen_task_codec import encode_task,decode_task
+    from pa_agent.monitoring.task_factory import create_frozen_analysis_task
+    task = create_frozen_analysis_task(frame,{},Settings(),source='binance_usdm',venue='BINANCE',
+        analysis_fingerprint='a'*64,trade_execution_context=frozen)
+    restored = decode_task(*encode_task(task))
+    assert restored.payload.frame.data_metadata['trade_execution_context']==frozen
+    legacy = dict(frozen)
+    del legacy['commission_entry_basis']
+    old = create_frozen_analysis_task(frame,{},Settings(),source='binance_usdm',venue='BINANCE',
+        analysis_fingerprint='a'*64,trade_execution_context=legacy)
+    from pa_agent.ai.fact_catalog import build_analysis_fact_catalog
+    assert task.cohort_id!=old.cohort_id and task.task_id!=old.task_id
+    assert build_analysis_fact_catalog(task.payload.frame).snapshot_hash==build_analysis_fact_catalog(old.payload.frame).snapshot_hash
 def test_reference_deviation_is_not_reported_as_synchronous_basis():
     from pa_agent.execution.demo_contracts import FrozenSourceClose
     from pa_agent.execution.market_comparison import compare_execution_reference

@@ -53,6 +53,7 @@ class TradeExecutionContext(BaseModel):
     commission_gate: Literal["net_rr_v1"] | None = None
     min_net_rr: Annotated[Decimal, Field(gt=0, le=100, allow_inf_nan=False)] | None = None
     stop_entry_policy: StopLimitEntryPolicy | None = None
+    commission_entry_basis: Literal['worst_stop_limit_v1'] | None = None
 
     @field_validator("min_net_rr", mode="before")
     @classmethod
@@ -80,7 +81,7 @@ class TradeExecutionContext(BaseModel):
             value.pop("exit_order_type", None)
         if self.protection_binding is None:
             value.pop("protection_binding", None)
-        for key in ("commission_gate", "min_net_rr", "stop_entry_policy"):
+        for key in ("commission_gate", "min_net_rr", "stop_entry_policy", "commission_entry_basis"):
             if getattr(self, key) is None:
                 value.pop(key, None)
         return value
@@ -91,6 +92,8 @@ class TradeExecutionContext(BaseModel):
             raise ValueError("attached_protection_requires_limit_exits")
         if (self.commission_gate is None) != (self.min_net_rr is None):
             raise ValueError("commission_gate_requires_min_net_rr")
+        if self.commission_entry_basis and (self.commission_gate!='net_rr_v1' or self.stop_entry_policy is None):
+            raise ValueError('worst_entry_basis_requires_frozen_stop_limit_policy')
         if self.expires_at_ms != self.source_close_ms + self.limit_validity_hours * 3_600_000:
             raise ValueError("trade_context_expiry_mismatch")
         if self.frozen_at_ms < self.source_close_ms:
@@ -176,6 +179,9 @@ class TradeExecutionContext(BaseModel):
         gate_guidance = (f"本轮佣金后执行资格为净收益为正且净RR至少{self.min_net_rr}；"
                          "原始概率的佣金后期望仅作诊断，毛Trader Equation保持。"
                          if self.commission_gate else "")
+        if self.commission_entry_basis:
+            gate_guidance += ('突破候选按真实tick及冻结容忍的最坏允许入场价复算净RR，'
+                              '原触发价、结构SL和目标各自保留。')
         entry_guidance = ("当前Demo支持普通限价及突破stop-limit；突破触发后仍可能不成交，"
                           "入场限价容忍由冻结政策确定，结构SL与目标保持，市价入场尚不执行。"
                           if self.stop_entry_policy else

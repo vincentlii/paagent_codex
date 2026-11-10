@@ -28,6 +28,14 @@ def test_invalid_trigger_geometry_rejected():
         StopLimitEntryPolicy().limit_price(D('100'), D('110'), 'buy', D('.01'))
 
 
+def test_stop_limit_cap_is_independent_of_callers_decimal_precision():
+    from decimal import localcontext
+
+    with localcontext() as arithmetic:
+        arithmetic.prec=3
+        assert StopLimitEntryPolicy().limit_price(D('100'),D('99'),'buy',D('.01'))==D('100.05')
+
+
 def trigger_plan(**changes):
     from tests.unit.test_demo_plans import intent
     from tests.unit.test_limit_demo_exits import limit_context
@@ -246,7 +254,8 @@ def test_ttl_cancels_pending_parent_but_waits_for_fresh_empty_reconciliation(run
     assert store.row(p.content_digest)['trade_state'] == 'closed'
 
 
-def test_host_materializes_and_compiles_breakout_without_changing_model_prices():
+@pytest.mark.parametrize('bounded',[False,True])
+def test_host_materializes_and_compiles_breakout_without_changing_model_prices(bounded):
     from tests.unit.test_demo_execution_flow import source_record, config, NOW
     from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
     from pa_agent.ai.execution_policy import apply_stage2_execution_policy
@@ -256,7 +265,8 @@ def test_host_materializes_and_compiles_breakout_without_changing_model_prices()
     r, spec = source_record()
     policy = DemoExecutionPolicy(stop_entry_policy=StopLimitEntryPolicy(), min_net_rr='1')
     context = limit_context(stop_entry_policy=policy.stop_entry_policy,
-                            commission_gate='net_rr_v1', min_net_rr='1')
+                            commission_gate='net_rr_v1', min_net_rr='1',
+                            **({'commission_entry_basis':'worst_stop_limit_v1'} if bounded else {}))
     price_policy = ExecutionPricePolicy(inst_id='BTC-USDT-SWAP', tick_size='.1',
                                        protocol_version='execution_price_grid_v2')
     r.stage2_decision['decision'].update(order_type='突破单', entry_price=50200.01,
@@ -276,6 +286,15 @@ def test_host_materializes_and_compiles_breakout_without_changing_model_prices()
     assert result.tp1 == D('53000')
     assert result.entry_limit_price == D('50225.2')
     assert r.stage2_decision['decision']['entry_price'] == 50200.01
+    if bounded:
+        from pa_agent.execution.demo_plans import bind_demo_limit
+        from tests.unit.test_demo_plans import contract
+        check = r.stage2_decision['execution_disposition']['checks']['commission_net']
+        assert D(check['commission_entry_price'])==result.entry_limit_price
+        request = bind_demo_limit(result,contract(),account_key='private-account',available_margin=D('10000'))
+        worker_check = result.trade_execution_context.commission_check(dict(entry_price=str(request.px),
+            stop_loss_price=str(request.stop),take_profit_price=str(request.tp1),estimated_win_rate=50))
+        assert worker_check['net_rr']==check['net_rr']
 
 
 def test_price_grid_v1_keeps_old_breakout_behavior():
