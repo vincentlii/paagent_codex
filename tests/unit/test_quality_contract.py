@@ -43,3 +43,33 @@ def test_quality_contract_rejects_invalid_probability_threshold() -> None:
             performance={},
             research={"max_unexplained_trade_frequency_decline": 0.15},
         )
+
+
+def test_execution_probability_guard_covers_repository_gates_and_gross_whitelist():
+    from pa_agent.quality.contract import check_execution_probability_sources
+
+    gate_paths = [PROJECT_ROOT / "pa_agent/ai/execution_policy.py",
+                  PROJECT_ROOT / "pa_agent/ai/trade_execution_context.py",
+                  PROJECT_ROOT / "pa_agent/util/trade_metrics.py",
+                  *sorted((PROJECT_ROOT / "pa_agent/execution").rglob("*.py"))]
+    sources = {path.relative_to(PROJECT_ROOT).as_posix(): path.read_text(encoding="utf-8")
+               for path in gate_paths}
+    assert check_execution_probability_sources(sources) == []
+    assert check_execution_probability_sources({"pa_agent/util/trade_metrics.py": (
+        'def validate_order_trade_metrics(decision):\n'
+        '    return decision.get("estimated_win_rate") > 50\n'
+    )}) == []
+
+
+@pytest.mark.parametrize("body", [
+    'return decision["estimated_win_rate"] > 60',
+    'return decision.get("estimated_win_rate", 0) >= 55',
+    'return decision.estimated_win_rate > 50',
+    'field = "estimated_win_rate"\n    return decision[field] > 50',
+])
+def test_execution_probability_guard_rejects_constructed_new_gate(body):
+    from pa_agent.quality.contract import check_execution_probability_sources
+
+    path = "pa_agent/execution/new_gate.py"
+    failures = check_execution_probability_sources({path: f"def new_gate(decision):\n    {body}\n"})
+    assert failures and path in failures[0] and "new_gate" in failures[0]

@@ -1,6 +1,7 @@
 """Load and validate the machine-readable release quality contract."""
 from __future__ import annotations
 
+import ast
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,18 +11,60 @@ from decimal import Decimal
 
 def qualify_external_execution(*, net_reward: Decimal, net_risk: Decimal, min_net_rr: Decimal,
                                probability: Decimal | None = None, calibration_id: str | None = None):
-    """External gates cannot consume an uncalibrated prior; gross equation stays separate."""
+    """The v1 external gate uses net RR; no calibrated probability is registered yet."""
     values = (net_reward, net_risk, min_net_rr)
     if any(not v.is_finite() for v in values) or net_risk <= 0 or min_net_rr <= 0:
         raise ValueError('invalid_external_execution_math')
-    if probability is not None and (
-        not calibration_id or not probability.is_finite() or not 0 <= probability <= 100
-    ):
-        raise ValueError('external_probability_requires_calibration')
-    passed = net_reward > 0 and net_reward / net_risk >= min_net_rr
-    if probability is not None:
-        passed = passed and probability * net_reward > (100-probability) * net_risk
-    return passed
+    if probability is not None or calibration_id is not None:
+        raise ValueError('external_probability_requires_calibration_registry')
+    return net_reward > 0 and net_reward / net_risk >= min_net_rr
+
+
+_PROBABILITY_READERS = {
+    ("pa_agent/util/trade_metrics.py", "validate_order_trade_metrics"): "authorized Brooks gross equation",
+    ("pa_agent/util/trade_metrics.py", "format_estimated_win_rate"): "display only",
+    ("pa_agent/ai/execution_policy.py", "_metric_reason_codes"): "existing diagnostic labels",
+    ("pa_agent/ai/trade_execution_context.py", "TradeExecutionContext.commission_check"):
+        "frozen legacy commission equation and forward diagnostics; v1 gate tested separately",
+}
+
+
+def check_execution_probability_sources(sources: dict[str, str]) -> list[str]:
+    """Flag new raw-prior references in execution sources checked by release tests.
+
+    There is no fitted calibration registry in v1. A new probability gate must
+    therefore introduce its own reviewed protocol before this allowlist changes.
+    This checks source references, not arbitrary Python data-flow equivalence.
+    """
+    failures = []
+    for path, source in sorted(sources.items()):
+        scope = []
+
+        class ReaderVisitor(ast.NodeVisitor):
+            def visit_FunctionDef(self, node):
+                scope.append(node.name)
+                self.generic_visit(node)
+                scope.pop()
+
+            visit_AsyncFunctionDef = visit_FunctionDef
+            visit_ClassDef = visit_FunctionDef
+
+            def visit_Constant(self, node):
+                if node.value == "estimated_win_rate":
+                    self.check(node)
+
+            def visit_Attribute(self, node):
+                if node.attr == "estimated_win_rate":
+                    self.check(node)
+                self.generic_visit(node)
+
+            def check(self, node):
+                owner = ".".join(scope) or "<module>"
+                if (path, owner) not in _PROBABILITY_READERS:
+                    failures.append(f"{path}:{node.lineno} {owner}: raw probability requires calibrated gate protocol")
+
+        ReaderVisitor().visit(ast.parse(source, filename=path))
+    return failures
 
 
 @dataclass(frozen=True)

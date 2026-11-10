@@ -33,6 +33,16 @@ def test_net_rr_gate_is_independent_of_subjective_probability():
                                                     "estimated_win_rate": 99})["passed"]
 
 
+@pytest.mark.parametrize("target,expected", [(102, True), (101, False)])
+def test_forward_net_rr_qualification_is_constant_across_every_supported_prior(target, expected):
+    policy = context(commission_gate="net_rr_v1", min_net_rr="1")
+    for prior in range(101):
+        check = policy.commission_check(dict(entry_price=100, stop_loss_price=99,
+                                            take_profit_price=target, estimated_win_rate=prior))
+        assert check["passed"] is expected
+        assert check["gate"] == "net_rr_v1"
+
+
 def test_forward_fees_do_not_assume_plain_limits_are_maker():
     policy = context(exit_order_type="stop_market_tp_limit", commission_gate="net_rr_v1",
                      min_net_rr="1", fee_schedule=dict(inst_id="XAU-USDT-SWAP",
@@ -114,4 +124,14 @@ def test_external_probability_gate_rejects_raw_llm_prior_but_net_rr_needs_none()
     assert qualify_external_execution(**values)
     with pytest.raises(ValueError, match='requires_calibration'):
         qualify_external_execution(**values, probability=Decimal(90))
-    assert not qualify_external_execution(**values, probability=Decimal(10), calibration_id='test-map')
+    with pytest.raises(ValueError, match='requires_calibration'):
+        qualify_external_execution(**values, probability=Decimal(90), calibration_id='test-map')
+
+
+@pytest.mark.parametrize("identity", ["", "test-map", "a" * 64])
+def test_unregistered_calibration_identifier_never_activates_external_probability(identity):
+    from pa_agent.quality.contract import qualify_external_execution
+
+    with pytest.raises(ValueError, match="requires_calibration_registry"):
+        qualify_external_execution(net_reward=Decimal(2), net_risk=Decimal(1),
+                                   min_net_rr=Decimal(1), calibration_id=identity)
