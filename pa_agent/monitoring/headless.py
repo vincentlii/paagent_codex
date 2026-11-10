@@ -701,10 +701,9 @@ class HeadlessMonitor:
                     and self._applied_demo_execution_policy.min_net_rr is not None):
                 from pa_agent.operations.forward_report import read_forward_report, public_forward_summary
                 observation_path=self._paths.state_root/'forward-observations.sqlite3'
-                if self._forward_observer is None and self._forward_observer_factory is not None:
-                    self._forward_observer=self._forward_observer_factory(observation_path)
-                if self._forward_observer is not None:
-                    self._forward_observer.refresh([s.prepared_task for s in self._states if s.config.enabled])
+                observer = self._get_forward_observer()
+                if observer is not None:
+                    observer.refresh([s.prepared_task for s in self._states if s.config.enabled])
                 if self._forward_projection is None or now_ms-self._forward_projection_at_ms >= 300_000:
                     self._forward_projection = public_forward_summary(read_forward_report(
                         self._paper_execution.spool.paths.state_db, self._paths.analysis_audit_db_path,
@@ -1057,6 +1056,17 @@ class HeadlessMonitor:
             self._paper_execution.execution_price_policy(frame.symbol)
             if callable(getattr(self._paper_execution, "execution_price_policy", None)) else None)
         task_venue = identity.venue if identity is not None else asset.exchange
+        trade_context = getattr(self._paper_execution, "trade_execution_context", None)
+        trade_context = trade_context(frame) if callable(trade_context) else None
+        observer = pair = None
+        if (trade_context and trade_context.get('commission_gate') == 'net_rr_v1'
+                and asset.source == 'binance_usdm' and task_venue == 'BINANCE' and frame.timeframe == '1h'):
+            try:
+                observer = self._get_forward_observer()
+                if observer is not None:
+                    pair = observer.capture_pair(frame.symbol)
+            except (OSError, sqlite3.Error, ValueError):
+                logger.warning('Optional frozen market quote unavailable; analysis continues')
         task = create_frozen_analysis_task(
             frame,
             htf_context,
@@ -1067,9 +1077,7 @@ class HeadlessMonitor:
             previous_record=previous,
             incremental_new_bar_count=new_count,
             execution_price_policy=price_policy,
-            trade_execution_context=(
-                self._paper_execution.trade_execution_context(frame)
-                if callable(getattr(self._paper_execution, "trade_execution_context", None)) else None),
+            trade_execution_context=trade_context,
             created_at_ms=now_ms,
             instrument_spec=spec,
             analysis_backend_mode=self._applied_backend,
@@ -1098,6 +1106,11 @@ class HeadlessMonitor:
                 and self._settings.analysis_pipeline is not None else None
             ),
         )
+        if pair is not None:
+            try:
+                observer.store.append_snapshot_quote(task, pair, frozen_at_ms=int(self._wall_time_ms()))
+            except (OSError, sqlite3.Error, ValueError):
+                logger.warning('Optional frozen market quote storage unavailable; analysis continues')
         self._observe_forward_task(task)
         with self._lock:
             state.fetch_failures = 0
@@ -1106,6 +1119,15 @@ class HeadlessMonitor:
             state.prepared_closed_bar_ts = latest_closed_bar_ts
             state.observed_frame_hash = current_frame_hash
         return task
+
+    def _get_forward_observer(self):
+        with self._lock:
+            if self._closed:
+                return None
+            if self._forward_observer is None and self._forward_observer_factory is not None:
+                self._forward_observer = self._forward_observer_factory(
+                    self._paths.state_root / 'forward-observations.sqlite3')
+            return self._forward_observer
 
     def _ensure_source(self, state: _AssetState) -> Any:
         if state.source is None:

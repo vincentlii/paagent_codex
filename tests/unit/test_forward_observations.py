@@ -22,6 +22,19 @@ def test_synchronous_comparison_requires_two_real_fresh_quote_times_and_identity
         assert result['reason']==reason
 
 
+def test_pair_rejects_exchange_time_after_its_own_local_receipt():
+    source,target=quotes()
+    args=dict(source_symbol='BTCUSDT',target_inst_id='BTC-USDT-SWAP',observed_at_ms=NOW,
+        source_received_at_ms=NOW-190,target_received_at_ms=NOW)
+    pair=compare_quote_pair(source,target,**args)
+    assert pair['comparable'] is True
+    assert pair['source_received_at_ms']==NOW-190
+    assert pair['target_received_at_ms']==NOW
+    pair=compare_quote_pair(source,target,**(args|dict(source_received_at_ms=NOW-210)))
+    assert pair['comparable'] is False and pair['reason']=='future_or_stale_quote'
+    assert pair['source_price_time_ms']==NOW-200 and pair['source_bid']=='99'
+
+
 def test_observation_store_keeps_conflicting_closed_paths_and_read_is_non_mutating(tmp_path):
     from pa_agent.operations.forward_observations import ForwardObservationStore
     store=ForwardObservationStore(tmp_path/'facts.db')
@@ -48,6 +61,7 @@ def test_pair_distribution_deduplicates_observation_of_same_quote_events(tmp_pat
     groups=store.pair_summary()
     assert groups[0]['sample_count']==1
     assert groups[0]['p50_bps']==100
+    assert store.pair_summary(now_ms=NOW-1)==[]
 
 
 def test_closed_path_single_venue_touches_are_facts_not_imagined_fills():

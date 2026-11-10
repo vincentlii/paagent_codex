@@ -92,25 +92,65 @@ class ForwardObservationStore:
         self._append('forward_trade_reviews_v1',value['task_id'],value)
 
     def append_pair(self,cohort_id,pair):
-        self._invalidate()
-        value=dict(pair,cohort_id=cohort_id)
-        # Valid books use exchange event identity, not sampling clock, to deduplicate.
-        key={k:v for k,v in value.items() if k!='observed_at_ms'} if pair.get('comparable') else value
         self.path.parent.mkdir(parents=True,exist_ok=True)
         with closing(sqlite3.connect(self.path,timeout=2)) as db,db:
-            db.execute('CREATE TABLE IF NOT EXISTS forward_quote_pairs_v1 ('
-                'digest TEXT PRIMARY KEY,identity TEXT NOT NULL,body TEXT NOT NULL)')
-            db.execute('INSERT OR IGNORE INTO forward_quote_pairs_v1 VALUES (?,?,?)',
-                (_digest(key),cohort_id,_json(value)))
+            self._insert_pair(db,cohort_id,pair)
+        self._invalidate()
 
-    def pair_summary(self):
+    @staticmethod
+    def _insert_pair(db,cohort_id,pair,*,known_by_ms=None):
+        value=dict(pair,cohort_id=cohort_id)
+        if known_by_ms is not None:
+            value['known_by_ms'] = known_by_ms
+        # Valid books use exchange event identity, not sampling clock, to deduplicate.
+        receipt_fields = {'observed_at_ms', 'source_received_at_ms', 'target_received_at_ms', 'known_by_ms'}
+        key={k:v for k,v in value.items() if k not in receipt_fields} if pair.get('comparable') else value
+        db.execute('CREATE TABLE IF NOT EXISTS forward_quote_pairs_v1 ('
+            'digest TEXT PRIMARY KEY,identity TEXT NOT NULL,body TEXT NOT NULL)')
+        db.execute('INSERT OR IGNORE INTO forward_quote_pairs_v1 VALUES (?,?,?)',
+            (_digest(key),cohort_id,_json(value)))
+
+    def append_snapshot_quote(self, task, pair, *, frozen_at_ms):
+        """Store only the first freeze observation for this immutable task identity."""
+        from pa_agent.execution.demo_contracts import MAPPINGS
+
+        bar = max(task.payload.frame.bars, key=lambda b: int(b.ts_open))
+        source_close = int(bar.ts_open) + 3_600_000
+        sampled = pair['observed_at_ms']
+        if (task.source != 'binance_usdm' or task.venue != 'BINANCE' or task.timeframe != '1h'
+                or not bar.closed or pair.get('protocol') != 'dual_book_comparison_v2'
+                or pair.get('source_symbol') != task.symbol or pair.get('target_inst_id') != MAPPINGS.get(task.symbol)
+                or not source_close <= task.created_at_ms <= sampled <= frozen_at_ms):
+            raise ValueError('snapshot_quote_identity_or_clock_mismatch')
+        if pair.get('comparable') and any(frozen_at_ms-pair[k] > pair['max_age_ms'] for k in
+                                       ('source_price_time_ms','target_price_time_ms')):
+            pair = dict(pair, comparable=False, synchronous_basis_bps=None, reason='quote_stale_at_freeze')
+        value = dict(protocol='frozen_task_market_quote_v1', task_id=task.task_id, snapshot_hash=task.snapshot_hash,
+            cohort_id=task.cohort_id, frozen_at_ms=frozen_at_ms, source_close_ms=source_close,
+            source_close_price=str(bar.close), pair=pair)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(self.path, timeout=2)) as db, db:
+            db.execute('CREATE TABLE IF NOT EXISTS forward_frozen_quotes_v1 '
+                       '(identity TEXT PRIMARY KEY, body TEXT NOT NULL)')
+            inserted = db.execute('INSERT OR IGNORE INTO forward_frozen_quotes_v1 VALUES (?,?)',
+                                  (task.task_id, _json(value)))
+            if inserted.rowcount:
+                self._insert_pair(db, task.cohort_id, pair, known_by_ms=frozen_at_ms)
+        self._invalidate()
+
+    def snapshot_quotes(self):
+        return {row['task_id']:row for row in self._rows('forward_frozen_quotes_v1')}
+
+    def pair_summary(self, *, now_ms=None):
         groups=defaultdict(list)
         rows=self._rows('forward_quote_pairs_v1')
         truncated=len(rows)>100000
         for row in rows[:100000]:
-            groups[(row['cohort_id'],row['source_symbol'],row['target_inst_id'])].append(row)
+            if now_ms is not None and row.get('known_by_ms', row['observed_at_ms']) > now_ms:
+                continue
+            groups[(row['cohort_id'],row['source_symbol'],row['target_inst_id'],row['protocol'])].append(row)
         result=[]
-        for (cohort,source,target),rows in sorted(groups.items()):
+        for (cohort,source,target,protocol),rows in sorted(groups.items()):
             values=sorted(float(r['synchronous_basis_bps']) for r in rows if r.get('comparable'))
             def percentile(q):
                 if not values:
@@ -118,7 +158,7 @@ class ForwardObservationStore:
                 position=(len(values)-1)*q
                 low=int(position)
                 return values[low]+(values[min(low+1,len(values)-1)]-values[low])*(position-low)
-            result.append(dict(cohort_id=cohort,source_symbol=source,target_inst_id=target,
+            result.append(dict(cohort_id=cohort,source_symbol=source,target_inst_id=target,protocol=protocol,
                 sample_count=len(values),unknown_count=len(rows)-len(values),
                 unknown_reasons=dict(Counter(r.get('reason') for r in rows if not r.get('comparable'))),
                 p05_bps=percentile(.05),p50_bps=percentile(.5),p95_bps=percentile(.95),
@@ -128,9 +168,10 @@ class ForwardObservationStore:
     def closest_pair(self,cohort,source,target,*,at_ms,now_ms):
         candidates=[r for r in self._rows('forward_quote_pairs_v1') if r.get('comparable') is True
             and (r.get('cohort_id'),r.get('source_symbol'),r.get('target_inst_id'))==(cohort,source,target)
-            and r.get('observed_at_ms',now_ms+1)<=now_ms and abs(r['observed_at_ms']-at_ms)<=5000]
+            and r.get('known_by_ms',r['observed_at_ms'])<=now_ms and abs(r['observed_at_ms']-at_ms)<=5000]
         if not candidates:
             return None
         row=min(candidates,key=lambda r:(abs(r['observed_at_ms']-at_ms),r['observed_at_ms']))
         return {k:row[k] for k in ('protocol','observed_at_ms','source_price_time_ms','target_price_time_ms',
-            'quote_skew_ms','synchronous_basis_bps','source_symbol','target_inst_id','comparable') if k in row}
+            'source_received_at_ms','target_received_at_ms','known_by_ms','quote_skew_ms',
+            'synchronous_basis_bps','source_symbol','target_inst_id','comparable') if k in row}

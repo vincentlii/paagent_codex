@@ -54,6 +54,57 @@ def indices(tmp_path, p):
     return analysis, monitoring
 
 
+def test_freeze_review_uses_only_identity_bound_causal_receipt(runtime, tmp_path):
+    from types import SimpleNamespace
+
+    from pa_agent.execution.market_comparison import compare_quote_pair
+    from pa_agent.operations.forward_observations import ForwardObservationStore
+    from pa_agent.operations.forward_report import public_forward_summary
+
+    worker, exchange, _, spool = runtime
+    intent = plan()
+    frozen_at = intent.generated_at_ms - 1
+    source_close = intent.source_bar_ms + 3_600_000
+    bar = SimpleNamespace(ts_open=intent.source_bar_ms, closed=True, close='50000')
+    task = SimpleNamespace(task_id=intent.task_id, snapshot_hash=intent.market_digest,
+        cohort_id='cohort', source='binance_usdm', venue='BINANCE', timeframe='1h',
+        symbol='BTCUSDT', created_at_ms=source_close, payload=SimpleNamespace(frame=SimpleNamespace(bars=[bar])))
+    pair = compare_quote_pair(dict(symbol=task.symbol, time=frozen_at-3, bidPrice='50001', askPrice='50003'),
+        dict(instId=intent.inst_id, ts=str(frozen_at-1), bidPx='50004', askPx='50006'),
+        source_symbol=task.symbol, target_inst_id=intent.inst_id, observed_at_ms=frozen_at,
+        source_received_at_ms=frozen_at-2, target_received_at_ms=frozen_at)
+    facts = ForwardObservationStore(tmp_path/'facts.db')
+    facts.append_snapshot_quote(task, pair, frozen_at_ms=frozen_at)
+    facts.append_snapshot_quote(task, pair, frozen_at_ms=frozen_at+1)
+    facts.append_pair('cohort', pair|dict(observed_at_ms=frozen_at+5))
+    spool.publish(intent)
+    worker.tick()
+    analysis, monitoring = indices(tmp_path, intent)
+
+    def review_at(now):
+        report = read_forward_report(worker.paths.state_db, analysis, monitoring,
+            observations_db=facts.path, now_ms=now)
+        return public_forward_summary(report)['reviews'][0]['basis_near_snapshot']
+
+    frozen = review_at(exchange.now)
+    assert frozen['frozen_at_ms'] == frozen_at
+    assert frozen['source_received_at_ms'] == frozen_at-2
+    assert frozen['target_received_at_ms'] == frozen_at
+    assert frozen['source_close_to_target_mid_bps'] == '1.0000'
+    assert frozen['synchronous_basis_bps'] != frozen['source_close_to_target_mid_bps']
+    assert 'snapshot_hash' not in frozen and 'task_id' not in frozen
+    assert review_at(frozen_at-1) is None
+    with sqlite3.connect(facts.path) as db:
+        db.execute("UPDATE forward_frozen_quotes_v1 SET body=json_set(body,'$.pair.target_received_at_ms',?)",
+                   (frozen_at+1,))
+    assert review_at(exchange.now) is None
+    with sqlite3.connect(facts.path) as db:
+        db.execute("UPDATE forward_frozen_quotes_v1 SET body=json_set(body,'$.pair.target_received_at_ms',?)",
+                   (frozen_at,))
+        db.execute("UPDATE forward_frozen_quotes_v1 SET body=json_set(body,'$.snapshot_hash','other')")
+    assert review_at(exchange.now) is None
+
+
 def test_actual_closed_fills_net_r_and_raw_prior_are_separate_from_counterfactual(runtime, tmp_path):
     w, ex, store, spool = runtime
     p = plan()

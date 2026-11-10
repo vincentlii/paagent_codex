@@ -14,6 +14,13 @@ from pa_agent.operations.forward_coverage import read_forward_coverage
 from pa_agent.operations.forward_statistics import probability_summary
 
 
+_FROZEN_BASIS_FIELDS = ('protocol','source_venue','target_venue','source_symbol','target_inst_id',
+    'observed_at_ms','source_received_at_ms','target_received_at_ms','source_price_time_ms',
+    'target_price_time_ms','source_bid','source_ask','target_bid','target_ask','quote_skew_ms',
+    'max_age_ms','max_skew_ms','comparable','synchronous_basis_bps','reason','frozen_at_ms',
+    'source_close_ms','source_close_price','source_close_to_target_mid_bps','scope')
+
+
 @contextmanager
 def _reader(path):
     with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro', uri=True, timeout=1)) as db:
@@ -53,7 +60,49 @@ def _is_bound(intent, row):
         and row['instrument_type'] == intent.source_identity['instrument_type'])
 
 
-def _actual_plan(db, row, intent, analysis, *, observations=None, now_ms=None):
+def _frozen_basis(value, intent, analysis, *, now_ms):
+    if not isinstance(value, dict) or analysis is None:
+        return None
+    try:
+        pair = value['pair']
+        frozen = value['frozen_at_ms']
+        close_at = value['source_close_ms']
+        close = Decimal(value['source_close_price'])
+        observed = pair['observed_at_ms']
+        if (value['protocol'] != 'frozen_task_market_quote_v1' or pair['protocol'] != 'dual_book_comparison_v2'
+                or value['task_id'] != intent.task_id or value['snapshot_hash'] != intent.market_digest
+                or value['cohort_id'] != analysis['cohort_id'] or pair['target_inst_id'] != intent.inst_id
+                or pair['source_symbol'] != intent.source_identity['symbol']
+                or close_at != intent.source_bar_ms+3_600_000 or not close.is_finite() or close <= 0
+                or any(type(t) is not int for t in (close_at,observed,frozen))
+                or not close_at <= observed <= frozen <= min(now_ms, intent.generated_at_ms)
+                or (intent.source_close_reference is not None and close != intent.source_close_reference.price)):
+            return None
+        for side in ('source','target'):
+            receipt = pair.get(f'{side}_received_at_ms')
+            if receipt is not None and (type(receipt) is not int or not close_at <= receipt <= observed):
+                return None
+        result = dict(pair, frozen_at_ms=frozen, source_close_ms=close_at, source_close_price=str(close),
+            source_close_to_target_mid_bps=None, scope='task_bound_freeze_public_books')
+        if all(type(pair.get(k)) is int for k in ('target_price_time_ms','target_received_at_ms')):
+            stamp, received = pair['target_price_time_ms'], pair['target_received_at_ms']
+            if 0 <= frozen-stamp <= 5000 and stamp <= received <= pair['observed_at_ms']:
+                bid, ask = Decimal(pair['target_bid']), Decimal(pair['target_ask'])
+                if bid.is_finite() and ask.is_finite() and 0 < bid <= ask:
+                    result['source_close_to_target_mid_bps'] = str(((bid+ask)/(2*close)-1)*10000)
+        return _public_frozen_basis(result)
+    except (KeyError,TypeError,ValueError,ArithmeticError):
+        return None
+
+
+def _public_frozen_basis(value):
+    if not isinstance(value, dict):
+        return None
+    return {k:value[k] for k in _FROZEN_BASIS_FIELDS if k in value
+            and (value[k] is None or type(value[k]) in (int,str,bool))}
+
+
+def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote=None, now_ms=None):
     output = {'task_id': intent.task_id, 'run_id': intent.run_id, 'symbol': intent.inst_id,
         'intent_digest':intent.content_digest,
         'source_identity': intent.source_identity,
@@ -72,12 +121,10 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, now_ms=None):
     from pa_agent.execution.submission_quote import read_submission_quote
     output['submission_quote'] = read_submission_quote(db, intent, row['request'],
         now_ms=int(time.time()*1000) if now_ms is None else now_ms)
-    output['basis_near_snapshot']=output['basis_near_submission']=None
+    output['basis_near_snapshot'] = _frozen_basis(snapshot_quote, intent, analysis,
+        now_ms=int(time.time()*1000) if now_ms is None else now_ms)
+    output['basis_near_submission']=None
     if observations is not None and analysis is not None:
-        at=intent.source_close_reference.observed_at_ms if intent.source_close_reference else None
-        if at is not None:
-            output['basis_near_snapshot']=observations.closest_pair(analysis['cohort_id'],
-                intent.source_identity['symbol'],intent.inst_id,at_ms=at,now_ms=now_ms)
         if output['submission_quote'] is not None:
             submitted = output['submission_quote']['submission_at_ms']
             pair = observations.closest_pair(analysis['cohort_id'],
@@ -192,13 +239,18 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         return report
     observations=None
+    snapshot_quotes={}
     if observations_db is not None:
         from pa_agent.operations.forward_observations import ForwardObservationStore
         observations=ForwardObservationStore(observations_db)
         try:
-            report['basis_groups']=observations.pair_summary()
+            report['basis_groups']=observations.pair_summary(now_ms=now_ms)
         except (OSError,sqlite3.Error,ValueError,TypeError):
             report['basis_status']='unavailable'
+        try:
+            snapshot_quotes=observations.snapshot_quotes()
+        except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+            report['snapshot_quote_status']='unavailable'
     plans,rows=[],[]
     spool_incomplete=False
     try:
@@ -209,14 +261,14 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                 intent = DemoIntent.model_validate_json(row['body'])
                 analysis = analyses.get(intent.task_id)
                 plans.append(_actual_plan(db, dict(row), intent, analysis if _is_bound(intent, analysis) else None,
-                    observations=observations,now_ms=now_ms))
+                    observations=observations,snapshot_quote=snapshot_quotes.get(intent.task_id),now_ms=now_ms))
             if spool_paths is not None:
                 from pa_agent.operations.forward_unsubmitted import unsubmitted_intents
                 unsubmitted,spool_incomplete=unsubmitted_intents(db,spool_paths,now_ms=now_ms,limit=limit)
                 for intent,row in unsubmitted:
                     analysis=analyses.get(intent.task_id)
                     plans.append(_actual_plan(db,row,intent,analysis if _is_bound(intent,analysis) else None,
-                        observations=observations,now_ms=now_ms))
+                        observations=observations,snapshot_quote=snapshot_quotes.get(intent.task_id),now_ms=now_ms))
         report['actual_status']='available'
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         # Partial enumeration cannot certify absence or a zero outcome.
@@ -279,7 +331,7 @@ def public_forward_summary(report):
     if not isinstance(report, dict):
         return {'status': 'unavailable', 'actual_groups': [], 'coverage_groups': []}
     result = {k: report[k] for k in ('status', 'actual_status','formal_status','protocol', 'truncated',
-              'review_storage_status','coverage_storage_status') if k in report
+              'review_storage_status','coverage_storage_status','snapshot_quote_status','basis_status') if k in report
               and isinstance(report[k], (str, bool))}
     result['actual_groups'] = []
     result['alerts']=[{k:a[k] for k in ('code','severity','message','asset_key','cohort_id','since_ms') if k in a}
@@ -341,7 +393,8 @@ def public_forward_summary(report):
             continue
         item={k:row[k] for k in ('task_id','run_id','symbol','cohort_id','state','reason','net_r','fees',
             'raw_prior','outcome_known_at_ms','tp_first_label','fee_r','net_pnl_after_commission','r_basis',
-            'cross_venue_touches','market_reference','basis_near_snapshot','basis_near_submission') if k in row}
+            'cross_venue_touches','market_reference','basis_near_submission') if k in row}
+        item['basis_near_snapshot'] = _public_frozen_basis(row.get('basis_near_snapshot'))
         from pa_agent.execution.submission_quote import public_submission_quote
         item['submission_quote'] = public_submission_quote(row.get('submission_quote'))
         review=row.get('review') or {}
@@ -358,7 +411,7 @@ def public_forward_summary(report):
         'execution_policy','fast_mode','first_review_after_days','cohort_ids','sample_count','known_completed_count',
         'sample_unit') if k in row} for row in (report.get('freeze_windows') if isinstance(report.get('freeze_windows'),list) else [])[:100]
         if isinstance(row,dict)]
-    result['basis_groups']=[{k:row[k] for k in ('cohort_id','source_symbol','target_inst_id','sample_count',
+    result['basis_groups']=[{k:row[k] for k in ('cohort_id','source_symbol','target_inst_id','protocol','sample_count',
         'unknown_count','unknown_reasons','p05_bps','p50_bps','p95_bps','scope','bounded_recent_limit','truncated') if k in row}
         for row in (report.get('basis_groups') if isinstance(report.get('basis_groups'),list) else [])[:100] if isinstance(row,dict)]
     return result

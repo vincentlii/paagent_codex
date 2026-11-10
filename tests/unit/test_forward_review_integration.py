@@ -2,6 +2,8 @@ import json
 import sqlite3
 from types import SimpleNamespace
 
+import pytest
+
 from pa_agent.execution.demo_contracts import digest
 from pa_agent.operations.forward_observations import ForwardObservationStore
 from pa_agent.operations.forward_review_projection import fact_review,freeze_windows
@@ -116,3 +118,65 @@ def test_public_collector_uses_demo_header_and_preserves_closed_confirmation(tmp
         assert len(calls)==5
     finally:
         observer.close()
+
+
+@pytest.mark.parametrize('failure', [None, 'source', 'store'])
+def test_headless_freeze_binds_quote_to_new_task_before_analysis(tmp_path, monkeypatch, failure):
+    import httpx
+    from pa_agent.monitoring.forward_observer import PublicForwardObserver
+    from tests.unit.test_headless_monitor import _native_monitor
+    from tests.unit.test_trade_execution_context import context
+
+    class Paper:
+        enabled=False
+
+        def trade_execution_context(self,frame):
+            close=frame.bars[0].ts_open+H
+            return context(source_close_ms=close,expires_at_ms=close+H,
+                limit_validity_hours=1,frozen_at_ms=close+100,fee_schedule=None,
+                commission_gate='net_rr_v1',min_net_rr='1').model_dump(mode='json')
+
+    monitor,_,_,service,clock=_native_monitor(tmp_path,paper_execution=Paper())
+    clock.wall_ms=START+H+100
+    calls=[]
+    source_unavailable = failure == 'source'
+    if failure == 'store':
+        def unavailable(*args, **kwargs):
+            raise sqlite3.OperationalError('injected storage failure')
+        monkeypatch.setattr(ForwardObservationStore, 'append_snapshot_quote', unavailable)
+
+    def respond(request):
+        calls.append(request)
+        clock.wall_ms+=50
+        if request.url.path.endswith('/bookTicker'):
+            if source_unavailable:
+                return httpx.Response(503)
+            return httpx.Response(200,json=dict(symbol='XAUUSDT',time=clock.wall_ms-20,
+                bidPrice='99',askPrice='101'))
+        assert request.headers['x-simulated-trading']=='1'
+        return httpx.Response(200,json=dict(code='0',data=[dict(instId='XAU-USDT-SWAP',
+            ts=str(clock.wall_ms-20),bidPx='100',askPx='102')]))
+
+    monitor._forward_observer_factory=lambda path:PublicForwardObserver(path,now_ms=lambda:clock.wall_ms,
+        client_factory=lambda:httpx.Client(transport=httpx.MockTransport(respond)))
+    try:
+        assert monitor.poll_once().accepted==1
+        job=service.submitted[0]
+        facts=ForwardObservationStore(monitor._paths.state_root/'forward-observations.sqlite3')
+        assert monitor.poll_once().accepted==0 and len(calls)==2
+        if failure == 'store':
+            assert facts.snapshot_quotes()=={}
+            return
+        receipt=facts.snapshot_quotes()[job.task_id]
+        assert receipt['snapshot_hash']==job.snapshot_hash and receipt['cohort_id']==job.cohort_id
+        assert receipt['frozen_at_ms']==START+H+200
+        assert receipt['source_close_ms']==START+H
+        assert receipt['source_close_price']==str(job.payload.frame.bars[0].close)
+        assert receipt['pair']['target_received_at_ms']==START+H+200
+        assert receipt['pair']['target_bid']=='100'
+        assert receipt['pair']['comparable'] is not source_unavailable
+        assert receipt['pair']['source_received_at_ms']==(None if source_unavailable else START+H+150)
+        assert receipt['pair']['synchronous_basis_bps']==(None if source_unavailable else '100.00')
+        assert 'pair' not in job.payload.frame.data_metadata
+    finally:
+        monitor.shutdown()

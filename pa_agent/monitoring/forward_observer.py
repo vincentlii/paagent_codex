@@ -41,8 +41,7 @@ class PublicForwardObserver:
 
     def _collect(self,tasks):
         import httpx
-        factory=self.client_factory or (lambda:httpx.Client(timeout=2,follow_redirects=False,trust_env=False))
-        with factory() as client:
+        with self._client() as client:
             for task in tasks:
                 inst=MAPPINGS[task.symbol]
                 self.store.append_source_path(task,observed_at_ms=self.now_ms())
@@ -74,19 +73,7 @@ class PublicForwardObserver:
                             logger.warning('Forward OHLC outcome advancement unavailable for %s',task.symbol)
                 except (OSError,ValueError,KeyError,TypeError,httpx.HTTPError):
                     logger.warning('Independent source outcome observation unavailable for %s',task.symbol)
-                try:
-                    source=self._get(client,'https://fapi.binance.com/fapi/v1/ticker/bookTicker',
-                        params={'symbol':task.symbol})
-                    rows=self._get(client,'https://openapi.okx.com/api/v5/market/ticker',
-                        params={'instId':inst},demo=True)['data']
-                    target=rows[0] if len(rows)==1 else {}
-                    pair=compare_quote_pair(source,target,source_symbol=task.symbol,target_inst_id=inst,
-                        observed_at_ms=self.now_ms())
-                    self.store.append_pair(task.cohort_id,pair)
-                except (OSError,ValueError,KeyError,TypeError,httpx.HTTPError):
-                    self.store.append_pair(task.cohort_id,dict(protocol='dual_book_comparison_v1',
-                        source_symbol=task.symbol,target_inst_id=inst,observed_at_ms=self.now_ms(),
-                        comparable=False,synchronous_basis_bps=None,reason='public_quote_collection_unavailable'))
+                self.store.append_pair(task.cohort_id,self._collect_pair(client,task.symbol))
                 try:
                     payload=self._get(client,'https://openapi.okx.com/api/v5/market/candles',
                         params={'instId':inst,'bar':'1H','limit':'100'},demo=True)
@@ -106,6 +93,41 @@ class PublicForwardObserver:
                     self.store.append_path(dict(execution_venue='OKX_DEMO',inst_id=inst,verified=True),bars)
                 except (OSError,ValueError,KeyError,TypeError,httpx.HTTPError):
                     logger.warning('Forward target path unavailable for %s; excursions remain unknown',inst)
+
+    def _client(self):
+        import httpx
+        return (self.client_factory() if self.client_factory is not None
+                else httpx.Client(timeout=2,follow_redirects=False,trust_env=False))
+
+    def capture_pair(self,symbol):
+        """Use an independent public client in the Host's market-preparation worker."""
+        with self._client() as client:
+            return self._collect_pair(client,symbol)
+
+    def _collect_pair(self,client,symbol):
+        import httpx
+        inst=MAPPINGS[symbol]
+        source = target = source_received = target_received = None
+        try:
+            source=self._get(client,'https://fapi.binance.com/fapi/v1/ticker/bookTicker',
+                params={'symbol':symbol})
+            source_received=self.now_ms()
+        except (OSError,ValueError,KeyError,TypeError,httpx.HTTPError):
+            pass
+        try:
+            rows=self._get(client,'https://openapi.okx.com/api/v5/market/ticker',
+                params={'instId':inst},demo=True)['data']
+            target_received=self.now_ms()
+            target=rows[0] if len(rows)==1 else {}
+        except (OSError,ValueError,KeyError,TypeError,httpx.HTTPError):
+            pass
+        observed_at_ms = self.now_ms()
+        if source_received is not None or target_received is not None:
+            return compare_quote_pair(source,target,source_symbol=symbol,target_inst_id=inst,
+                observed_at_ms=observed_at_ms,source_received_at_ms=source_received,target_received_at_ms=target_received)
+        return dict(protocol='dual_book_comparison_v2',source_symbol=symbol,target_inst_id=inst,
+            observed_at_ms=observed_at_ms,comparable=False,synchronous_basis_bps=None,
+            reason='public_quote_collection_unavailable')
 
     @staticmethod
     def _get(client,url,*,params,demo=False,list_response=False):

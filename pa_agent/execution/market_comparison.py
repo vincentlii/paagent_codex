@@ -4,30 +4,68 @@ import math
 from collections.abc import Mapping
 
 
+def _book(raw, *, identity_key, identity, time_key, bid_key, ask_key):
+    if not isinstance(raw, Mapping):
+        raise ValueError('invalid_quote_or_clock')
+    if raw.get(identity_key) != identity:
+        raise ValueError('instrument_mismatch')
+    stamp = raw.get(time_key)
+    if isinstance(stamp, str) and stamp.isascii() and stamp.isdigit():
+        stamp = int(stamp)
+    if type(stamp) is not int or stamp <= 0:
+        raise ValueError('quote_time_missing')
+    bid, ask = Decimal(str(raw.get(bid_key))), Decimal(str(raw.get(ask_key)))
+    if not (bid.is_finite() and ask.is_finite() and 0 < bid <= ask):
+        raise ValueError('invalid_quote_prices')
+    return stamp, bid, ask
+
+
 def compare_quote_pair(source, target, *, source_symbol, target_inst_id, observed_at_ms,
-                       max_skew_ms=1000, max_age_ms=5000):
+                       max_skew_ms=1000, max_age_ms=5000,
+                       source_received_at_ms=None, target_received_at_ms=None):
     """Time-comparable public books, not a fill benchmark or executable arbitrage."""
     from pa_agent.execution.demo_contracts import MAPPINGS
     result=dict(protocol='dual_book_comparison_v1',source_symbol=source_symbol,target_inst_id=target_inst_id,
         source_venue='BINANCE_USDM',target_venue='OKX_DEMO_MARKET_API',observed_at_ms=observed_at_ms,
         max_skew_ms=max_skew_ms,max_age_ms=max_age_ms,comparable=False,synchronous_basis_bps=None)
-    if (not isinstance(source,Mapping) or not isinstance(target,Mapping)
-            or any(type(v) is not int or v<0 for v in (observed_at_ms,max_skew_ms,max_age_ms))):
+    receipts = (source_received_at_ms, target_received_at_ms)
+    has_receipts = any(receipt is not None for receipt in receipts)
+    if has_receipts:
+        result.update(protocol='dual_book_comparison_v2', source_received_at_ms=source_received_at_ms,
+                      target_received_at_ms=target_received_at_ms)
+    if any(type(v) is not int or v<0 for v in (observed_at_ms,max_skew_ms,max_age_ms)):
         return result|dict(reason='invalid_quote_or_clock')
-    if (MAPPINGS.get(source_symbol)!=target_inst_id or source.get('symbol')!=source_symbol
-            or target.get('instId')!=target_inst_id):
+    if source_symbol not in MAPPINGS or MAPPINGS[source_symbol]!=target_inst_id:
         return result|dict(reason='instrument_mismatch')
+    books = []
+    facts = {}
+    issues = []
+    for side, raw, keys, identity in (
+        ('source', source, ('symbol','time','bidPrice','askPrice'), source_symbol),
+        ('target', target, ('instId','ts','bidPx','askPx'), target_inst_id),
+    ):
+        try:
+            if raw is None and has_receipts:
+                raise ValueError(f'{side}_public_quote_unavailable')
+            identity_key,time_key,bid_key,ask_key = keys
+            stamp,bid,ask = _book(raw, identity_key=identity_key, identity=identity,
+                                  time_key=time_key, bid_key=bid_key, ask_key=ask_key)
+            books.append((stamp,bid,ask))
+            facts.update({f'{side}_price_time_ms':stamp, f'{side}_bid':str(bid), f'{side}_ask':str(ask)})
+        except (ValueError, ArithmeticError) as exc:
+            issues.append(str(exc) if isinstance(exc, ValueError) else 'invalid_quote')
+    if has_receipts:
+        result.update(facts)
+    if issues:
+        return result|dict(reason=issues[0])
+    (source_at,sb,sa),(target_at,tb,ta) = books
+    timestamps = (source_at,target_at)
     try:
-        timestamps=[]
-        for value in (source.get('time'),target.get('ts')):
-            if isinstance(value,str) and value.isascii() and value.isdigit():
-                value=int(value)
-            if type(value) is not int or value<0:
-                raise ValueError('quote_time_missing')
-            timestamps.append(value)
-        sb,sa,tb,ta=(Decimal(str(v)) for v in (source.get('bidPrice'),source.get('askPrice'),target.get('bidPx'),target.get('askPx')))
-        if any(not v.is_finite() for v in (sb,sa,tb,ta)) or not (0<sb<=sa and 0<tb<=ta):
-            raise ValueError('invalid_quote_prices')
+        if has_receipts:
+            if any(type(receipt) is not int or not 0 <= receipt <= observed_at_ms for receipt in receipts):
+                raise ValueError('quote_receive_time_missing_or_invalid')
+            if any(not 0 <= receipt-stamp <= max_age_ms for receipt,stamp in zip(receipts,timestamps)):
+                raise ValueError('future_or_stale_quote')
         if any(not 0<=observed_at_ms-t<=max_age_ms for t in timestamps):
             raise ValueError('future_or_stale_quote')
         skew=abs(timestamps[0]-timestamps[1])
@@ -36,9 +74,8 @@ def compare_quote_pair(source, target, *, source_symbol, target_inst_id, observe
         if any(not math.isfinite(float(v)) for v in (((tb+ta)/(sb+sa)-1)*10000,
                 (tb/sa-1)*10000,(ta/sb-1)*10000)):
             raise ValueError('nonfinite_quote_comparison')
-        return result|dict(comparable=True,reason=None,source_price_time_ms=timestamps[0],
-            target_price_time_ms=timestamps[1],quote_skew_ms=skew,source_bid=str(sb),source_ask=str(sa),
-            target_bid=str(tb),target_ask=str(ta),synchronous_basis_bps=str(((tb+ta)/(sb+sa)-1)*10000),
+        return result|facts|dict(comparable=True,reason=None,quote_skew_ms=skew,
+            synchronous_basis_bps=str(((tb+ta)/(sb+sa)-1)*10000),
             cross_spread_lower_bps=str((tb/sa-1)*10000),cross_spread_upper_bps=str((ta/sb-1)*10000),
             limitation='bounded_time_skew_public_quotes_not_actual_fill_slippage')
     except (TypeError,ValueError,ArithmeticError) as exc:
