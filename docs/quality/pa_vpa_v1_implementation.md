@@ -7,7 +7,7 @@
 | 阶段 | 当前证据 | 未完成内容 |
 | --- | --- | --- |
 | F1a 知识与产品政策实际交付 | 本地下述修复及263项聚焦回归通过 | fresh链的最终交付依F2复核，真实模型专业表现依V03，不能据此关闭整个I01 |
-| F1b–F1d 编排与治理 | 诊断、请求/Router、角色传输、验证审计及终态记录职责已分离，320项回归及12类失败记录逐字节比较通过 | I06.3–I06.5的依赖、孤儿、治理及Gate观测仍须逐项核对，完整包验收依I10 |
+| F1b–F1e 编排与治理 | 阶段职责及完整记录核对通过，5个孤儿模块已清理，optional导入、规范导航和Gate分层有本地证据 | I06源码核对完成，最终锁定依赖、wheel安装和Windows/Linux整体验收依I10，模型与运行效果依V阶段 |
 | F2 Runtime变量 | F2a参数与F2b新任务传输排序、完整知识及失败指标已实现，阶段回归见下文 | 供应方支持、缓存命中、真实成本/耗时和专业质量仍依V02/V03 |
 | I07错误分类子项 | CLI、隔离Spool、Host审计、时段覆盖与看板的安全分类通过159项本地回归 | E13时效、完整覆盖告警和原受理到恢复的证据仍需按I07核对 |
 | F3其他执行/数据/统计 | F3a–F3k执行、数据、统计和拒绝审计已完成对应本地验收，原C1–C6证据保留 | I02历史VPS取证与当前保护异常、现场新组合验收仍开放，I03真实成本和经济性依V01/V02/V04 |
@@ -69,6 +69,18 @@ PA复核确认Router、Setup、结构失效和订单资格不依赖新调用对�
 PA复核确认结构判断、订单数学和Gate解释来自原验证结果。VPA复核确认前置报告及联合决策的权限和次序沿原链。架构复核直接加载`364e3cc`的两个原步骤，与当前正常入口比较12类取消、Provider失败、Schema失败、repair失败及repair取消，完整record、模型请求、事件序列及保存次数逐字节相等。只固定既有golden协议声明的外部时间、UUID和运行指纹，未过滤语义字段。[失败路径比较](evidence/pa_vpa_v1_f1d_failure_parity.json)
 
 320项本地非live回归通过，覆盖六类原金标准、联合repair、停止/回退、Headless及两阶段正常/失败入口，fixture文件保持原内容。关键静态及差异空白检查通过。[阶段回执](evidence/pa_vpa_v1_f1d.xml) 本阶段没有真实模型或现场执行验证。
+
+## F1e 孤儿模块、可选依赖与导航
+
+核对简化v1 I06.3–I06.5、D10，完整指南P4.8（第35–36页）和审查报告架构问题8及开发治理部分。检查546份当前Python源码及模块引用、字符串启动、CLI/工厂/脚本入口和公开导出符号后，删除5个没有当前调用者的模块，共1856行。删除范围为eastmoney_extended、eastmoney_urls、feishu_notifier、crash_diagnostics及旧legacy_vpa转发文件。历史源码归档不视为当前调用者，也不改写归档。保存[删除前摘要、导出符号与保留理由](evidence/pa_vpa_v1_f1e_orphans.json)。
+
+QClaw relay由管理器按文件启动，study_capture/study_run有记录的模块CLI，数据工厂和模型路由仍使用TradingView/MT5/A股/yfinance及cursor/qclaw/workbuddy。这些路径继续按D10保留。Feishu旧配置reader及迁移仍服务现有配置兼容。旧Shadow/研究角色实现在orchestrator/legacy，普通PA/off共用price-only步骤。没有复制PA流程形成另一份兼容实现。
+
+项目概览明确显式联合、旧Shadow及研究路径，修正全局Shadow-only和research-only的过时描述。架构导航补齐ADR-0025–0030，根AGENTS保留19行当前不变量。14份知识及v1文档本地链接全部可解析，30份ADR编号唯一。Gate=proceed仍表示允许进入分析，正式时段报表按cycle/direction/gate及等待/失败分层，沿forward_episodes及公开报表入口核验。未新增短路率或交易次数要求。
+
+PA复核确认现有工厂、Router、订单权限和合法等待路径保留。VPA复核确认独立报告和联合边界在导航中清晰。架构复核检查调用者后才移除模块，新解释器屏蔽13类可选包后仍成功导入Headless、Dashboard、Demo Worker及编排，未加载Qt或所屏蔽包。149项本地回归通过，覆盖工厂/模型路由、旧配置、Headless、六类金标准及Gate分层报表。[阶段回执](evidence/pa_vpa_v1_f1e.xml) [导入与导航核验](evidence/pa_vpa_v1_f1e_governance.json)
+
+I06的当前源码要求已有对应证据，I10仍须从任务已提交树完成依赖锁、wheel安装资源和完整Windows/Linux验收。真实模型判断、可用率、交易所及前向效果继续由V阶段验收。
 
 ## I07 额度与限流安全诊断
 

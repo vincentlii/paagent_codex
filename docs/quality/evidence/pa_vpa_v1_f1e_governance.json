@@ -1,0 +1,53 @@
+{
+  "protocol": "local_governance_import_review_v1",
+  "source_commit": "25e13ff193325481913ff2b8105448f5735d1a42",
+  "imports": [
+    "pa_agent.headless",
+    "pa_agent.monitoring.headless",
+    "pa_agent.dashboard",
+    "pa_agent.execution.demo_worker",
+    "pa_agent.orchestrator.two_stage"
+  ],
+  "optional_packages_blocked": [
+    "MetaTrader5",
+    "PyQt6",
+    "PySide6",
+    "akshare",
+    "baostock",
+    "curl_cffi",
+    "cursor_sdk",
+    "pandas",
+    "pyqtgraph",
+    "requests",
+    "tushare",
+    "tvDatafeed",
+    "yfinance"
+  ],
+  "optional_packages_loaded": [],
+  "documents_checked": 14,
+  "missing_links": [],
+  "adr_count": 30,
+  "adr_ids_unique": true,
+  "agents_line_count": 19,
+  "metadata_source": "HEAD:pyproject.toml",
+  "core_dependencies": [
+    "openai>=1.40",
+    "httpx>=0.27",
+    "tiktoken>=0.7",
+    "jsonschema>=4.22",
+    "pydantic>=2.7",
+    "cryptography>=42"
+  ],
+  "optional_groups": [
+    "ashare",
+    "cursor",
+    "dev",
+    "mt5",
+    "native-exchanges",
+    "notifications",
+    "tradingview",
+    "vps",
+    "yfinance"
+  ],
+  "installation_wheel_linux": "requires_final_I10_verification"
+}

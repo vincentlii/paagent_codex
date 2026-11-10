@@ -71,7 +71,7 @@ flowchart TD
     SYSTEMD --> DASH
 ```
 
-图示为显式联合候选链，当前只完成本地工程验证。旧off走原PA-only；旧Shadow与研究soft已隔离到legacy_vpa，不改变其正式结果或历史账户。虚线仍为独立研究消费，不进入Demo决策。实际成交与反事实分开；同期基差无同步数据时保持未知。
+图示为显式联合候选链，当前证据见[v1实施账本](../quality/pa_vpa_v1_implementation.md)。普通PA/off共用price-only步骤，旧Shadow和研究soft由`orchestrator/legacy/vpa_roles.py`处理。虚线为独立研究消费。实际成交与反事实分开，同期基差无可比数据时保持未知。
 
 ## 组件职责
 
@@ -139,5 +139,7 @@ Codex Backend 的隔离、完整链 fallback 和 backend A/A/B/B 见
 | Record、Shadow/Joint、instrument/data/Paper | [0008](../architecture/ADR-0008-canonical-record-and-validation-boundaries.md) 至 [0015](../architecture/ADR-0015-runtime-recovery-and-frozen-execution-facts.md) |
 | Reasoning、事实/执行、Evidence、风险/VPA | [0016](../architecture/ADR-0016-role-based-reasoning-profiles.md) 至 [0020](../architecture/ADR-0020-contextual-risk-probability-and-vpa-seasonality.md) |
 | 持续研究、发布资源、VPS 控制面、Codex Backend | [0021](../architecture/ADR-0021-continuous-paired-joint-research.md)、[0022](../architecture/ADR-0022-runtime-resource-and-release-reproducibility.md)、[0023](../architecture/ADR-0023-vps-observability-and-control-plane.md)、[0024](../architecture/ADR-0024-codex-analysis-backend.md) |
+| 显式联合、因果快照、完整上下文 | [0025](../architecture/ADR-0025-joint-stage2-pipeline.md)、[0026](../architecture/ADR-0026-causal-snapshot-and-experience.md)、[0027](../architecture/ADR-0027-bounded-codex-context.md) |
+| 冻结执行、v1集成候选、可选固定RR | [0028](../architecture/ADR-0028-frozen-trade-execution-context.md)、[0029](../architecture/ADR-0029-integrated-forward-candidate.md)、[0030](../architecture/ADR-0030-selectable-fixed-risk-reward.md) |
 
 继续阅读：[分析链路](analysis-pipeline.md) · [原则与边界](principles-and-boundaries.md) · [当前状态](current-status.md)

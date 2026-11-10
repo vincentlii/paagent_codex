@@ -1,9 +1,9 @@
 ---
 lifecycle: active
-capability: no-go
-verification_scope: not-verified
-最后核验: 2026-08-26
-核验提交: f8fffc0
+capability: local-integrated-candidate
+verification_scope: local
+最后核验: 2026-11-11
+核验提交: 25e13ff
 权威来源:
   - CONTEXT.md
   - docs/architecture/ADR-0001-analysis-authority.md
@@ -15,7 +15,7 @@ verification_scope: not-verified
 
 ## 一句话定义
 
-PA Agent 对同一份冻结行情快照进行 Brooks Price Action 分析，并可在不改变正式 PA 结果的前提下追加独立 Wyckoff VPA Shadow 证据；程序负责确定事实和执行安全，LLM 负责依赖背景与位置的专业判断。
+PA Agent对同一份冻结行情快照进行Brooks Price Action分析。显式`pa_vpa_joint`由独立VPA提供量价证据，再由联合Stage 2形成交易判断。程序负责确定事实和执行安全，LLM负责背景、位置、Setup及量价解释。
 
 权威领域定义见 [CONTEXT.md](../../CONTEXT.md)。
 
@@ -24,7 +24,7 @@ PA Agent 对同一份冻结行情快照进行 Brooks Price Action 分析，并�
 1. 对多资产、多周期行情生成可审计的 PA 分析、候选订单与风险建议。
 2. 让 OHLCV、时间、来源身份、指标、证据引用、订单数学和持久化事实可复算。
 3. 保留 LLM 对市场背景、Always-In、周期位置、Setup、结构失效和 VPA 多解语义的裁决权。
-4. 在与正式分析隔离的研究进程中，比较 PA-only 与 PA+VPA Joint 是否存在稳定、成本后的信息增量。
+4. 按简化v1固定一个集成候选做Demo前向观察。PA-only与PA+VPA的独立增量研究沿隔离研究协议，属于已明确后置的D08。
 5. 支持 Headless 无人值守分析与独立执行进程，并提供最小权限 Web 控制面。旧 Qt 桌面端已退役。
 
 项目优先级是事实一致、权限清晰、失败可诊断、订单安全和研究可复现。盈利能力需要长期前向模拟盘验证，不能由设计或测试直接推导。
@@ -41,14 +41,17 @@ PA Agent 对同一份冻结行情快照进行 Brooks Price Action 分析，并�
 
 ## 正式分析与研究边界
 
+当前实施范围为[简化v1](../../实施指南简化.md)和[ADR-0029](../architecture/ADR-0029-integrated-forward-candidate.md)，本地阶段、现场和真实前向的证据分别见[实施账本](../quality/pa_vpa_v1_implementation.md)。新任务显式冻结所选pipeline，旧模式和研究账户按各自协议读取。
+
 | 模式 | 正式分析 authority | VPA | Joint | 用途 |
 | --- | --- | --- | --- | --- |
+| 显式 `pa_vpa_joint` | 联合Stage 2，受已验收PA诊断和唯一Router约束 | 前置独立Evidence Analyst | 联合Stage 2形成自己的Draft和未校准主观先验 | v1集成候选，现场及前向仍待验 |
 | `off` | PA Stage 2 | 完全不进入链路 | 不调用 | 原 PA 兼容基线 |
-| `shadow` | PA Stage 2 | 独立 Evidence Analyst | 不调用 | 当前无人值守正式分析模式 |
+| `shadow` | PA Stage 2 | 独立 Evidence Analyst | 不调用 | 旧Shadow兼容链 |
 | `soft` 请求 | PA Stage 2 | 有 | 正式运行收敛为 `shadow` | 兼容旧配置，不授权 Joint |
 | A/A/B/B B 臂 | 研究臂结果 | 有 | 有界 decision patch | 隔离研究，不进入正式结果 |
 
-正式分析 authority 来自 PA Stage 2。VPA Shadow 可以支持、挑战或指出证据不足，但不得创建 Brooks Setup、翻转方向、修改 Gate、订单价格或胜率，也不得让有效 PA 分析因 VPA 失败而失败。完整边界见 [ADR-0009](../architecture/ADR-0009-production-shadow-research-joint.md) 和 [VPA 集成规范](../wyckoff_vpa_integration.md)。
+独立VPA只解释证据，Brooks诊断和Router定义允许的背景及Setup范围。旧Shadow保持PA正式结果，VPA失败记warning。显式联合链须先验收VPA报告，再由联合Stage 2形成最终Draft，VPA任务失败会停止该链。两条路径的权限分别见[ADR-0009](../architecture/ADR-0009-production-shadow-research-joint.md)、[ADR-0025](../architecture/ADR-0025-joint-stage2-pipeline.md)及[VPA集成规范](../wyckoff_vpa_integration.md)。
 
 ## 代码与 LLM 分工
 

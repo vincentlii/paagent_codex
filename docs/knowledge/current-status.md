@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-11：v1治理与孤儿清理
+
+F1e移除5个当前无调用者模块共1856行，保留仍有工厂、路由、脚本及配置reader的路径。149项回归通过，独立进程屏蔽13类可选包仍可导入Headless/Dashboard/执行Worker和编排。当前知识导航及30份ADR唯一性已核对，I06源码要求已有本地证据，最终依赖锁、wheel及完整Windows/Linux验收继续按I10执行，见[v1阶段账本](../quality/pa_vpa_v1_implementation.md#f1e-孤儿模块可选依赖与导航)。
+
 ## 2026-11-11：PA终态记录分离
 
 F1d已将取消、Provider/validation失败、校验审计和成功记录构建收拢到StageRecords，320项相关回归通过。12类失败/取消路径的完整record、模型请求、事件与保存次数和重构前逐字节相等。I06.1/I06.2有本地证据，依赖、孤儿及治理仍按I06.3–I06.5核对，见[v1阶段账本](../quality/pa_vpa_v1_implementation.md#f1d-阶段终态记录职责)。

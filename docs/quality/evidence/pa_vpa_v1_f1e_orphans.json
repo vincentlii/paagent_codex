@@ -1,0 +1,122 @@
+{
+  "protocol": "local_orphan_review_v1",
+  "source_commit": "25e13ff193325481913ff2b8105448f5735d1a42",
+  "scanned_python_files": 546,
+  "deleted": [
+    {
+      "path": "pa_agent/data/eastmoney_extended.py",
+      "sha256": "e67b57e04c0311d467ed7041ff56b20565a535402f007a61e7406ccea58c0e62",
+      "lines": 1336,
+      "module_references": [],
+      "exported_symbols": [
+        "_symbol_code",
+        "_em_code",
+        "_secucode",
+        "_parse_fflow_klines",
+        "_parse_jsonp",
+        "datacenter_query",
+        "datacenter_for_symbol",
+        "fetch_money_flow_snapshot",
+        "fetch_valuation_fields",
+        "fetch_emweb_page",
+        "fetch_company_survey",
+        "fetch_core_conception",
+        "fetch_shareholder_research",
+        "fetch_operations_required",
+        "fetch_capital_stock_structure",
+        "fetch_bonus_financing",
+        "fetch_business_analysis",
+        "fetch_company_management",
+        "fetch_company_big_news",
+        "_board_secid",
+        "fetch_board_money_flow",
+        "fetch_stock_board_money_flows",
+        "fetch_valuation_summary",
+        "fetch_stock_board_tags",
+        "fetch_stock_announcements",
+        "fetch_stock_news",
+        "fetch_research_reports",
+        "fetch_money_flow_klines",
+        "fetch_portal_datacenter_bundle",
+        "clear_compact_stock_context_cache",
+        "fetch_compact_stock_context",
+        "_apply_operations_fields",
+        "_build_compact_stock_context",
+        "_fmt_jgyc_eps_pe",
+        "_fmt_money_yuan",
+        "format_compact_stock_context_for_prompt",
+        "format_compact_stock_context_sections",
+        "fetch_stock_extended_profile"
+      ]
+    },
+    {
+      "path": "pa_agent/data/eastmoney_urls.py",
+      "sha256": "43e3fcb95f8d1a6b34c9f152da285ee27cb3e81d1075768fd92bc945fb39a5d7",
+      "lines": 45,
+      "module_references": [],
+      "exported_symbols": [
+        "_market_prefix",
+        "quote_page_url",
+        "quote_page_url_simple"
+      ]
+    },
+    {
+      "path": "pa_agent/notify/feishu_notifier.py",
+      "sha256": "3b060e15007575d4db5b4cb2c75054526b47d82bdf488265fb40e496e2d3aca6",
+      "lines": 407,
+      "module_references": [],
+      "exported_symbols": [
+        "_TokenCache",
+        "_feishu_config_dict",
+        "_gen_sign",
+        "_upload_image",
+        "_fmt",
+        "_truncate",
+        "_direction_style",
+        "_build_card",
+        "send_order_signal"
+      ]
+    },
+    {
+      "path": "pa_agent/util/crash_diagnostics.py",
+      "sha256": "92449cfd9a5c6a5a305881f5f29f130a6033e90537c0dbf85ace16af24ff700c",
+      "lines": 64,
+      "module_references": [],
+      "exported_symbols": [
+        "enable_crash_diagnostics",
+        "_log_file_handler_attached",
+        "log_startup_diagnostics"
+      ]
+    },
+    {
+      "path": "pa_agent/orchestrator/legacy_vpa.py",
+      "sha256": "545ff8cd8c18f4fa91ab8a04c6353cf6c00a7b9f230cbc0463d519a6192b4675",
+      "lines": 4,
+      "module_references": [],
+      "exported_symbols": []
+    }
+  ],
+  "retained": [
+    {
+      "module": "qclaw_relay.py",
+      "reason": "qclaw_relay_manager spawns the sibling file"
+    },
+    {
+      "module": "study_run.py and study_capture.py",
+      "reason": "documented python -m research CLI entry points"
+    },
+    {
+      "module": "TradingView/MT5/A-share/yfinance adapters",
+      "reason": "active data factory and source identity callers"
+    },
+    {
+      "module": "cursor/qclaw/workbuddy connectors",
+      "reason": "active provider factory and model routing callers"
+    },
+    {
+      "module": "FeishuSettings and legacy settings migration",
+      "reason": "existing settings reader must preserve old user configuration"
+    }
+  ],
+  "text_search_scope": "active pa_agent/tests/tools/scripts/config/deploy and current navigation; historical source archives are not callers"
+}

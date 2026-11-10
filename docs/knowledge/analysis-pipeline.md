@@ -90,16 +90,14 @@ Snapshot 一旦排队即冻结；Headless 不重新抓取或替换分析中的�
 Stage 1、Stage 2、VPA 和研究 Joint 的模型调用现已通过 `AnalysisRoleBackend` interface；当前
 `DirectAnalysisRoleBackend` 保持原 Provider、structured output、role profile 和 fallback 行为；
 `CodexAnalysisRoleBackend` 已返回同一 Provider Draft/role draft，并进入相同 materializer、Validator、
-Router、Risk 与持久化链。Codex 只在同一 Frozen Snapshot 内按需读取授权 Evidence；不同 Snapshot
-会话完全隔离，同一 Snapshot 仅 PA Stage 1 首稿通过后受控续接 PA Stage 2。VPA、Joint 与 repair
-始终独立。Codex 能力仍为 `research-only`。
+Router、Risk与持久化链。Codex只读取同一Frozen Snapshot内的授权Evidence，不同Snapshot会话隔离。
+v1联合候选显式冻结fresh，三个角色独立启动，repair也独立。保留续接协议的旧任务及普通PA仅在Stage 1首稿通过且身份一致时受控续接。当前本地、现场与真实前向的能力边界见[v1实施账本](../quality/pa_vpa_v1_implementation.md)，历史research-only状态不覆盖已授权的候选链。
 
 Codex 调用前必须生成 Frozen Agent Job v4。Job 以 canonical JSON digest 绑定 Snapshot cutoff、请求、
 output schema、角色可见 facts/knowledge、Runtime AGENTS/skill 与预算，并以完整目录原子发布。
 `FrozenEvidenceGateway` 不获取行情、不重新计算交易信号，只返回 Job 内的事实、K 线和知识；每次
 访问进入内存审计，cutoff 越界、digest 篡改、角色越权或调用/字节超预算均拒绝。
-`initial_context_bytes` 只表示 Job request 中 core-context JSON 的 UTF-8 字节数，是初始输入下界；
-它不包含 CLI wrapper、AGENTS、Skill、schema 或模型端 tokenization，不能当作总 Prompt/token 数。
+当前`initial_context_bytes`记录首次身份/角色/Evidence索引的实际文本字节。完整角色Context通过只读资源交付，检索字节与供应方实际input/cache/output usage分别计量。历史缺失usage保留未知，字段定义和覆盖范围见[指标契约](../quality/phase8_metrics_acceptance.md)。
 
 生产 publisher 不复制 Direct 路径的完整超长 Prompt。初始输入只包含角色、Snapshot identity 与
 Evidence 索引；完整角色 Context 进入 digest-bound `core_context.json`。但“初始短”不等于允许语义
