@@ -4,7 +4,7 @@
 
 PA/VPA当前实施与维护先读[简化方案v1](../../实施指南简化.md)。2026-11-10用户要求逐问题明确实现、后置和实验变量选择，v1以I/E/D/B/V/X台账定义完成条件，末尾保留完整历史原文。
 [v1实施与阶段验收](../quality/pa_vpa_v1_implementation.md)记录当前实际进度、三份来源核对及每阶段验证，不能把计划或旧候选回执当作v1完成。
-[旧范围与阶段基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)及[旧候选Windows验收](../quality/forward_candidate_acceptance_20261109.md)仅证明`d0fe197`已有工作。v1新增fresh会话、分角色effort、全量角色交付复核和安全要求尚待实现。运行接口见[前向事实观察与冻结登记](../quality/forward_observation_usage.md)。
+[旧范围与阶段基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)及[旧候选Windows验收](../quality/forward_candidate_acceptance_20261109.md)仅证明`d0fe197`已有工作。v1的F1a知识交付、F1b编排分离、I07诊断和F2新会话/角色档位/完整传输已有本地阶段证据；其他工程、安全及真实运行要求继续按上方v1台账验收。运行接口见[前向事实观察与冻结登记](../quality/forward_observation_usage.md)。
 
 2026-11-06[三份原文二次复核](../quality/forward_scope_recheck_20261106.md)撤回了当时“本地整版完成”的结论，记录多HTF/新版量能record往返及覆盖、统计、复盘、冻结缺口。随后修复与验证见上方2026-11-09最终验收，现场能力及发布仍有各自未验证边界。
 

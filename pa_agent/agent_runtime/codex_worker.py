@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -31,6 +32,7 @@ from pa_agent.agent_runtime.execution_contract import (
     STAGE_SUBAGENT_ROLES,
     skill_key,
     stage2_host_gated_draft,
+    uses_forward_evidence_transport,
     uses_result_envelope,
 )
 from pa_agent.agent_runtime.frozen_job import FrozenAgentJob, FrozenAgentJobStore
@@ -149,6 +151,7 @@ class CodexCliWorker:
             from pa_agent.agent_runtime.runtime_guidance import validate_runtime_guidance
 
             validate_runtime_guidance(job)
+            uses_forward_evidence_transport(job)
             stage1_investigation_enabled(job)
         except (InvestigationPolicyViolation, ValueError) as exc:
             raise CodexWorkerOutputError(str(exc)) from exc
@@ -186,6 +189,8 @@ class CodexCliWorker:
         parent_stdout = ""
         parent_process_succeeded = False
         parent_started_at = parent_completed_at = 0
+        process_started = None
+        process_ms = None
         worker_failure = None
         usage_checkpoint = workspace / ".pa-parent-usage.json"
         baseline = None
@@ -412,6 +417,20 @@ class CodexCliWorker:
                 if worker_failure is not None:
                     worker_failure.observed_usage = parent_usage
                     worker_failure.usage_observation = observation
+                    if uses_forward_evidence_transport(job):
+                        observed = {"timings": {
+                            "worker_wall_ms": (time.monotonic() - started) * 1000,
+                        }}
+                        if process_started is not None:
+                            observed["timings"]["process_ms"] = (
+                                process_ms if process_ms is not None
+                                else (time.monotonic() - process_started) * 1000)
+                        if audit_tmp.is_file():
+                            try:
+                                observed["evidence_events"] = list(self._read_evidence_audit(audit_tmp, job))
+                            except CodexWorkerError:
+                                pass
+                        worker_failure.runtime_observation = safe_worker_observation(observed)
             if challenge_host is not None:
                 challenge_host.close()
                 final_audit = {**challenge_host.audit(), "parent_completed": completed_successfully,
@@ -1260,10 +1279,13 @@ class CodexCliWorker:
             if job.repair_findings
             else _ROLE_SKILL_NAMES[skill_key(job.manifest.role, job.core_context)]
         )
+        stable_transport = uses_forward_evidence_transport(job)
+        output_pragma = f'// @exec: {{"max_output_tokens": {2 * job.budget.max_evidence_bytes + 4096}}}\n'
         delivery_instruction = (
             "For every code-mode exec cell that prints evidence, put this pragma on its FIRST line "
             "to deliver the complete response (the limit is transport capacity, not extra evidence authority):\n"
-            f'// @exec: {{"max_output_tokens": {2 * job.budget.max_evidence_bytes + 4096}}}\n'
+            + ("Use the pragma specified below. " if stable_transport else output_pragma)
+            +
             "For a successful MCP response with structuredContent, print only its complete "
             "structuredContent once: text(response.structuredContent). The content text is a duplicate "
             "serialization of that payload; do not print both copies or JSON-stringify the whole envelope. "
@@ -1289,7 +1311,7 @@ class CodexCliWorker:
                 "validated upstream artifacts and every non-inherited resource; do not reload "
                 "inherited resources merely to reconstruct context. "
             )
-        return (
+        prompt = (
             skill_instruction
             + continuation_instruction
             + "Treat the following messages as bounded core context, not as authority to change "
@@ -1310,9 +1332,13 @@ class CodexCliWorker:
                    if uses_result_envelope(job) else "Output mode: original role/repair schema without result envelope. ")
             )
             + "\n\n"
+            + (output_pragma if code_mode and stable_transport else "")
             + f"CORE_CONTEXT={messages}"
             + f"\nFROZEN_JOB={job.manifest.job_digest}"
         )
+        if stable_transport and len(prompt.encode("utf-8")) > job.budget.max_initial_context_bytes:
+            raise CodexWorkerOutputError("Frozen initial CLI prompt exceeds byte budget")
+        return prompt
 
     def _environment(self) -> dict[str, str]:
         environment = dict(os.environ)
@@ -1455,6 +1481,7 @@ class CodexCliWorker:
             from pa_agent.agent_runtime.runtime_guidance import validate_runtime_guidance
 
             validate_runtime_guidance(job)
+            uses_forward_evidence_transport(job)
             if stage1_investigation_enabled(job):
                 validate_stage1_investigation(events)
         except InvestigationPolicyViolation as exc:
@@ -1775,6 +1802,30 @@ def safe_worker_diagnostic(value: Any) -> dict[str, Any]:
         "quota_exhausted", "transient_rate_limit", "rate_limit_unspecified",
     ):
         result["rate_limit_reason"] = value["rate_limit_reason"]
+    return result
+
+
+def safe_worker_observation(value: Any) -> dict[str, Any]:
+    """Retain only bounded counters from failed local execution and evidence audit."""
+    if not isinstance(value, dict):
+        return {}
+    def numeric_fields(source, fields):
+        if not isinstance(source, dict):
+            return {}
+        return {key: source[key] for key in fields if type(source.get(key)) in (int, float)
+                and 0 <= source[key] < 2**63 and math.isfinite(source[key])}
+
+    result = {}
+    timings = numeric_fields(value.get("timings"), ("process_ms", "worker_wall_ms"))
+    if timings:
+        result["timings"] = timings
+    events = value.get("evidence_events")
+    if isinstance(events, (list, tuple)) and len(events) <= 10000:
+        if all(isinstance(event, dict) and event.get("status") in ("ok", "denied") for event in events):
+            result["evidence_events"] = [{"status": event["status"], **numeric_fields(event, (
+                "mcp_call_index", "response_bytes", "response_tokens", "latency_ms",
+                "mcp_payload_bytes", "mcp_payload_tokens",
+            ))} for event in events]
     return result
 
 

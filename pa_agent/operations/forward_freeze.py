@@ -154,6 +154,8 @@ def _profile(value: Any) -> tuple[dict, str]:
     if isinstance(value, AnalysisProfile):
         value = value.model_dump(mode="json")
     fields = set(AnalysisProfile.model_fields)
+    if isinstance(value, dict) and "evidence_transport_policy" not in value:
+        fields.discard("evidence_transport_policy")
     if isinstance(value, dict) and CODEX_TREATMENT_FIELDS.isdisjoint(value):
         fields -= CODEX_TREATMENT_FIELDS
     _keys(value, fields)

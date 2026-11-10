@@ -12,9 +12,9 @@ from typing import Any, Callable, Mapping
 
 from pa_agent.agent_runtime.frozen_job import AgentJobBudget, FrozenAgentJob
 from pa_agent.agent_runtime.execution_contract import (
-    ANALYSIS_EXECUTION_POLICY, INLINE_MANDATORY_KNOWLEDGE_POLICY,
+    ANALYSIS_EXECUTION_POLICY, FORWARD_EVIDENCE_TRANSPORT, INLINE_MANDATORY_KNOWLEDGE_POLICY,
     LAYERED_STAGE2_RESEARCH_POLICY,
-    skill_key, stage2_host_gated_draft,
+    skill_key, stage2_host_gated_draft, uses_forward_evidence_transport,
 )
 from pa_agent.agent_runtime.execution_contract import BOUNDED_CONTEXT_POLICY
 from pa_agent.agent_runtime.investigation_policy import (
@@ -84,8 +84,8 @@ class FrozenEvidenceGateway:
         self._core_context = self._extract_core_context()
         try:
             from pa_agent.agent_runtime.runtime_guidance import validate_runtime_guidance
-
             validate_runtime_guidance(job)
+            uses_forward_evidence_transport(job)
             self._stage1_investigation = stage1_investigation_enabled(job, actor=self._actor)
         except (InvestigationPolicyViolation, ValueError) as exc:
             raise EvidenceAccessDenied(str(exc)) from exc
@@ -94,11 +94,24 @@ class FrozenEvidenceGateway:
     def audit_events(self) -> tuple[EvidenceAuditEvent, ...]:
         return tuple(self._audit)
 
-    def mark_baseline_assembled(self) -> None:
+    def mark_baseline_assembled(self, *, assembled: bool = True) -> None:
         """Record final transport assembly without charging a second evidence read."""
         if not self._audit or self._audit[-1].status != "ok":
             raise EvidenceAccessDenied("role baseline has no completed resources")
-        self._audit[-1] = replace(self._audit[-1], baseline_assembled=True)
+        self._audit[-1] = replace(self._audit[-1], baseline_assembled=assembled)
+
+    def retry_baseline_delivery(self) -> None:
+        """Charge a response retry without rerunning the resource reads."""
+        self._query("get_role_baseline", {}, lambda: {"status": "retrying_delivery"})
+
+    def previously_delivered_baseline(self) -> dict[str, str] | None:
+        """Count a repeat attempt without reading or serializing the full baseline again."""
+        if any(event.baseline_assembled for event in self._audit):
+            return self._query("get_role_baseline", {}, lambda: {
+                "status": "already_delivered",
+                "instruction": "Use the complete baseline already delivered in this role.",
+            })
+        return None
 
     @property
     def frozen_job(self) -> FrozenAgentJob:
@@ -169,6 +182,9 @@ class FrozenEvidenceGateway:
             names.discard("get_vpa_evidence")
         else:
             names.discard("get_price_frame")
+        if self._core_context.get("evidence_transport_policy") == FORWARD_EVIDENCE_TRANSPORT:
+            # Whole modules already have one budgeted delivery inside the baseline.
+            names.discard("read_knowledge_module")
         identity = self._job.runtime.get("backend_runtime_identity") or {}
         if not self._job.repair_findings and identity.get("investigation_policy") == "fixed":
             names.difference_update(OPTIONAL_INVESTIGATION_OPERATIONS)
@@ -511,6 +527,7 @@ class FrozenEvidenceGateway:
             "vpa_catalog_context",
             "pa_session_continuation",
             "stage1_decision_packet",
+            "evidence_transport_policy",
         }
         def resolve() -> dict[str, Any]:
             core = {key: value for key, value in self._core_context.items() if key not in excluded}
@@ -798,9 +815,12 @@ class FrozenEvidenceGateway:
                 raise EvidenceAccessDenied(
                     f"knowledge section is outside role allowlist: {hidden}"
                 )
+            delivered = self._delivered_knowledge_sections(knowledge_id, available)
             return {
                 "knowledge_module_id": knowledge_id,
-                "sections": [available[item] for item in requested],
+                "sections": [available[item] for item in requested if item not in delivered],
+                **({"already_delivered_section_ids": [item for item in requested if item in delivered]}
+                   if delivered.intersection(requested) else {}),
             }
 
         return self._query(
@@ -808,6 +828,21 @@ class FrozenEvidenceGateway:
             {"knowledge_id": knowledge_id, "section_ids": list(requested)},
             resolve,
         )
+
+    def _delivered_knowledge_sections(self, knowledge_id: str, available: dict) -> set[str]:
+        if (self._core_context.get("evidence_transport_policy") != FORWARD_EVIDENCE_TRANSPORT
+                or self._job.repair_findings):
+            return set()
+        if any(event.baseline_assembled for event in self._audit) and any(
+            module.get("knowledge_module_id") == knowledge_id and module.get("loading_policy") == "mandatory"
+            for module in self._job.knowledge_manifest.get("modules", [])
+        ):
+            return set(available)
+        if any(event.operation == "get_stage1_decision_packet" and event.status == "ok" for event in self._audit):
+            packet = self._core_context["stage1_decision_packet"]
+            return {section["section_id"] for section in packet["knowledge"]["foundation_exact_sections"]
+                    if section["knowledge_module_id"] == knowledge_id}
+        return set()
 
     def read_knowledge_module(self, *, knowledge_id: str) -> dict[str, Any]:
         """Read one complete PA-selected module without arbitrary truncation."""

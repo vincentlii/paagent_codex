@@ -20,11 +20,13 @@ from pa_agent.agent_runtime.codex_worker import (
     CodexWorkerOutputError,
     CodexWorkerExecutionError,
     safe_worker_diagnostic,
+    safe_worker_observation,
     CodexWorkerRateLimited,
     CodexWorkerStopped,
     CodexWorkerTimeout,
 )
 from pa_agent.agent_runtime.frozen_job import FrozenAgentJobStore, JobIntegrityError
+from pa_agent.agent_runtime.execution_contract import uses_forward_evidence_transport
 from pa_agent.agent_runtime.publisher import analysis_role_request_digest
 from pa_agent.agent_runtime.repair_contract import (
     PATCH_ENVELOPE_SCHEMA,
@@ -36,6 +38,7 @@ from pa_agent.ai.deepseek_client import AIReply, CancelledError
 from pa_agent.ai.provider_capabilities import normalize_strict_output_instance
 from pa_agent.ai.provider_failures import ModelCallFailure, ProviderFailure
 from pa_agent.ai.token_counter import estimate_tokens
+from pa_agent.ai.analysis_metrics import evidence_observation
 from pa_agent.operations.analysis_profile import frozen_codex_role_effort
 
 
@@ -332,6 +335,7 @@ class CodexAnalysisRoleBackend:
             published = self._publish_job(request, attempt)
             job = FrozenAgentJobStore(published.parent).open(published.name)
             _verify_job_request(job, request, attempt=attempt)
+            forward_transport = uses_forward_evidence_transport(job)
         except OSError as exc:
             if on_attempt_error is not None:
                 on_attempt_error(exc)
@@ -404,6 +408,13 @@ class CodexAnalysisRoleBackend:
             attempt_meta.update(stage2_session_mode="fresh", session_mode="ephemeral",
                                 requested_service_tier="standard")
         try:
+            if forward_transport:
+                cli_prompt = CodexCliWorker._initial_prompt(job)
+                attempt_meta.update(
+                    evidence_transport_policy=job.core_context["evidence_transport_policy"],
+                    initial_context_bytes=len(cli_prompt.encode("utf-8")),
+                    initial_context_tokens=estimate_tokens([{"role": "user", "content": cli_prompt}]),
+                )
             remaining_cycle_seconds = self._cycle_wall_seconds - (
                 self._monotonic() - self._cycle_started_at
             )
@@ -429,6 +440,11 @@ class CodexAnalysisRoleBackend:
             diagnostic = safe_worker_diagnostic(getattr(exc, "diagnostic", None))
             if diagnostic:
                 attempt_meta["worker_diagnostic"] = diagnostic
+            if forward_transport:
+                observed = safe_worker_observation(getattr(exc, "runtime_observation", None))
+                attempt_meta.update(observed)
+                if "evidence_events" in observed:
+                    attempt_meta.update(evidence_observation(observed["evidence_events"]))
             # Worker messages are bounded Host classifications, not raw provider
             # stderr, credentials, prompts or model reasoning.
             if not isinstance(exc, CodexWorkerStopped):
@@ -465,6 +481,8 @@ class CodexAnalysisRoleBackend:
         )
         if selected_effort is not None:
             attempt_meta["configured_service_tier"] = "standard"
+        if forward_transport:
+            attempt_meta["latency_ms"] = (time.monotonic() - started) * 1000
         if result.collaboration:
             attempt_meta["collaboration"] = dict(result.collaboration)
         repair_context = extract_repair_context(request.messages)
@@ -482,6 +500,9 @@ class CodexAnalysisRoleBackend:
                     separators=(",", ":"),
                 )
             except (TypeError, ValueError, KeyError, json.JSONDecodeError) as exc:
+                if forward_transport:
+                    attempt_meta.update(evidence_observation(result.evidence_events),
+                                        usage_observation=result.usage_observation)
                 exc.analysis_attempt = dict(attempt_meta)
                 if on_attempt_error is not None:
                     on_attempt_error(exc)
@@ -507,6 +528,9 @@ class CodexAnalysisRoleBackend:
                     separators=(",", ":"),
                 )
             except (TypeError, ValueError, json.JSONDecodeError) as exc:
+                if forward_transport:
+                    attempt_meta.update(evidence_observation(result.evidence_events),
+                                        usage_observation=result.usage_observation)
                 exc.analysis_attempt = dict(attempt_meta)
                 if on_attempt_error is not None:
                     on_attempt_error(exc)
@@ -625,6 +649,10 @@ class CodexAnalysisRoleBackend:
         runtime["model_call_started"] = True
         if selected_effort is not None:
             runtime.update(stage2_session_mode="fresh", configured_service_tier="standard")
+        if forward_transport:
+            runtime.update({key: attempt_meta[key] for key in (
+                "evidence_transport_policy", "initial_context_bytes", "initial_context_tokens",
+            )})
         runtime["metrics"] = call_metrics(result.usage, runtime, wall_ms=(time.monotonic() - started) * 1000)
         reply = AIReply(
             content=content,

@@ -11,6 +11,17 @@ def metric(value, unit, source, *, estimated=False):
     ).model_dump(mode="json")
 
 
+def evidence_observation(events):
+    """Aggregate an available audit while preserving each missing measurement."""
+    result = {"evidence_events": list(events), "evidence_call_count": len(events),
+              "evidence_denied_count": sum(event.get("status") == "denied" for event in events)}
+    for name, field in (("evidence_response_bytes", "response_bytes"),
+                        ("retrieval_context_tokens", "response_tokens"),
+                        ("evidence_latency_ms", "latency_ms")):
+        result[name] = sum(event[field] for event in events) if all(field in event for event in events) else None
+    return result
+
+
 def call_metrics(usage, runtime, *, wall_ms=None):
     reported = set(getattr(usage, "reported_fields", ()) or ())
     values = {
@@ -35,7 +46,7 @@ def call_metrics(usage, runtime, *, wall_ms=None):
         event_field = {"evidence_response_bytes": "response_bytes",
                        "retrieval_context_tokens": "response_tokens",
                        "evidence_latency_ms": "latency_ms"}.get(name)
-        if event_field and any(event.get(event_field) is None for event in runtime.get("evidence_events", ())):
+        if event_field and any(event.get(event_field) is None for event in (runtime.get("evidence_events") or ())):
             value = None
         values[name] = metric(value, unit, "host_evidence_accounting", estimated=estimated)
     events = runtime.get("evidence_events")
@@ -48,6 +59,14 @@ def call_metrics(usage, runtime, *, wall_ms=None):
     elif runtime.get("analysis_backend") == "direct":
         mcp_calls = 0
     values["evidence_mcp_call_count"] = metric(mcp_calls, "count", "host_mcp_audit")
+    if runtime.get("evidence_transport_policy") is not None:
+        for name, unit, estimated in (("mcp_payload_bytes", "bytes", False), ("mcp_payload_tokens", "tokens", True)):
+            observed = [(event.get("mcp_call_index"), event[name]) for event in events or ()
+                        if type(event.get(name)) is int and event[name] >= 0]
+            complete = (mcp_calls is not None and mcp_calls > 0
+                        and len(observed) == len({index for index, _ in observed}) == mcp_calls)
+            values[name] = metric(sum(value for _, value in observed) if complete else None, unit,
+                                  "mcp_structured_payload", estimated=estimated)
     timings = runtime.get("timings") or {}
     for name in ("process_ms", "queue_ms", "worker_wall_ms", "spool_wall_ms",
                  "last_evidence_to_final_ms"):

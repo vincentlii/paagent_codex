@@ -58,7 +58,7 @@ class CodexRoleEfforts(BaseModel):
     stage2: CodexEffort
 
 
-CODEX_TREATMENT_FIELDS = frozenset({"stage2_session_mode", "role_reasoning_effort"})
+CODEX_TREATMENT_FIELDS = frozenset({"stage2_session_mode", "role_reasoning_effort", "evidence_transport_policy"})
 
 
 class AnalysisProfile(BaseModel):
@@ -73,6 +73,7 @@ class AnalysisProfile(BaseModel):
     codex_reasoning_effort: CodexEffort = "high"
     stage2_session_mode: Literal["fresh"] | None = None
     role_reasoning_effort: CodexRoleEfforts | None = None
+    evidence_transport_policy: Literal["stable_forward_evidence_v1"] | None = None
     source: Literal["binance_usdm"] = "binance_usdm"
     exchange: Literal["BINANCE"] = "BINANCE"
     symbol: MarketSymbol = "XAUUSDT"
@@ -105,10 +106,13 @@ class AnalysisProfile(BaseModel):
     def codex_treatment(self) -> dict[str, object]:
         if self.role_reasoning_effort is None:
             return {}
-        return {
+        treatment = {
             "stage2_session_mode": self.stage2_session_mode,
             "role_reasoning_effort": self.role_reasoning_effort.model_dump(mode="json"),
         }
+        if self.evidence_transport_policy is not None:
+            treatment["evidence_transport_policy"] = self.evidence_transport_policy
+        return treatment
 
     @model_serializer(mode="wrap")
     def _omit_unselected_treatment(self, handler):
@@ -116,6 +120,8 @@ class AnalysisProfile(BaseModel):
         if self.stage2_session_mode is None:
             for key in CODEX_TREATMENT_FIELDS:
                 payload.pop(key, None)
+        if self.evidence_transport_policy is None:
+            payload.pop("evidence_transport_policy", None)
         return payload
 
     @model_validator(mode="after")
@@ -133,6 +139,8 @@ class AnalysisProfile(BaseModel):
             )
         if (self.stage2_session_mode is None) != (self.role_reasoning_effort is None):
             raise ValueError("fresh session and role reasoning efforts must be selected together")
+        if self.evidence_transport_policy is not None and self.stage2_session_mode != "fresh":
+            raise ValueError("stable evidence transport requires fresh session controls")
         if self.role_reasoning_effort is not None:
             if any(effort not in _CODEX_EFFORTS[self.codex_model]
                    for effort in self.role_reasoning_effort.model_dump().values()):
@@ -178,6 +186,8 @@ def frozen_codex_role_effort(runtime: Mapping[str, object], role: str) -> str | 
             or runtime.get("knowledge_delivery_policy") is not None
             or not (runtime.get("profile_fingerprint") or runtime.get("analysis_profile_fingerprint"))):
         raise ValueError("invalid frozen fresh session controls")
+    if runtime.get("evidence_transport_policy") not in {None, "stable_forward_evidence_v1"}:
+        raise ValueError("unknown frozen evidence transport policy")
     choices = CodexRoleEfforts.model_validate(runtime.get("role_reasoning_effort")).model_dump()
     if (role not in choices or choices["stage2"] != runtime.get("reasoning_effort")
             or any(not codex_model_effort_supported(str(runtime.get("model")), effort)

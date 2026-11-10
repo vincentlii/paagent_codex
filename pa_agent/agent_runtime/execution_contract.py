@@ -11,6 +11,7 @@ INLINE_MANDATORY_KNOWLEDGE_POLICY = "inline_mandatory_knowledge_v1"
 LAYERED_STAGE2_RESEARCH_POLICY = "layered_stage2_research_v1"
 JOINT_PROTOCOL = "joint_stage2_agent_protocol_v1"
 STAGE2_HOST_GATED_DRAFT_POLICY = "stage2_host_gated_draft_v1"
+FORWARD_EVIDENCE_TRANSPORT = "stable_forward_evidence_v1"
 STAGE_SUBAGENT_ROLES = {
     "off": frozenset(),
     "stage1_challenge_v1": frozenset({"stage1"}),
@@ -37,6 +38,19 @@ def skill_key(role: str, context: Mapping[str, Any]) -> str:
     if role == "stage2" and protocol.get("contract_version") == JOINT_PROTOCOL:
         return "joint_stage2"
     return role
+
+
+def uses_forward_evidence_transport(job: Any) -> bool:
+    """Only explicitly frozen new forward jobs use the new transport shape."""
+    runtime = job.runtime.get("backend_runtime_identity") or {}
+    if "evidence_transport_policy" not in job.core_context and "evidence_transport_policy" not in runtime:
+        return False
+    if (job.core_context.get("evidence_transport_policy") != FORWARD_EVIDENCE_TRANSPORT
+            or runtime.get("evidence_transport_policy") != FORWARD_EVIDENCE_TRANSPORT
+            or runtime.get("stage2_session_mode") != "fresh"
+            or job.core_context.get("pa_session_continuation") is not None):
+        raise ValueError("invalid frozen forward evidence transport")
+    return True
 
 
 def uses_result_envelope(job: Any) -> bool:

@@ -14,7 +14,10 @@ from jsonschema import Draft7Validator
 from pydantic import Field, WithJsonSchema
 from uuid import uuid4
 
-from pa_agent.agent_runtime.execution_contract import INLINE_MANDATORY_KNOWLEDGE_POLICY
+from pa_agent.agent_runtime.execution_contract import (
+    INLINE_MANDATORY_KNOWLEDGE_POLICY,
+    uses_forward_evidence_transport,
+)
 from pa_agent.agent_runtime.evidence import (
     EvidenceAccessDenied,
     EvidenceBudgetExceeded,
@@ -318,6 +321,8 @@ class EvidenceMcpServer:
         self._call_lock = threading.Lock()
         self._mcp_calls = 0
         self._audit_call_indices: list[int] = []
+        self._payload_measurements: dict[int, dict[str, int]] = {}
+        self._pending_baseline: dict[str, Any] | None = None
         self._argument_validators = {
             tool["name"]: Draft7Validator(tool["inputSchema"])
             for tool in _tools() if tool["name"] in STAGE1_INVESTIGATION_TOOLS
@@ -449,6 +454,8 @@ class EvidenceMcpServer:
         self._binding_state = state
         self._mcp_calls = 0
         self._audit_call_indices = []
+        self._payload_measurements.clear()
+        self._pending_baseline = None
 
     def _validate_binding_transition(self, job: Any) -> None:
         current = self._job
@@ -469,14 +476,22 @@ class EvidenceMcpServer:
         ):
             raise ValueError("evidence binding is not an authorized PA Stage 2 transition")
 
-    def _dispatch_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    def _dispatch_tool(self, name: str, arguments: dict[str, Any], *, nested: bool = False) -> dict[str, Any]:
         try:
             if name == "get_role_baseline":
                 if arguments:
                     raise ValueError("role baseline accepts no arguments")
+                stable_transport = uses_forward_evidence_transport(self._job)
+                if stable_transport:
+                    if self._pending_baseline is not None:
+                        self._gateway.retry_baseline_delivery()
+                        return self._tool_response(self._pending_baseline, baseline_assembled=True)
+                    previous = self._gateway.previously_delivered_baseline()
+                    if previous is not None:
+                        return self._tool_response(previous)
                 resources = []
                 for operation, resource_arguments in self._gateway.mandatory_read_plan():
-                    result = self._dispatch_tool(operation, resource_arguments)
+                    result = self._dispatch_tool(operation, resource_arguments, nested=True)
                     if result.get("isError"):
                         return result
                     resources.append({"operation": operation, "arguments": resource_arguments,
@@ -484,6 +499,8 @@ class EvidenceMcpServer:
                 continuation = self._gateway.pa_continuation
                 from pa_agent.agent_runtime.execution_contract import LAYERED_STAGE2_RESEARCH_POLICY
 
+                if stable_transport:
+                    resources = self._stable_baseline_resources(resources)
                 layered = self._job.core_context.get("knowledge_delivery_policy") == LAYERED_STAGE2_RESEARCH_POLICY
                 payload = {
                     "baseline_version": (
@@ -627,11 +644,43 @@ class EvidenceMcpServer:
                 "content": [{"type": "text", "text": str(exc)}],
                 "isError": True,
             }
+        return self._tool_response(payload, baseline_assembled=name == "get_role_baseline", nested=nested)
+
+    def _stable_baseline_resources(self, resources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Present stable knowledge first and inherit the common response identity."""
+        identity = self._gateway.snapshot_identity
+        result = []
+        for resource in sorted(resources, key=lambda item: item["operation"] != "read_knowledge_module"):
+            nested = dict(resource["payload"])
+            if nested.pop("snapshot_identity", None) != identity:
+                raise EvidenceAccessDenied("baseline resource snapshot identity mismatch")
+            result.append({**resource, "payload": nested})
+        return result
+
+    def _tool_response(self, payload: dict[str, Any], *, baseline_assembled: bool = False,
+                       nested: bool = False) -> dict[str, Any]:
         payload.setdefault("snapshot_identity", self._gateway.snapshot_identity)
         encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-        if name == "get_role_baseline":
+        if baseline_assembled:
             self._gateway.mark_baseline_assembled()
-        self._publish_audit()
+        forward = uses_forward_evidence_transport(self._job)
+        if not nested and forward:
+            from pa_agent.ai.token_counter import estimate_tokens
+
+            self._payload_measurements[len(self._gateway.audit_events)] = {
+                "mcp_payload_bytes": len(encoded.encode("utf-8")),
+                "mcp_payload_tokens": estimate_tokens([{"role": "tool", "content": encoded}]),
+            }
+        try:
+            self._publish_audit()
+        except OSError:
+            if forward and baseline_assembled:
+                self._gateway.mark_baseline_assembled(assembled=False)
+                self._payload_measurements.pop(len(self._gateway.audit_events), None)
+                self._pending_baseline = payload
+            raise
+        if baseline_assembled:
+            self._pending_baseline = None
         return {
             "content": [{"type": "text", "text": encoded}],
             "structuredContent": payload,
@@ -648,8 +697,9 @@ class EvidenceMcpServer:
         payload = {
             "schema_version": 1,
             "job_digest": self._job_digest,
-            "events": [{**asdict(item), "mcp_call_index": call_index}
-                       for item, call_index in zip(events, self._audit_call_indices, strict=True)],
+            "events": [{**asdict(item), "mcp_call_index": call_index, **self._payload_measurements.get(index, {})}
+                       for index, (item, call_index) in enumerate(
+                           zip(events, self._audit_call_indices, strict=True), start=1)],
         }
         _atomic_write_json(self._audit_output, payload)
 

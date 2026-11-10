@@ -163,7 +163,8 @@ def test_freeze_registers_fresh_treatment_and_refuses_legacy_profile_relabel(api
     assert d["profile"]["stage2_session_mode"] == "fresh"
     assert d["profile"]["role_reasoning_effort"] == selected["role_reasoning_effort"]
     assert d["assets"][0]["cohort_id"] == frozen.cohort_id
-    legacy = {k: v for k, v in selected.items() if k not in {"stage2_session_mode", "role_reasoning_effort"}}
+    legacy = {k: v for k, v in selected.items()
+              if k not in {"stage2_session_mode", "role_reasoning_effort", "evidence_transport_policy"}}
     with pytest.raises(ValueError, match="frozen_profile_mismatch"):
         definition(api, [frozen], profile=legacy)
 

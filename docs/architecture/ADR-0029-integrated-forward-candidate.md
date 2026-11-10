@@ -14,6 +14,8 @@ v1将“省去对照实验”落实为显式选择并实现变量。新联合任
 
 v1还要求逐角色交付冲突核查、代码级概率门槛守卫、安全失败子类及Worker域名感知出站控制。所有未完成问题必须挂本轮I包、明确D项、保留B边界、历史X事实或本轮V验收。Linux/现场/运行效果不因旧Windows测试通过而关闭。指标未过不得自动豁免，收益和VPA独立贡献不作无证据承诺。
 
+F2b新增显式Profile选择`evidence_transport_policy=stable_forward_evidence_v1`，与任务/cohort、恢复和Job共同冻结。它在MCP传输中先交付完整mandatory知识，将共同snapshot身份在相等核对后置于顶层，保留canonical资源。角色内重复完整交付以回执引用，未完成交付可按原响应恢复。F2a及未选该字段的旧任务保持原协议。实际CLI用户Prompt与MCP响应量及失败观测分项记录，真实缓存和成本效果待V02。
+
 ## 冻结执行政策
 
 `DemoExecutionPolicy` 增加可空退出模式、最低净RR和突破入场容忍。None省略以保持旧控制、摘要与客户ID。Host对新任务冻结；Worker按每笔自身的协议执行。旧任务不升级。

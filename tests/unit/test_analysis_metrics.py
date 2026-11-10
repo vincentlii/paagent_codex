@@ -95,3 +95,28 @@ def test_required_mcp_bootstrap_failure_is_availability_not_model_output():
     from pa_agent.agent_runtime.codex_worker import CodexWorkerUnavailable, _classify_failed_process
     failure = _classify_failed_process(1, "", "Failed to create session: required MCP servers failed to initialize: pa_evidence")
     assert isinstance(failure, CodexWorkerUnavailable)
+
+
+@pytest.mark.parametrize("events", [None, [], [{"mcp_call_index": 1}],
+    [{"mcp_call_index": 1, "mcp_payload_bytes": 3}, {"mcp_call_index": 2}],
+    [{"mcp_call_index": 1, "mcp_payload_bytes": 3}, {"mcp_call_index": 1, "mcp_payload_bytes": 3}],
+])
+def test_incomplete_or_duplicate_transport_observations_remain_unknown(events):
+    measured = call_metrics(AIUsage(), {"evidence_transport_policy": "stable_forward_evidence_v1",
+        "evidence_events": events})["values"]
+    assert measured["mcp_payload_bytes"]["status"] == "unknown"
+    assert measured["mcp_payload_tokens"]["status"] == "unknown"
+
+
+def test_failed_worker_observations_discard_free_text_and_invalid_counters():
+    from pa_agent.agent_runtime.codex_worker import safe_worker_observation
+
+    value = safe_worker_observation({"PRIVATE": "secret", "timings": {
+        "process_ms": 2, "worker_wall_ms": float("nan"), "secret": "password",
+    }, "evidence_events": [{"status": "denied", "request": {"token": "PRIVATE"},
+        "reason": "PRIVATE", "mcp_call_index": 1, "response_bytes": 0,
+        "mcp_payload_bytes": 2**100000, "mcp_payload_tokens": -1}]})
+    assert value == {"timings": {"process_ms": 2}, "evidence_events": [{
+        "status": "denied", "mcp_call_index": 1, "response_bytes": 0,
+    }]}
+    assert safe_worker_observation({"evidence_events": [{"status": []}]}) == {}

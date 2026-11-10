@@ -349,6 +349,8 @@ def _call_attempt_entry(
             call["requested_service_tier"] = _audit_text(model_call_meta.get("requested_service_tier"))
             if model_call_meta.get("configured_service_tier") == "standard":
                 call["configured_service_tier"] = "standard"
+            if model_call_meta.get("usage_observation"):
+                call["usage_observation"] = copy.deepcopy(model_call_meta["usage_observation"])
         if failed_codex_call:
             call["worker_error_type"] = _audit_text(model_call_meta.get("worker_error_type"))
             call["worker_failure_reason"] = _audit_text(model_call_meta.get("worker_failure_reason"))

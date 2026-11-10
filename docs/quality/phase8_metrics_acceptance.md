@@ -1,5 +1,7 @@
 # 阶段 8：性能指标与 Direct 渲染边界
 
+2026-11-10显式前向候选的F2b增补见[v1阶段台账](pa_vpa_v1_implementation.md)。选定`stable_forward_evidence_v1`的新任务单列完整CLI用户Prompt字节及`mcp_payload_bytes`/`mcp_payload_tokens`，后者仅统计每次工具返回的完整structuredContent一次，token为估算。原`evidence_response_bytes`继续统计Gateway逻辑资源，二者范围不同。最终审计写失败使响应完整性未知时，payload汇总保持unknown；Worker失败与Host规范化失败的已有取证、耗时观察继续进入失败ledger。供应方累计实际输入、输出和缓存仍以reported_fields为准，CLI用户Prompt未包含运行时另行注入的AGENTS/Schema/工具定义。
+
 更新：2026-09-14。实现基线：`e21903d`。状态：阶段 8 指标代码已实现、原定向检查通过；阶段整体尚未完成，真实完整链路与性能未验收。先处理 [真实运行审计](runtime_chain_audit_20260914.md)，暂不进入阶段 9。
 
 ## 范围与实现

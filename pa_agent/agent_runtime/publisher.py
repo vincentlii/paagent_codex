@@ -82,13 +82,16 @@ class CodexJobPublisher:
         from pa_agent.operations.analysis_profile import frozen_codex_role_effort
 
         effort = frozen_codex_role_effort(self._runtime_identity, request.role)
+        context.pop("evidence_transport_policy", None)
         if effort is not None:
-            from pa_agent.agent_runtime.execution_contract import JOINT_PROTOCOL
+            from pa_agent.agent_runtime.execution_contract import FORWARD_EVIDENCE_TRANSPORT, JOINT_PROTOCOL
 
             if raw_continuation is not None or request.reasoning_effort != effort:
                 raise ValueError("fresh job cannot resume or change frozen role effort")
             if request.role == "stage2" and context["role_protocol"].get("contract_version") != JOINT_PROTOCOL:
                 raise ValueError("fresh session treatment requires the joint Stage 2 protocol")
+            if self._runtime_identity.get("evidence_transport_policy") == FORWARD_EVIDENCE_TRANSPORT:
+                context["evidence_transport_policy"] = FORWARD_EVIDENCE_TRANSPORT
         if raw_continuation is not None and (
             request.role != "stage2" or int(attempt) != 1
         ):
@@ -313,15 +316,15 @@ class CodexJobPublisher:
                 "content": json.dumps(
                     {
                         "role": request.role,
-                        "core_context": initial_context,
                         "available_knowledge_ids": list(allowed_ids),
                         "repair_instruction": self._repair_instruction(request, attempt),
                         "repair_mode": repair_context is not None,
+                        "core_context": initial_context,
                     },
                     ensure_ascii=False,
                     allow_nan=False,
                     separators=(",", ":"),
-                    sort_keys=True,
+                    sort_keys=effort is None,
                 ),
             },
         ]
@@ -552,6 +555,9 @@ class CodexJobPublisher:
             "frozen_snapshot",
             "evidence_index",
         )
+        if "evidence_transport_policy" in context:
+            dynamic = {"task_id", "frozen_snapshot", "vpa_catalog_id", "vpa_data_status", "evidence_index"}
+            keys = tuple(sorted(keys, key=dynamic.__contains__))
         return {key: context[key] for key in keys if key in context}
 
     def _budget_for(

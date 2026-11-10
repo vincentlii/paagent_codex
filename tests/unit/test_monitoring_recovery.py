@@ -246,6 +246,28 @@ def test_forward_runtime_choices_bind_task_cohort_and_survive_recovery(tmp_path)
                 bad_settings, analysis_profile=profile, **bad_common)
 
 
+def test_forward_transport_is_a_new_frozen_choice_instead_of_a_recovery_upgrade(tmp_path):
+    from pa_agent.operations.analysis_profile import profile_fingerprint
+    from pa_agent.operations.forward_candidate import candidate_definition
+    from pa_agent.monitoring.frozen_task_codec import decode_task, encode_task
+
+    current = AnalysisProfile.model_validate(candidate_definition()["runtime_control"]["analysis_profile"])
+    historical = AnalysisProfile.model_validate({key: value for key, value in current.model_dump(mode="json").items()
+                                                if key != "evidence_transport_policy"})
+    assert profile_fingerprint(current) != profile_fingerprint(historical)
+    original = _task()
+    common = dict(source="binance", analysis_fingerprint="a" * 64, analysis_backend_mode="codex_only",
+        analysis_backend_identity={"model": "gpt-6-luna", "reasoning_effort": "xhigh"})
+    tasks = [create_frozen_analysis_task(original.payload.frame, {},
+                Settings(analysis_pipeline={"pipeline": "pa_vpa_joint"}), analysis_profile=p, **common)
+             for p in (historical, current)]
+    assert tasks[0].snapshot_hash == tasks[1].snapshot_hash
+    assert tasks[0].cohort_id != tasks[1].cohort_id
+    restored = decode_task(*encode_task(tasks[0]))
+    assert "evidence_transport_policy" not in restored.payload.analysis_backend_identity
+    assert "evidence_transport_policy" not in restored.payload.analysis_profile_identity
+
+
 def test_process_exit_after_accept_recovers_exact_frozen_task(tmp_path):
     path = tmp_path / "monitoring.sqlite3"
     code = (

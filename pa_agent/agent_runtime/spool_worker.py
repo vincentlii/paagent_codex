@@ -23,6 +23,7 @@ from pa_agent.agent_runtime.codex_worker import (
     CodexWorkerExecutionError,
     safe_worker_diagnostic,
     safe_worker_error_message,
+    safe_worker_observation,
     CodexWorkerRateLimited,
     CodexWorkerResult,
     CodexWorkerStopped,
@@ -419,6 +420,10 @@ class CodexSpoolService:
                 envelope["observed_usage"] = asdict(exc.observed_usage)
                 envelope["usage_observation"] = dict(getattr(exc, "usage_observation", {}))
                 envelope["acceptance_key"] = job.manifest.acceptance_key
+            observation = safe_worker_observation(getattr(exc, "runtime_observation", None))
+            if observation:
+                envelope["runtime_observation"] = observation
+                envelope["acceptance_key"] = job.manifest.acceptance_key
             if isinstance(exc, CodexWorkerStopped):
                 envelope["role_stop"] = exc.stop.model_dump(mode="json")
                 envelope["acceptance_key"] = job.manifest.acceptance_key
@@ -475,7 +480,7 @@ def _decode_result(
         raise CodexWorkerOutputError("isolated result acceptance identity mismatch")
     if raw.get("status") != "ok":
         collaboration = dict(raw.get("collaboration") or {})
-        if (collaboration or raw.get("observed_usage") or raw.get("diagnostic")) and (
+        if (collaboration or raw.get("observed_usage") or raw.get("diagnostic") or raw.get("runtime_observation")) and (
                 raw.get("acceptance_key") != acceptance_key
                 or (collaboration and collaboration.get("job_digest") != job_digest)
                 or not _runtime_identity_matches(dict(raw.get("runtime_identity") or {}), runtime_identity)):
@@ -492,6 +497,7 @@ def _decode_result(
             error = CodexWorkerStopped(stop)
             error.collaboration = collaboration
             error.diagnostic = safe_worker_diagnostic(raw.get("diagnostic"))
+            error.runtime_observation = safe_worker_observation(raw.get("runtime_observation"))
             if raw.get("observed_usage") is not None:
                 error.observed_usage = AIUsage(**raw["observed_usage"])
                 error.usage_observation = dict(raw.get("usage_observation") or {})
@@ -508,6 +514,7 @@ def _decode_result(
         failure = error(safe_worker_error_message(error.__name__))
         failure.collaboration = collaboration
         failure.diagnostic = safe_worker_diagnostic(raw.get("diagnostic"))
+        failure.runtime_observation = safe_worker_observation(raw.get("runtime_observation"))
         if raw.get("observed_usage") is not None:
             failure.observed_usage = AIUsage(**raw["observed_usage"])
             failure.usage_observation = dict(raw.get("usage_observation") or {})
