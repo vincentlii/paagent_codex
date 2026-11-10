@@ -16,6 +16,7 @@ def unsubmitted_intents(db,paths,*,now_ms,limit):
                 continue
             receipt_path=paths.receipts/f'intent-{intent.content_digest}.json'
             state,reason='dispatch_unknown','worker_receipt_missing'
+            zero_known_at = None
             if receipt_path.is_file():
                 receipt=DemoReceipt.model_validate(read_json(receipt_path))
                 if ((receipt.intent_digest,receipt.task_id,receipt.cutover_id)
@@ -26,9 +27,11 @@ def unsubmitted_intents(db,paths,*,now_ms,limit):
                 if receipt.disposition=='rejected' and receipt.reason in {
                         'skipped_cutover','decision_expired','instrument_disabled'}:
                     state,reason='rejected',receipt.reason
+                    zero_known_at=receipt.accepted_at_ms
                 else:
                     reason='receipt_without_execution_ledger'
-            values.append((intent,dict(trade_state=state,reason=reason,filled='0',request=None)))
+            values.append((intent,dict(trade_state=state,reason=reason,filled='0',request=None,
+                                       zero_entry_known_at_ms=zero_known_at)))
         except (OSError,ValueError,TypeError,KeyError):
             incomplete=True
     return values,incomplete

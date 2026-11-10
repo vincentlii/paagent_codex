@@ -8,7 +8,7 @@ from contextlib import closing, contextmanager
 from decimal import Decimal
 from pathlib import Path
 
-from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, digest
+from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, DemoReceipt, digest
 from pa_agent.operations.demo_plan_view import order_ids, plan_view
 from pa_agent.operations.forward_coverage import read_forward_coverage
 from pa_agent.operations.forward_statistics import probability_summary
@@ -102,14 +102,22 @@ def _public_frozen_basis(value):
             and (value[k] is None or type(value[k]) in (int,str,bool))}
 
 
+def _record_zero_clock(output, *, generated_at, known_at, now_ms):
+    if type(known_at) is int and generated_at <= known_at:
+        if now_ms is not None and known_at > now_ms:
+            output['zero_entry_confirmed'] = False
+        else:
+            output['zero_entry_known_at_ms'] = known_at
+
+
 def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote=None, now_ms=None):
     output = {'task_id': intent.task_id, 'run_id': intent.run_id, 'symbol': intent.inst_id,
         'intent_digest':intent.content_digest,
         'source_identity': intent.source_identity,
         'cohort_id': analysis['cohort_id'] if analysis else None, 'intent_protocol': intent.schema_version,
         'disposition': intent.disposition, 'state': row['trade_state'], 'reason': row['reason'],
-        'source_bar_ms': intent.source_bar_ms,'requested': bool(row['request']),
-        'filled_quantity': row['filled'],'zero_entry_confirmed': False,'fee_r': None,
+        'source_bar_ms': intent.source_bar_ms,'expires_at_ms': intent.expires_at_ms,'requested': bool(row['request']),
+        'filled_quantity': row['filled'],'zero_entry_confirmed': False,'zero_entry_known_at_ms':None,'fee_r': None,
         'raw_prior': analysis['estimated_win_rate'] if analysis else None,
         'prediction_known_by_ms': intent.generated_at_ms, 'net_pnl_after_commission': None,
         'net_r': None, 'fees': None, 'outcome_known_at_ms': None, 'tp_first_label': None,
@@ -148,6 +156,14 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
             conflict = db.execute("SELECT 1 FROM fills WHERE json_extract(body,'$.instId')=? "
                 "AND json_extract(body,'$.clOrdId')=? LIMIT 1",(intent.inst_id,cid)).fetchone()
             output['zero_entry_confirmed'] = not bool(conflict)
+            if output['zero_entry_confirmed']:
+                known_at = row.get('zero_entry_known_at_ms')
+                if row.get('receipt'):
+                    receipt = DemoReceipt.model_validate_json(row['receipt'])
+                    if (receipt.disposition=='rejected' and (receipt.intent_digest,receipt.task_id,receipt.cutover_id)
+                            == (intent.content_digest,intent.task_id,intent.cutover_id)):
+                        known_at = receipt.accepted_at_ms
+                _record_zero_clock(output, generated_at=intent.generated_at_ms, known_at=known_at, now_ms=now_ms)
         return output
     request = DemoOrderRequest.model_validate_json(row['request'])
     legs = [dict(r) for r in db.execute('SELECT * FROM legs WHERE intent_id=?', (intent.content_digest,))]
@@ -167,6 +183,9 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
     if (row['trade_state'] in ('closed','rejected') and view['display_status']=='cancelled'
             and not view['sync_required'] and view['pnl']=='0'):
         output['zero_entry_confirmed']=True
+        if Decimal(row.get('terminal_filled') or 'NaN') == 0:
+            _record_zero_clock(output, generated_at=intent.generated_at_ms,
+                               known_at=row.get('terminal_at_ms'), now_ms=now_ms)
     if row['trade_state'] != 'closed' or view['display_status'] != 'closed' or view['sync_required'] or view['pnl'] is None:
         return output
     entered = Decimal(row['filled'])
@@ -301,16 +320,24 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         report['counterfactual_status']='unavailable'
     try:
+        report['freeze_windows']=freeze_windows(freeze_db,tasks,analyses,now_ms=now_ms,truncated=tasks_truncated)
+    except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+        report['freeze_status']='unavailable'
+        report['freeze_windows']=[]
+    try:
         from pa_agent.operations.forward_episodes import build_episode_groups
         report['formal_groups'] = build_episode_groups(tasks,analyses,plans,
-            expected_groups=report['coverage'].get('groups'),bootstrap_samples=bootstrap_samples)
+            expected_groups=report['coverage'].get('groups'),bootstrap_samples=bootstrap_samples,
+            dependency_windows=report['freeze_windows'], now_ms=now_ms,
+            coverage_start_ms=(report['coverage'].get('coverage_window') or {}).get('start_exclusive_ms'))
         if tasks_truncated or len(rows)>limit or spool_incomplete:
             for group in report['formal_groups']:
                 group['denominator_status']='truncated'
                 group['summary']['itt_net_r_mean']=group['summary']['itt_ci_95']=None
+                group['summary']['bootstrap']['status']='truncated'
                 for stratum in group['strata']:
                     stratum['summary']['itt_net_r_mean']=stratum['summary']['itt_ci_95']=None
-        report['freeze_windows']=freeze_windows(freeze_db,tasks,analyses,now_ms=now_ms,truncated=tasks_truncated)
+                    stratum['summary']['bootstrap']['status']='truncated'
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         report['formal_status']='unavailable'
     reviews=list(plans)
@@ -379,7 +406,7 @@ def public_forward_summary(report):
         for group in (report.get(name) if isinstance(report.get(name),list) else [])[:100]:
             if not isinstance(group,dict):
                 continue
-            item={k:group[k] for k in ('asset_key','cohort_id','source','venue','symbol','timeframe',
+            item={k:group[k] for k in ('asset_key','cohort_id','source','venue','symbol','timeframe','freeze_id',
                 'denominator_status','assumption_version','scope','candidate_count','model_wait_count',
                 'execution_request_count','snapshot_revision_count','unknown_source_close_tasks',
                 'unassigned_or_missing_registered_closes') if k in group}
@@ -410,7 +437,7 @@ def public_forward_summary(report):
         result['reviews'].append(item)
     result['freeze_windows']=[{k:row[k] for k in ('freeze_id','status','recorded_at_ms','started_at_ms',
         'ended_at_ms','end_reason','source_commit','runtime_assets_digest','profile','profile_fingerprint',
-        'execution_policy','fast_mode','first_review_after_days','cohort_ids','sample_count','known_completed_count',
+        'execution_policy','statistics_policy','fast_mode','first_review_after_days','cohort_ids','sample_count','known_completed_count',
         'sample_unit') if k in row} for row in (report.get('freeze_windows') if isinstance(report.get('freeze_windows'),list) else [])[:100]
         if isinstance(row,dict)]
     result['basis_groups']=[{k:row[k] for k in ('cohort_id','source_symbol','target_inst_id','protocol','sample_count',
@@ -441,6 +468,10 @@ def _public_episode_summary(summary):
         'known_net_r_mean','itt_net_r_mean','itt_ci_95','status_counts') if k in summary}
     fees=summary.get('fee_r') or {}
     item['fee_r']={k:fees[k] for k in ('count','missing_count','mean','min','max','p50','p90') if k in fees}
+    bootstrap=summary.get('bootstrap')
+    bootstrap=bootstrap if isinstance(bootstrap,dict) else {}
+    item['bootstrap']={k:bootstrap[k] for k in ('samples','seed','method','sample_unit','cluster_count','rule',
+        'status','minimum_blocks','freeze_id') if k in bootstrap and type(bootstrap[k]) in (int,str)}
     return item
 
 

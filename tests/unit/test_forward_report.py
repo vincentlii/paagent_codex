@@ -31,6 +31,54 @@ def test_formal_wait_is_visible_without_any_execution_ledger(tmp_path):
     assert not (tmp_path/'absent-execution.db').exists()
 
 
+def test_registered_report_uses_frozen_policy_and_requires_full_scope(tmp_path):
+    import pa_agent.operations.forward_freeze as api
+    from pa_agent.monitoring.forward_slots import ForwardSlotStore
+    from pa_agent.operations.forward_report import public_forward_summary
+    from tests.unit.test_forward_freeze import definition, profile, task
+
+    p = profile(symbols=('BTCUSDT',))
+    anchor = task(p=p)
+    analysis, monitoring = indices(tmp_path, plan())
+    registry = api.ForwardFreezeStore(tmp_path/'freeze.db')
+    frozen = definition(api, [anchor], profile=p)
+    registry.register(frozen)
+    start = frozen['recorded_at_ms']
+    registry.start(frozen['freeze_id'], at_ms=start)
+    hour = 3_600_000
+    first = (start//hour+1)*hour
+    ForwardSlotStore(monitoring).set_active(asset_key=anchor.asset_key,cohort_id=anchor.cohort_id,
+        source=anchor.source,venue=anchor.venue,symbol=anchor.symbol,timeframe=anchor.timeframe,at_ms=first-hour-1)
+    with sqlite3.connect(analysis) as db, sqlite3.connect(monitoring) as jobs:
+        db.execute('DELETE FROM analysis_runs')
+        jobs.execute('DELETE FROM monitoring_jobs')
+        jobs.execute('ALTER TABLE monitoring_jobs ADD COLUMN completed_at_ms INT')
+        for n in range(-1,10):
+            close = first+n*hour
+            key = f'wait-{n}'
+            db.execute('INSERT INTO analysis_runs VALUES (?,?,?,?,?,?,?,?,?)',
+                (key,60,anchor.source,anchor.venue,anchor.symbol,'1h','perpetual','不下单',close-hour))
+            jobs.execute('INSERT INTO monitoring_jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (key,key,anchor.cohort_id,anchor.snapshot_hash,anchor.source,anchor.venue,anchor.symbol,'1h',
+                 anchor.asset_key,'accepted','completed','completed',1,close+10,close+20))
+
+    def report(now, hours):
+        raw = read_forward_report(tmp_path/'no-execution.db',analysis,monitoring,freeze_db=registry.path,
+            now_ms=now,lookback_hours=hours,bootstrap_samples=2)
+        groups = public_forward_summary(raw)['formal_groups']
+        assert all(g['summary']['itt_ci_95'] is None for g in groups if g['freeze_id'] is None)
+        return next(g['summary'] for g in groups if g['freeze_id']==frozen['freeze_id'])
+
+    now = first+9*hour+20
+    full = report(now,24)
+    assert full['known_count']==full['bootstrap']['cluster_count']==10
+    assert full['itt_ci_95']==[0,0] and full['bootstrap']['samples']==1000
+    assert full['bootstrap']['status']=='available'
+    assert full['bootstrap']['freeze_id']==frozen['freeze_id']
+    assert report(now,5)['bootstrap']['status']=='partial_frozen_window_coverage'
+    assert report(now-1,24)['itt_ci_95'] is None
+
+
 def indices(tmp_path, p):
     analysis, monitoring = tmp_path/'analysis.sqlite3', tmp_path/'monitoring.sqlite3'
     with sqlite3.connect(analysis) as db:
@@ -288,4 +336,5 @@ def test_preaccept_expiry_keeps_a_review_after_spool_cleanup(runtime,tmp_path):
     actual=report['reviews'][0]
     assert actual['state']=='rejected' and actual['reason']=='decision_expired'
     assert actual['zero_entry_confirmed'] is True
+    assert actual['zero_entry_known_at_ms'] == ex.now
     assert report['formal_groups'][0]['summary']['status_counts']=={'entry_not_filled':1}

@@ -60,6 +60,9 @@ def freeze_windows(path,tasks,analyses,*,now_ms,truncated):
         item.update({k:definition[k] for k in ('recorded_at_ms','source_commit','runtime_assets_digest',
             'profile','profile_fingerprint','execution_policy','fast_mode','first_review_after_days')})
         item['cohort_ids']=sorted({a['cohort_id'] for a in definition['assets']})
+        if definition.get('statistics_policy') is not None:
+            item['statistics_policy']=definition['statistics_policy']
+            item['statistics_asset_scopes']=[[a['asset_key'],a['cohort_id']] for a in definition['assets']]
         item['sample_count']=item['known_completed_count']=None
         start=window['started_at_ms']
         if start is not None and not truncated:

@@ -138,6 +138,10 @@ def test_builder_binds_real_cohort_and_payload_without_mutating_task(api):
     d = definition(api, [t])
     assert d["status"] == "prepared"
     assert d["first_review_after_days"] == 28
+    assert d['protocol']=='forward_freeze_v2'
+    assert d['statistics_policy']['protocol']=='overlapping_opportunities_v1'
+    assert (d['statistics_policy']['seed'],d['statistics_policy']['samples'],
+            d['statistics_policy']['minimum_blocks'])==(0,1000,10)
     a = d["assets"][0]
     assert a["cohort_id"] == t.cohort_id
     assert a["task_id"] == t.task_id and a["snapshot_hash"] == t.snapshot_hash
@@ -151,6 +155,22 @@ def test_builder_binds_real_cohort_and_payload_without_mutating_task(api):
     assert d["profile"] == profile() and d["execution_policy"] == policy()
     assert encode_task(t) == before
     assert "payload_json" not in json.dumps(d) and "sample_count" not in d
+
+
+def test_legacy_freeze_stays_readable_and_new_statistics_policy_cannot_be_relabelled(api, tmp_path):
+    legacy = definition(api)
+    legacy['protocol'] = 'forward_freeze_v1'
+    del legacy['statistics_policy']
+    for asset in legacy['assets']:
+        asset['configuration_fingerprint'] = api._configuration(legacy,asset)
+    legacy['freeze_id'] = api._digest({k:v for k,v in legacy.items() if k!='freeze_id'})
+    store = api.ForwardFreezeStore(tmp_path/'old.db')
+    store.register(legacy)
+    assert store.list_windows()[0]['definition']==legacy
+    new = definition(api)
+    new['statistics_policy']['seed'] = 17
+    with pytest.raises(ValueError,match='invalid_forward_statistics_policy'):
+        api.validate_freeze(new)
 
 
 def test_freeze_registers_fresh_treatment_and_refuses_legacy_profile_relabel(api):

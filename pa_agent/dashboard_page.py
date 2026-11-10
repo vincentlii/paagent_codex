@@ -80,10 +80,11 @@ function renderForward(data){
     for(const b of rows(p.bins))line(parent,`${number(b.lower_percent)}% – ${number(b.upper_percent)}%：样本 ${number(b.count)} · 均值 ${percent(b.mean_prior)} · 实际率 ${percent(b.observed_tp_first_rate)} · 95% CI ${percent(b.ci_lower)} – ${percent(b.ci_upper)} · ${b.sample_sufficient===false?'低样本':b.sample_sufficient===true?'样本充足标记（Host）':'样本充足性未知'}`);
   };
   const summary=(parent,value)=>{
-    const s=object(value),fees=object(s.fee_r),ci=s.itt_ci_95;
+    const s=object(value),fees=object(s.fee_r),ci=s.itt_ci_95,b=object(s.bootstrap);
     line(parent,`时段 ${number(s.episode_count)} · 已知 ${number(s.known_count)} · 删失 ${number(s.censored_count)} · 缺失 ${number(s.missing_count)}`);
     line(parent,`已决平仓 ${number(s.known_closed_count)} · 扣费盈利 ${number(s.net_win_count)} / 亏损 ${number(s.net_loss_count)} / 持平 ${number(s.net_breakeven_count)} · 仅为描述统计`);
     line(parent,`ITT净R均值 ${number(s.itt_net_r_mean)} · 95%区间 ${Array.isArray(ci)&&ci.length===2?number(ci[0])+' – '+number(ci[1]):'未知'}`);
+    if(b.rule)line(parent,`依赖区块 ${number(b.cluster_count)} · 最低 ${number(b.minimum_blocks)} · 重采样 ${number(b.samples)} · 种子 ${number(b.seed)} · 状态 ${label(b.status)} · 冻结 ${label(b.freeze_id)}`);
     line(parent,`费用/R：样本 ${number(fees.count)} · 均值 ${number(fees.mean)} · 最小 ${number(fees.min)} · 最大 ${number(fees.max)} · 缺失 ${number(fees.missing_count)} · p50 ${number(fees.p50)} / p90 ${number(fees.p90)}`);
   };
   for(const a of rows(data.alerts))banner(`${label(a.severity)} · ${label(a.code)} · ${label(a.message)} · ${identity(a)}`);
@@ -124,7 +125,7 @@ function renderForward(data){
     line(node,`分母依据 ${label(g.denominator_status)} · 候选 ${number(g.candidate_count)} · 模型等待 ${number(g.model_wait_count)} · 执行请求 ${number(g.execution_request_count)}`);
     summary(node,g.summary);
     for(const s of rows(g.strata)){
-      const detail=disclosure(node,['stratum',identity(g),s.cycle_position,s.direction,s.gate_result,s.scope],`条件分层 · ${label(s.cycle_position)} / ${label(s.direction)} / ${label(s.gate_result)} · ${label(s.scope)}`);summary(detail,s.summary);
+      const detail=disclosure(node,['stratum',identity(g),g.freeze_id,s.cycle_position,s.direction,s.gate_result,s.scope],`条件分层 · ${label(s.cycle_position)} / ${label(s.direction)} / ${label(s.gate_result)} · ${label(s.scope)}`);summary(detail,s.summary);
     }
   }
   add(box,'h3','反事实统计 · 非真实成交 · 独立研究口径');

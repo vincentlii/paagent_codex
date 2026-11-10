@@ -218,8 +218,8 @@ def _cluster_interval(clusters, samples, seed):
     return [_percentile(means, 0.025), _percentile(means, 0.975)]
 
 
-def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
-    """按唯一 episode 描述净 R; 按 source_close_ms 做 cluster bootstrap。
+def episode_summary(rows, *, bootstrap_samples=1000, seed=0, dependency_status=None):
+    """按唯一时段描述净R，按声明的依赖区块做cluster bootstrap。
 
     调用方必须先按 cohort/品种/来源/结果类型隔离, 并完整提供应有 episode。
     本函数不能发现未提供的时段。完全相同的重复字典去重, 任何字段冲突报错。
@@ -229,13 +229,22 @@ def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
     no_trade/entry_not_filled 的 0R, 以及有有限 net_r 的 closed; 其余分为
     missing(missing/unsupported/closed缺结果)和 censored(非可决终态)。
 
-    known_net_r_mean 仅为已知子集的描述均值。ITT 需全样本可决; 至少两个独立
-    收盘组才计算 percentile CI, 单组返回 None。均值按 episode 加权, 抽样以
-    收盘组为单位, 不把跨币同收盘的记录当独立样本; 不修正跨收盘序列相关性。
+    known_net_r_mean仅描述已知子集。ITT要求全样本可决。调用方声明dependency_status
+    时，按预登记的dependency_block_id抽样，要求最低区块数及完整窗口资格。
+    未声明时保留原source_close_ms协议及至少两个收盘组的行为。均值按时段加权。
 
     net_r 是调用方已确认的净值, 不从 fee_r 重建、不重复扣费。fee_r 描述所有
     显式已知费用(含 0), 缺失/非法费用保持 unknown, 绝不因无成交而补零。
     """
+    if dependency_status is not None:
+        from pa_agent.operations.forward_dependencies import statistics_policy
+        policy = statistics_policy()
+        bootstrap_samples, seed = policy['samples'], policy['seed']
+        minimum_blocks = policy['minimum_blocks']
+        cluster_key = 'dependency_block_id'
+    else:
+        minimum_blocks = 2
+        cluster_key = 'source_close_ms'
     if (
         isinstance(bootstrap_samples, bool)
         or not isinstance(bootstrap_samples, int)
@@ -254,21 +263,30 @@ def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
         results[kind] += 1
         if net is not None:
             known.append(net)
-            clusters[row["source_close_ms"]].append(net)
+            clusters[row[cluster_key]].append(net)
         fee = _decimal_or_none(row.get("fee_r"))
         if fee is not None:
             fees.append(fee)
     count = len(episodes)
-    cluster_count = len({row["source_close_ms"] for row in episodes})
+    cluster_count = len({row[cluster_key] for row in episodes})
     complete = bool(count) and results["known"] == count
+    eligible = complete and cluster_count >= minimum_blocks and dependency_status in (None,'registered')
     interval = (
         _cluster_interval(clusters, bootstrap_samples, seed)
-        if complete and cluster_count > 1
+        if eligible
         else None
     )
     mean = _mean(known)
     closed_values=[_decimal_or_none(r.get('net_r')) for r in episodes if r['status']=='closed']
     closed_values=[v for v in closed_values if v is not None]
+    bootstrap = dict(samples=bootstrap_samples,seed=seed,method='cluster_percentile',
+                     sample_unit='source_close_ms',cluster_count=cluster_count)
+    if dependency_status is not None:
+        status = dependency_status
+        if status == 'registered':
+            status = 'available' if eligible else 'incomplete_results' if not complete else 'insufficient_blocks'
+        bootstrap.update(sample_unit='dependency_block',rule=policy['protocol'],status=status,
+                         minimum_blocks=minimum_blocks)
     return {
         "episode_count": count,
         "status_counts": dict(statuses),
@@ -293,11 +311,5 @@ def episode_summary(rows, *, bootstrap_samples=1000, seed=0):
             "p50": _percentile(sorted(Fraction(v) for v in fees),.5) if fees else None,
             "p90": _percentile(sorted(Fraction(v) for v in fees),.9) if fees else None,
         },
-        "bootstrap": {
-            "samples": bootstrap_samples,
-            "seed": seed,
-            "method": "cluster_percentile",
-            "sample_unit": "source_close_ms",
-            "cluster_count": cluster_count,
-        },
+        "bootstrap": bootstrap,
     }

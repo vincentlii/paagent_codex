@@ -31,8 +31,10 @@ from pa_agent.operations.analysis_profile import (
     profile_identity_payload,
 )
 from pa_agent.operations.demo_settings import DemoExecutionPolicy
+from pa_agent.operations.forward_dependencies import statistics_policy
 
-PROTOCOL = "forward_freeze_v1"
+PROTOCOL = "forward_freeze_v2"
+_LEGACY_PROTOCOL = "forward_freeze_v1"
 _DEFINITIONS = "forward_freeze_definitions_v1"
 _EVENTS = "forward_freeze_events_v1"
 _BACKEND_FIELDS = {
@@ -197,6 +199,7 @@ def _configuration(definition: dict, asset: dict) -> str:
             "profile": definition["profile"],
             "execution_policy": definition["execution_policy"],
             "fast_mode": definition["fast_mode"],
+            **({"statistics_policy": definition["statistics_policy"]} if "statistics_policy" in definition else {}),
             "asset": {
                 k: v
                 for k, v in asset.items()
@@ -232,6 +235,7 @@ def prepare_freeze(
         "profile_fingerprint": fp,
         "execution_policy": policy,
         "fast_mode": fast_mode,
+        "statistics_policy": statistics_policy(),
         "assets": [],
     }
     expected_profile = {
@@ -323,15 +327,18 @@ def prepare_freeze(
 
 def validate_freeze(value: dict) -> dict:
     """校验 prepare_freeze 的安全定义;不接受额外字段、不升级旧定义。"""
-    _keys(value, _DEFINITION_FIELDS)
+    protocol = value.get('protocol') if isinstance(value,dict) else None
+    _keys(value, _DEFINITION_FIELDS | ({'statistics_policy'} if protocol==PROTOCOL else set()))
     if (
-        value["protocol"] != PROTOCOL
+        protocol not in (PROTOCOL,_LEGACY_PROTOCOL)
         or value["status"] != "prepared"
         or type(value["first_review_after_days"]) is not int
         or value["first_review_after_days"] != 28
         or type(value["fast_mode"]) is not bool
     ):
         raise ValueError("invalid_freeze_protocol")
+    if protocol == PROTOCOL and _canonical(value['statistics_policy']) != _canonical(statistics_policy()):
+        raise ValueError('invalid_forward_statistics_policy')
     _hex(value["source_commit"], 40)
     _hex(value["runtime_assets_digest"])
     _time(value["recorded_at_ms"])
