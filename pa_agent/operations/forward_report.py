@@ -218,7 +218,7 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     now_ms=int(time.time()*1000) if now_ms is None else now_ms
     report = {'protocol': "pa_vpa_forward_report_v1", 'status': "unavailable", 'actual_groups': [],
         'actual_status':'unavailable','formal_groups':[],'counterfactual_statistics':[],
-        'reviews':[],'freeze_windows':[],'basis_groups':[],
+        'reviews':[],'freeze_windows':[],'basis_groups':[],'basis_touch_groups':[],
         'counterfactual_groups': [], 'coverage': read_forward_coverage(monitoring_db,limit=limit,
             now_ms=now_ms,lookback_hours=lookback_hours),
         'costs_uncovered': ["plan_allocated_funding"],
@@ -273,6 +273,8 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         # Partial enumeration cannot certify absence or a zero outcome.
         plans=[]
+    from pa_agent.operations.forward_basis import basis_touch_groups
+    report['basis_touch_groups'] = basis_touch_groups(plans, now_ms=now_ms)
     groups = defaultdict(list)
     for p in plans:
         groups[(p['cohort_id'] or 'unbound:'+p['task_id'], p['symbol'], p['intent_protocol'])].append(p)
@@ -414,7 +416,23 @@ def public_forward_summary(report):
     result['basis_groups']=[{k:row[k] for k in ('cohort_id','source_symbol','target_inst_id','protocol','sample_count',
         'unknown_count','unknown_reasons','p05_bps','p50_bps','p95_bps','scope','bounded_recent_limit','truncated') if k in row}
         for row in (report.get('basis_groups') if isinstance(report.get('basis_groups'),list) else [])[:100] if isinstance(row,dict)]
+    basis_touches = report.get('basis_touch_groups')
+    if isinstance(basis_touches,list):
+        result['basis_touch_groups'] = [_public_basis_touches(row) for row in basis_touches[:100] if isinstance(row,dict)]
+        result['basis_touch_groups_truncated'] = len(basis_touches)>100
     return result
+
+
+def _public_basis_touches(row):
+    common = ('plan_count','quote_known_count','quote_unknown_count','p05_bps','p50_bps','p95_bps')
+    item = {k:row[k] for k in (*common,'cohort_id','source_symbol','target_inst_id','intent_protocol','entry_kind',
+        'quote_protocol','quote_anchor','sample_unit','path_scope') if k in row and
+        (row[k] is None or type(row[k]) in (int,float,str))}
+    item['levels'] = [{k:level[k] for k in (*common,'level','path_status','paired_hours','unknown_hours',
+        'pending_hours','partial_boundary_hours','source_only_hours','target_only_hours','both_hours','neither_hours')
+        if k in level and (level[k] is None or type(level[k]) in (int,float,str))}
+        for level in (row.get('levels') if isinstance(row.get('levels'),list) else [])[:18] if isinstance(level,dict)]
+    return item
 
 
 def _public_episode_summary(summary):

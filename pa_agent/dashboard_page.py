@@ -137,9 +137,27 @@ function renderForward(data){
   if(!basis.length)line(box,'暂无可比双边报价基差统计。');
   else{
     const wrap=add(box,'div','','table-wrap forward-basis'),table=add(wrap,'table',''),head=add(table,'thead',''),header=add(head,'tr','');
-    for(const title of ['cohort','源品种','目标产品','样本数','未知数','p05 bps','p50 bps','p95 bps','统计范围']){const th=add(header,'th',title);th.setAttribute('scope','col')}
+    for(const title of ['cohort','源品种','目标产品','报价协议','样本数','未知数','p05 bps','p50 bps','p95 bps','统计范围']){const th=add(header,'th',title);th.setAttribute('scope','col')}
     const body=add(table,'tbody','');
-    for(const g of basis){const row=add(body,'tr','');for(const value of [label(g.cohort_id),label(g.source_symbol),label(g.target_inst_id),number(g.sample_count),number(g.unknown_count),number(g.p05_bps),number(g.p50_bps),number(g.p95_bps),label(g.scope)])add(row,'td',value)}
+    for(const g of basis){const row=add(body,'tr','');for(const value of [label(g.cohort_id),label(g.source_symbol),label(g.target_inst_id),label(g.protocol),number(g.sample_count),number(g.unknown_count),number(g.p05_bps),number(g.p50_bps),number(g.p95_bps),label(g.scope)])add(row,'td',value)}
+  }
+  add(box,'h3','基差与单边触价 · 按计划描述');
+  line(box,'同一完整小时的两侧 OHLC 价位包含情况。报价分位按计划计数，触价小时仅描述公开行情路径。');
+  const basisTouches=rows(data.basis_touch_groups);
+  if(!basisTouches.length)line(box,'暂无逐计划基差与单边触价统计。');
+  const pathNames={source_only_seen:'观察到仅源侧触价',target_only_seen:'观察到仅目标侧触价',
+    both_one_sided_directions_seen:'不同时段分别观察到两侧单边触价',
+    no_one_sided_touch_in_complete_hours:'完整配对小时内无单边触价',unresolved:'待定或缺失',no_full_hours:'无完整小时'};
+  const levelNames={entry:'入场',stop:'止损',tp1:'止盈一'};
+  const basisQuantiles=g=>`p05 / p50 / p95 ${number(g.p05_bps)} / ${number(g.p50_bps)} / ${number(g.p95_bps)} bps`;
+  for(const g of basisTouches){
+    const anchor=g.quote_anchor==='snapshot_freeze'?'冻结报价':g.quote_anchor==='entry_client_submission'?'提交前附近报价':label(g.quote_anchor);
+    const detail=disclosure(box,['basis-touch',g.cohort_id,g.source_symbol,g.target_inst_id,g.intent_protocol,g.entry_kind,g.quote_protocol,g.quote_anchor],`${label(g.source_symbol)} → ${label(g.target_inst_id)} · ${anchor} · ${label(g.cohort_id)}`,'forward-detail');
+    line(detail,`${label(g.intent_protocol)} · ${label(g.entry_kind)} · ${label(g.quote_protocol)} · 计划 ${number(g.plan_count)} · 报价已知 ${number(g.quote_known_count)} · 报价未知 ${number(g.quote_unknown_count)} · ${basisQuantiles(g)}`);
+    for(const l of rows(g.levels).slice(0,18)){
+      line(detail,`${label(levelNames[l.level])} · ${label(pathNames[l.path_status])} · 计划 ${number(l.plan_count)} · 报价已知 ${number(l.quote_known_count)} · 报价未知 ${number(l.quote_unknown_count)} · ${basisQuantiles(l)}`);
+      line(detail,`小时 · 配对 ${number(l.paired_hours)} · 缺失 ${number(l.unknown_hours)} · 待收盘 ${number(l.pending_hours)} · 部分边界 ${number(l.partial_boundary_hours)} · 仅源侧 ${number(l.source_only_hours)} · 仅目标侧 ${number(l.target_only_hours)}`);
+    }
   }
   add(box,'h3','逐笔事实复盘 · 只读 · 最多 100 条');
   const reviews=rows(data.reviews);
@@ -163,7 +181,7 @@ function renderForward(data){
     line(detail,`cohort：${Array.isArray(f.cohort_ids)&&f.cohort_ids.length?f.cohort_ids.map(label).join(' / '):'未知'}`);
     line(detail,'完整 Profile / 执行政策 / 冻结身份 · Host原文（只读；prepared 不代表真实前向已开始）');raw(detail,f);
   }
-  if(data.truncated===true||[data.reviews,data.freeze_windows,data.basis_groups].some(v=>Array.isArray(v)&&v.length>100))line(box,'本页为有界近期列表，完整复盘请导出报告。');
+  if(data.truncated===true||data.basis_touch_groups_truncated===true||[data.reviews,data.freeze_windows,data.basis_groups,data.basis_touch_groups].some(v=>Array.isArray(v)&&v.length>100))line(box,'本页为有界近期列表，完整复盘请导出报告。');
 }
 setInterval(()=>renderForward(latest?.forward_observation),5000);
 $('runs-symbol').addEventListener('change',()=>{if(latest)renderRuns(latest.recent_runs||[])});

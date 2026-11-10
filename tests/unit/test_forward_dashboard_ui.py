@@ -290,6 +290,7 @@ def test_basis_table_keeps_product_cohort_unknowns_and_quote_scope_separate_from
                     "cohort_id": "basis-cohort-A",
                     "source_symbol": "BTCUSDT",
                     "target_inst_id": "BTC-USDT-SWAP",
+                    "protocol": "dual_book_comparison_v2",
                     "sample_count": 3,
                     "unknown_count": 2,
                     "p05_bps": -1.25,
@@ -319,10 +320,10 @@ def test_basis_table_keeps_product_cohort_unknowns_and_quote_scope_separate_from
       const body=table.children.find(n=>n.tag==='tbody');
       assert.equal(body.children.length,2);
       assert.deepEqual(Array.from(body.children[0].children,n=>n.textContent),[
-        'basis-cohort-A','BTCUSDT','BTC-USDT-SWAP','3','2','-1.25','0','2.5',
+        'basis-cohort-A','BTCUSDT','BTC-USDT-SWAP','dual_book_comparison_v2','3','2','-1.25','0','2.5',
         'time_comparable_public_books_not_fill_benchmark']);
       assert.deepEqual(Array.from(body.children[1].children,n=>n.textContent),[
-        'basis-cohort-B','<script>literal</script>','ETH-USDT-SWAP','0','1','未知','未知','未知',
+        'basis-cohort-B','<script>literal</script>','ETH-USDT-SWAP','未知','0','1','未知','未知','未知',
         'time_comparable_public_books_not_fill_benchmark']);
       assert.match(text(),/实际执行账本.*不可用/);
       render({status:'available',basis_groups:[]});
@@ -342,6 +343,31 @@ def test_basis_table_is_bounded_to_one_hundred_host_groups():
       assert.ok(!text().includes('basis-100'));
       assert.match(text(),/有界近期列表/);
     """,
+    )
+
+
+def test_basis_touch_projection_displays_anchor_level_and_missingness():
+    _run_js(
+        {'basis_touch_groups': [dict(cohort_id='basis-touch-cohort', source_symbol='XAUUSDT',
+            target_inst_id='XAU-USDT-SWAP', intent_protocol='intent-v3', quote_protocol='dual_book_comparison_v2',
+            quote_anchor='snapshot_freeze', entry_kind='trigger', plan_count=2,
+            quote_known_count=1, quote_unknown_count=1, p50_bps=2.5,
+            levels=[dict(level='stop', path_status='target_only_seen', paired_hours=2, unknown_hours=1,
+                pending_hours=1, partial_boundary_hours=2, source_only_hours=0, target_only_hours=1,
+                plan_count=2, quote_known_count=1, quote_unknown_count=1, p50_bps=2.5)])],
+         'basis_touch_groups_truncated': True},
+        """
+        assert.match(text(),/基差与单边触价/);
+        const group=tagged('details').find(n=>n.textContent.includes('basis-touch-cohort'));
+        assert.ok(group);
+        assert.match(group.textContent,/XAUUSDT.*XAU-USDT-SWAP.*冻结报价/);
+        assert.match(group.textContent,/止损.*观察到仅目标侧触价/);
+        assert.match(group.textContent,/配对 2.*缺失 1.*待收盘 1.*部分边界 2/);
+        assert.match(group.textContent,/报价已知 1.*报价未知 1/);
+        assert.match(text(),/有界近期列表/);
+        render({basis_touch_groups:[]});
+        assert.match(text(),/暂无逐计划基差与单边触价统计/);
+        """,
     )
 
 

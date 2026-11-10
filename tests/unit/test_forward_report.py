@@ -105,6 +105,65 @@ def test_freeze_review_uses_only_identity_bound_causal_receipt(runtime, tmp_path
     assert review_at(exchange.now) is None
 
 
+def test_basis_touch_groups_join_bound_plan_prices_to_closed_paths(runtime, tmp_path):
+    from types import SimpleNamespace
+
+    from pa_agent.execution.market_comparison import compare_quote_pair
+    from pa_agent.operations.forward_observations import ForwardObservationStore
+    from pa_agent.operations.forward_report import public_forward_summary
+
+    worker, _, _, spool = runtime
+    intent = plan()
+    frozen_at = intent.generated_at_ms - 1
+    hour = 3_600_000
+    source_close = intent.source_bar_ms + hour
+    task = SimpleNamespace(task_id=intent.task_id, snapshot_hash=intent.market_digest,
+        cohort_id='cohort', source='binance_usdm', venue='BINANCE', timeframe='1h',
+        symbol='BTCUSDT', created_at_ms=source_close, payload=SimpleNamespace(frame=SimpleNamespace(
+            bars=[SimpleNamespace(ts_open=intent.source_bar_ms, closed=True, close='50000')])))
+    facts = ForwardObservationStore(tmp_path/'facts.db')
+    pair = compare_quote_pair(dict(symbol=task.symbol, time=frozen_at-2, bidPrice='49999', askPrice='50001'),
+        dict(instId=intent.inst_id, ts=str(frozen_at-1), bidPx='50049', askPx='50051'),
+        source_symbol=task.symbol, target_inst_id=intent.inst_id, observed_at_ms=frozen_at,
+        source_received_at_ms=frozen_at-1, target_received_at_ms=frozen_at)
+    facts.append_snapshot_quote(task, pair, frozen_at_ms=frozen_at)
+    facts.append_pair('cohort', pair|dict(protocol='dual_book_comparison_v1',
+        observed_at_ms=intent.generated_at_ms, synchronous_basis_bps='99'))
+    closed = source_close + 2*hour
+    bar = dict(ts_open=closed-hour, duration_ms=hour, closed=True, observed_at_ms=closed+1,
+        open=50000, high=50700, low=49500, close=50200)
+    facts.append_source_bars(symbol=task.symbol, venue=task.venue, bars=[bar])
+    facts.append_path(dict(execution_venue='OKX_DEMO', inst_id=intent.inst_id, verified=True),
+        [bar|dict(open=51000, high=52300, low=50500, close=52000)])
+    spool.publish(intent)
+    worker.tick()
+    analysis, monitoring = indices(tmp_path, intent)
+
+    def groups(now_ms):
+        report = read_forward_report(worker.paths.state_db, analysis, monitoring,
+            now_ms=now_ms, observations_db=facts.path)
+        public = public_forward_summary(report)
+        return {g['quote_anchor']:g for g in public['basis_touch_groups']}
+
+    report = groups(closed+1)
+    assert set(report) == {'snapshot_freeze','entry_client_submission'}
+    freeze = report['snapshot_freeze']
+    submit = report['entry_client_submission']
+    assert (freeze['cohort_id'],freeze['source_symbol'],freeze['target_inst_id']) == (
+        'cohort',task.symbol,intent.inst_id)
+    assert freeze['quote_known_count'] == submit['quote_known_count'] == 1
+    for anchor in (freeze,submit):
+        levels = {r['level']:r for r in anchor['levels']}
+        assert levels['entry']['path_status'] == 'source_only_seen'
+        assert levels['tp1']['path_status'] == 'target_only_seen'
+        assert levels['stop']['path_status'] == 'unresolved'
+        assert levels['entry']['p50_bps'] == 10
+        assert levels['entry']['paired_hours'] == 1 and levels['entry']['pending_hours'] == 1
+        assert levels['entry']['partial_boundary_hours'] == 1
+    before_known = groups(closed)['snapshot_freeze']['levels']
+    assert all(r['path_status'] == 'unresolved' and r['unknown_hours'] == 1 for r in before_known)
+
+
 def test_actual_closed_fills_net_r_and_raw_prior_are_separate_from_counterfactual(runtime, tmp_path):
     w, ex, store, spool = runtime
     p = plan()

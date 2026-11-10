@@ -76,3 +76,12 @@ def test_closed_path_single_venue_touches_are_facts_not_imagined_fills():
     missing=compare_level_paths({'entry':100},[bar(NOW,102,99)],[],available_at_ms=NOW,
         expires_at_ms=NOW+3_600_000,observed_at_ms=NOW+3_600_001)
     assert missing['unknown_hours']==1 and missing['levels']['entry']['source_only_rate'] is None
+
+
+def test_same_hour_partial_boundaries_are_one_excluded_hour():
+    from pa_agent.execution.market_comparison import compare_level_paths
+
+    result = compare_level_paths({'entry':100}, [], [], available_at_ms=NOW+1,
+        expires_at_ms=NOW+2, observed_at_ms=NOW+3_600_000)
+    assert result['paired_hours'] == result['unknown_hours'] == result['pending_hours'] == 0
+    assert result['partial_boundary_hours'] == 1

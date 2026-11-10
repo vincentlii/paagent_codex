@@ -195,6 +195,13 @@ def _percentile(sorted_values, probability):
     return float(sorted_values[lower] * (1 - fraction) + sorted_values[upper] * fraction)
 
 
+def basis_percentiles(values):
+    """Signed bps, equally weighted per supplied observation."""
+    ordered = sorted(values)
+    return {f'p{percent:02}_bps': _percentile(ordered, percent/100) if ordered else None
+            for percent in (5, 50, 95)}
+
+
 def _cluster_interval(clusters, samples, seed):
     """每次抽取相同数量的收盘组; 保留组内全部 episode, 再求总体均值。"""
     groups = [

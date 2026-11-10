@@ -115,8 +115,9 @@ def compare_level_paths(levels,source_bars,target_bars,*,available_at_ms,expires
         return {k:v for k,v in seen.items() if k not in conflicts}
     source,target=index(source_bars),index(target_bars)
     paired=source.keys()&target.keys()
+    boundaries={stamp//hour for stamp in (available_at_ms,expires_at_ms) if stamp%hour}
     result.update(paired_hours=len(paired),unknown_hours=len(slots)-len(paired),
-        partial_boundary_hours=int(available_at_ms%hour!=0)+int(expires_at_ms%hour!=0),
+        partial_boundary_hours=len(boundaries),
         pending_hours=max(0,(expires_at_ms//hour-max(first,end)//hour)))
     for key,value in levels.items():
         try:

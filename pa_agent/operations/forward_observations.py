@@ -142,6 +142,8 @@ class ForwardObservationStore:
         return {row['task_id']:row for row in self._rows('forward_frozen_quotes_v1')}
 
     def pair_summary(self, *, now_ms=None):
+        from pa_agent.operations.forward_statistics import basis_percentiles
+
         groups=defaultdict(list)
         rows=self._rows('forward_quote_pairs_v1')
         truncated=len(rows)>100000
@@ -151,27 +153,23 @@ class ForwardObservationStore:
             groups[(row['cohort_id'],row['source_symbol'],row['target_inst_id'],row['protocol'])].append(row)
         result=[]
         for (cohort,source,target,protocol),rows in sorted(groups.items()):
-            values=sorted(float(r['synchronous_basis_bps']) for r in rows if r.get('comparable'))
-            def percentile(q):
-                if not values:
-                    return None
-                position=(len(values)-1)*q
-                low=int(position)
-                return values[low]+(values[min(low+1,len(values)-1)]-values[low])*(position-low)
+            values=[float(r['synchronous_basis_bps']) for r in rows if r.get('comparable')]
             result.append(dict(cohort_id=cohort,source_symbol=source,target_inst_id=target,protocol=protocol,
                 sample_count=len(values),unknown_count=len(rows)-len(values),
                 unknown_reasons=dict(Counter(r.get('reason') for r in rows if not r.get('comparable'))),
-                p05_bps=percentile(.05),p50_bps=percentile(.5),p95_bps=percentile(.95),
+                **basis_percentiles(values),
                 scope='time_comparable_public_books_not_fill_benchmark',bounded_recent_limit=100000,truncated=truncated))
         return result
 
     def closest_pair(self,cohort,source,target,*,at_ms,now_ms):
+        """Prefer a pair with individual receipt clocks, then the nearest observation."""
         candidates=[r for r in self._rows('forward_quote_pairs_v1') if r.get('comparable') is True
             and (r.get('cohort_id'),r.get('source_symbol'),r.get('target_inst_id'))==(cohort,source,target)
             and r.get('known_by_ms',r['observed_at_ms'])<=now_ms and abs(r['observed_at_ms']-at_ms)<=5000]
         if not candidates:
             return None
-        row=min(candidates,key=lambda r:(abs(r['observed_at_ms']-at_ms),r['observed_at_ms']))
+        row=min(candidates,key=lambda r:(r.get('protocol')!='dual_book_comparison_v2',
+                                         abs(r['observed_at_ms']-at_ms),r['observed_at_ms']))
         return {k:row[k] for k in ('protocol','observed_at_ms','source_price_time_ms','target_price_time_ms',
             'source_received_at_ms','target_received_at_ms','known_by_ms','quote_skew_ms',
             'synchronous_basis_bps','source_symbol','target_inst_id','comparable') if k in row}
