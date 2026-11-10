@@ -31,9 +31,9 @@ from pa_agent.orchestrator.pipeline_support import (
     _completed_run_status,
     _accumulate_usage,
     _accumulate_usage_calls,
-    _attempt_failure_status,
 )
 from pa_agent.orchestrator.call_ledger import CallAttemptLedger
+from pa_agent.orchestrator.pa_role_call import PaRoleCall
 from pa_agent.ai.higher_timeframe import serialize_agent_higher_timeframe_evidence
 
 @dataclass(frozen=True)
@@ -257,7 +257,7 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
     on_stage2_reasoning, on_stage2_content = callbacks.on_reasoning, callbacks.on_content
     call_arm = self._call_arm
     ledger = CallAttemptLedger(backend_id=self._analysis_backend.backend_id, arm=call_arm, calls=record.call_attempts)
-    call_attempts, _append_call = ledger.calls, ledger.append
+    call_attempts = ledger.calls
     preparation = _prepare_decision(self, frame, stage1_for_stage2)
     strategy_files = preparation.strategy_files
     experience_entries = preparation.experience_entries
@@ -364,44 +364,13 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
         s2_user = next((m.get("content", "") for m in reversed(messages_s2) if m.get("role") == "user"), "")
         on_stage_prompt("stage2", s2_system, s2_user)
 
-    s2_streamed_reasoning = False
-    s2_streamed_content = False
-
-    def _on_s2_reasoning(chunk: str) -> None:
-        nonlocal s2_streamed_reasoning
-        s2_streamed_reasoning = True
-        if on_stage2_reasoning is not None:
-            on_stage2_reasoning(chunk)
-
-    def _on_s2_content(chunk: str) -> None:
-        nonlocal s2_streamed_content
-        s2_streamed_content = True
-        if on_stage2_content is not None:
-            on_stage2_content(chunk)
-
-    _s2_thinking, _s2_effort = self._thinking_params("stage2")
+    role_call = PaRoleCall(self, stage="stage2", ledger=ledger,
+        cancel_token=cancel_token, on_event=on_event,
+        on_reasoning=on_stage2_reasoning, on_content=on_stage2_content,
+        snapshot_hash=frozen_snapshot_hash, cutoff_ts_open=frozen_cutoff_ts_open,
+        agent_context=stage2_agent_context)
     try:
-        reply_s2 = self._stream_chat_resilient(
-            messages_s2,
-            stage="stage2",
-            on_reasoning_token=_on_s2_reasoning,
-            on_content_token=_on_s2_content,
-            cancel_token=cancel_token,
-            thinking=_s2_thinking,
-            reasoning_effort=_s2_effort,
-            stage_label="Stage 2",
-            on_attempt_error=lambda exc: _append_call(
-                "stage2",
-                messages_s2,
-                reply=getattr(exc, "role_reply", None),
-                failure_metadata=getattr(exc, "analysis_attempt", None),
-                status=_attempt_failure_status(exc),
-                error_type=type(exc).__name__,
-            ),
-            snapshot_hash=frozen_snapshot_hash,
-            cutoff_ts_open=frozen_cutoff_ts_open,
-            agent_context=stage2_agent_context,
-        )
+        reply_s2 = role_call.request(messages_s2)
     except FullChainFallbackRequired:
         raise
     except ModelCallFailure as exc:
@@ -459,15 +428,12 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
         on_event(OrchestratorEvent.Stage2Failed)
         return record
 
-    _append_call("stage2", messages_s2, reply=reply_s2)
+    ledger.append("stage2", messages_s2, reply=reply_s2)
     record = record.model_copy(
         update={"call_attempts": copy.deepcopy(call_attempts)}
     )
 
-    if not s2_streamed_reasoning and reply_s2.reasoning_content:
-        _emit_buffered_stream(reply_s2.reasoning_content, on_stage2_reasoning)
-    if not s2_streamed_content and reply_s2.content:
-        _emit_buffered_stream(reply_s2.content, on_stage2_content)
+    role_call.emit_buffered(reply_s2)
 
     # ── Step 16: Post-Stage-2-call cancel check ───────────────────────────
     if cancel_token.is_set():
@@ -514,41 +480,7 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
     )
     logger.debug("="*80 + "\n")
 
-    s2_usage_calls: list[Any] = [reply_s2]
-
-    def _call_s2_retry(msgs: list[dict]) -> Any:
-        nonlocal s2_streamed_reasoning, s2_streamed_content
-        on_event(OrchestratorEvent.Stage2Retry)
-        s2_streamed_reasoning = False
-        s2_streamed_content = False
-        r = self._stream_chat_resilient(
-            msgs,
-            stage="stage2",
-            on_reasoning_token=_on_s2_reasoning,
-            on_content_token=_on_s2_content,
-            cancel_token=cancel_token,
-            thinking=_s2_thinking,
-            reasoning_effort=_s2_effort,
-            stage_label="Stage 2 repair",
-            on_attempt_error=lambda exc: _append_call(
-                "stage2",
-                msgs,
-                reply=getattr(exc, "role_reply", None),
-                failure_metadata=getattr(exc, "analysis_attempt", None),
-                status=_attempt_failure_status(exc),
-                error_type=type(exc).__name__,
-            ),
-            snapshot_hash=frozen_snapshot_hash,
-            cutoff_ts_open=frozen_cutoff_ts_open,
-            agent_context=stage2_agent_context,
-        )
-        if not s2_streamed_reasoning and r.reasoning_content:
-            _emit_buffered_stream(r.reasoning_content, on_stage2_reasoning)
-        if not s2_streamed_content and r.content:
-            _emit_buffered_stream(r.content, on_stage2_content)
-        s2_usage_calls.append(r)
-        _append_call("stage2", msgs, reply=r)
-        return r
+    s2_usage_calls = role_call.replies
 
     try:
         vr_s2 = validate_with_retry(
@@ -564,7 +496,7 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
                 "analysis_fact_catalog": analysis_catalog,
                 **({"joint_vpa_report": joint_report, "joint_vpa_catalog": joint_catalog} if joint_enabled else {}),
             },
-            call_api=_call_s2_retry,
+            call_api=role_call.retry,
             provider_settings=getattr(self._settings, "provider", None),
         )
     except FullChainFallbackRequired:

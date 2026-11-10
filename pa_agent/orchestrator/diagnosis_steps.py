@@ -22,14 +22,13 @@ from pa_agent.orchestrator.pipeline_support import (
     _validation_failure_status,
     _latency_ms_label,
     _enrich_stage1_validation_message,
-    _emit_buffered_stream,
     _build_empty_record,
     _with_run_outcome,
     _accumulate_usage,
     _accumulate_usage_calls,
-    _attempt_failure_status,
 )
 from pa_agent.orchestrator.call_ledger import CallAttemptLedger
+from pa_agent.orchestrator.pa_role_call import PaRoleCall
 from pa_agent.orchestrator.decision_steps import run_decision, ValidatedDiagnosis, DecisionContext, DecisionCallbacks
 
 @dataclass(frozen=True)
@@ -174,7 +173,7 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
     call_arm = self._call_arm
     ledger = CallAttemptLedger(backend_id=self._analysis_backend.backend_id, arm=call_arm,
                                calls=record.call_attempts)
-    call_attempts, _append_call = ledger.calls, ledger.append
+    call_attempts = ledger.calls
 
     # ── Step 2: Pre-Stage-1 cancel check ─────────────────────────────────
     if cancel_token.is_set():
@@ -252,44 +251,13 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
         s1_user = next((m.get("content", "") for m in messages_s1 if m.get("role") == "user"), "")
         on_stage_prompt("stage1", s1_system, s1_user)
 
-    _s1_thinking, _s1_effort = self._thinking_params("stage1")
-    s1_streamed_reasoning = False
-    s1_streamed_content = False
-
-    def _on_s1_reasoning(chunk: str) -> None:
-        nonlocal s1_streamed_reasoning
-        s1_streamed_reasoning = True
-        if on_stage1_reasoning is not None:
-            on_stage1_reasoning(chunk)
-
-    def _on_s1_content(chunk: str) -> None:
-        nonlocal s1_streamed_content
-        s1_streamed_content = True
-        if on_stage1_content is not None:
-            on_stage1_content(chunk)
-
+    role_call = PaRoleCall(self, stage="stage1", ledger=ledger,
+        cancel_token=cancel_token, on_event=on_event,
+        on_reasoning=on_stage1_reasoning, on_content=on_stage1_content,
+        snapshot_hash=frozen_snapshot_hash, cutoff_ts_open=frozen_cutoff_ts_open,
+        agent_context=stage1_agent_context)
     try:
-        reply_s1 = self._stream_chat_resilient(
-            messages_s1,
-            stage="stage1",
-            on_reasoning_token=_on_s1_reasoning,
-            on_content_token=_on_s1_content,
-            cancel_token=cancel_token,
-            thinking=_s1_thinking,
-            reasoning_effort=_s1_effort,
-            stage_label="Stage 1",
-            on_attempt_error=lambda exc: _append_call(
-                "stage1",
-                messages_s1,
-                reply=getattr(exc, "role_reply", None),
-                failure_metadata=getattr(exc, "analysis_attempt", None),
-                status=_attempt_failure_status(exc),
-                error_type=type(exc).__name__,
-            ),
-            snapshot_hash=frozen_snapshot_hash,
-            cutoff_ts_open=frozen_cutoff_ts_open,
-            agent_context=stage1_agent_context,
-        )
+        reply_s1 = role_call.request(messages_s1)
     except FullChainFallbackRequired:
         raise
     except ModelCallFailure as exc:
@@ -324,15 +292,12 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
         on_event(OrchestratorEvent.Stage1Failed)
         return record
 
-    _append_call("stage1", messages_s1, reply=reply_s1)
+    ledger.append("stage1", messages_s1, reply=reply_s1)
     record = record.model_copy(
         update={"call_attempts": copy.deepcopy(call_attempts)}
     )
 
-    if not s1_streamed_reasoning and reply_s1.reasoning_content:
-        _emit_buffered_stream(reply_s1.reasoning_content, on_stage1_reasoning)
-    if not s1_streamed_content and reply_s1.content:
-        _emit_buffered_stream(reply_s1.content, on_stage1_content)
+    role_call.emit_buffered(reply_s1)
 
     # ── Step 6: Post-Stage-1-call cancel check ────────────────────────────
     if cancel_token.is_set():
@@ -374,41 +339,7 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
     if previous_record is not None and int(incremental_new_bar_count or 0) > 0:
         prev_s1 = previous_record.stage1_diagnosis
 
-    s1_usage_calls: list[Any] = [reply_s1]
-
-    def _call_s1_retry(msgs: list[dict]) -> Any:
-        nonlocal s1_streamed_reasoning, s1_streamed_content
-        on_event(OrchestratorEvent.Stage1Retry)
-        s1_streamed_reasoning = False
-        s1_streamed_content = False
-        r = self._stream_chat_resilient(
-            msgs,
-            stage="stage1",
-            on_reasoning_token=_on_s1_reasoning,
-            on_content_token=_on_s1_content,
-            cancel_token=cancel_token,
-            thinking=_s1_thinking,
-            reasoning_effort=_s1_effort,
-            stage_label="Stage 1 repair",
-            on_attempt_error=lambda exc: _append_call(
-                "stage1",
-                msgs,
-                reply=getattr(exc, "role_reply", None),
-                failure_metadata=getattr(exc, "analysis_attempt", None),
-                status=_attempt_failure_status(exc),
-                error_type=type(exc).__name__,
-            ),
-            snapshot_hash=frozen_snapshot_hash,
-            cutoff_ts_open=frozen_cutoff_ts_open,
-            agent_context=stage1_agent_context,
-        )
-        if not s1_streamed_reasoning and r.reasoning_content:
-            _emit_buffered_stream(r.reasoning_content, on_stage1_reasoning)
-        if not s1_streamed_content and r.content:
-            _emit_buffered_stream(r.content, on_stage1_content)
-        s1_usage_calls.append(r)
-        _append_call("stage1", msgs, reply=r)
-        return r
+    s1_usage_calls = role_call.replies
 
     try:
         vr_s1 = validate_with_retry(
@@ -426,7 +357,7 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
                 "htf_context": htf_context,
                 "analysis_fact_catalog": analysis_catalog,
             },
-            call_api=_call_s1_retry,
+            call_api=role_call.retry,
             provider_settings=getattr(self._settings, "provider", None),
         )
     except FullChainFallbackRequired:
