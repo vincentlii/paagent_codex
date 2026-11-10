@@ -25,6 +25,7 @@ from pa_agent.execution.demo_contracts import (
     DemoEventSync,
     DemoSyncRange,
     canonical,
+    definite_rejection_code,
 )
 
 
@@ -120,6 +121,7 @@ def safe_row(value: dict) -> dict[str, str]:
         k: str(v)[:160]
         for k, v in value.items()
         if k in ROW_KEYS and isinstance(v, (str, int)) and not isinstance(v, bool)
+        and (k not in {"sCode", "failCode"} or re.fullmatch(r"[0-9]{1,8}", str(v)))
     }
     ids = value.get("ordIdList")
     if (
@@ -146,10 +148,10 @@ def safe_row(value: dict) -> dict[str, str]:
 
 
 def _raise_code(code, operation):
-    code = str(code)
     # OKX 50004 explicitly means the operation may have succeeded. Treat all
     # internal-service codes conservatively; only definite business refusals end a leg.
-    if not re.fullmatch(r"[0-9]{1,8}", code) or 50000 <= int(code) <= 50099:
+    code = definite_rejection_code(code)
+    if code is None:
         raise DemoRequestUnknown(operation)
     raise DemoRequestRejected(code)
 

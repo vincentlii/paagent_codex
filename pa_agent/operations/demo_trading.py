@@ -7,13 +7,14 @@ import json
 import hashlib
 from decimal import Decimal, InvalidOperation
 
-from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, client_id
+from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, client_id, definite_rejection_code
 from pa_agent.operations.demo_plan_view import plan_view, order_ids
 
 NUMERIC_FIELDS = frozenset(
     "equity available_balance unrealized_pnl margin_used planned_stop_loss reserved_margin "
     "entry stop tp1 original_entry original_stop original_tp1 price_tick quantity filled exited_quantity remaining_quantity average_fill_price notional target_notional pos upl imr margin lever fillPx fillSz fee net_pnl fees funding external_flows pnl".split()
 )
+REJECTION_FIELDS = ("entry_rejection_code", "protection_rejection_code", "emergency_rejection_code")
 
 
 def _mapping(value):
@@ -42,6 +43,33 @@ def _select(value, keys):
         except (InvalidOperation, ValueError):
             result[key] = None
     return result
+
+
+def _execution_audit(intent, request, row, legs):
+    mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
+    audit = dict.fromkeys(REJECTION_FIELDS)
+    roles = dict(entry=REJECTION_FIELDS[0], oco=REJECTION_FIELDS[1], emergency=REJECTION_FIELDS[2])
+    reason = row["reason"] or ""
+    entry_refused = row["entry_state"] == "rejected" and reason.startswith("demo_request_rejected:")
+    if entry_refused:
+        audit["entry_rejection_code"] = definite_rejection_code(reason.split(":", 1)[1])
+    has_oco = has_emergency = protection_rejected = False
+    for leg in legs:
+        kind = leg["leg"]
+        if kind not in roles or (kind == "oco" and entry_refused and leg["client_id"] == request.attached_algo_client_id):
+            continue
+        has_oco |= kind == "oco"
+        has_emergency |= kind == "emergency"
+        body = json.loads(leg["response"])
+        receipt = _mapping(body.get("_rejection"))
+        rejected = bool(receipt) or leg["status"] in {"rejected", "order_failed"}
+        if rejected:
+            code = receipt.get("code") if receipt else body.get("failCode") or body.get("sCode")
+            audit[roles[kind]] = definite_rejection_code(code) or (
+                audit["entry_rejection_code"] if kind == "entry" and entry_refused else None)
+            protection_rejected |= kind == "oco"
+    return audit | dict(exit_order_type=mode, exit_path=("protection_failure_emergency" if has_emergency else
+        "protection_rejected" if protection_rejected else "oco" if has_oco else None))
 
 
 def safe_demo_projection(value):
@@ -123,7 +151,7 @@ def safe_demo_projection(value):
             "pnl",
             "sync_required",
             "valuation_at_ms",
-            "exit_order_type", "exit_path", "protection_rejection_code",
+            "exit_order_type", "exit_path", *REJECTION_FIELDS,
             "source_provider", "source_venue", "source_symbol", "source_instrument_type",
             "timeframe", "pipeline", "market_digest", "cycle", "direction", "gate", "review_status",
         ),
@@ -152,6 +180,9 @@ def safe_demo_projection(value):
     from pa_agent.operations.trading import REVIEW_FIELDS
     raw_orders = value.get("orders")
     for raw, clean in zip(raw_orders if isinstance(raw_orders, list) else [], result["orders"]):
+        for field in REJECTION_FIELDS:
+            if field in clean:
+                clean[field] = definite_rejection_code(clean[field])
         clean["review"] = _select(_mapping(raw).get("review"), REVIEW_FIELDS)
     raw_rules = value.get("price_rules")
     result["price_rules"] = (
@@ -312,12 +343,7 @@ def build_demo_projection(store, snapshot, *, now_ms):
             entry = next((l for l in legs if l["leg"] == "entry"), None)
             average_fill = json.loads(entry["response"]).get("avgPx") if entry else None
             independent = i.independent
-            exit_audit = dict(
-                exit_order_type=i.trade_execution_context.protection_mode if i.trade_execution_context else "market",
-                exit_path="protection_failure_emergency" if any(l["leg"] == "emergency" for l in legs) else "oco",
-                protection_rejection_code=next((json.loads(l["response"]).get("sCode")
-                    for l in reversed(legs) if l["leg"] == "oco" and l["status"] == "rejected"), None),
-            )
+            execution_audit = _execution_audit(i, request, row, legs)
             exposure = store.plan_exposure(i.content_digest) if independent else None
             orders.append(
                 dict(
@@ -334,7 +360,7 @@ def build_demo_projection(store, snapshot, *, now_ms):
                     stop=str(i.stop),
                     tp1=str(i.tp1),
                     **price_audit,
-                    **exit_audit,
+                    **execution_audit,
                     take_profit_mode="fixed_rr" if i.take_profit_policy else "pa",
                     requested_reward_risk_ratio=(
                         i.take_profit_policy.reward_risk_ratio if i.take_profit_policy else None

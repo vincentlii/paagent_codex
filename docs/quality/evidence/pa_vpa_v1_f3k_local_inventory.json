@@ -1,0 +1,63 @@
+{
+  "protocol": "ph30_local_evidence_inventory_v1",
+  "scope": "workspace_only",
+  "runtime_directories": {
+    "logs": {
+      "nonplaceholder_files": 0
+    },
+    "records": {
+      "nonplaceholder_files": 0
+    },
+    "trade_records": {
+      "nonplaceholder_files": 0
+    }
+  },
+  "archives": [
+    {
+      "path": "docs/changelog/backups/20261023-execution-prices/journal-before.zip",
+      "sha256": "93c0ed5185329b0f534f19eb3a37546589bd8fa007fad2362020985a054f072e",
+      "member_count": 7,
+      "execution_ledger_or_log_member_count": 0
+    },
+    {
+      "path": "docs/changelog/backups/20261023-execution-tick/source-before.zip",
+      "sha256": "90d310f0af385214e9bd7c6dd1913bd1f029f3b393c7449d1dad707d128e4a22",
+      "member_count": 493,
+      "execution_ledger_or_log_member_count": 0
+    },
+    {
+      "path": "docs/changelog/backups/20261025-trade-entry/source-before.zip",
+      "sha256": "83cbb38f9a114a9df401a093dfd421e6f72ca04924861201f9cc97e36d205a30",
+      "member_count": 641,
+      "execution_ledger_or_log_member_count": 0
+    },
+    {
+      "path": "docs/changelog/backups/20261026-engineering-release/engineering-before.zip",
+      "sha256": "ed6b00dc32c2c3d6f2eaf2e4794ef288deb97213ca09fe61cb7a243231e26cc0",
+      "member_count": 7,
+      "execution_ledger_or_log_member_count": 0
+    },
+    {
+      "path": "docs/changelog/backups/20261026-limit-exits/source-before.zip",
+      "sha256": "3d2d91ac511c8c02e7d580628813d772a2264619e4ce753eab813c8dae93e7a8",
+      "member_count": 10,
+      "execution_ledger_or_log_member_count": 0
+    },
+    {
+      "path": "docs/changelog/backups/20261026-native-protection/source-before.zip",
+      "sha256": "a140bbf34ae4ee872447835ca9e62018cb432cbe268e1377c336b12cbe647537",
+      "member_count": 9,
+      "execution_ledger_or_log_member_count": 0
+    },
+    {
+      "path": "docs/changelog/backups/20261026-stop-protection-prompt/source-before.zip",
+      "sha256": "b471ffec6f27d44a50d1ec4d869a76e13787a78da47a7f854dd6afdbb105bc9a",
+      "member_count": 11,
+      "execution_ledger_or_log_member_count": 0
+    }
+  ],
+  "historical_ocorejection_codes": "unknown",
+  "vps_original_logs_and_backups": "not_read_in_local_phase",
+  "latest_vps_state": "unverified",
+  "exchange_history": "not_queried_in_local_phase"
+}

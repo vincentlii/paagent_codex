@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.961" timestamp="2026-11-11T00:28:51.194417+08:00" hostname="GOD"><testcase classname="tests.unit.test_demo_settings" name="test_dashboard_saves_settings_with_auth_cas_and_applied_ack" time="0.869" /></testsuite></testsuites>

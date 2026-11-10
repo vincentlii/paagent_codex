@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
@@ -18,6 +19,15 @@ from pa_agent.ai.trade_execution_context import FeeSchedule, TradeExecutionConte
 Positive = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
 EventId = Annotated[str, Field(pattern=r"^[0-9]{1,64}$")]
 MAPPINGS = {"BTCUSDT": "BTC-USDT-SWAP", "ETHUSDT": "ETH-USDT-SWAP", "XAUUSDT": "XAU-USDT-SWAP"}
+
+
+def definite_rejection_code(value: object) -> str | None:
+    if type(value) not in (str, int):
+        return None
+    code = str(value)
+    if not re.fullmatch(r"[0-9]{1,8}", code) or int(code) == 0 or 50000 <= int(code) <= 50099:
+        return None
+    return code
 
 
 def canonical(value: object) -> str:

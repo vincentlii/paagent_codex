@@ -157,6 +157,47 @@ def test_trigger_requires_separate_capability_acceptance(runtime):
     assert not any(c[0] == 'trigger' for c in ex.calls)
 
 
+@pytest.mark.parametrize('mode', ['limit', 'trigger', 'attached_trigger'])
+def test_entry_rejection_keeps_own_code_without_attributing_it_to_protection(runtime, mode):
+    import json
+
+    from pa_agent.execution.okx_demo import DemoRequestRejected
+    from tests.unit.test_independent_demo import plan
+
+    w, ex, store, spool = runtime if mode=='limit' else setup_trigger(runtime)
+    w.config = w.config.model_copy(update={'mixed_exit_accepted_symbols': ('BTC-USDT-SWAP',)})
+    p = plan() if mode=='limit' else trigger_plan(attached=mode=='attached_trigger')
+    attempts = []
+
+    def reject(request):
+        attempts.append(request.client_id)
+        raise DemoRequestRejected('51006')
+
+    if mode=='limit':
+        ex.place_limit = reject
+    else:
+        ex.place_trigger = reject
+    spool.publish(p)
+    w.tick()
+    result = w.tick()
+    assert len(attempts) == 1
+    assert store.row(p.content_digest)['trade_state'] == 'rejected'
+    legs = {leg['leg']:leg for leg in store.legs(p.content_digest)}
+    entry = json.loads(legs['entry']['response'])
+    assert entry['_rejection'] == dict(code='51006',source='submission',observed_at_ms=ex.now)
+    order = result['orders'][0]
+    assert order['entry_rejection_code'] == '51006'
+    assert order['protection_rejection_code'] is None and order['exit_path'] is None
+    if mode=='attached_trigger':
+        # Previous releases copied the enclosing entry rejection to the unused attachment.
+        assert '_rejection' not in json.loads(legs['oco']['response'])
+        with store.connect() as db:
+            db.execute("UPDATE legs SET response=json_remove(response,'$._rejection') WHERE intent_id=?",
+                       (p.content_digest,))
+        store.update_leg(legs['oco']['client_id'], 'rejected', {'sCode': '51006'})
+        assert w.tick()['orders'][0]['protection_rejection_code'] is None
+
+
 def test_trigger_rejects_already_crossed_target_quote(runtime):
     w, ex, store, spool = setup_trigger(runtime)
     original = ex.snapshot

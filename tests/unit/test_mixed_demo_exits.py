@@ -294,6 +294,13 @@ def test_mixed_rejected_market_emergency_is_recorded_without_retry_loop(runtime)
     assert len([k for k, _ in ex.calls if k == "emergency"]) == 1
     leg = next(l for l in store.legs(p.content_digest) if l["leg"] == "emergency")
     assert json.loads(leg["response"])["sCode"] == "51008"
+    assert json.loads(leg["response"])["_rejection"]["source"] == "submission"
+    projection = w.tick()
+    order = projection["orders"][0]
+    assert order["entry_rejection_code"] is None
+    assert order["protection_rejection_code"] == "51000"
+    assert order["emergency_rejection_code"] == "51008"
+    assert order["exit_path"] == "protection_failure_emergency"
     assert not w.can_handoff()
 
 

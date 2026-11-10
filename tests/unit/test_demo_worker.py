@@ -1,3 +1,4 @@
+import json
 from decimal import Decimal as D
 
 import pytest
@@ -239,6 +240,13 @@ def test_protection_failure_does_not_claim_safe_exit(tmp_path):
     assert [c[0] for c in exchange.calls][-3:] == ["oco", "cancel", "emergency"]
     row = store.row(intent().content_digest)
     assert row["protection"] == "protection_failed" and row["trade_state"] == "active"
+    oco = next(leg for leg in store.legs(intent().content_digest) if leg["leg"] == "oco")
+    assert json.loads(oco["response"])["_rejection"] == {
+        "code": "51000", "source": "submission", "observed_at_ms": NOW,
+    }
+    order = projection["orders"][0]
+    assert order["protection_rejection_code"] == "51000"
+    assert order["exit_path"] == "protection_failure_emergency"
     worker.tick()
     assert len([c for c in exchange.calls if c[0] == "emergency"]) == 1
     worker.close()

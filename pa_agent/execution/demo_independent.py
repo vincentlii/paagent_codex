@@ -195,7 +195,8 @@ class IndependentPlanManager:
                 self.store.update_leg(native["client_id"], "observation_unknown")
                 self.worker.error = "attached_protection_observation_conflict"
             else:
-                self.store.update_leg(native["client_id"], "rejected", {"sCode": failure})
+                self.store.reject_leg(native["client_id"], failure, source="attachment_observation",
+                    observed_at_ms=self.worker.now_ms())
         elif (entry_result.get("state") in ENTRY_TERMINAL
               and Decimal(entry_result.get("accFillSz", "0")) == 0
               and Decimal(entry_body.get("accFillSz", "0")) == 0
@@ -266,7 +267,7 @@ class IndependentPlanManager:
                 except (DemoUnavailable, ArithmeticError):
                     return False  # Never call a mismatched live exit verified or overlap it.
         except DemoRequestRejected as exc:
-            self.store.update_leg(cid, "rejected", {"sCode": exc.code})
+            self.store.reject_leg(cid, exc.code, observed_at_ms=w.now_ms())
             # Only the unreserved part may be closed. Other plans and live/unknown exits are excluded.
             w._emergency(intent, request, quantity)
         except (DemoRequestUnknown, DemoUnavailable):

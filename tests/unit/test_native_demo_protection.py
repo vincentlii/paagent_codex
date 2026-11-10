@@ -341,7 +341,11 @@ def test_native_certain_failure_uses_only_owned_original_stop_limit(runtime):
         ).DemoRequestUnknown("limit")
 
     ex.close_position = close
-    w.tick()
+    projection = w.tick()
+    native = next(l for l in store.legs(p.content_digest) if l["leg"] == "oco")
+    assert json.loads(native["response"])["_rejection"]["source"] == "attachment_observation"
+    assert projection["orders"][0]["protection_rejection_code"] == "51006"
+    assert projection["orders"][0]["emergency_rejection_code"] is None
     emergency = [params for k, params in ex.calls if k == "emergency"]
     assert len(emergency) == 1 and emergency[0]["quantity"] == D(".4")
     assert emergency[0]["limit_price"] == p.stop

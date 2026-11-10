@@ -14,6 +14,7 @@ from pa_agent.execution.demo_contracts import (
     DemoReceipt,
     DemoEventSync,
     canonical,
+    definite_rejection_code,
     digest,
     client_id,
 )
@@ -270,21 +271,48 @@ class DemoStore:
 
     def update_leg(self, cid, status, response=None):
         with self.connect() as db:
-            previous = db.execute(
-                "SELECT status,response FROM legs WHERE client_id=?", (cid,)
-            ).fetchone()
-            unactivated = (previous and previous["status"] == "canceled"
-                           and json.loads(previous["response"]).get("_unactivated_attachment"))
-            if previous and previous["status"] in LEG_TERMINAL and status not in LEG_TERMINAL and not unactivated:
-                return
-            body = json.loads(previous["response"]) if previous else {}
-            body = self._merge_observation(body, response or {})
-            if unactivated and response and not response.get("_unactivated_attachment"):
-                body.pop("_unactivated_attachment", None)
-            db.execute(
-                "UPDATE legs SET status=?,response=? WHERE client_id=?",
-                (status, canonical(body), cid),
-            )
+            self._update_leg(db, cid, status, response)
+
+    def _update_leg(self, db, cid, status, response):
+        previous = db.execute(
+            "SELECT status,response FROM legs WHERE client_id=?", (cid,)
+        ).fetchone()
+        body = json.loads(previous["response"]) if previous else {}
+        unactivated = (previous and previous["status"] == "canceled" and body.get("_unactivated_attachment"))
+        if previous and previous["status"] in LEG_TERMINAL and status not in LEG_TERMINAL and not unactivated:
+            return
+        first_rejection = body.get("_rejection")
+        body = self._merge_observation(body, response or {})
+        if first_rejection:
+            body["_rejection"] = first_rejection
+        if unactivated and response and not response.get("_unactivated_attachment"):
+            body.pop("_unactivated_attachment", None)
+        db.execute(
+            "UPDATE legs SET status=?,response=? WHERE client_id=?",
+            (status, canonical(body), cid),
+        )
+
+    @staticmethod
+    def _rejection_response(code, source, at_ms):
+        code = definite_rejection_code(code)
+        return {"sCode": code, "_rejection": dict(code=code, source=source, observed_at_ms=at_ms)} if code else {}
+
+    def reject_leg(self, cid, code, *, observed_at_ms, source="submission"):
+        self.update_leg(cid, "rejected", self._rejection_response(code, source, observed_at_ms))
+
+    def reject_legacy_protection(self, intent, cid, code, *, observed_at_ms):
+        with self.connect() as db:
+            self._update_leg(db, cid, "rejected", self._rejection_response(code, "submission", observed_at_ms))
+            db.execute("UPDATE intents SET protection='protection_failed' WHERE id=?", (intent.content_digest,))
+
+    def reject_entry_submission(self, intent, request, code, *, reason, observed_at_ms):
+        with self.connect() as db:
+            self._update_leg(db, request.client_id, "rejected",
+                self._rejection_response(code, "submission", observed_at_ms))
+            if request.attached_algo_client_id:
+                self._update_leg(db, request.attached_algo_client_id, "rejected", None)
+            db.execute("UPDATE intents SET entry_state='rejected',trade_state='rejected',reason=? WHERE id=?",
+                       (reason, intent.content_digest))
 
     @staticmethod
     def _merge_observation(old, new):

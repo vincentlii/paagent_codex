@@ -41,6 +41,19 @@ def test_projection_unknowns_and_secrets_are_not_exported(tmp_path):
     worker.close()
 
 
+def test_rejection_projection_requires_safe_definite_codes():
+    from pa_agent.execution.okx_demo import safe_row
+    from pa_agent.operations.demo_trading import safe_demo_projection
+
+    for code in ('sensitive text', '50004', '0', True, '51006' * 40):
+        result = safe_demo_projection(dict(schema_version=1, environment='okx_demo_v1',
+            orders=[dict(entry_rejection_code=code,protection_rejection_code=code,emergency_rejection_code=code)]))
+        assert all(result['orders'][0][key] is None for key in
+                   ('entry_rejection_code','protection_rejection_code','emergency_rejection_code'))
+    row = safe_row(dict(sCode='sensitive text', failCode='51006', sMsg='sensitive text'))
+    assert row == dict(failCode='51006')
+
+
 def test_fees_funding_and_transfers_are_separate_and_deduplicated(tmp_path):
     from pa_agent.operations.demo_trading import build_demo_projection
 

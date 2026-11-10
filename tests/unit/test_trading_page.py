@@ -82,6 +82,11 @@ vm.runInContext("showReview({review:{vpa_timing:'insufficient_data',vpa_entry_ap
 assert.ok(nodes['review-content'].textContent.includes('不适用（尚无具体入场尝试）'));
 vm.runInContext("showReview({review:{vpa_timing:'insufficient_data',vpa_entry_applicable:false,vpa_data_status:'unavailable'}},false)",context);
 assert.ok(nodes['review-content'].textContent.includes('量价数据不可用'));
+vm.runInContext("showReview({exit_order_type:'stop_market_tp_limit',exit_path:'protection_failure_emergency',protection_rejection_code:'51000',emergency_rejection_code:'51008'},false)",context);
+assert.ok(nodes['review-content'].textContent.includes('市价止损 / 限价止盈'));
+assert.ok(nodes['review-content'].textContent.includes('保护建立失败后的应急退出'));
+assert.ok(nodes['review-content'].textContent.includes('保护拒绝码 51000'));
+assert.ok(nodes['review-content'].textContent.includes('应急拒绝码 51008'));
 context.data.trading.scope={simulation_version:'paper_latency_v4'};
 context.data.trading.execution_versions={paper_latency_v3:{...context.data.trading,
   scope:{simulation_version:'paper_latency_v3'},account:{settled_balance:9876},orders:[]}};

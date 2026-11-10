@@ -332,9 +332,8 @@ class DemoWorker:
                 client_id=cid,
             )
             self.store.update_leg(cid, "accepted", response)
-        except DemoRequestRejected:
-            self.store.update_leg(cid, "rejected")
-            self.store.update(intent.content_digest, protection="protection_failed")
+        except DemoRequestRejected as exc:
+            self.store.reject_legacy_protection(intent, cid, exc.code, observed_at_ms=self.now_ms())
             return False
         except (DemoRequestUnknown, DemoUnavailable):
             self.store.update(intent.content_digest, protection="protection_unknown")
@@ -388,7 +387,7 @@ class DemoWorker:
             )
             self.store.update_leg(cid, "accepted", response)
         except DemoRequestRejected as exc:
-            self.store.update_leg(cid, "rejected", {"sCode": exc.code})
+            self.store.reject_leg(cid, exc.code, observed_at_ms=self.now_ms())
         except (DemoRequestUnknown, DemoUnavailable):
             pass
         self.store.record_observation(
@@ -686,15 +685,8 @@ class DemoWorker:
             response = (self.client.place_trigger(request) if intent.disposition == "trigger"
                         else self.client.place_limit(request))
         except DemoRequestRejected as exc:
-            self.store.update_leg(cid, "rejected")
-            if request.attached_algo_client_id:
-                self.store.update_leg(request.attached_algo_client_id, "rejected", {"sCode": exc.code})
-            self.store.update(
-                intent.content_digest,
-                entry_state="rejected",
-                trade_state="rejected",
-                reason=str(exc),
-            )
+            self.store.reject_entry_submission(intent, request, exc.code, reason=str(exc),
+                observed_at_ms=self.now_ms())
         except (DemoRequestUnknown, DemoUnavailable):
             return
         else:

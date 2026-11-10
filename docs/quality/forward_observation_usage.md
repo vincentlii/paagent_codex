@@ -6,6 +6,8 @@ Host在新net_rr_v1任务中登记真实cohort的运行资格。应有时段是�
 
 ## 数据与复盘
 
+Demo交易总览的执行复盘分别列`entry_rejection_code`、`protection_rejection_code`和`emergency_rejection_code`，以及`exit_order_type`和`exit_path`。新确定拒绝在原腿响应的`_rejection`保留数字码、来源及接收时钟，旧缺失保持未知。带原生保护的入场被拒仅归属入场，附件未执行不计作独立保护拒绝。参数不一致和GET未知须核对实际委托，不能由拒绝码推算缺失的保护或成交结果。
+
 新状态仅写入PA_AGENT_HOME：`forward-observations.sqlite3`保存目标闭盘路径、双边报价和`forward_trade_reviews_v1`事实投影；`forward-freeze.sqlite3`只存显式登记的冻结定义及开始/结束事件。原分析/成交/反事实表不混写；读取报表不创建这些数据库。
 
 公共观察器是独立、最多一条在途的后台任务，每五分钟最多采样三个品种；不在模型或订单管理线程中等待。每轮独立公共HTTP client，无账户或凭据读取。目标请求沿用Demo环境标记；接口不可用、无确认闭盘、来源/品种/时间不匹配时不补路径。不向普通PA Stage1/2提供这些量价/执行观察。端点/环境及实际Demo路径的现场验收仍未完成，不能以合成传输测试代替。

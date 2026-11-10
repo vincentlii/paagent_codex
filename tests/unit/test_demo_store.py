@@ -22,6 +22,44 @@ def test_durable_idempotency_and_unknown_leg_is_never_reprepared(tmp_path):
     assert store.quick_check()
 
 
+@pytest.mark.parametrize('leg', ['entry', 'oco'])
+def test_rejection_receipt_and_state_commit_together(tmp_path, leg):
+    import json
+    import sqlite3
+
+    from pa_agent.execution.demo_store import DemoStore
+
+    i = intent()
+    request = bind(i)
+    store = DemoStore(tmp_path/'demo.sqlite3')
+    store.register_intent(i)
+    store.save_prepared(i, request)
+    cid = store.prepare_leg(i.content_digest, leg, {}, generation=1)
+    store.update_leg(cid, 'submission_unknown')
+    row_before = store.row(i.content_digest)
+    legs_before = store.legs(i.content_digest)
+    def reject():
+        if leg == 'entry':
+            store.reject_entry_submission(i, request, '51000', reason='demo_request_rejected:51000',
+                observed_at_ms=i.generated_at_ms+1)
+        else:
+            store.reject_legacy_protection(i, cid, '51000', observed_at_ms=i.generated_at_ms+1)
+
+    with store.connect() as db:
+        db.execute("CREATE TRIGGER refuse_update BEFORE UPDATE ON intents "
+                   "BEGIN SELECT RAISE(ABORT,'injected abort'); END")
+    with pytest.raises(sqlite3.IntegrityError, match='injected abort'):
+        reject()
+    assert store.row(i.content_digest) == row_before
+    assert store.legs(i.content_digest) == legs_before
+    with store.connect() as db:
+        db.execute('DROP TRIGGER refuse_update')
+    reject()
+    store.reject_leg(cid, '51000', observed_at_ms=i.generated_at_ms+2)
+    body = json.loads(DemoStore(store.path).legs(i.content_digest)[0]['response'])
+    assert body['_rejection']['observed_at_ms'] == i.generated_at_ms+1
+
+
 def test_old_no_trade_does_not_advance_watermark_or_supersede(tmp_path):
     from pa_agent.execution.demo_store import DemoStore
 
