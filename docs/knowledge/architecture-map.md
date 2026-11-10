@@ -86,7 +86,8 @@ flowchart TD
 | Frozen Agent Runtime | [`agent_runtime/`](../../pa_agent/agent_runtime/) | 绑定 role、attempt、Snapshot cutoff、schema、facts、knowledge、AGENTS/skill、runtime 与预算，并原子发布只读 Job | Evidence 只读取 Job 内冻结资源；篡改、越界和超预算 fail closed |
 | Codex CLI Worker | [`codex_worker.py`](../../pa_agent/agent_runtime/codex_worker.py)、[`evidence_mcp.py`](../../pa_agent/agent_runtime/evidence_mcp.py) | 不同 Snapshot 独立；PA Stage 1 首稿保留受控 session，Stage 2 通过冻结 parent/thread identity resume；VPA/Joint/repair ephemeral；校验 JSON 与 Evidence audit 后发布 outbox | Provider Draft Schema 仍由 PA Validator 判定；禁用 shell、Web 与跨 Snapshot/session 越权；Stage 1 repair 后不得 resume |
 | Backend 冷回退 | [`backend_fallback.py`](../../pa_agent/orchestrator/backend_fallback.py)、[`codex_analysis_backend.py`](../../pa_agent/ai/codex_analysis_backend.py) | availability 故障丢弃 Codex 可见输出并从 Stage 1 重跑完整 Direct PA 链；持久化前记录 provenance | 不因 Schema、事实、权限、Job identity 或专业判断失败回退；不混用两条链的角色结果 |
-| PA 编排 | [`two_stage.py`](../../pa_agent/orchestrator/two_stage.py) | Stage 1/2 调用、取消、定向修复、失败状态和记录 | 不用 normalizer 猜测专业结论 |
+| PA 编排 | [`two_stage.py`](../../pa_agent/orchestrator/two_stage.py)、`diagnosis_steps.py`、`decision_steps.py` | 调度冻结诊断、Router及VPA/联合决策，使用显式阶段输入和已验证诊断 | 不用 normalizer 猜测专业结论 |
+| PA调用与终态记录 | [`pa_role_call.py`](../../pa_agent/orchestrator/pa_role_call.py)、[`stage_records.py`](../../pa_agent/orchestrator/stage_records.py) | 绑定单阶段传输/流式/repair、调用账本及已有字段的取消/失败/成功记录，保存走原Host入口 | 不接管Setup、物化器或角色validator |
 | PA materializer/validator | [`pa_provider_contracts.py`](../../pa_agent/ai/pa_provider_contracts.py)、[`json_validator.py`](../../pa_agent/ai/json_validator.py) | 静态 trace、Gate、方程、明确事实/权限/安全校验 | 不因自由文本专业措辞差异硬拒绝 |
 | PA 交接 | [`pa_handoff.py`](../../pa_agent/ai/pa_handoff.py) | 复制已验证 PA 语义并补订单数学、身份、已引用窗口数值位置 | 不补 Setup、位置标签、方向或结论 |
 | VPA Analyst | [`role_contracts.py`](../../pa_agent/ai/role_contracts.py)、[`role_validator.py`](../../pa_agent/ai/role_validator.py) | 独立支持/挑战/信息不足的量价报告 | 不改变 PA Gate、方向、价格或胜率 |

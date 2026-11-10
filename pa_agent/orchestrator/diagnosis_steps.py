@@ -18,10 +18,7 @@ from pa_agent.util.threading import CancelToken, OrchestratorEvent
 logger = logging.getLogger("pa_agent.orchestrator.two_stage")
 
 from pa_agent.orchestrator.pipeline_support import (
-    _apply_validation_to_call_attempts,
-    _validation_failure_status,
     _latency_ms_label,
-    _enrich_stage1_validation_message,
     _build_empty_record,
     _with_run_outcome,
     _accumulate_usage,
@@ -29,6 +26,7 @@ from pa_agent.orchestrator.pipeline_support import (
 )
 from pa_agent.orchestrator.call_ledger import CallAttemptLedger
 from pa_agent.orchestrator.pa_role_call import PaRoleCall
+from pa_agent.orchestrator.stage_records import StageRecords
 from pa_agent.orchestrator.decision_steps import run_decision, ValidatedDiagnosis, DecisionContext, DecisionCallbacks
 
 @dataclass(frozen=True)
@@ -170,6 +168,7 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
     on_stage2_reasoning, on_stage2_content = callbacks.on_stage2_reasoning, callbacks.on_stage2_content
     on_stage_prompt, on_stage2_files = callbacks.on_stage_prompt, callbacks.on_stage2_files
     record = _initialize_record(self, frame, inputs)
+    records = StageRecords(self, "stage1", mode, on_event)
     call_arm = self._call_arm
     ledger = CallAttemptLedger(backend_id=self._analysis_backend.backend_id, arm=call_arm,
                                calls=record.call_attempts)
@@ -177,15 +176,7 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
 
     # ── Step 2: Pre-Stage-1 cancel check ─────────────────────────────────
     if cancel_token.is_set():
-        record = _with_run_outcome(
-            record,
-            status="cancelled",
-            requested_vpa_mode=mode,
-            reason="cancelled_before_preflight",
-        )
-        self._persist_partial(record, "user_cancelled", on_event)
-        on_event(OrchestratorEvent.Cancelled)
-        return record
+        return records.cancelled(record, "cancelled_before_preflight")
 
     # ── Step 2.5: Preflight data gate (before Stage1Started) ─────────────
     from pa_agent.data.snapshot_bundle import build_snapshot_bundle
@@ -262,35 +253,11 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
         raise
     except ModelCallFailure as exc:
         if exc.failure.kind == "cancelled":
-            record = _with_run_outcome(
-                record,
-                status="cancelled",
-                requested_vpa_mode=mode,
-                reason="cancelled_during_stage1",
-            )
-            self._persist_partial(record, "user_cancelled", on_event)
-            on_event(OrchestratorEvent.Cancelled)
-            return record
-        if exc.failure.kind == "role_stopped":
-            logger.info("Stage 1 analysis role stopped: %s", exc)
-        else:
-            logger.warning("Stage 1 provider failure (%s): %s", exc.failure.kind, exc)
-        record = record.model_copy(
-            update={
-                "stage1_messages": messages_s1,
-                "call_attempts": copy.deepcopy(call_attempts),
-                "exception": self._provider_failure_payload(exc, stage="stage1"),
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status="unavailable_provider",
-            requested_vpa_mode=mode,
-            reason=str(exc),
-        )
-        self._persist_partial(record, "provider_error", on_event)
-        on_event(OrchestratorEvent.Stage1Failed)
-        return record
+            return records.cancelled(record, "cancelled_during_stage1")
+        return records.provider_failure(record, exc, updates={
+            "stage1_messages": messages_s1,
+            "call_attempts": copy.deepcopy(call_attempts),
+        })
 
     ledger.append("stage1", messages_s1, reply=reply_s1)
     record = record.model_copy(
@@ -299,26 +266,14 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
 
     role_call.emit_buffered(reply_s1)
 
-    # ── Step 6: Post-Stage-1-call cancel check ────────────────────────────
     if cancel_token.is_set():
         call_attempts[-1]["status"] = "cancelled"
-        record = record.model_copy(
-            update={
-                "stage1_messages": messages_s1,
-                "stage1_response": reply_s1.raw,
-                "usage_total": _accumulate_usage(record.usage_total, reply_s1),
-                "call_attempts": copy.deepcopy(call_attempts),
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status="cancelled",
-            requested_vpa_mode=mode,
-            reason="cancelled_after_stage1",
-        )
-        self._persist_partial(record, "user_cancelled", on_event)
-        on_event(OrchestratorEvent.Cancelled)
-        return record
+        return records.cancelled(record, "cancelled_after_stage1", updates={
+            "stage1_messages": messages_s1,
+            "stage1_response": reply_s1.raw,
+            "usage_total": _accumulate_usage(record.usage_total, reply_s1),
+            "call_attempts": copy.deepcopy(call_attempts),
+        })
 
     # ── Step 7: Validate Stage 1 ──────────────────────────────────────────
     logger.debug("\n" + "="*80)
@@ -363,97 +318,25 @@ def run_diagnosis(self, frame: KlineFrame, inputs: AnalysisInputs,
     except FullChainFallbackRequired:
         raise
     except ModelCallFailure as exc:
-        failure = self._provider_failure_payload(exc, stage="stage1")
-        failure["phase"] = "validation_retry"
-        record = record.model_copy(
-            update={
-                "stage1_messages": messages_s1,
-                "stage1_response": reply_s1.raw,
-                "call_attempts": copy.deepcopy(call_attempts),
-                "usage_total": _accumulate_usage(
-                    record.usage_total,
-                    reply_s1,
-                ),
-                "exception": failure,
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status=(
-                "cancelled"
-                if exc.failure.kind == "cancelled"
-                else "unavailable_provider"
-            ),
-            requested_vpa_mode=mode,
-            reason=str(exc),
-        )
-        if exc.failure.kind == "cancelled":
-            self._persist_partial(record, "user_cancelled", on_event)
-            on_event(OrchestratorEvent.Cancelled)
-        else:
-            self._persist_partial(record, "provider_error", on_event)
-            on_event(OrchestratorEvent.Stage1Failed)
-        return record
-    messages_s1 = vr_s1.canonical_messages
-    _apply_validation_to_call_attempts(
-        call_attempts,
-        arm=call_arm,
-        stage="stage1",
-        validation_events=vr_s1.validation_events or [],
-        result=vr_s1.result,
-    )
-    record = record.model_copy(
-        update={
+        return records.provider_failure(record, exc, repair=True, updates={
+            "stage1_messages": messages_s1,
+            "stage1_response": reply_s1.raw,
             "call_attempts": copy.deepcopy(call_attempts),
-            "validation_audit": [
-                *record.validation_audit,
-                *[
-                    {"stage": "stage1", **event}
-                    for event in (vr_s1.validation_events or [])
-                ],
-            ]
-        }
-    )
+            "usage_total": _accumulate_usage(record.usage_total, reply_s1),
+        })
+    messages_s1 = vr_s1.canonical_messages
+    record = records.validation_audit(record, ledger, vr_s1)
     reply_s1 = vr_s1.reply
     result_s1 = vr_s1.result
     if vr_s1.attempts > 1 and not isinstance(result_s1, ValidationError):
         logger.info("Stage 1 validation succeeded after %d attempt(s)", vr_s1.attempts)
 
     if isinstance(result_s1, ValidationError):
-        err = result_s1
-        err_message = _enrich_stage1_validation_message(err, reply_s1)
-        logger.warning(
-            "Stage 1 validation failed: category=%s message=%s",
-            err.category,
-            err_message,
-        )
-        record = record.model_copy(
-            update={
-                "stage1_messages": messages_s1,
-                "stage1_response": reply_s1.raw,
-                "usage_total": _accumulate_usage_calls(record.usage_total, s1_usage_calls),
-                "exception": {
-                    "type": "provider_error" if err.category == "e" else "validation_error",
-                    "stage": "stage1",
-                    "category": err.category,
-                    "message": err_message,
-                    "missing_fields": err.missing_fields,
-                    "invalid_fields": err.invalid_fields,
-                    "raw_text": err.raw_text,
-                    "parse_position": err.parse_position,
-                    "validation_attempts": vr_s1.attempts,
-                },
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status=_validation_failure_status(err),
-            requested_vpa_mode=mode,
-            reason=err_message,
-        )
-        self._persist_partial(record, f"stage1_{err.category}", on_event)
-        on_event(OrchestratorEvent.Stage1Failed)
-        return record
+        return records.validation_failure(record, vr_s1, updates={
+            "stage1_messages": messages_s1,
+            "stage1_response": reply_s1.raw,
+            "usage_total": _accumulate_usage_calls(record.usage_total, s1_usage_calls),
+        })
 
     # Validation passed — extract the parsed JSON
     assert isinstance(result_s1, Ok)

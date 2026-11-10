@@ -10,9 +10,6 @@ from typing import Any, Callable
 from pa_agent.ai.codex_analysis_backend import FullChainFallbackRequired
 from pa_agent.ai.json_validator import Ok, ValidationError
 from pa_agent.ai.provider_failures import ModelCallFailure
-from pa_agent.ai.role_contracts import (
-    RunOutcome,
-)
 from pa_agent.data.base import KlineFrame
 from pa_agent.orchestrator.validation_retry import validate_with_retry
 from pa_agent.records.schema import AnalysisRecord
@@ -21,19 +18,15 @@ from pa_agent.util.threading import CancelToken, OrchestratorEvent
 logger = logging.getLogger("pa_agent.orchestrator.two_stage")
 
 from pa_agent.orchestrator.pipeline_support import (
-    _apply_validation_to_call_attempts,
-    _validation_failure_status,
     _apply_confidence_threshold,
     _latency_ms_label,
-    _enrich_stage2_validation_message,
     _emit_buffered_stream,
-    _with_run_outcome,
-    _completed_run_status,
     _accumulate_usage,
     _accumulate_usage_calls,
 )
 from pa_agent.orchestrator.call_ledger import CallAttemptLedger
 from pa_agent.orchestrator.pa_role_call import PaRoleCall
+from pa_agent.orchestrator.stage_records import StageRecords
 from pa_agent.ai.higher_timeframe import serialize_agent_higher_timeframe_evidence
 
 @dataclass(frozen=True)
@@ -237,6 +230,19 @@ def _log_predictions(stage2_json: dict, enabled: bool) -> None:
         logger.info("next_cycle_prediction absent from stage2 response")
 
 
+def _decision_record_fields(diagnosis: ValidatedDiagnosis, preparation: DecisionPreparation) -> dict:
+    return {
+        "stage1_messages": diagnosis.messages,
+        "stage1_response": diagnosis.reply.raw,
+        "stage1_diagnosis": diagnosis.stage1_json,
+        "strategy_files_used": preparation.strategy_files,
+        "experience_loaded": [
+            e.model_dump() if hasattr(e, "model_dump") else dict(e)
+            for e in preparation.experience_entries
+        ],
+    }
+
+
 def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
                  callbacks: DecisionCallbacks) -> AnalysisRecord:
     frame, record = diagnosis.frame, diagnosis.record
@@ -260,30 +266,13 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
     call_attempts = ledger.calls
     preparation = _prepare_decision(self, frame, stage1_for_stage2)
     strategy_files = preparation.strategy_files
-    experience_entries = preparation.experience_entries
 
-    # ── Step 12: Pre-Stage-2 cancel check ────────────────────────────────
+    records = StageRecords(self, "stage2", mode, on_event)
     if cancel_token.is_set():
-        record = record.model_copy(
-            update={
-                **diagnosis_fields,
-                "strategy_files_used": strategy_files,
-                "experience_loaded": [
-                    e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                    for e in experience_entries
-                ],
-                "usage_total": _accumulate_usage(record.usage_total, reply_s1),
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status="cancelled",
-            requested_vpa_mode=mode,
-            reason="cancelled_before_stage2",
-        )
-        self._persist_partial(record, "user_cancelled", on_event)
-        on_event(OrchestratorEvent.Cancelled)
-        return record
+        return records.cancelled(record, "cancelled_before_stage2", updates={
+            **_decision_record_fields(diagnosis, preparation),
+            "usage_total": _accumulate_usage(record.usage_total, reply_s1),
+        })
 
     # ── Step 13: Stage 2 started ──────────────────────────────────────────
     on_event(OrchestratorEvent.Stage2Started)
@@ -306,30 +295,13 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
         on_event(OrchestratorEvent.Stage2Done)
         logger.info("next_bar_prediction direction=null probs=null/null/null unpredictable=true (gate short-circuit)")
         usage_total = _accumulate_usage(record.usage_total, reply_s1)
-        record = record.model_copy(
-            update={
-                **diagnosis_fields,
-                "stage2_messages": [],
-                "stage2_response": None,
-                "stage2_decision": stage2_json,
-                "strategy_files_used": strategy_files,
-                "experience_loaded": [
-                    e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                    for e in experience_entries
-                ],
-                "usage_total": usage_total,
-                "exception": None,
-                "run_outcome": RunOutcome(
-                    status=_completed_run_status(record),
-                    official_path="pa_only",
-                    requested_vpa_mode=mode,
-                ).model_dump(),
-            }
-        )
-        if not self._persist_full(record, on_event):
-            return record
-        on_event(OrchestratorEvent.RecordSaved)
-        return record
+        return records.complete(record, updates={
+            **_decision_record_fields(diagnosis, preparation),
+            "stage2_messages": [],
+            "stage2_response": None,
+            "stage2_decision": stage2_json,
+            "usage_total": usage_total,
+        })
 
     if joint_enabled:
         record = record.model_copy(update={
@@ -374,59 +346,15 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
     except FullChainFallbackRequired:
         raise
     except ModelCallFailure as exc:
+        updates = {
+            **_decision_record_fields(diagnosis, preparation),
+            "stage2_messages": messages_s2,
+            "call_attempts": copy.deepcopy(call_attempts),
+            "usage_total": _accumulate_usage(record.usage_total, reply_s1),
+        }
         if exc.failure.kind == "cancelled":
-            record = record.model_copy(
-                update={
-                    **diagnosis_fields,
-                    "stage2_messages": messages_s2,
-                    "call_attempts": copy.deepcopy(call_attempts),
-                    "strategy_files_used": strategy_files,
-                    "experience_loaded": [
-                        e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                        for e in experience_entries
-                    ],
-                    "usage_total": _accumulate_usage(
-                        record.usage_total,
-                        reply_s1,
-                    ),
-                }
-            )
-            record = _with_run_outcome(
-                record,
-                status="cancelled",
-                requested_vpa_mode=mode,
-                reason="cancelled_during_stage2",
-            )
-            self._persist_partial(record, "user_cancelled", on_event)
-            on_event(OrchestratorEvent.Cancelled)
-            return record
-        if exc.failure.kind == "role_stopped":
-            logger.info("Stage 2 analysis role stopped: %s", exc)
-        else:
-            logger.warning("Stage 2 provider failure (%s): %s", exc.failure.kind, exc)
-        record = record.model_copy(
-            update={
-                **diagnosis_fields,
-                "stage2_messages": messages_s2,
-                "call_attempts": copy.deepcopy(call_attempts),
-                "strategy_files_used": strategy_files,
-                "experience_loaded": [
-                    e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                    for e in experience_entries
-                ],
-                "usage_total": _accumulate_usage(record.usage_total, reply_s1),
-                "exception": self._provider_failure_payload(exc, stage="stage2"),
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status="unavailable_provider",
-            requested_vpa_mode=mode,
-            reason=str(exc),
-        )
-        self._persist_partial(record, "provider_error", on_event)
-        on_event(OrchestratorEvent.Stage2Failed)
-        return record
+            return records.cancelled(record, "cancelled_during_stage2", updates=updates)
+        return records.provider_failure(record, exc, updates=updates)
 
     ledger.append("stage2", messages_s2, reply=reply_s2)
     record = record.model_copy(
@@ -435,35 +363,15 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
 
     role_call.emit_buffered(reply_s2)
 
-    # ── Step 16: Post-Stage-2-call cancel check ───────────────────────────
     if cancel_token.is_set():
         call_attempts[-1]["status"] = "cancelled"
-        record = record.model_copy(
-            update={
-                **diagnosis_fields,
-                "stage2_messages": messages_s2,
-                "stage2_response": reply_s2.raw,
-                "call_attempts": copy.deepcopy(call_attempts),
-                "strategy_files_used": strategy_files,
-                "experience_loaded": [
-                    e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                    for e in experience_entries
-                ],
-                "usage_total": _accumulate_usage(
-                    _accumulate_usage(record.usage_total, reply_s1),
-                    reply_s2,
-                ),
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status="cancelled",
-            requested_vpa_mode=mode,
-            reason="cancelled_after_stage2",
-        )
-        self._persist_partial(record, "user_cancelled", on_event)
-        on_event(OrchestratorEvent.Cancelled)
-        return record
+        return records.cancelled(record, "cancelled_after_stage2", updates={
+            **_decision_record_fields(diagnosis, preparation),
+            "stage2_messages": messages_s2,
+            "stage2_response": reply_s2.raw,
+            "call_attempts": copy.deepcopy(call_attempts),
+            "usage_total": _accumulate_usage(_accumulate_usage(record.usage_total, reply_s1), reply_s2),
+        })
 
     # ── Step 17: Validate Stage 2 ─────────────────────────────────────────
     logger.debug("\n" + "="*80)
@@ -502,113 +410,28 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
     except FullChainFallbackRequired:
         raise
     except ModelCallFailure as exc:
-        failure = self._provider_failure_payload(exc, stage="stage2")
-        failure["phase"] = "validation_retry"
-        record = record.model_copy(
-            update={
-                **diagnosis_fields,
-                "stage2_messages": messages_s2,
-                "stage2_response": reply_s2.raw,
-                "call_attempts": copy.deepcopy(call_attempts),
-                "strategy_files_used": strategy_files,
-                "experience_loaded": [
-                    e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                    for e in experience_entries
-                ],
-                "usage_total": _accumulate_usage(
-                    _accumulate_usage(record.usage_total, reply_s1),
-                    reply_s2,
-                ),
-                "exception": failure,
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status=(
-                "cancelled"
-                if exc.failure.kind == "cancelled"
-                else "unavailable_provider"
-            ),
-            requested_vpa_mode=mode,
-            reason=str(exc),
-        )
-        if exc.failure.kind == "cancelled":
-            self._persist_partial(record, "user_cancelled", on_event)
-            on_event(OrchestratorEvent.Cancelled)
-        else:
-            self._persist_partial(record, "provider_error", on_event)
-            on_event(OrchestratorEvent.Stage2Failed)
-        return record
-    messages_s2 = vr_s2.canonical_messages
-    _apply_validation_to_call_attempts(
-        call_attempts,
-        arm=call_arm,
-        stage="stage2",
-        validation_events=vr_s2.validation_events or [],
-        result=vr_s2.result,
-    )
-    record = record.model_copy(
-        update={
+        return records.provider_failure(record, exc, repair=True, updates={
+            **_decision_record_fields(diagnosis, preparation),
+            "stage2_messages": messages_s2,
+            "stage2_response": reply_s2.raw,
             "call_attempts": copy.deepcopy(call_attempts),
-            "validation_audit": [
-                *record.validation_audit,
-                *[
-                    {"stage": "stage2", **event}
-                    for event in (vr_s2.validation_events or [])
-                ],
-            ]
-        }
-    )
+            "usage_total": _accumulate_usage(_accumulate_usage(record.usage_total, reply_s1), reply_s2),
+        })
+    messages_s2 = vr_s2.canonical_messages
+    record = records.validation_audit(record, ledger, vr_s2)
     reply_s2 = vr_s2.reply
     result_s2 = vr_s2.result
     if vr_s2.attempts > 1 and not isinstance(result_s2, ValidationError):
         logger.info("Stage 2 validation succeeded after %d attempt(s)", vr_s2.attempts)
 
     if isinstance(result_s2, ValidationError):
-        err = result_s2
-        err_message = _enrich_stage2_validation_message(err, reply_s2)
-        logger.warning(
-            "Stage 2 validation failed: category=%s message=%s",
-            err.category,
-            err_message,
-        )
-        record = record.model_copy(
-            update={
-                **diagnosis_fields,
-                "stage2_messages": messages_s2,
-                "stage2_response": reply_s2.raw,
-                "strategy_files_used": strategy_files,
-                "experience_loaded": [
-                    e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                    for e in experience_entries
-                ],
-                "usage_total": _accumulate_usage_calls(
-                    _accumulate_usage_calls(record.usage_total, s1_usage_calls),
-                    s2_usage_calls,
-                ),
-                "exception": {
-                    "type": "provider_error" if err.category == "e" else "validation_error",
-                    "stage": "stage2",
-                    "category": err.category,
-                    "message": err_message,
-                    "code": err.code,
-                    "missing_fields": err.missing_fields,
-                    "invalid_fields": err.invalid_fields,
-                    "raw_text": err.raw_text,
-                    "parse_position": err.parse_position,
-                    "validation_attempts": vr_s2.attempts,
-                },
-            }
-        )
-        record = _with_run_outcome(
-            record,
-            status=_validation_failure_status(err),
-            requested_vpa_mode=mode,
-            reason=err_message,
-        )
-        self._persist_partial(record, f"stage2_{err.category}", on_event)
-        on_event(OrchestratorEvent.Stage2Failed)
-        return record
+        return records.validation_failure(record, vr_s2, updates={
+            **_decision_record_fields(diagnosis, preparation),
+            "stage2_messages": messages_s2,
+            "stage2_response": reply_s2.raw,
+            "usage_total": _accumulate_usage_calls(
+                _accumulate_usage_calls(record.usage_total, s1_usage_calls), s2_usage_calls),
+        })
 
     # Validation passed
     assert isinstance(result_s2, Ok)
@@ -633,38 +456,11 @@ def run_decision(self, diagnosis: ValidatedDiagnosis, context: DecisionContext,
 
     _log_predictions(stage2_json, _enable_next_bar)
 
-    # ── Step 20: Build final record ───────────────────────────────────────
-    usage_total = _accumulate_usage_calls(
-        _accumulate_usage_calls(record.usage_total, s1_usage_calls),
-        s2_usage_calls,
-    )
-    record = record.model_copy(
-        update={
-            **diagnosis_fields,
-            "stage2_messages": messages_s2,
-            "stage2_response": reply_s2.raw,
-            "stage2_decision": stage2_json,
-            "strategy_files_used": strategy_files,
-            "experience_loaded": [
-                e.model_dump() if hasattr(e, "model_dump") else dict(e)
-                for e in experience_entries
-            ],
-            "usage_total": usage_total,
-            "exception": None,
-            "run_outcome": RunOutcome(
-                status=_completed_run_status(record),
-                official_path="pa_only",
-                requested_vpa_mode=mode,
-            ).model_dump(),
-        }
-    )
-
-    # ── Step 22: Persist full record ──────────────────────────────────────
-    if not self._persist_full(record, on_event):
-        return record
-
-    # ── Step 23: Record saved event ───────────────────────────────────────
-    on_event(OrchestratorEvent.RecordSaved)
-
-    # ── Step 24: Return ───────────────────────────────────────────────────
-    return record
+    return records.complete(record, updates={
+        **_decision_record_fields(diagnosis, preparation),
+        "stage2_messages": messages_s2,
+        "stage2_response": reply_s2.raw,
+        "stage2_decision": stage2_json,
+        "usage_total": _accumulate_usage_calls(
+            _accumulate_usage_calls(record.usage_total, s1_usage_calls), s2_usage_calls),
+    })

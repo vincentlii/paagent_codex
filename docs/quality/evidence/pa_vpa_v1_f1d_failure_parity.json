@@ -1,0 +1,91 @@
+{
+  "baseline_commit": "364e3cc55ae577113a3b9877246812dda67f9e7b",
+  "protocol": "full_record_event_request_parity_v1",
+  "external_fields": "frozen_external_identity",
+  "checks": [
+    {
+      "scenario": "cancel_before_preflight",
+      "bytes": 5167,
+      "before_sha256": "2e5e91e1d1604e6337c10b0d554d2ec563954f04fa8c86c29dd13e82ba0f8846",
+      "after_sha256": "2e5e91e1d1604e6337c10b0d554d2ec563954f04fa8c86c29dd13e82ba0f8846",
+      "equal": true
+    },
+    {
+      "scenario": "cancel_after_stage1",
+      "bytes": 263309,
+      "before_sha256": "640983c2f05517326a02891dcbb30dda4a996f78c71b71baeb6b99b86e14f220",
+      "after_sha256": "640983c2f05517326a02891dcbb30dda4a996f78c71b71baeb6b99b86e14f220",
+      "equal": true
+    },
+    {
+      "scenario": "cancel_before_stage2",
+      "bytes": 266618,
+      "before_sha256": "0c7ebd76332bd73bf456c820dbec2dfd9fec039a03ea00ea41fd7055758a461e",
+      "after_sha256": "0c7ebd76332bd73bf456c820dbec2dfd9fec039a03ea00ea41fd7055758a461e",
+      "equal": true
+    },
+    {
+      "scenario": "cancel_after_stage2",
+      "bytes": 826566,
+      "before_sha256": "4c3b07276792d22b6a5b152023f219bc4b648a04f9eb346c25229fb1c4ac22c6",
+      "after_sha256": "4c3b07276792d22b6a5b152023f219bc4b648a04f9eb346c25229fb1c4ac22c6",
+      "equal": true
+    },
+    {
+      "scenario": "provider_stage1",
+      "bytes": 252138,
+      "before_sha256": "c3c5fedc63d7d49bda769255a51978f05b67996e7c5d7007fea3429c6bd2526a",
+      "after_sha256": "c3c5fedc63d7d49bda769255a51978f05b67996e7c5d7007fea3429c6bd2526a",
+      "equal": true
+    },
+    {
+      "scenario": "provider_stage2",
+      "bytes": 818408,
+      "before_sha256": "e0557dda7909455c68725e08b29e8d60d8e2e98add6f8eb41ff7228e8eb810d8",
+      "after_sha256": "e0557dda7909455c68725e08b29e8d60d8e2e98add6f8eb41ff7228e8eb810d8",
+      "equal": true
+    },
+    {
+      "scenario": "schema_stage1",
+      "bytes": 261448,
+      "before_sha256": "2b46690b34c12fae5d8821484d42d2144ce1030d69a8fa676bf64620cef8e209",
+      "after_sha256": "2b46690b34c12fae5d8821484d42d2144ce1030d69a8fa676bf64620cef8e209",
+      "equal": true
+    },
+    {
+      "scenario": "schema_stage2",
+      "bytes": 823478,
+      "before_sha256": "2ed2d58cd856149639d9ff4599a0b3a8e063efd72b4857dc93551ebf595355a1",
+      "after_sha256": "2ed2d58cd856149639d9ff4599a0b3a8e063efd72b4857dc93551ebf595355a1",
+      "equal": true
+    },
+    {
+      "scenario": "repair_failed_stage1",
+      "bytes": 390056,
+      "before_sha256": "ca0a7646585e57ccd7382d0d74fc4abd75da7ab9899330ac954983e7718c768a",
+      "after_sha256": "ca0a7646585e57ccd7382d0d74fc4abd75da7ab9899330ac954983e7718c768a",
+      "equal": true
+    },
+    {
+      "scenario": "repair_failed_stage2",
+      "bytes": 1099805,
+      "before_sha256": "d08fb12a5313fc84bfb86364584128d326dd3304a129f901d7fa552afac22b1a",
+      "after_sha256": "d08fb12a5313fc84bfb86364584128d326dd3304a129f901d7fa552afac22b1a",
+      "equal": true
+    },
+    {
+      "scenario": "provider_cancelled_stage1",
+      "bytes": 128973,
+      "before_sha256": "280821a52d0854196d862615d6abb52aaf36bf52c63b09c16b2ed40afbbc5441",
+      "after_sha256": "280821a52d0854196d862615d6abb52aaf36bf52c63b09c16b2ed40afbbc5441",
+      "equal": true
+    },
+    {
+      "scenario": "repair_cancelled_stage2",
+      "bytes": 1099785,
+      "before_sha256": "2091fbc5dc864e248830c6259f5bdd49219c5349e86643f2b26f4f0d239e83d5",
+      "after_sha256": "2091fbc5dc864e248830c6259f5bdd49219c5349e86643f2b26f4f0d239e83d5",
+      "equal": true
+    }
+  ]
+}

@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-11：PA终态记录分离
+
+F1d已将取消、Provider/validation失败、校验审计和成功记录构建收拢到StageRecords，320项相关回归通过。12类失败/取消路径的完整record、模型请求、事件与保存次数和重构前逐字节相等。I06.1/I06.2有本地证据，依赖、孤儿及治理仍按I06.3–I06.5核对，见[v1阶段账本](../quality/pa_vpa_v1_implementation.md#f1d-阶段终态记录职责)。
+
 ## 2026-11-11：PA调用职责收拢
 
 F1c将两阶段重复的调用、流式回调和repair传输集中到独立阶段对象，320项相关本地回归通过，六类完整金标准保持原文件。失败/取消及最终记录构建、治理和依赖核对仍属I06待办，见[v1阶段账本](../quality/pa_vpa_v1_implementation.md#f1c-pa角色调用与流式职责)。
