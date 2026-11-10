@@ -560,8 +560,11 @@ class OkxDemoClient:
             ticker = self._request(
                 "GET", "/api/v5/market/ticker", query={"instId": inst}, private=False
             )
+            ticker_received_at_ms = self.now_ms()
             if len(ticker) == 1 and ticker[0].get("instId") == inst:
                 quotes[inst] = {k: str(ticker[0].get(k, "")) for k in ("askPx", "bidPx", "last", "ts")}
+                quotes[inst].update(received_at_ms=str(ticker_received_at_ms),
+                                    receive_clock_source="host_after_public_ticker_response")
         details = balance[0].get("details", []) if len(balance) == 1 else []
         usdt = next((d for d in details if d.get("ccy") == "USDT"), {})
         return DemoSnapshot(

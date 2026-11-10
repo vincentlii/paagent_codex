@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
@@ -619,9 +620,10 @@ class DemoWorker:
             return
         if intent.source_close_reference is not None:
             from pa_agent.execution.market_comparison import compare_execution_reference
-            self.store.record_observation(intent.content_digest, "execution_market_reference",
-                compare_execution_reference(intent.source_close_reference, quote, observed_at_ms=self.now_ms()),
-                observed_at_ms=self.now_ms())
+            observed_at = self.now_ms()
+            self._record_entry_observation(intent, "execution_market_reference",
+                compare_execution_reference(intent.source_close_reference, quote, observed_at_ms=observed_at),
+                observed_at_ms=observed_at)
         if (intent.side == "buy" and ask <= intent.stop) or (
             intent.side == "sell" and bid >= intent.stop
         ):
@@ -665,6 +667,14 @@ class DemoWorker:
                 side="sell" if request.side == "buy" else "buy",
                 exit_order_type=intent.trade_execution_context.protection_mode,
                 attached_entry_client_id=request.client_id), generation=1)
+        # Observation is best effort and cannot alter the persisted submission/exit state.
+        # Capture after preparation; write only after invoking the client, including unknown ACKs.
+        observation = None
+        try:
+            from pa_agent.execution.submission_quote import submission_quote
+            observation = submission_quote(intent, request, quote, submission_at_ms=self.now_ms())
+        except (ValueError, TypeError, ArithmeticError):
+            pass
         try:
             response = (self.client.place_trigger(request) if intent.disposition == "trigger"
                         else self.client.place_limit(request))
@@ -683,6 +693,17 @@ class DemoWorker:
         else:
             self.store.update_leg(cid, "accepted", response)
             self.store.update(intent.content_digest, entry_state="submitted")
+        finally:
+            if observation is not None:
+                self._record_entry_observation(intent, observation["protocol"],
+                    observation, observed_at_ms=self.now_ms())
+
+    def _record_entry_observation(self, intent, kind, payload, *, observed_at_ms):
+        try:
+            self.store.record_observation(intent.content_digest, kind, payload, observed_at_ms=observed_at_ms)
+        except (OSError, sqlite3.Error, TypeError, ValueError):
+            # Market telemetry has no authority over the order state machine.
+            pass
 
     def tick(self):
         self.error = ""

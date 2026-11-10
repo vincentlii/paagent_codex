@@ -69,14 +69,23 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, now_ms=None):
     reference = db.execute("SELECT payload FROM events WHERE intent_id=? AND kind='execution_market_reference' "
                            "ORDER BY id DESC LIMIT 1", (intent.content_digest,)).fetchone()
     output['market_reference'] = json.loads(reference[0]) if reference else None
+    from pa_agent.execution.submission_quote import read_submission_quote
+    output['submission_quote'] = read_submission_quote(db, intent, row['request'],
+        now_ms=int(time.time()*1000) if now_ms is None else now_ms)
     output['basis_near_snapshot']=output['basis_near_submission']=None
     if observations is not None and analysis is not None:
         at=intent.source_close_reference.observed_at_ms if intent.source_close_reference else None
         if at is not None:
             output['basis_near_snapshot']=observations.closest_pair(analysis['cohort_id'],
                 intent.source_identity['symbol'],intent.inst_id,at_ms=at,now_ms=now_ms)
-        output['basis_near_submission']=observations.closest_pair(analysis['cohort_id'],
-            intent.source_identity['symbol'],intent.inst_id,at_ms=intent.generated_at_ms,now_ms=now_ms)
+        if output['submission_quote'] is not None:
+            submitted = output['submission_quote']['submission_at_ms']
+            pair = observations.closest_pair(analysis['cohort_id'],
+                intent.source_identity['symbol'],intent.inst_id,at_ms=submitted,now_ms=submitted)
+            if pair is not None:
+                output['basis_near_submission'] = dict(pair, anchor_at_ms=submitted,
+                    sample_offset_ms=pair['observed_at_ms']-submitted,
+                    scope='sample_near_client_submission_not_submission_quote_or_fill')
     output['canonical_review'] = analysis.get('canonical_review', {}) if analysis else {}
     output['review']=dict(protocol='trade_review_v1',metrics_status='unknown',
         reasons=['no_reconciled_fill_path'],mae_r=None,mfe_r=None)
@@ -333,6 +342,8 @@ def public_forward_summary(report):
         item={k:row[k] for k in ('task_id','run_id','symbol','cohort_id','state','reason','net_r','fees',
             'raw_prior','outcome_known_at_ms','tp_first_label','fee_r','net_pnl_after_commission','r_basis',
             'cross_venue_touches','market_reference','basis_near_snapshot','basis_near_submission') if k in row}
+        from pa_agent.execution.submission_quote import public_submission_quote
+        item['submission_quote'] = public_submission_quote(row.get('submission_quote'))
         review=row.get('review') or {}
         item['review']={k:review[k] for k in ('protocol','observed_at_ms','metrics_status','reasons',
             'source_close_ms','entry_time_ms','exit_time_ms','bars_to_entry','bars_to_exit','entry_avg_px',
