@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sqlite3
 import subprocess
 import sys
 
@@ -179,6 +180,33 @@ def test_saved_result_reconciles_without_a_second_model_call(tmp_path):
     assert blocked == []
     assert store.was_successful(task.task_id)
     assert store.list_successful_jobs() == [{"task_id": task.task_id, "run_id": record.meta.run_id}]
+    with sqlite3.connect(store.db_path) as connection:
+        first = connection.execute(
+            "SELECT run_id, analysis_success FROM monitoring_first_completions WHERE task_id=?",
+            (task.task_id,),
+        ).fetchone()
+    assert first == (record.meta.run_id, 1)
+
+
+def test_first_completion_and_task_state_rollback_together(tmp_path):
+    task = _task()
+    store = SchedulerAuditStore(tmp_path / "monitoring.sqlite3", require_frozen_payload=True)
+    assert store.record_submission(task, SubmissionResult("accepted", task.task_id, task.asset_key))
+    assert store.mark_started(task.task_id)
+    with sqlite3.connect(store.db_path) as connection:
+        connection.execute(
+            "CREATE TRIGGER refuse_first_completion BEFORE INSERT ON monitoring_first_completions "
+            "BEGIN SELECT RAISE(ABORT, 'test ledger failure'); END"
+        )
+    assert not store.record_completion(JobCompletion(task=task, status="completed"))
+    assert not store.was_successful(task.task_id)
+    assert [row["task_id"] for row in store.list_unresolved_tasks()] == [task.task_id]
+    with sqlite3.connect(store.db_path) as connection:
+        assert connection.execute("SELECT completion_status FROM monitoring_jobs").fetchone() == (None,)
+        connection.execute("DROP TRIGGER refuse_first_completion")
+    assert store.record_completion(JobCompletion(task=task, status="completed"))
+    assert store.was_successful(task.task_id)
+    assert store.list_unresolved_tasks() == []
 
 
 def test_codex_factory_uses_task_frozen_profile_after_restart(tmp_path):

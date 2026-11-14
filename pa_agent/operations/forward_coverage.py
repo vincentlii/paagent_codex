@@ -23,6 +23,11 @@ from pa_agent.operations.forward_selection import first_accepted
 HOUR_MS = 3_600_000
 _IDENTITY = ("source", "venue", "symbol", "timeframe")
 _FAILURES = ("rate_limited", "circuit_open", "budget", "other")
+_COMPLETION_FIELDS = (
+    "completion_status", "analysis_status", "analysis_success", "completed_at_ms",
+    "error_type", "error_message", "worker_diagnostic_json", "runtime_failure_reason",
+    "queue_latency_ms", "execution_latency_ms",
+)
 
 
 def _epoch(value, *, milliseconds=False):
@@ -116,19 +121,10 @@ def _load_jobs(db, tables, limit, *, now_ms):
         "cohort_id",
         "snapshot_hash",
         "submission_status",
-        "completion_status",
-        "analysis_status",
-        "analysis_success",
         "task_created_at_ms",
-        "completed_at_ms",
         "source_open_ms",
         "source_open",
-        "error_type",
-        "error_message",
-        "worker_diagnostic_json",
-        "runtime_failure_reason",
-        "queue_latency_ms",
-        "execution_latency_ms",
+        *_COMPLETION_FIELDS,
     )
     selection = [f"j.{name}" if name in columns else f"NULL AS {name}" for name in names]
     frozen = "monitoring_frozen_tasks" in tables
@@ -143,6 +139,9 @@ def _load_jobs(db, tables, limit, *, now_ms):
         else "NULL AS frozen_source_open"
     )
     has_clock = "completed_at_ms" in columns
+    has_first = "monitoring_first_completions" in tables
+    if has_first:
+        selection.extend(f"c.{field} AS first_{field}" for field in _COMPLETION_FIELDS)
     rows = [
         dict(row)
         for row in db.execute(
@@ -150,6 +149,7 @@ def _load_jobs(db, tables, limit, *, now_ms):
             + ",".join(selection)
             + " FROM monitoring_jobs j "
             + ("LEFT JOIN monitoring_frozen_tasks f ON f.task_id=j.task_id " if frozen else "")
+            + ("LEFT JOIN monitoring_first_completions c ON c.task_id=j.task_id " if has_first else "")
             + ("WHERE typeof(j.task_created_at_ms)='integer' AND j.task_created_at_ms<=? " if has_clock else "")
             + "ORDER BY j.task_created_at_ms DESC LIMIT ?",
             (now_ms,limit+1) if has_clock else (limit+1,),
@@ -157,6 +157,15 @@ def _load_jobs(db, tables, limit, *, now_ms):
     ]
     for row in rows:
         row['completion_clock_status'] = 'known' if has_clock else 'legacy_current_ledger_only'
+        first = {field: row.pop(f"first_{field}", None) for field in _COMPLETION_FIELDS}
+        first_received = _epoch(first["completed_at_ms"], milliseconds=True)
+        row["first_completion"] = None
+        if (first["completion_status"] and first_received is not None
+                and row["task_created_at_ms"] <= first_received <= now_ms):
+            row["first_completion"] = first
+        row["legacy_first_completion"] = (
+            has_first and bool(row["completion_status"]) and first["completion_status"] is None
+        )
         if has_clock and (row['completion_status'] or row['analysis_success']):
             received = _epoch(row['completed_at_ms'],milliseconds=True)
             if received is None or received < row['task_created_at_ms']:
@@ -164,10 +173,10 @@ def _load_jobs(db, tables, limit, *, now_ms):
             elif received > now_ms:
                 row['completion_clock_status'] = 'future'
             if row['completion_clock_status'] != 'known':
-                for field in ('completion_status','analysis_status','analysis_success','error_type',
-                              'error_message','worker_diagnostic_json','runtime_failure_reason',
-                              'queue_latency_ms','execution_latency_ms'):
+                for field in _COMPLETION_FIELDS:
                     row[field] = None
+                if row["first_completion"] is not None:
+                    row.update(row["first_completion"])
     return rows
 
 
@@ -288,18 +297,25 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
             else job.get("task_created_at_ms")
         )
         if type(event_ms) is int and start_ms < event_ms <= now_ms:
-            if outcome in {"failed", "expired", "admission_blocked"}:
-                reason = _failure_reason(job)
-                failures[_failure_class(job, reason)] += 1
+            audited = job["first_completion"] or job
+            if _outcome(audited) in {"failed", "expired", "admission_blocked"}:
+                reason = _failure_reason(audited)
+                failures[_failure_class(audited, reason)] += 1
                 if reason:
                     reasons[reason] += 1
             for kind, samples in latencies.items():
                 latency = job.get(f"{kind}_latency_ms")
                 if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:
                     samples.append(latency)
-    successful = sum(first_accepted(values).get('analysis_success')==1 for values in closes.values())
-    recovered = sum(first_accepted(values).get('analysis_success')!=1 and any(v.get('analysis_success')==1 for v in values)
-        for values in closes.values())
+    accepted = [(first_accepted(values), values) for values in closes.values()]
+    successful = sum(job.get("analysis_success") == 1 for job, _ in accepted)
+    recovered = sum(job.get("analysis_success") != 1 and any(v.get("analysis_success") == 1 for v in values)
+                    for job, values in accepted)
+    first_outcomes = Counter(_outcome(job["first_completion"]) for job, _ in accepted if job["first_completion"])
+    same_task_retry_success = sum(
+        job.get("analysis_success") == 1 and _outcome(job["first_completion"]) in {"failed", "expired"}
+        for job, _ in accepted if job["first_completion"]
+    )
     stamps = sorted(closes)
     gaps = (
         sum(max(0, (b - a) // HOUR_MS - 1) for a, b in itertools.pairwise(stamps))
@@ -320,6 +336,9 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         observed_source_closes=len(closes),
         successful_source_closes=successful,
         later_revision_success_closes=recovered,
+        same_task_retry_success_closes=same_task_retry_success,
+        first_accepted_terminal_outcomes=dict(first_outcomes),
+        legacy_first_completion_count=sum(job["legacy_first_completion"] for job in jobs),
         success_coverage=successful / len(closes) if closes else None,
         unknown_source_close_tasks=unknown,
         snapshot_revisions=sum(max(0, len(values) - 1) for values in closes.values()),

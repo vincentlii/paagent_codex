@@ -166,6 +166,21 @@ def test_coverage_displays_distinct_quota_throttle_and_network_reasons():
     )
 
 
+def test_coverage_displays_first_outcome_and_distinct_recoveries():
+    _run_js(
+        {"status": "available", "coverage_groups": [{
+            "first_accepted_terminal_outcomes": {"failed": 2, "successful": 4},
+            "same_task_retry_success_closes": 1,
+            "later_revision_success_closes": 3,
+            "legacy_first_completion_count": 5,
+        }]},
+        r"""
+        assert.match(text(),/首次受理终态.*成功 4.*失败 2/);
+        assert.match(text(),/同任务重试后成功 1.*修订后成功 3.*旧任务首次终态未知 5/);
+        """,
+    )
+
+
 def test_unregistered_eligibility_cannot_claim_registered_success_as_target_met():
     _run_js(
         {

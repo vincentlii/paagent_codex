@@ -144,6 +144,10 @@ class SchedulerAuditStore:
                 error_message = summary["label"]
         try:
             with self._lock, self._connect() as connection:
+                # Keep both reads and writes inside the same SQLite writer
+                # transaction, even if another process has opened this ledger.
+                connection.execute("BEGIN IMMEDIATE")
+                first_completion = self._has_no_completion(connection, task.task_id)
                 connection.execute(
                     """
                     INSERT INTO monitoring_jobs (
@@ -194,6 +198,8 @@ class SchedulerAuditStore:
                         "updated_at_ms": now_ms,
                     },
                 )
+                if first_completion:
+                    self._remember_first_completion(connection, task.task_id)
                 if self._require_frozen_payload:
                     connection.execute(
                         "UPDATE monitoring_frozen_tasks SET active = 0 "
@@ -250,6 +256,13 @@ class SchedulerAuditStore:
             self._ensure_column(connection, "analysis_success", "INTEGER")
             self._ensure_column(connection, "worker_diagnostic_json", "TEXT")
             self._ensure_column(connection, "runtime_failure_reason", "TEXT")
+            connection.execute(
+                "CREATE TABLE IF NOT EXISTS monitoring_first_completions ("
+                "task_id TEXT PRIMARY KEY, completion_status TEXT NOT NULL, "
+                "run_id TEXT, analysis_status TEXT, analysis_success INTEGER, completed_at_ms INTEGER NOT NULL, "
+                "error_type TEXT, error_message TEXT, worker_diagnostic_json TEXT, "
+                "runtime_failure_reason TEXT, queue_latency_ms REAL, execution_latency_ms REAL)"
+            )
             connection.execute(
                 "CREATE TABLE IF NOT EXISTS monitoring_frozen_tasks ("
                 "task_id TEXT PRIMARY KEY, payload_json TEXT NOT NULL, "
@@ -310,12 +323,14 @@ class SchedulerAuditStore:
             return False
         try:
             with self._lock, self._connect() as connection:
+                connection.execute("BEGIN IMMEDIATE")
                 active = connection.execute(
                     "SELECT started_at_ms FROM monitoring_frozen_tasks "
                     "WHERE task_id = ? AND active = 1", (task_id,),
                 ).fetchone()
                 if active is None or active[0] is None:
                     return False
+                first_completion = self._has_no_completion(connection, task_id)
                 cursor = connection.execute(
                     "UPDATE monitoring_jobs SET completion_status = 'completed', "
                     "run_id = ?, analysis_status = ?, analysis_success = 1, "
@@ -327,6 +342,8 @@ class SchedulerAuditStore:
                 )
                 if cursor.rowcount != 1:
                     return False
+                if first_completion:
+                    self._remember_first_completion(connection, task_id)
                 connection.execute(
                     "UPDATE monitoring_frozen_tasks SET active = 0 WHERE task_id = ?",
                     (task_id,),
@@ -335,6 +352,25 @@ class SchedulerAuditStore:
         except (OSError, sqlite3.Error):
             logger.exception("Scheduler persisted-result reconciliation failed")
             return False
+
+    @staticmethod
+    def _has_no_completion(connection: sqlite3.Connection, task_id: str) -> bool:
+        row = connection.execute(
+            "SELECT completion_status FROM monitoring_jobs WHERE task_id = ?", (task_id,)
+        ).fetchone()
+        return row is None or row[0] is None
+
+    @staticmethod
+    def _remember_first_completion(connection: sqlite3.Connection, task_id: str) -> None:
+        fields = ("task_id, completion_status, run_id, analysis_status, analysis_success, completed_at_ms, "
+                  "error_type, error_message, worker_diagnostic_json, runtime_failure_reason, "
+                  "queue_latency_ms, execution_latency_ms")
+        connection.execute(
+            f"INSERT INTO monitoring_first_completions ({fields}) "
+            f"SELECT {fields} FROM monitoring_jobs WHERE task_id = ? "
+            "ON CONFLICT(task_id) DO NOTHING",
+            (task_id,),
+        )
 
     def load_task(self, task_id: str):
         """Read the original Host envelope, including inactive completed deliveries."""

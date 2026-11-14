@@ -82,3 +82,77 @@ def test_missing_or_invalid_completion_clock_is_not_success(tmp_path, stamp):
     row = read_forward_coverage(path,now_ms=BASE+HOUR+1000)['groups'][0]
     assert row['successful_source_closes'] == row['scheduled_successful_closes'] == 0
     assert row['unknown_completion_time_count'] == 1
+
+
+def test_same_task_retry_does_not_erase_first_terminal_result(tmp_path, monkeypatch):
+    from pa_agent.ai.provider_failures import ModelCallFailure, ProviderFailure
+    from pa_agent.monitoring import audit
+    from pa_agent.monitoring.analysis_runner import AnalysisRunResult
+    from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
+    from pa_agent.operations.forward_report import public_forward_summary
+    from pa_agent.orchestrator.two_stage import TwoStageOrchestrator, _build_empty_record
+    from tests.unit.test_monitoring_recovery import _task
+
+    task = _task()
+    first = max(task.created_at_ms, task.payload.frame.bars[0].ts_open + 3_600_000) + 100
+    clock = [first - 1]
+    monkeypatch.setattr(audit.time, "time", lambda: (clock[0] + 0.125) / 1000)
+    path = tmp_path / "monitor.sqlite3"
+    store = audit.SchedulerAuditStore(path, require_frozen_payload=True)
+    accepted = SubmissionResult("accepted", task.task_id, task.asset_key)
+    assert store.record_submission(task, accepted)
+    assert store.mark_started(task.task_id)
+    record = _build_empty_record(task.payload.frame, None, monitoring_task_id=task.task_id)
+    record.exception = TwoStageOrchestrator._provider_failure_payload(
+        ModelCallFailure(ProviderFailure("connection", "transient", retryable=True)), stage="stage1"
+    )
+    failure = AnalysisRunResult(record, "unavailable_provider", False, True, True, True)
+    clock[0] = first
+    assert store.record_completion(JobCompletion(task=task, status="completed", result=failure))
+    assert store.record_submission(task, accepted)
+    assert store.mark_started(task.task_id)
+    clock[0] = first + 500
+    success = AnalysisRunResult(None, "completed", True, False, True, True)
+    assert store.record_completion(JobCompletion(task=task, status="completed", result=success))
+    assert audit.SchedulerAuditStore(path, require_frozen_payload=True).was_successful(task.task_id)
+
+    intermediate = read_forward_coverage(path, now_ms=first)["groups"][0]
+    after = read_forward_coverage(path, now_ms=clock[0])["groups"][0]
+    assert intermediate["failure_reasons"] == after["failure_reasons"] == {"network_connection": 1}
+    assert intermediate["same_task_retry_success_closes"] == 0
+    assert after["same_task_retry_success_closes"] == 1
+    assert after["latest_task_outcomes"] == {"successful": 1}
+    assert after["later_revision_success_closes"] == 0
+    assert intermediate["latest_task_outcomes"] == {"failed": 1}
+    assert intermediate["successful_source_closes"] == 0
+    assert after["successful_source_closes"] == 1
+    assert after["first_accepted_terminal_outcomes"] == {"failed": 1}
+    summary = public_forward_summary({"coverage": {"groups": [after]}})["coverage_groups"][0]
+    assert summary["first_accepted_terminal_outcomes"] == {"failed": 1}
+    assert summary["same_task_retry_success_closes"] == 1
+
+
+def test_legacy_completion_is_not_backfilled_as_first_after_retry(tmp_path, monkeypatch):
+    from pa_agent.monitoring import audit
+    from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
+    from tests.unit.test_monitoring_recovery import _task
+
+    task = _task()
+    now = max(task.created_at_ms, task.payload.frame.bars[0].ts_open + 3_600_000) + 100
+    monkeypatch.setattr(audit.time, "time", lambda: (now + 0.125) / 1000)
+    path = tmp_path / "monitor.sqlite3"
+    store = audit.SchedulerAuditStore(path, require_frozen_payload=True)
+    accepted = SubmissionResult("accepted", task.task_id, task.asset_key)
+    assert store.record_submission(task, accepted)
+    assert store.record_completion(JobCompletion(task=task, status="failed"))
+    with sqlite3.connect(path) as db:
+        db.execute("DROP TABLE monitoring_first_completions")
+
+    store = audit.SchedulerAuditStore(path, require_frozen_payload=True)
+    assert store.record_submission(task, accepted)
+    assert store.record_completion(JobCompletion(task=task, status="completed"))
+    group = read_forward_coverage(path, now_ms=now)["groups"][0]
+    assert group["legacy_first_completion_count"] == 1
+    assert group["same_task_retry_success_closes"] == 0
+    assert group["first_accepted_terminal_outcomes"] == {}
+    assert group["successful_source_closes"] == 1

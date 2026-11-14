@@ -101,6 +101,9 @@ function renderForward(data){
     line(node,`任务运行 p50 ${number(g.execution_latency_p50_ms)} ms · p90 ${number(g.execution_latency_p90_ms)} ms`);
     if(g.future_completion_count||g.unknown_completion_time_count)line(node,`晚于报告时钟的完成回执 ${number(g.future_completion_count)} · 完成时钟缺失或无效 ${number(g.unknown_completion_time_count)}`);
     if(g.legacy_completion_clock_count)line(node,`旧表完成时钟不可用 ${number(g.legacy_completion_clock_count)} · 本组保留当前账本记录口径，无法核验过去报告时点的完成率。`);
+    const first=object(g.first_accepted_terminal_outcomes);
+    if(Object.keys(first).length||g.later_revision_success_closes||g.legacy_first_completion_count)
+      line(node,`首次受理终态 · 成功 ${number(first.successful??0)} · 失败 ${number(first.failed??0)} · 过期 ${number(first.expired??0)} · 同任务重试后成功 ${number(g.same_task_retry_success_closes)} · 修订后成功 ${number(g.later_revision_success_closes)} · 旧任务首次终态未知 ${number(g.legacy_first_completion_count)}`);
     const reasons=object(g.failure_reasons),reasonLabels={quota_exhausted:'额度耗尽',
       transient_rate_limit:'普通限流',rate_limit_unspecified:'限流类型未确定',
       unknown_execution:'CLI 异常原因未确定',output_or_request:'契约或请求拒绝',
