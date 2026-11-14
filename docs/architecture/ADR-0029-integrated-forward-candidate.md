@@ -18,6 +18,8 @@ F2b新增显式Profile选择`evidence_transport_policy=stable_forward_evidence_v
 
 ## 冻结执行政策
 
+2026-11-15 I11出站控制工程采用外置域名代理与分析UID防火墙，见[专项验收](../quality/codex_egress_acceptance.md)。Worker的模型和认证出站纳入该控制，stdio MCP沿原冻结材料边界。候选还限制本地解析委托路径，配置最终代理环境及安装失败回滚。Linux实际生效和本人凭据操作均待完成，具体三角色复核与本地证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4b-i11域名控制工程及windows元数据)。
+
 `DemoExecutionPolicy` 增加可空退出模式、最低净RR和突破入场容忍。None省略以保持旧控制、摘要与客户ID。Host对新任务冻结；Worker按每笔自身的协议执行。旧任务不升级。
 
 新 `exit_order_type=stop_market_tp_limit` 使用last触发市价SL、原价限价TP。应急使用reduce-only市价，实际回报和数量归属完整核对，触发/ACK不等于成交。TP未成交、滑点、资金费风险继续披露。新能力使用独立验收名单，不能凭旧双限价验收证书放行。

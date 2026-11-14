@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-15：v1出站控制本地工程
+
+F4b新增独立域名代理、分析用户防火墙及服务drop-in，完成120项本地受影响回归和安装器回滚验证。Linux内核/Squid/认证/CLI实际生效待验，I11保持开放。Windows元数据发现deepseek_api.txt的Users读取与Authenticated Users修改权限，用户确认轮换尚未完成。新出站文件尚未纳入F4a的697c2ce安装包，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4b-i11域名控制工程及windows元数据)。
+
 ## 2026-11-15：v1完整Windows候选
 
 F4a在已提交源码697c2ce的独立目录和锁定环境完成2855项not-live，安装目录的51份资源、44份运行依赖和五个CLI入口通过核验。浏览器验收按用户本日指示跳过。Linux、网络白名单、本人凭据操作与真实前向仍待完成，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4a-v1提交版windows及安装包验收)。

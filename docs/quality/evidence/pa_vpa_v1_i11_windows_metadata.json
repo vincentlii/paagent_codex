@@ -1,0 +1,103 @@
+{
+  "protocol": "i11_windows_metadata_v1",
+  "platform": "Windows",
+  "files": [
+    {
+      "relative_path": "deepseek_api.txt",
+      "exists": true,
+      "length": 35,
+      "acl_entries": [
+        {
+          "rights": "Modify, Synchronize",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "local_principal_1"
+        },
+        {
+          "rights": "Modify, Synchronize",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "local_principal_2"
+        },
+        {
+          "rights": "Modify, Synchronize",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "local_principal_3"
+        },
+        {
+          "rights": "Modify, Synchronize",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "local_principal_4"
+        },
+        {
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "S-1-5-32-544"
+        },
+        {
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "S-1-5-18"
+        },
+        {
+          "rights": "Modify, Synchronize",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "S-1-5-11"
+        },
+        {
+          "rights": "ReadAndExecute, Synchronize",
+          "type": "Allow",
+          "inherited": true,
+          "principal": "S-1-5-32-545"
+        }
+      ],
+      "tracked": false,
+      "history_commits": 0
+    },
+    {
+      "relative_path": "config/api_key",
+      "exists": false,
+      "tracked": false,
+      "history_commits": 0
+    },
+    {
+      "relative_path": "config/dashboard_token",
+      "exists": false,
+      "tracked": false,
+      "history_commits": 0
+    },
+    {
+      "relative_path": "config/demo.env",
+      "exists": false,
+      "tracked": false,
+      "history_commits": 0
+    }
+  ],
+  "profiles": [
+    {
+      "profile_type": "all_users_current_host",
+      "exists": false
+    },
+    {
+      "profile_type": "all_users_all_hosts",
+      "exists": false
+    },
+    {
+      "profile_type": "current_user_current_host",
+      "exists": false
+    },
+    {
+      "profile_type": "current_user_all_hosts",
+      "exists": false
+    }
+  ],
+  "secret_contents_read": false,
+  "credential_rotation": "owner_pending_confirmed_2026-11-15",
+  "powershell_version": "7.6.9",
+  "profile_scope": "four standard profiles of current PowerShell host only"
+}

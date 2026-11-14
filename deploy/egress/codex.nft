@@ -1,0 +1,6 @@
+# Dedicated per-user table, loaded in a single transaction.
+add table inet pa_agent_codex_egress
+flush table inet pa_agent_codex_egress
+add chain inet pa_agent_codex_egress output { type filter hook output priority -5; policy accept; }
+add rule inet pa_agent_codex_egress output meta skuid "pa-agent-codex" ip daddr 127.0.0.1 tcp dport 18443 counter accept
+add rule inet pa_agent_codex_egress output meta skuid "pa-agent-codex" counter reject

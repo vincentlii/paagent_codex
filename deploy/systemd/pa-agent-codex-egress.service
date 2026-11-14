@@ -1,0 +1,16 @@
+[Unit]
+Description=PA Agent Codex user egress firewall
+Before=pa-agent-codex-worker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/pa-agent-egress/codex.nft
+RemainAfterExit=yes
+# Stopping this unit retains the deny rules. Explicit maintenance owns removal.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=CAP_NET_ADMIN

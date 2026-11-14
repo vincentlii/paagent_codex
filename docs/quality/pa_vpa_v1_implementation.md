@@ -11,7 +11,7 @@
 | F2 Runtime变量 | F2a参数与F2b新任务传输排序、完整知识及失败指标已实现，阶段回归见下文 | 供应方支持、缓存命中、真实成本/耗时和专业质量仍依V02/V03 |
 | I07运行可用性 | 额度与连接故障细分、E13三处预算、资格时段覆盖、接收时钟、Host告警和首次终态留存有本地证据 | 自然覆盖、实际失败分布与性能依V02 |
 | F3其他执行/数据/统计 | F3a–F3k执行、数据、统计和拒绝审计已完成对应本地验收，原C1–C6证据保留 | I02历史VPS取证与当前保护异常、现场新组合验收仍开放，I03真实成本和经济性依V01/V02/V04 |
-| F4本地/Linux/网络/凭据 | F4a新候选Windows完整2855项通过，安装目录资源、依赖及CLI已核验 | Linux、出站控制及本人凭据操作依赖；真实浏览器已由用户明确跳过 |
+| F4本地/Linux/网络/凭据 | F4a基线Windows完整2855项通过；F4b出站组件与Windows元数据已做本地核验 | F4b合并后候选需重建；Linux、出站实际生效与本人凭据操作依赖；真实浏览器由用户明确跳过 |
 | F5现场与切换 | 只有2026-11-07暂停历史回执 | 新鲜对账、旧计划安全排空、真实链及新组合能力 |
 | F6真实前向 | 未开始v1窗口 | V02–V05与28天首报，证据不足不判达标 |
 
@@ -26,6 +26,18 @@ Windows Python 3.11.15隔离环境按仓库CI的vps/tradingview/cursor/dev组合
 2026-11-15用户明确跳过真实浏览器验收。操作工具此前因无法可靠确认Windows浏览器URL停止，未取得完整浏览器结果。相应项目记为用户跳过，本地HTTP/JS相关回归包含在上述完整套件。测试看板服务已正常退出。
 
 PA复核覆盖普通PA/off/shadow/联合、Gate/失败及订单数学的完整回归，未据工程测试推断策略表现。VPA复核涵盖独立证据、联合权限、完整知识和历史身份。架构复核涵盖源码隔离、锁定依赖、安装资源、状态目录及真实安装入口。[Windows最终回执](evidence/pa_vpa_v1_f4a_windows.xml) [首次收集回执](evidence/pa_vpa_v1_f4a_collection.xml) [交付核验摘要](evidence/pa_vpa_v1_f4a_artifact.json) 本地候选位于`dist/pa-vpa-v1-20261115`。Linux、I11网络/本人凭据操作、I12现场安全切换与V01–V05仍待完成。
+
+## F4b I11域名控制工程及Windows元数据
+
+逐项核对简化v1 I11、完整指南P0.1（第6页）及审查报告安全部分（第12页，R16/R17）。普通Codex命令代理不覆盖客户端模型/认证请求，故选择独立Squid域名代理和分析UID的nftables表。初始清单chatgpt.com/auth.openai.com需在实际CLI现场确认充分性，额外目标必须明确加入精确清单。新安装入口为deploy/install_codex_egress.sh，提供代理、用户级防火墙、Worker drop-in和域名校验CLI，具体拓扑、安装及恢复见[专项验收](codex_egress_acceptance.md)。
+
+单一只读代理发现并促成修复旧EnvironmentFile覆盖代理值、逐文件安装失败无恢复、本地AF_UNIX委托DNS、共享CDN的SNI路径，以及Squid静态context缺失导致SNI检查关闭等问题。最终环境文件在原文件后追加，NO_PROXY在最终环境移除；Worker限制native ABI、IPv4/IPv6套接字、禁用io_uring并隔离常见本地解析路径。Squid peek ClientHello后按域名SNI splice，配置独立CA:FALSE静态context，校验证书有效期及公钥匹配。九个既有目标文件在提交前备份，失败恢复原文件与权限，恢复失败保留备份。该代理末轮未发现新的静态确定问题，运行结果仍待Linux实测。
+
+120项本地受影响回归通过，覆盖域名/IP/注入/容量边界、正常CLI安全输出、原Worker/部署/恢复及完整记录。安装器实际cleanup函数经Bash在临时目录执行，验证普通失败恢复旧文件、删除新文件，以及恢复失败保留备份。Bash -n与关键静态检查通过。此证据包括配置和Bash逻辑，不证明Linux内核、systemd或Squid已生效。[阶段回执](evidence/pa_vpa_v1_f4b.xml) [组件与复核摘要](evidence/pa_vpa_v1_f4b_artifact.json)
+
+Windows只查必要元数据，deepseek_api.txt存在且35字节，当前Git所有可达分支的该路径提交数为0；ACL含Users读取和Authenticated Users修改。当前PowerShell四个标准profile均不存在。自定义主体标识在回执中匿名化，文件内容未读取。用户在2026-11-15确认尚未轮换并要求继续其他工程，轮换、旧值失效及后续安全存储维持本人待办。原报告的macOS启动输出和0666描述不替代本次Windows证据。[元数据回执](evidence/pa_vpa_v1_i11_windows_metadata.json)
+
+PA复核确认策略、Router与结构订单权限由原链持有。VPA复核确认网络失败沿运行失败报告，不变成无增量或市场等待。架构复核覆盖固定目标、DNS/CDN、IPv4/IPv6、本地委托路径、环境优先级、服务故障与回滚。Linux还必须验证静态context启用、错配/缺失SNI、seccomp真实生效、实际CLI/stdio/认证刷新、DNS变化、逐点安装失败及代理故障恢复。无SNI时Squid按官方语义回退CONNECT，TLS内的HTTP内容及加密ClientHello有明确观察边界。I11保持开放。F4a的697c2ce安装包不含本阶段新文件，合并后的完整候选仍需I10重建验收。
 
 ## F1a 知识交付修复
 

@@ -1,0 +1,32 @@
+[Unit]
+Description=PA Agent Codex domain egress proxy
+Wants=network-online.target
+After=network-online.target
+Before=pa-agent-codex-worker.service
+
+[Service]
+Type=simple
+User=pa-agent-egress
+Group=pa-agent-egress
+ExecStart=/usr/sbin/squid -N -f /etc/pa-agent-egress/squid.conf
+Restart=on-failure
+RestartSec=5s
+RuntimeDirectory=pa-agent-egress
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadOnlyPaths=/etc/pa-agent-egress
+InaccessiblePaths=-/var/lib/pa-agent -/var/lib/pa-agent-control -/var/lib/pa-agent-codex -/var/lib/pa-agent-execution
+InaccessiblePaths=-/etc/pa-agent -/etc/pa-agent-demo
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

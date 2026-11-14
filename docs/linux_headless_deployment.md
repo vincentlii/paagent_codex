@@ -31,6 +31,8 @@ sudo bash deploy/install_vps.sh
 
 ## 2. 默认单资产 XAU 与白名单选择
 
+PA/VPA简化v1还要求分析Worker的域名出站控制。基础安装后按[出站控制与Linux验收](quality/codex_egress_acceptance.md)安装独立代理、防火墙和Worker drop-in，完成I11允许/拒绝、认证、MCP与恢复验收后再进入v1前向。该项当前仍待Linux现场验证。
+
 首次安装会从 `config/settings.vps.example.json` 创建：
 
 ```text

@@ -1,0 +1,45 @@
+{
+  "protocol": "codex_egress_local_engineering_v1",
+  "source_base_commit": "72d5028",
+  "tests": {
+    "tests": 120,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "seconds": 10.433,
+  "bash_syntax": "passed under native Windows Git Bash",
+  "bash_rollback_execution": "previous files restored, new files removed, backup retained when restore fails",
+  "critical_ruff": "E9,F63,F7,F82 passed",
+  "static_files_sha256": {
+    "deploy/egress/allowed-domains.txt": "3a3d98c1feb06fb5c1e1a9a699bd4c8437a1b1f587f1717ecabffffe67cdc89e",
+    "deploy/egress/codex.nft": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+    "deploy/egress/proxy.env": "db6182fc76827da40247637fcf7ab826264040b8363b094f2b5c15a5340a4e0c",
+    "deploy/egress/squid.conf": "fb1c98c36b102d63689089be5ef1438f54fbe0b3b4f7961796e0450e64ee6bf9",
+    "deploy/install_codex_egress.sh": "3e7f04e7bef41de36a345de36daba9fb12fca569b53aeaa8fe310a5e86349206",
+    "deploy/systemd/pa-agent-codex-egress.conf": "635ed5ae9a015b872ff0ede8cb09767fff66c52b745b991ac6806cb760141948",
+    "deploy/systemd/pa-agent-codex-egress.service": "be5119d0189637316ffc44b8302555f062103bf9d807afb097dba5303117b0a2",
+    "deploy/systemd/pa-agent-codex-proxy.service": "8e15bc0fdc78b535a5e8275bb567925d1485479d5b2d93855952b4bb58bd7ebf",
+    "pa_agent/operations/codex_egress.py": "b2b48c6c6983304f3cf6eb6da9b9af6c89e15c1f3e2facff15be199eb1d5d5d3",
+    "tests/unit/test_codex_egress.py": "d9634214208ea1d3cf0b257cc6a85874280121d8f68047e3c12ff6773f26b6ed"
+  },
+  "review": {
+    "agents": 1,
+    "rounds": 3,
+    "corrected": [
+      "proxy environment precedence",
+      "partial-install rollback",
+      "local resolver delegation",
+      "visible TLS SNI filtering",
+      "static TLS context initialization",
+      "native ABI and io_uring paths"
+    ],
+    "final_static_review": "no further statically established issue found",
+    "runtime_effectiveness": "unverified"
+  },
+  "owner_credential_rotation": "pending, user confirmed on 2026-11-15",
+  "linux_acceptance": "pending",
+  "browser": "skipped_by_user",
+  "packaged_candidate": "F4a source 697c2ce package predates this component",
+  "temporary_paths_cleaned": 11
+}
