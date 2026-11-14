@@ -1,0 +1,67 @@
+{
+  "protocol": "pa_vpa_local_candidate_handoff_v1",
+  "source_commit": "697c2cea0cf70d775bfdf342e57dfb79645d89b6",
+  "source_tree": "a20ab8f6d8f2dd1b0e61fb94f7432e9a1447ab82",
+  "source_files_unchanged_after_tests": 824,
+  "wheel": "pa_agent-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "04f77af6ce383b06838f3e0a7f5d3952c40436e09a0447066e07420560c8b2a2",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "pyproject_blob_sha256": "c06a72c51dd48c5248d77bfa8077f0dee2583c562d4096f1d14f663ee055c7af",
+  "source_scope_document_sha256": {
+    "实施指南简化.md": "cdfe9dac71c90012b725d8e8d6e82099f735a4df2ecd281fc55b4be26bdb9251",
+    "PA+VPA+交易机器人优化与改造实施指南.pdf": "71262c3c732b5a51c4a824ac1ef4eea771f22c23f895ba8ea7cca559d488377f",
+    "PA+VPA+交易机器人全面审查报告.pdf": "902809da596b0e70ce359527cf52bd5e3b64158d85264e83fdd1152f14e677dc"
+  },
+  "acceptance_scope_document_sha256": {
+    "实施指南简化.md": "2326a1ae08a5e87633d9f48634a168ea7f152fb62793508ec5d75cc90ad679bb",
+    "PA+VPA+交易机器人优化与改造实施指南.pdf": "71262c3c732b5a51c4a824ac1ef4eea771f22c23f895ba8ea7cca559d488377f",
+    "PA+VPA+交易机器人全面审查报告.pdf": "902809da596b0e70ce359527cf52bd5e3b64158d85264e83fdd1152f14e677dc"
+  },
+  "runtime_assets_digest": "9d8b0cb061a060bc7d71ba5a0d85d320a72c986249c771ad920c36e953626232",
+  "runtime_only_asset_digest": "be6edc36efaf8369e717b28932fb8f12dedb4fb8e9bc4ce7361c3e121d979a57",
+  "runtime_assets_digest_method": "sha256(canonical_json(sorted relative-path to sha256 mapping))",
+  "validation": {
+    "windows_not_live": {
+      "tests": 2855,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "seconds": 179.31,
+      "junit": "checks/windows-not-live-final.xml"
+    },
+    "critical_ruff": "E9,F63,F7,F82 passed",
+    "test_dependency_distributions": 68,
+    "runtime_dependency_distributions": 44,
+    "dependency_check": "passed for test and runtime environments",
+    "installed_wheel": "installed-wheel.json",
+    "browser": "skipped_by_user_2026-11-15",
+    "build_tools": {
+      "python": "3.11.15",
+      "build": "1.5.0",
+      "setuptools": "84.0.0",
+      "wheel": "0.48.0"
+    }
+  },
+  "deployment_status": "windows_local_candidate",
+  "pending": [
+    "Linux not-live and install",
+    "I11 domain-aware egress and credential handoff",
+    "I12 current VPS reconciliation and safe cutover",
+    "V01 product canaries",
+    "V02/V03 real model runtime and professional review",
+    "V04/V05 fixed forward window and analysis"
+  ],
+  "installed_assets": 51,
+  "cli_help": {
+    "pa_agent.headless": "passed",
+    "pa_agent.dashboard": "passed",
+    "pa_agent.agent_runtime.spool_worker": "passed",
+    "pa_agent.operations.forward_report": "passed",
+    "pa_agent.operations.forward_freeze_cli": "passed"
+  },
+  "headless_without_qt_ict": true,
+  "handoff_checksum_files_verified": 12,
+  "manifest_sha256": "0f25137193491bf55fcf799981bab5c1b098391ea4cebaa9a7c14c5f58085426",
+  "installed_wheel_evidence_sha256": "194d00ca837cdc787e4adae620ef1ebdda09fab2d912d847a32192f73aa53f3e"
+}
