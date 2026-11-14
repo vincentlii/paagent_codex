@@ -69,6 +69,8 @@ def runtime_failure_summary(failure: dict) -> dict:
         label = "CLI 进程启动失败"
     elif diagnostic.get("phase") == "process_budget":
         label = "VPA 预算停止" if failure.get("stage") == "vpa_evidence" else "分析预算停止"
+    elif diagnostic.get("unavailable_reason") == "network_connection":
+        label = labels["connection"]
     elif kind == "unavailable" and last.get("model_call_started") is False:
         label = "熔断准入等待／拦截"
     result = {"schema_version": 1, "failure_kind": kind, "label": label,
@@ -80,6 +82,35 @@ def runtime_failure_summary(failure: dict) -> dict:
     if type(last.get("model_call_started")) is bool:
         result["model_call_started"] = last["model_call_started"]
     return result
+
+
+_COVERAGE_REASONS = {
+    "authentication": "authentication",
+    "quota": "quota_exhausted",
+    "rate_limited": "rate_limited",
+    "timeout": "timeout",
+    "connection": "network_connection",
+    "unavailable": "unavailable",
+    "internal": "internal",
+}
+RUNTIME_COVERAGE_REASONS = frozenset(_COVERAGE_REASONS.values()) | {
+    "transient_rate_limit", "rate_limit_unspecified", "output_or_request",
+    "unknown_execution", "budget", "circuit_open",
+}
+
+
+def runtime_coverage_reason(summary: dict) -> str | None:
+    """Classify a Host-validated runtime summary for the scheduler ledger."""
+    diagnostic = summary.get("diagnostic") or {}
+    if diagnostic.get("phase") == "process_budget":
+        return "budget"
+    if diagnostic:
+        return (diagnostic.get("rate_limit_reason") or diagnostic.get("unavailable_reason")
+                or diagnostic["category"])
+    kind = summary.get("failure_kind")
+    if kind == "unavailable" and summary.get("model_call_started") is False:
+        return "circuit_open"
+    return _COVERAGE_REASONS.get(kind)
 
 
 def classify_provider_exception(exc: BaseException) -> ProviderFailure:

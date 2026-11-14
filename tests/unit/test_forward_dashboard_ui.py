@@ -139,7 +139,7 @@ def test_scheduled_coverage_precedes_separate_registered_denominator():
     )
 
 
-def test_coverage_displays_distinct_quota_and_throttle_reasons():
+def test_coverage_displays_distinct_quota_throttle_and_network_reasons():
     _run_js(
         {"status": "available", "coverage_groups": [{
             "failure_reasons": {
@@ -147,6 +147,9 @@ def test_coverage_displays_distinct_quota_and_throttle_reasons():
                 "transient_rate_limit": 3,
                 "rate_limit_unspecified": 1,
                 "unknown_execution": 4,
+                "network_connection": 6,
+                "unavailable": 7,
+                "internal": 8,
                 "PRIVATE": 5,
             },
         }]},
@@ -155,6 +158,9 @@ def test_coverage_displays_distinct_quota_and_throttle_reasons():
         assert.match(text(),/普通限流 3/);
         assert.match(text(),/限流类型未确定 1/);
         assert.match(text(),/CLI 异常原因未确定 4/);
+        assert.match(text(),/连接故障 6/);
+        assert.match(text(),/服务不可用 7/);
+        assert.match(text(),/内部错误原因未确定 8/);
         assert.doesNotMatch(text(),/PRIVATE/);
         """,
     )

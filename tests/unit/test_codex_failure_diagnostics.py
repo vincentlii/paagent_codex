@@ -26,7 +26,7 @@ from pa_agent.ai.codex_analysis_backend import (
     CodexCircuitBreaker,
     FullChainFallbackRequired,
 )
-from pa_agent.ai.provider_failures import ModelCallFailure
+from pa_agent.ai.provider_failures import ModelCallFailure, ProviderFailure
 from pa_agent.monitoring.analysis_runner import AnalysisRunResult
 from pa_agent.monitoring.audit import SchedulerAuditStore
 from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
@@ -170,6 +170,24 @@ def _spooled_failure(
             "internal",
             "unknown_execution",
         ),
+        (
+            {"message": "Connection reset by peer PRIVATE https://secret.example/?token=SECRET"},
+            "network_connection",
+            "unavailable",
+            "unavailable",
+        ),
+        (
+            {"status_code": 503, "message": "Upstream connection reset"},
+            None,
+            "unavailable",
+            "unavailable",
+        ),
+        (
+            {"message": "required mcp server failed to start"},
+            None,
+            "unavailable",
+            "unavailable",
+        ),
     ],
 )
 def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
@@ -177,10 +195,10 @@ def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
 ):
     failure = _spooled_failure(tmp_path, error)
     assert failure.failure.kind == kind
-    assert failure.failure.retryable is (kind == "rate_limited")
+    assert failure.failure.retryable is (kind in {"rate_limited", "unavailable"})
     diagnostic = failure.attempts[0]["worker_diagnostic"]
     assert diagnostic["category"] == category
-    assert diagnostic.get("rate_limit_reason") == reason
+    assert (diagnostic.get("rate_limit_reason") or diagnostic.get("unavailable_reason")) == reason
 
     task = _task()
     record = _build_empty_record(task.payload.frame, None, monitoring_task_id=task.task_id)
@@ -192,7 +210,9 @@ def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
     run = audit.get_run(record.meta.run_id)
     assert json.loads(run["review_context_json"])["runtime_failure"]["diagnostic"] == diagnostic
     projected = read_recent_runs(analysis)[0]
-    assert projected.get("rate_limit_reason") == reason
+    assert (projected.get("rate_limit_reason") or projected.get("unavailable_reason")) == reason
+    if reason == "network_connection":
+        assert projected["failure_label"] == "连接故障"
 
     monitor = tmp_path / "monitoring.sqlite3"
     scheduler = SchedulerAuditStore(monitor, require_frozen_payload=True)
@@ -216,7 +236,7 @@ def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
         "rate_limited": int(kind == "rate_limited"),
         "circuit_open": 0,
         "budget": 0,
-        "other": int(kind == "internal"),
+        "other": int(kind in {"internal", "unavailable"}),
     }
     assert group["failure_reasons"] == {reason or category: 1}
     report = read_forward_report(
@@ -253,6 +273,47 @@ def test_diagnostic_white_list_omits_unrecognised_optional_reason(reason):
 def test_quota_subreason_cannot_attach_to_unknown_execution():
     legacy = {"schema_version": 1, "phase": "turn.failed", "category": "unknown_execution"}
     assert safe_worker_diagnostic({**legacy, "rate_limit_reason": "quota_exhausted"}) == legacy
+
+
+@pytest.mark.parametrize("category,phase,status,reason", [
+    ("unknown_execution", "turn.failed", None, "network_connection"),
+    ("unavailable", "process_start", None, "network_connection"),
+    ("unavailable", "turn.failed", 503, "network_connection"),
+    ("unavailable", "turn.failed", None, ["network_connection"]),
+    ("unavailable", "turn.failed", None, "PRIVATE"),
+])
+def test_network_subreason_requires_matching_failure_evidence(category, phase, status, reason):
+    legacy = {"schema_version": 1, "phase": phase, "category": category}
+    if status is not None:
+        legacy["status_code"] = status
+    assert safe_worker_diagnostic({**legacy, "unavailable_reason": reason}) == legacy
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [("connection", "network_connection"), ("authentication", "authentication"),
+     ("timeout", "timeout"), ("quota", "quota_exhausted"), ("internal", "internal")],
+)
+def test_scheduler_reports_typed_provider_failure_without_worker_diagnostic(tmp_path, kind, expected):
+    task = _task()
+    monitor = tmp_path / "monitoring.sqlite3"
+    store = SchedulerAuditStore(monitor, require_frozen_payload=True)
+    assert store.record_submission(task, SubmissionResult("accepted", task.task_id, task.asset_key))
+    record = _build_empty_record(task.payload.frame, None, monitoring_task_id=task.task_id)
+    record.exception = TwoStageOrchestrator._provider_failure_payload(
+        ModelCallFailure(ProviderFailure(kind, "PRIVATE: rate limit SECRET")), stage="stage1"
+    )
+    result = AnalysisRunResult(record, "unavailable_provider", False, False, True, True)
+    assert store.record_completion(JobCompletion(task=task, status="completed", result=result))
+    with sqlite3.connect(monitor) as db:
+        assert "SECRET" not in db.execute("SELECT error_message FROM monitoring_jobs").fetchone()[0]
+    now = task.payload.frame.bars[0].ts_open + 3_600_000
+    report = read_forward_report(tmp_path / "execution.sqlite3", tmp_path / "analysis.sqlite3",
+                                 monitor, now_ms=now)
+    public = public_forward_summary(report)["coverage_groups"][0]
+    assert public["failure_reasons"] == {expected: 1}
+    assert public["failure_classes"]["rate_limited"] == int(kind == "quota")
+    assert "SECRET" not in json.dumps(public)
 
 
 def test_public_report_filters_subreason_keys_and_counts():
@@ -323,7 +384,9 @@ def test_spool_does_not_trust_free_text_in_diagnosed_error():
 
 
 @pytest.mark.parametrize("fallback", [False, True])
-@pytest.mark.parametrize("error", [{"status_code": 402}, {"status_code": 429}])
+@pytest.mark.parametrize("error", [
+    {"status_code": 402}, {"status_code": 429}, {"message": "network is unreachable"},
+])
 def test_subreason_preserves_existing_circuit_and_fallback_selection(tmp_path, error, fallback):
     circuit = CodexCircuitBreaker(failure_threshold=1, cooldown_seconds=60, clock=lambda: 100)
     failure = _spooled_failure(tmp_path, error, circuit=circuit, fallback=fallback)

@@ -280,6 +280,9 @@ def test_auto_mode_requests_full_chain_fallback_only_for_availability(
 
 
 def test_backend_rejects_role_when_full_cycle_budget_is_already_exhausted() -> None:
+    from pa_agent.ai.provider_failures import runtime_coverage_reason, runtime_failure_summary
+    from pa_agent.orchestrator.two_stage import TwoStageOrchestrator
+
     worker = MagicMock()
     publisher = MagicMock()
     ticks = iter([100.0, 701.0])
@@ -300,6 +303,10 @@ def test_backend_rejects_role_when_full_cycle_budget_is_already_exhausted() -> N
         )
 
     assert caught.value.failure.kind == "timeout"
+    summary = runtime_failure_summary(
+        TwoStageOrchestrator._provider_failure_payload(caught.value, stage="stage1")
+    )
+    assert runtime_coverage_reason(summary) == "budget"
     publisher.assert_not_called()
     worker.run.assert_not_called()
 
@@ -346,6 +353,8 @@ def test_single_agent_failed_usage_reaches_ledger_without_child_collaboration(tm
 def test_current_role_cycle_budget_stops_without_availability_fallback():
     from dataclasses import replace
     from pa_agent.agent_runtime.codex_worker import CodexWorkerStopped
+    from pa_agent.ai.provider_failures import runtime_coverage_reason, runtime_failure_summary
+    from pa_agent.orchestrator.two_stage import TwoStageOrchestrator
 
     backend = CodexAnalysisRoleBackend(
         worker=MagicMock(), publish_job=MagicMock(), request_full_chain_fallback=True,
@@ -360,6 +369,10 @@ def test_current_role_cycle_budget_stops_without_availability_fallback():
     assert caught.value.failure.kind == "role_stopped"
     assert isinstance(caught.value.original, CodexWorkerStopped)
     assert caught.value.original.stop.status == "incomplete"
+    summary = runtime_failure_summary(
+        TwoStageOrchestrator._provider_failure_payload(caught.value, stage="stage1")
+    )
+    assert runtime_coverage_reason(summary) == "budget"
     assert backend._circuit.snapshot()["failures"] == 0
 
 

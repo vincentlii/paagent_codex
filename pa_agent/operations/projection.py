@@ -227,9 +227,10 @@ def _enrich_operational_quality(run: dict[str, Any], review_json: str | None) ->
                 }]})
             run["failure_label"] = safe_failure.get("label")
             run["failure_stage"] = safe_failure.get("stage")
-            reason = (safe_failure.get("diagnostic") or {}).get("rate_limit_reason")
-            if reason:
-                run["rate_limit_reason"] = reason
+            diagnostic = safe_failure.get("diagnostic") or {}
+            for key in ("rate_limit_reason", "unavailable_reason"):
+                if key in diagnostic:
+                    run[key] = diagnostic[key]
         first_pass = (quality.get("first_pass") or {}).get("clean")
         metrics = quality.get("metrics") or {}
     except (TypeError, ValueError, AttributeError):

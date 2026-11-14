@@ -1759,12 +1759,12 @@ def _classify_failed_process(
         for token in ("invalid_json_schema", "invalid json schema", "invalid_request", "output schema")
     ):
         return diagnosed(CodexWorkerOutputError("Codex request was rejected" + suffix), "output_or_request")
-    if (status is not None and status >= 500) or any(
+    network_error = any(
+        token in detail for token in ("connection refused", "connection reset", "network is unreachable")
+    )
+    if network_error or (status is not None and status >= 500) or any(
         token in detail
         for token in (
-            "connection refused",
-            "connection reset",
-            "network is unreachable",
             "temporary failure",
             "service unavailable",
             "required mcp server failed to start",
@@ -1772,7 +1772,10 @@ def _classify_failed_process(
             "mcp server timed out",
         )
     ):
-        return diagnosed(CodexWorkerUnavailable("Codex CLI was unavailable" + suffix), "unavailable")
+        error = diagnosed(CodexWorkerUnavailable("Codex CLI was unavailable" + suffix), "unavailable")
+        if network_error and status is None:
+            error.diagnostic["unavailable_reason"] = "network_connection"
+        return error
     return diagnosed(CodexWorkerExecutionError("Codex execution failed; cause is unknown" + suffix), "unknown_execution")
 
 
@@ -1802,6 +1805,12 @@ def safe_worker_diagnostic(value: Any) -> dict[str, Any]:
         "quota_exhausted", "transient_rate_limit", "rate_limit_unspecified",
     ):
         result["rate_limit_reason"] = value["rate_limit_reason"]
+    if (value["category"] == "unavailable"
+            and value["phase"] in {"process_exit", "thread.started", "turn.started",
+                                   "turn.completed", "turn.failed", "error"}
+            and "status_code" not in result
+            and value.get("unavailable_reason") == "network_connection"):
+        result["unavailable_reason"] = "network_connection"
     return result
 
 

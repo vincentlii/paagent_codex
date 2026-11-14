@@ -695,7 +695,9 @@ class CodexAnalysisRoleBackend:
 
     def _raise_cycle_exhausted(self, request: AnalysisRoleRequest) -> None:
         attempts = ({"stage": request.role, "analysis_backend": self.backend_id,
-                     "model_call_started": False, "admission_wait_ms": self._admission_wait_ms},)
+                     "model_call_started": False, "admission_wait_ms": self._admission_wait_ms,
+                     "worker_diagnostic": {"schema_version": 1, "phase": "process_budget",
+                                           "category": "timeout", "budget_source": "cycle"}},)
         if request.agent_context and request.role in {"stage1", "stage2", "vpa_evidence"}:
             from pa_agent.ai.role_contracts import AnalysisRoleStop
             stopped = CodexWorkerStopped(AnalysisRoleStop(

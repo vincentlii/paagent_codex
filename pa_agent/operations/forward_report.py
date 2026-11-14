@@ -8,6 +8,7 @@ from contextlib import closing, contextmanager
 from decimal import Decimal
 from pathlib import Path
 
+from pa_agent.ai.provider_failures import RUNTIME_COVERAGE_REASONS
 from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, DemoReceipt, digest
 from pa_agent.operations.demo_plan_view import order_ids, plan_view
 from pa_agent.operations.forward_costs import market_stop_deviation, public_market_stop_deviation
@@ -405,8 +406,7 @@ def public_forward_summary(report):
                 'legacy_completion_clock_count') if k in group})
             raw_reasons = group.get('failure_reasons')
             reasons = {key: count for key, count in raw_reasons.items()
-                if key in {'quota_exhausted','transient_rate_limit','rate_limit_unspecified',
-                    'unknown_execution','output_or_request','authentication','rate_limited','timeout','unavailable'}
+                if key in RUNTIME_COVERAGE_REASONS
                 and type(count) is int and 0 < count < 2**63} if isinstance(raw_reasons,dict) else {}
             if reasons:
                 result['coverage_groups'][-1]['failure_reasons'] = reasons

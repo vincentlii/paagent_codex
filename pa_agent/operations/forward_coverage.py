@@ -17,6 +17,7 @@ from contextlib import closing
 from pathlib import Path
 
 from pa_agent.agent_runtime.codex_worker import safe_worker_diagnostic
+from pa_agent.ai.provider_failures import RUNTIME_COVERAGE_REASONS, runtime_coverage_reason
 from pa_agent.operations.forward_selection import first_accepted
 
 HOUR_MS = 3_600_000
@@ -53,12 +54,11 @@ def _outcome(job):
     )
 
 
-def _failure_class(job):
-    diagnostic = _job_diagnostic(job)
-    if diagnostic:
-        if diagnostic["category"] == "rate_limited":
+def _failure_class(job, reason):
+    if reason:
+        if reason in {"quota_exhausted", "transient_rate_limit", "rate_limit_unspecified", "rate_limited"}:
             return "rate_limited"
-        return "budget" if diagnostic["phase"] == "process_budget" else "other"
+        return reason if reason in {"budget", "circuit_open"} else "other"
     # Classify internally; never return any raw exception or error message.
     text = " ".join(
         str(job.get(key) or "").lower()
@@ -78,6 +78,13 @@ def _job_diagnostic(job):
         return safe_worker_diagnostic(json.loads(job.get("worker_diagnostic_json") or "null"))
     except (ValueError, TypeError):
         return {}
+
+
+def _failure_reason(job):
+    reason = job.get("runtime_failure_reason")
+    if isinstance(reason, str) and reason in RUNTIME_COVERAGE_REASONS:
+        return reason
+    return runtime_coverage_reason({"diagnostic": _job_diagnostic(job)})
 
 
 def _percentile(values, fraction):
@@ -119,6 +126,7 @@ def _load_jobs(db, tables, limit, *, now_ms):
         "error_type",
         "error_message",
         "worker_diagnostic_json",
+        "runtime_failure_reason",
         "queue_latency_ms",
         "execution_latency_ms",
     )
@@ -157,7 +165,8 @@ def _load_jobs(db, tables, limit, *, now_ms):
                 row['completion_clock_status'] = 'future'
             if row['completion_clock_status'] != 'known':
                 for field in ('completion_status','analysis_status','analysis_success','error_type',
-                              'error_message','worker_diagnostic_json','queue_latency_ms','execution_latency_ms'):
+                              'error_message','worker_diagnostic_json','runtime_failure_reason',
+                              'queue_latency_ms','execution_latency_ms'):
                     row[field] = None
     return rows
 
@@ -280,10 +289,10 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         )
         if type(event_ms) is int and start_ms < event_ms <= now_ms:
             if outcome in {"failed", "expired", "admission_blocked"}:
-                failures[_failure_class(job)] += 1
-                diagnostic = _job_diagnostic(job)
-                if diagnostic:
-                    reasons[diagnostic.get("rate_limit_reason") or diagnostic["category"]] += 1
+                reason = _failure_reason(job)
+                failures[_failure_class(job, reason)] += 1
+                if reason:
+                    reasons[reason] += 1
             for kind, samples in latencies.items():
                 latency = job.get(f"{kind}_latency_ms")
                 if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:

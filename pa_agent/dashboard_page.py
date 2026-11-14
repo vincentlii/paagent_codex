@@ -104,7 +104,8 @@ function renderForward(data){
     const reasons=object(g.failure_reasons),reasonLabels={quota_exhausted:'额度耗尽',
       transient_rate_limit:'普通限流',rate_limit_unspecified:'限流类型未确定',
       unknown_execution:'CLI 异常原因未确定',output_or_request:'契约或请求拒绝',
-      authentication:'认证失败',rate_limited:'限流',timeout:'调用超时',unavailable:'服务不可用'};
+      authentication:'认证失败',rate_limited:'限流',timeout:'调用超时',unavailable:'服务不可用',
+      network_connection:'连接故障',internal:'内部错误原因未确定',budget:'运行预算停止',circuit_open:'熔断拦截'};
     const details=Object.entries(reasonLabels).filter(([key])=>Number.isSafeInteger(reasons[key])&&reasons[key]>0)
       .map(([key,name])=>`${name} ${number(reasons[key])}`);
     if(details.length)line(node,details.join(' · '));
