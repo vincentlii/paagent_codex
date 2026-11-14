@@ -400,7 +400,9 @@ def public_forward_summary(report):
                 'expected_source_closes','scheduled_successful_closes','scheduled_success_coverage',
                 'unregistered_source_closes','scheduled_coverage_status','denominator_basis',
                 'failure_classes','source_failure_classes','runtime_decisions','queue_latency_p50_ms','queue_latency_p90_ms',
-                'later_revision_success_closes') if k in group})
+                'execution_latency_p50_ms','execution_latency_p90_ms',
+                'later_revision_success_closes','future_completion_count','unknown_completion_time_count',
+                'legacy_completion_clock_count') if k in group})
             raw_reasons = group.get('failure_reasons')
             reasons = {key: count for key, count in raw_reasons.items()
                 if key in {'quota_exhausted','transient_rate_limit','rate_limit_unspecified',

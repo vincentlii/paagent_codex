@@ -116,6 +116,11 @@ def test_scheduled_coverage_precedes_separate_registered_denominator():
                         "other": 4,
                     },
                     "queue_latency_p90_ms": 1234,
+                    "queue_latency_p50_ms": 100,
+                    "execution_latency_p50_ms": 2500,
+                    "execution_latency_p90_ms": 4300,
+                    "future_completion_count": 2,
+                    "unknown_completion_time_count": 1,
                 }
             ],
         },
@@ -127,7 +132,9 @@ def test_scheduled_coverage_precedes_separate_registered_denominator():
       assert.ok(text().indexOf('应有时段覆盖')<text().indexOf('已登记任务口径'));
       assert.match(text(),/UTC 1h.*左开右闭/);
       assert.match(text(),/限流 2.*熔断 1.*预算 3.*其他 4/);
-      assert.match(text(),/排队 p90 1,234 ms/);
+      assert.match(text(),/排队 p50 100 ms.*p90 1,234 ms/);
+      assert.match(text(),/运行 p50 2,500 ms.*p90 4,300 ms/);
+      assert.match(text(),/晚于报告时钟的完成回执 2.*完成时钟缺失或无效 1/);
     """,
     )
 

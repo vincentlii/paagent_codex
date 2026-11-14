@@ -506,6 +506,7 @@ def build_review_projection(
                         "updated_at_epoch",
                         "service_state",
                         "auth_state",
+                        "auth_blocked_since",
                         "runtime_version",
                         "runtime_asset_digest",
                         "codex_binary_digest",

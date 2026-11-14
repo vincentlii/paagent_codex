@@ -94,7 +94,7 @@ def _columns(db, table):
     return {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
 
 
-def _load_jobs(db, tables, limit):
+def _load_jobs(db, tables, limit, *, now_ms):
     if "monitoring_jobs" not in tables:
         return []
     columns = _columns(db, "monitoring_jobs")
@@ -113,12 +113,14 @@ def _load_jobs(db, tables, limit):
         "analysis_status",
         "analysis_success",
         "task_created_at_ms",
+        "completed_at_ms",
         "source_open_ms",
         "source_open",
         "error_type",
         "error_message",
         "worker_diagnostic_json",
         "queue_latency_ms",
+        "execution_latency_ms",
     )
     selection = [f"j.{name}" if name in columns else f"NULL AS {name}" for name in names]
     frozen = "monitoring_frozen_tasks" in tables
@@ -132,17 +134,32 @@ def _load_jobs(db, tables, limit):
         if frozen
         else "NULL AS frozen_source_open"
     )
-    return [
+    has_clock = "completed_at_ms" in columns
+    rows = [
         dict(row)
         for row in db.execute(
             "SELECT "
             + ",".join(selection)
             + " FROM monitoring_jobs j "
             + ("LEFT JOIN monitoring_frozen_tasks f ON f.task_id=j.task_id " if frozen else "")
+            + ("WHERE typeof(j.task_created_at_ms)='integer' AND j.task_created_at_ms<=? " if has_clock else "")
             + "ORDER BY j.task_created_at_ms DESC LIMIT ?",
-            (limit + 1,),
+            (now_ms,limit+1) if has_clock else (limit+1,),
         )
     ]
+    for row in rows:
+        row['completion_clock_status'] = 'known' if has_clock else 'legacy_current_ledger_only'
+        if has_clock and (row['completion_status'] or row['analysis_success']):
+            received = _epoch(row['completed_at_ms'],milliseconds=True)
+            if received is None or received < row['task_created_at_ms']:
+                row['completion_clock_status'] = 'unknown'
+            elif received > now_ms:
+                row['completion_clock_status'] = 'future'
+            if row['completion_clock_status'] != 'known':
+                for field in ('completion_status','analysis_status','analysis_success','error_type',
+                              'error_message','worker_diagnostic_json','queue_latency_ms','execution_latency_ms'):
+                    row[field] = None
+    return rows
 
 
 def _scheduled_fields(windows, jobs, *, start_ms, now_ms, truncated):
@@ -244,7 +261,7 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
     outcomes = Counter()
     failures = Counter(dict.fromkeys(_FAILURES, 0))
     reasons = Counter()
-    latencies = []
+    latencies = {"queue": [], "execution": []}
     unknown = 0
     for job in jobs:
         outcome = _outcome(job)
@@ -267,9 +284,10 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
                 diagnostic = _job_diagnostic(job)
                 if diagnostic:
                     reasons[diagnostic.get("rate_limit_reason") or diagnostic["category"]] += 1
-            latency = job.get("queue_latency_ms")
-            if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:
-                latencies.append(latency)
+            for kind, samples in latencies.items():
+                latency = job.get(f"{kind}_latency_ms")
+                if type(latency) in (int, float) and math.isfinite(latency) and latency >= 0:
+                    samples.append(latency)
     successful = sum(first_accepted(values).get('analysis_success')==1 for values in closes.values())
     recovered = sum(first_accepted(values).get('analysis_success')!=1 and any(v.get('analysis_success')==1 for v in values)
         for values in closes.values())
@@ -286,6 +304,9 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         asset_key=asset,
         cohort_id=cohort,
         task_count=len(jobs),
+        future_completion_count=sum(job['completion_clock_status']=='future' for job in jobs),
+        unknown_completion_time_count=sum(job['completion_clock_status']=='unknown' for job in jobs),
+        legacy_completion_clock_count=sum(job['completion_clock_status']=='legacy_current_ledger_only' for job in jobs),
         latest_task_outcomes=dict(outcomes),
         observed_source_closes=len(closes),
         successful_source_closes=successful,
@@ -298,8 +319,8 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         elapsed_grid_gap_count=gaps,
         failure_classes=dict(failures),
         **({"failure_reasons": dict(reasons)} if reasons else {}),
-        queue_latency_p50_ms=_percentile(latencies, 0.5),
-        queue_latency_p90_ms=_percentile(latencies, 0.9),
+        **{f"{kind}_latency_p{percent}_ms": _percentile(samples, percent/100)
+           for kind, samples in latencies.items() for percent in (50,90)},
         **_scheduled_fields(windows, jobs, start_ms=start_ms, now_ms=now_ms, truncated=truncated),
     )
 
@@ -309,8 +330,10 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
 
     Groups are (asset_key, cohort_id); scheduled identities additionally match
     source/venue/symbol/timeframe. Revisions satisfy a source close at most once.
-    Queue percentiles use linear interpolation of finite, nonnegative reported
-    values; failures count latest task outcomes, not independent source closes.
+    Queue and handler execution percentiles use separate finite, nonnegative
+    samples. Failures count latest task outcomes, not independent source closes.
+    Completion clocks are enforced for modern ledgers when available; legacy
+    tables retain a labeled, current-ledger-only view.
     Recent diagnostics use real source close, otherwise task creation time.
     expected_source_open_ms lists eligibility keys, not market bars. Each
     eligibility_windows entry includes original/effective close boundaries
@@ -352,7 +375,7 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
             }
             if not {"monitoring_jobs", "forward_slot_windows"} & tables:
                 return result
-            rows = _load_jobs(db, tables, limit)
+            rows = _load_jobs(db, tables, limit, now_ms=now_ms)
             windows = (
                 [
                     dict(row)

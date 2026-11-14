@@ -2,13 +2,15 @@
 import math
 import re
 import sqlite3
+import time
 from contextlib import closing
 from pathlib import Path
 
 COLD_RUNTIME_MS = 300_000  # Explicit operational prior, not an observed percentile.
 
 
-def runtime_estimate(path, task):
+def runtime_estimate(path, task, *, now_ms=None):
+    now_ms = int(time.time()*1000) if now_ms is None else now_ms
     result=dict(runtime_ms=COLD_RUNTIME_MS,sample_count=0,basis='configured_cold_start_budget')
     if not Path(path).is_file():
         return result
@@ -16,7 +18,8 @@ def runtime_estimate(path, task):
         with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True,timeout=1)) as db:
             rows=db.execute('SELECT execution_latency_ms FROM monitoring_jobs WHERE asset_key=? '
                 'AND cohort_id=? AND analysis_success=1 AND execution_latency_ms>0 '
-                'ORDER BY task_created_at_ms DESC, rowid DESC LIMIT 20', (task.asset_key,task.cohort_id)).fetchall()
+                "AND typeof(completed_at_ms)='integer' AND completed_at_ms>=0 AND completed_at_ms<=? "
+                'ORDER BY task_created_at_ms DESC, rowid DESC LIMIT 20', (task.asset_key,task.cohort_id,now_ms)).fetchall()
         values=sorted(float(r[0]) for r in rows if math.isfinite(float(r[0])))
         if values:
             result=dict(runtime_ms=math.ceil(values[math.ceil(.9*len(values))-1]),

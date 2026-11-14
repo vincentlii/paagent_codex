@@ -1336,7 +1336,7 @@ class HeadlessMonitor:
 
     def _forward_runtime_estimate(self, task):
         from pa_agent.monitoring.forward_runtime import runtime_estimate
-        return runtime_estimate(self._paths.monitoring_audit_db_path,task)
+        return runtime_estimate(self._paths.monitoring_audit_db_path,task,now_ms=self._wall_time_ms())
 
     def _record_forward_runtime(self, task, status, deadline, estimate):
         from pa_agent.monitoring.forward_runtime import record_runtime_decision

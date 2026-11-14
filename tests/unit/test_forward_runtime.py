@@ -40,6 +40,21 @@ def test_runtime_estimate_is_last_twenty_successes_bound_to_asset_and_cohort(tmp
     assert other['sample_count']==0 and other['runtime_ms']==300_000
 
 
+def test_runtime_estimate_uses_only_successes_received_before_admission(tmp_path):
+    from pa_agent.monitoring.forward_runtime import runtime_estimate
+
+    job = task()
+    path = tmp_path/'runtime.db'
+    with sqlite3.connect(path) as db:
+        db.execute('CREATE TABLE monitoring_jobs (asset_key TEXT,cohort_id TEXT,analysis_success INT,'
+                   'execution_latency_ms REAL,task_created_at_ms INT,completed_at_ms INT)')
+        for created,received,duration in ((1,100,1000),(2,200,2000),(3,300,3000),(4,2000,90000),(5,None,80000)):
+            db.execute('INSERT INTO monitoring_jobs VALUES (?,?,?,?,?,?)',
+                (job.asset_key,job.cohort_id,1,duration,created,received))
+    estimate = runtime_estimate(path,job,now_ms=1000)
+    assert estimate == dict(runtime_ms=3000,sample_count=3,basis='recent_successful_runtime_p90')
+
+
 def test_host_registers_actual_cohort_and_pause_closes_window(tmp_path):
     from tests.unit.test_headless_monitor import _monitor
     job=clone(task(),venue='BINANCE')
@@ -64,6 +79,58 @@ def test_alerts_unknown_coverage_does_not_imply_success_and_long_circuit_require
     alerts=forward_alerts(groups,dict(opened_since=(now-3_600_000)/1000,opened_until=(now+1000)/1000),now_ms=now)
     assert {a['code'] for a in alerts}=={'low_scheduled_coverage','long_circuit_open'}
     assert forward_alerts([dict(success_coverage=1)],dict(opened_until=(now+1000)/1000),now_ms=now)==[]
+
+
+def test_worker_authentication_outage_reaches_host_warning_and_status_without_model_calls(tmp_path, monkeypatch, caplog):
+    import json
+    from types import SimpleNamespace
+
+    from pa_agent.agent_runtime.spool_worker import CodexSpoolConfig, CodexSpoolService
+    from pa_agent.operations.demo_settings import DemoExecutionPolicy
+    from tests.unit.test_headless_monitor import _monitor
+
+    spool = CodexSpoolConfig(tmp_path/'jobs',tmp_path/'inbox',tmp_path/'results')
+    status_path = spool.result_root/'.worker-status.json'
+    auth = ['unauthenticated']
+    worker = CodexSpoolService(spool=spool,worker=SimpleNamespace(login_health=lambda:auth[0]))
+    paths = SimpleNamespace(state_db=tmp_path/'absent.db')
+    demo = SimpleNamespace(demo_selected=True,spool=SimpleNamespace(paths=paths))
+    monitor,_,_,_,clock = _monitor(tmp_path,paper_execution=demo)
+    monitor._applied_demo_execution_policy = DemoExecutionPolicy(min_net_rr=1)
+    monitor._codex_worker_status_path = status_path
+    monkeypatch.setattr(monitor,'_get_forward_observer',lambda:None)
+    monkeypatch.setattr('pa_agent.agent_runtime.spool_worker.time.time',lambda:clock.wall_ms/1000)
+
+    def alert_codes():
+        monitor._publish_runtime_status(paused=False)
+        status = monitor._status_store.read()
+        return [item['code'] for item in status['forward_observation']['alerts']]
+
+    try:
+        started = clock.wall_ms/1000
+        worker._publish_health()
+        assert alert_codes() == []
+        for _ in range(119):
+            clock.wall_ms += 30_000
+            worker._publish_health()
+        clock.wall_ms += 30_000
+        assert alert_codes() == []
+        worker._publish_health()
+        clock.wall_ms += 30_000  # Host refreshes the worker health projection every 30 seconds.
+        assert json.loads(status_path.read_text(encoding='utf-8'))['auth_blocked_since'] == started
+        assert alert_codes() == ['long_authentication_blocked']
+        assert 'Forward availability:' in caplog.text
+        clock.wall_ms += 91_000
+        assert alert_codes() == []
+        worker._publish_health()
+        assert json.loads(status_path.read_text(encoding='utf-8'))['auth_blocked_since'] == clock.wall_ms/1000
+        auth[0] = 'healthy'
+        clock.wall_ms += 30_000
+        worker._publish_health()
+        assert 'auth_blocked_since' not in json.loads(status_path.read_text(encoding='utf-8'))
+        assert alert_codes() == []
+    finally:
+        monitor.shutdown()
 
 
 def test_circuit_observed_start_survives_restart_and_clears_on_success(tmp_path):
@@ -114,6 +181,31 @@ def test_host_real_preparation_and_retry_uses_runtime_margin_and_keeps_stop_jour
         with sqlite3.connect(monitor._paths.monitoring_audit_db_path) as db:
             assert db.execute('SELECT status,basis FROM forward_runtime_decisions').fetchone()==(
                 'stale_before_retry','configured_cold_start_budget')
+    finally:
+        monitor.shutdown()
+
+
+def test_host_late_first_poll_is_audited_without_submitting(tmp_path):
+    from tests.unit.test_headless_monitor import _native_monitor
+    from tests.unit.test_trade_execution_context import context
+
+    class Paper:
+        enabled = False
+
+        def trade_execution_context(self, frame):
+            close = frame.bars[0].ts_open + 3_600_000
+            return context(source_close_ms=close, expires_at_ms=close + 3_600_000,
+                limit_validity_hours=1, frozen_at_ms=close + 100, fee_schedule=None,
+                commission_gate='net_rr_v1', min_net_rr='1').model_dump(mode='json')
+
+    monitor, _, _, service, clock = _native_monitor(tmp_path, paper_execution=Paper())
+    clock.wall_ms = 1_800_000_000_000 + 7_200_000 - 5_000
+    try:
+        assert monitor.poll_once().accepted == 0
+        assert service.submitted == []
+        with sqlite3.connect(monitor._paths.monitoring_audit_db_path) as db:
+            assert db.execute('SELECT status,runtime_ms FROM forward_runtime_decisions').fetchone() == (
+                'stale_before_submit', 300_000)
     finally:
         monitor.shutdown()
 

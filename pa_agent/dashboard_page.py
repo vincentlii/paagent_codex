@@ -97,7 +97,10 @@ function renderForward(data){
     line(node,`应有时段覆盖 ${percent(g.scheduled_success_coverage)} · 成功 ${number(g.scheduled_successful_closes)} / 应有 ${number(g.expected_source_closes)} · 未登记时段 ${number(g.unregistered_source_closes)}`);
     line(node,`分母状态 ${label(g.scheduled_coverage_status)}${g.expected_source_closes==null?' · 资格未登记':''}`);
     line(node,`已登记任务口径：覆盖 ${percent(g.success_coverage)} · 成功 ${number(g.successful_source_closes)} / 已登记 ${number(g.observed_source_closes)}；此口径不代表应有时段覆盖。`);
-    line(node,`限流 ${number(failures.rate_limited)} · 熔断 ${number(failures.circuit_open)} · 预算 ${number(failures.budget)} · 其他 ${number(failures.other)} · 排队 p90 ${number(g.queue_latency_p90_ms)} ms`);
+    line(node,`限流 ${number(failures.rate_limited)} · 熔断 ${number(failures.circuit_open)} · 预算 ${number(failures.budget)} · 其他 ${number(failures.other)} · 排队 p50 ${number(g.queue_latency_p50_ms)} ms · p90 ${number(g.queue_latency_p90_ms)} ms`);
+    line(node,`任务运行 p50 ${number(g.execution_latency_p50_ms)} ms · p90 ${number(g.execution_latency_p90_ms)} ms`);
+    if(g.future_completion_count||g.unknown_completion_time_count)line(node,`晚于报告时钟的完成回执 ${number(g.future_completion_count)} · 完成时钟缺失或无效 ${number(g.unknown_completion_time_count)}`);
+    if(g.legacy_completion_clock_count)line(node,`旧表完成时钟不可用 ${number(g.legacy_completion_clock_count)} · 本组保留当前账本记录口径，无法核验过去报告时点的完成率。`);
     const reasons=object(g.failure_reasons),reasonLabels={quota_exhausted:'额度耗尽',
       transient_rate_limit:'普通限流',rate_limit_unspecified:'限流类型未确定',
       unknown_execution:'CLI 异常原因未确定',output_or_request:'契约或请求拒绝',

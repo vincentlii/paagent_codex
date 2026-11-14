@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import time
 from collections.abc import Callable
@@ -34,6 +35,9 @@ from pa_agent.agent_runtime.frozen_job import FrozenAgentJobStore, JobIntegrityE
 from pa_agent.agent_runtime.runtime_identity import codex_runtime_identity
 from pa_agent.ai.deepseek_client import AIUsage
 from pa_agent.ai.role_contracts import AnalysisRoleStop
+
+AUTH_BLOCKED_STATES = frozenset({"unauthenticated", "expired"})
+WORKER_HEALTH_MAX_AGE_SECONDS = 90
 
 
 @dataclass(frozen=True)
@@ -222,6 +226,8 @@ class CodexSpoolService:
         self._idle_maintenance = idle_maintenance
         self._next_maintenance_at = 0.0
         self._maintenance_status: dict[str, Any] = {}
+        self._last_health_at: float | None = None
+        self._auth_blocked_since: float | None = None
 
     def check(self) -> list[str]:
         errors: list[str] = []
@@ -290,19 +296,30 @@ class CodexSpoolService:
                 if self._runtime_identity_provider is not None
                 else {}
             )
+            observed_at = time.time()
+            consecutive = (self._last_health_at is not None
+                           and 0 <= observed_at - self._last_health_at <= WORKER_HEALTH_MAX_AGE_SECONDS)
+            blocked_since = None
+            if auth_state in AUTH_BLOCKED_STATES and math.isfinite(observed_at):
+                blocked_since = self._auth_blocked_since if consecutive else None
+                if blocked_since is None:
+                    blocked_since = observed_at
             _atomic_json(
                 self._spool.result_root / ".worker-status.json",
                 {
                     "schema_version": 1,
-                    "updated_at_epoch": time.time(),
+                    "updated_at_epoch": observed_at,
                     "service_state": "running",
                     "auth_state": auth_state,
                     "runtime_version": runtime.get("runtime_version"),
                     "runtime_asset_digest": runtime.get("runtime_asset_digest"),
                     "codex_binary_digest": runtime.get("codex_binary_digest"),
                     "session_retention": dict(self._maintenance_status),
+                    **({"auth_blocked_since": blocked_since} if blocked_since is not None else {}),
                 },
             )
+            self._last_health_at = observed_at
+            self._auth_blocked_since = blocked_since
         except (OSError, RuntimeError, TypeError, ValueError):
             # Health publication must not kill an otherwise recoverable worker.
             return
