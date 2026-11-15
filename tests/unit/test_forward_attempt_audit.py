@@ -1,11 +1,20 @@
 import json
 import sqlite3
+from pathlib import Path
+
+import pytest
 
 from pa_agent.ai.analysis_metrics import metric
 from pa_agent.monitoring import audit
 from pa_agent.monitoring.analysis_runner import AnalysisRunResult
 from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
+from pa_agent.operations import forward_freeze
+from pa_agent.operations.forward_candidate import candidate_definition
+from pa_agent.operations.forward_freeze import ForwardFreezeStore
+from pa_agent.operations.forward_performance import LATENCY_LIMITS_MS, TOKEN_LIMITS, _full_chains
+from pa_agent.operations.forward_report import read_forward_report
 from pa_agent.orchestrator.two_stage import _build_empty_record
+from tests.unit import test_forward_freeze as freeze_fixtures
 from tests.unit.test_monitoring_recovery import _task
 
 
@@ -77,3 +86,97 @@ def test_attempt_audit_does_not_backfill_legacy_or_duplicate_a_callback(tmp_path
         assert connection.execute(
             "SELECT submission_count, run_id, role_metrics_json FROM monitoring_attempt_completions"
         ).fetchall() == [(2, None, None)]
+
+
+def test_formal_performance_uses_frozen_scope_and_includes_failed_retry(tmp_path, monkeypatch):
+    profile = candidate_definition()["runtime_control"]["analysis_profile"]
+    profile["symbols"] = [profile["symbol"]]
+    task = freeze_fixtures.task(p=profile)
+    definition = freeze_fixtures.definition(forward_freeze, [task], profile=profile)
+    freeze = ForwardFreezeStore(tmp_path / "freeze.sqlite3")
+    freeze.register(definition)
+    start = definition["recorded_at_ms"]
+    freeze.start(definition["freeze_id"], at_ms=start)
+    close = (start // 3_600_000 + 1) * 3_600_000
+    monkeypatch.setattr(freeze_fixtures, "NOW", close)
+    task = freeze_fixtures.task(p=profile, created_at_ms=close + 10)
+    assert task.cohort_id == definition["assets"][0]["cohort_id"]
+    path = tmp_path / "monitoring.sqlite3"
+    store = audit.SchedulerAuditStore(path, require_frozen_payload=True)
+    accepted = SubmissionResult("accepted", task.task_id, task.asset_key)
+    clock = [close + 10]
+    monkeypatch.setattr(audit.time, "time", lambda: (clock[0] + 0.125) / 1000)
+    for success in (False, True):
+        assert store.record_submission(task, accepted)
+        assert store.mark_started(task.task_id)
+        clock[0] += 100
+        record = _build_empty_record(task.payload.frame, None, monitoring_task_id=task.task_id)
+        stages = ("stage1", "vpa_evidence", "stage2") if success else ("stage1",)
+        record.call_attempts = [{
+            "stage": stage,
+            "model_call_started": True,
+            "metrics": {"protocol_version": "analysis_metrics_v1",
+                "prior_attempt_usage_known": success,
+                "values": {
+                    "total_tokens": metric(1000 if success else 300, "tokens", "provider_usage"),
+                    "backend_wall_ms": metric(50, "milliseconds", "host_monotonic"),
+                }},
+        } for stage in stages]
+        result = AnalysisRunResult(record, "completed" if success else "unavailable_provider",
+                                   success, not success, True, True)
+        assert store.record_completion(JobCompletion(task=task, status="completed", result=result,
+                                                      queue_latency_ms=7, execution_latency_ms=95))
+    legacy = freeze_fixtures.task(created_at_ms=close + 10)
+    assert legacy.cohort_id != task.cohort_id
+    assert store.record_submission(legacy, SubmissionResult("accepted", legacy.task_id, legacy.asset_key))
+    assert store.mark_started(legacy.task_id)
+    assert store.record_completion(JobCompletion(task=legacy, status="failed"))
+
+    def performance(now_ms):
+        report = read_forward_report(
+            tmp_path / "no-execution.sqlite3", tmp_path / "no-analysis.sqlite3", path,
+            now_ms=now_ms, freeze_db=freeze.path, performance_freeze_id=definition["freeze_id"],
+        )
+        return report["performance"]
+
+    early = performance(close + 110)
+    assert early["all_attempts"]["count"] == 1
+    assert early["successful_full_chains"]["count"] == 0
+    report = performance(clock[0])
+    assert report["all_attempts"]["count"] == 2
+    assert report["all_attempts"]["provider_tokens"]["total_tokens"]["known_sum"] == 3300
+    assert report["all_attempts"]["provider_tokens"]["total_tokens"]["total"] is None
+    assert report["failed_attempts"]["count"] == 1
+    assert report["roles"]["stage1"]["model_started_count"] == 2
+    assert report["roles"]["vpa_evidence"]["model_started_count"] == 1
+    assert report["successful_full_chains"]["total_tokens"]["p95"] == 3000
+    assert report["successful_full_chains"]["execution_latency_ms"]["p95"] == 95
+    assert report["successful_full_chains"]["status"] == "insufficient_samples"
+    assert report["journal_complete"] is True
+    assert report["coverage"]["coverage_window"]["start_exclusive_ms"] == start
+    with sqlite3.connect(path) as connection:
+        connection.execute("DELETE FROM monitoring_attempt_completions WHERE analysis_success=0")
+    incomplete = performance(clock[0])
+    assert incomplete["journal_complete"] is False
+    assert incomplete["missing_terminal_receipt_count"] == 1
+    assert incomplete["all_attempts"]["provider_tokens"]["total_tokens"]["total"] is None
+
+
+@pytest.mark.parametrize(("health", "status"), [
+    ("complete", "thresholds_met_in_observed_window"),
+    ("missing", "incomplete_measurements"),
+    ("expensive", "thresholds_exceeded"),
+])
+def test_performance_thresholds_use_a_complete_sample(health, status):
+    from pa_agent.quality.contract import load_quality_contract
+
+    contract = load_quality_contract(Path(__file__).resolve().parents[2] / "config" / "quality_contract.toml")
+    assert LATENCY_LIMITS_MS == (contract.performance["max_run_p50_latency_ms"],
+                                contract.performance["max_run_p95_latency_ms"])
+    assert TOKEN_LIMITS == (contract.performance["max_run_p50_tokens"], contract.performance["max_run_p95_tokens"])
+    attempts = [{"execution_latency_ms": 210_000, "roles": [{
+        "model_call_started": True,
+        "prior_attempt_usage_known": True,
+        "values": {"total_tokens": {"complete": 170_000, "missing": None, "expensive": 260_000}[health]},
+    }]} for _ in range(20)]
+    assert _full_chains(attempts, journal_complete=True)["status"] == status

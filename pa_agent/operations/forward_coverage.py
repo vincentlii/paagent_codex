@@ -353,7 +353,8 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
     )
 
 
-def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_hours=24):
+def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_hours=24,
+                          start_exclusive_ms=None):
     """Return legacy registered groups plus recent schedule/failure/latency fields.
 
     Groups are (asset_key, cohort_id); scheduled identities additionally match
@@ -378,7 +379,11 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
         raise ValueError("lookback_hours must be a positive integer")
     if type(limit) is not int or not 0 < limit < 2**63 - 1:
         raise ValueError("limit must be a positive bounded integer")
-    start_ms = now_ms - lookback_hours * HOUR_MS
+    if start_exclusive_ms is not None and (
+        _epoch(start_exclusive_ms, milliseconds=True) is None or start_exclusive_ms >= now_ms
+    ):
+        raise ValueError("coverage start must precede the report clock")
+    start_ms = now_ms - lookback_hours * HOUR_MS if start_exclusive_ms is None else start_exclusive_ms
     result = {
         "protocol": "registered_close_coverage_v1",
         "status": "unavailable",

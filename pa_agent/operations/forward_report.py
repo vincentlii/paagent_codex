@@ -235,7 +235,8 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
 
 
 def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000, bootstrap_samples=1000,
-                        now_ms=None, lookback_hours=24, observations_db=None, freeze_db=None,spool_paths=None):
+                        now_ms=None, lookback_hours=24, observations_db=None, freeze_db=None,spool_paths=None,
+                        performance_freeze_id=None):
     now_ms=int(time.time()*1000) if now_ms is None else now_ms
     report = {'protocol': "pa_vpa_forward_report_v1", 'status': "unavailable", 'actual_groups': [],
         'actual_status':'unavailable','formal_groups':[],'counterfactual_statistics':[],
@@ -245,6 +246,11 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
         'costs_uncovered': ["plan_allocated_funding"],
         'slippage_attribution': "unavailable_without_synchronous_benchmark",
         'evidence': "local_ledger_observation_not_profitability_or_causal_vpa_evidence"}
+    if performance_freeze_id is not None:
+        from pa_agent.operations.forward_performance import read_forward_performance
+        report['performance'] = read_forward_performance(
+            monitoring_db, freeze_db, performance_freeze_id, now_ms=now_ms, limit=limit, reader=_reader,
+        )
     from pa_agent.operations.forward_review_projection import freeze_windows
     try:
         report['freeze_windows']=freeze_windows(freeze_db,[],{},now_ms=now_ms,truncated=True)
@@ -518,12 +524,14 @@ def main():
     parser.add_argument('--lookback-hours', type=int, default=24)
     parser.add_argument('--observations-db',type=Path)
     parser.add_argument('--freeze-db',type=Path)
+    parser.add_argument('--performance-freeze-id', help='Include scheduler attempt evidence for this freeze window')
     parser.add_argument('--demo-spool-root',type=Path)
     args = parser.parse_args()
     from pa_agent.execution.demo_contracts import DemoPaths
     print(json.dumps(read_forward_report(args.execution_db, args.analysis_db, args.monitoring_db,
                                        lookback_hours=args.lookback_hours,
                                        observations_db=args.observations_db,freeze_db=args.freeze_db,
+                                       performance_freeze_id=args.performance_freeze_id,
                                        spool_paths=DemoPaths(args.demo_spool_root) if args.demo_spool_root else None),
                      ensure_ascii=False, indent=2, allow_nan=False))
 
