@@ -1,0 +1,202 @@
+# PA/VPA v1逐项验收核对
+
+核对对象为本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及候选身份见[交付回执][artifact]。阶段列的回归见[阶段台账][phases]，同候选的直接测试可按文件名在[Windows JUnit][junit]查到。表中“本地”只表示对应行为有源码、记录或测试证据。V01–V05和实际Linux、凭据处理均保持开放。
+
+## 审查报告73个子项
+
+### PA/VPA知识体系
+
+| 子项 | 本轮可核对的结果 | 剩余范围 |
+| --- | --- | --- |
+| K1 硬禁令压缩机会 | I01/I02。F1a交付对比覆盖趋势限价、合法突破及neutral区间单侧边界。用[政策/角色回归][trader]与[突破回归][stop]核对机会和订单同权。 | B01/B02保留角色分工与高潮限制。D04逆势等新权限，D05管理。V03抽查实际模型是否误拒。 |
+| K2 教材入场方式不能执行 | I02/E07。连同[stop-limit入场及恢复][stop]和F3h最坏价资格，检查待触发计划、越限、成交和剩余保护。 | D04立即市价。V01逐品种的trigger及mixed-exit组合。 |
+| K3 PA与VPA目标张力 | I01/B01。F1a、F2a实际交付中，普通PA看价格，联合读取已验收VPA并可解释对同一候选的支持或挑战。[交付回归][delivery] | V03实际采用方式。D08独立归因。 |
+| K4 XAU量能代表性 | I04。单交易所永续范围、时段、星期×小时、历史覆盖和未知值进入VPA与record。[量能数据回归][volume] | V01真实产品与分页。D07全球黄金、现货及GC。 |
+| K5 信息过载 | I01/I05。F1a清理职责冲突，F2b静态优先、重复取证回执和完整资源逐字段校验。[正常链使用回归][codex] | B05保留完整知识。V02用量、V03专业效果，D08省读对照。 |
+| K6 缺品种/事件背景 | I04。单venue与品种时段事实，源/执行产品分别采集，异步偏差单列。[量能][volume] [跨所回归][basis] | D07外部事件、现货及衍生品源。D03事件禁入。V01现场来源。 |
+| K7 固定2R与结构TP | I01/I03/E05。选定Profile用结构目标，保留独立结构SL；F3a/F3h核对净RR与旧规则。[执行数学回归][qualify] | B06旧协议。V04实际经济性。 |
+| K8 无学习闭环 | I08。F3e/F3f/F3g/F3j的冻结、可重放事实、概率描述和真实/反事实分路。[复盘集成][review] [可靠性和统计][stat] | D06自动经验与校准，D08强制等候影子复盘。V04真实结果。 |
+| K9 残留保守措辞 | I01/E04。F1a交付清单含Weak H1、必要跟随、合法挂单和背景不可判读；Profile冻结balanced。[角色回归][trader] [候选回归][candidate] | B02已有边界，D04微通道等权限。V03查实际误伤。 |
+
+### 架构与运行链路
+
+| 子项 | 本轮可核对的结果 | 剩余范围 |
+| --- | --- | --- |
+| A1 固定名义及组合风控 | I02。[候选模板][candidate]保留已配置名义与TTL，[执行状态机][demo]验证计划保护。 | D03账户/组合风险。V01现场记录实际值。 |
+| A2 限价SL与OCO拒绝 | I02/E09。现行协议市价SL、限价TP。F3k保存拒绝码与计划归属，I12b完整对账；本地覆盖partial和unknown。[执行回归][demo] [切换核对][cutover] | PH-30仍需现场查证原回报，X01只说明历史无法从现有回执恢复。当前 `limit_exit_parameters_mismatch` 和新能力仍挂V01。 |
+| A3 未校准p闸门 | I03/E06。F3a拒绝把任意p/编号引入新费用门槛；收益与净RR独立计算。[门槛回归][qualify] | B01毛Trader Equation，D06拟合及概率参与执行。 |
+| A4 VPA单点 | I01/I07。联合失败、有效无增量与市场等待走不同记录路径。[完整记录][golden] [运行失败回归][runtime] | D02无VPA降级执行。V02统计真实影响。 |
+| A5 吞吐和可用性 | I05/I07/E13。候选单并发；提交、启动、重试时效和耗尽/短限流/未知分类经I07各阶段测试。[运行回归][runtime] [覆盖回归][coverage] | D01额度/后端，D02降级。V02验证性能，失败继续排查。 |
+| A6 主周期写死 | I04/B04。1h主周期，4h和日线原始事实、指标、冻结身份与记录往返。[多HTF回归][htf] | D07周线/任意主周期。V01现场交付。 |
+| A7 跨所执行 | I04/I08。F3b–F3d冻结双报价、提交前报价、分位和单边触价；Demo真实、公共路径和反事实分别查询。[跨所回归][basis] [复盘集成][review] | V01/V04真实两边路径。D07切源，D09实盘配对；仍有客观路径差。 |
+| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]加I12c安装回执。 | B06兼容，D10活跃历史路径与独立ICT迁包。I10 Linux复验。 |
+| A9 知识与实现漂移 | I06/I09。F1e同步规范入口、ADR编号与当前/历史状态；本表从当前候选复核。[治理回执][governance] | 按后续事实维护状态；真实运行保持V01–V05。 |
+
+### Codex、Runtime Skills与MCP
+
+| 子项 | 本轮可核对的结果 | 剩余范围 |
+| --- | --- | --- |
+| R1 分歧即等待 | I01。F1a实际角色材料将否定资格、降低把握与无关反证落到具体候选。[角色回归][trader] | V03检视真实原输出与是否误拒。 |
+| R2 肯定条件不对称 | I01。合法待触发和确实缺信号分别验证，已有成立候选可直接评估Trade，未来确认保持待观察。[角色回归][trader] | B02/D04权限边界，V03实际输出。 |
+| R3 权限句与Host手续重复 | I01/I05。F1a对照四类角色实际交付，知识与产品政策/订单能力/操作职责分层。[交付清单][inventory] | B05保留理论与案例。V03验证模型实际接收。 |
+| R4 Stage2续接体积 | I05/E02。F2a新联合Stage2独立会话，包含已验证Stage1、Router和VPA；原PA按冻结协议。[Codex链回归][codex] | V02真实用量，V03读实际交付。D08配对。 |
+| R5 变化价格在知识前 | I05/E11。F2b完整基线的传输顺序知识优先，原canonical身份逐字段复原。[Codex链回归][codex] | V02真实缓存命中。 |
+| R6 首Prompt动态摘要 | I05/E11。F2b稳定角色说明在动态任务身份前，首轮实际字节、取证响应与供应方usage分别保存。[Codex链回归][codex] | V02真实首轮/全程用量。 |
+| R7 每任务cwd | E11/B06。沿用每任务隔离，F2a检查会话模式暨身份。[Codex链回归][codex] | V02观察成本，D08跨任务缓存归因。 |
+| R8 多轮上下文和token | I05/E12。F2b角色内无损去重，重复MCP回执、审计失败重发和指标均有回归。[Codex链回归][codex] | B05完整必读内容。下文I05/I07报表缺口及V02实测。 |
+| R9 Stage1推理迟延 | I05/E03。F2a候选Stage1 high，冻结身份、CLI参数及角色时间可检验。[Codex链回归][codex] | V02墙钟、V03质量。 |
+| R10 Fast成本 | E01。前向Profile冻结Fast关，设置不接受与该Profile矛盾的Fast配置。[候选回归][candidate] [Codex链回归][codex] | V02真实requested/effective用量。 |
+| R11 无告警 | I07。低覆盖、长时熔断/认证阻断走Host WARN和Dashboard横幅。[运行回归][runtime] [界面回归][dashboard] | 当前渠道为日志/看板。V02真实触发。 |
+| R12 耗尽与短时限流混类 | I07。保留安全诊断子类和既有熔断策略，网络/认证/预算另列。[失败回归][failure] | D01配额策略。V02实际类别分布。 |
+| R13 耗尽落unknown | I07。支持已知错误形式，陌生形式保留unknown，安全原因经Host公开投影。[失败回归][failure] | V02核对实际新错误。D01解决额度。 |
+| R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
+| R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
+| R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile；证据只含元数据。[脱敏回执][acl] | X02其他平台描述。本人尚未轮换和使旧值失效。 |
+| R17 无出站白名单 | I11。F4b独立UID的Squid CONNECT/SNI、nftables和回滚资产，加I12c安装包验证。[出站测试][egress] [现场验收条目][egress-check] | Linux允许/拒绝、真实CLI与MCP、认证刷新、DNS/CDN和恢复仍须实测。 |
+
+### 开发治理
+
+| 子项 | 本轮可核对的结果 | 剩余范围 |
+| --- | --- | --- |
+| G1 根AGENTS膨胀 | I06。核心约束在根，历史与适用契约移入专项入口。F1e核对字节、入口及引用。[治理回执][governance] | 进度在状态台账维护。 |
+| G2 ICT引用不存在 | I06/X02。F1e按工作区检查三份指向文件存在，独立仓库内容排除审查及PA包。[治理回执][governance] [安装回执][artifact] | D10独立ICT迁包。PA候选归档不承担独立项目内容。 |
+| G3 ADR-0027重号 | I06。F1e检查原正式0027与单独归档名称和全部受影响指向。[治理回执][governance] | 随后新增ADR沿同规范维护。 |
+| G4 根AGENTS与Skill阅读范围 | I06。按任务索引取权威原文，明确guardrails的0001–0009按改动相关性阅读，并保留其他专项ADR。[治理回执][governance] | 属维护约束。 |
+| G5 事故规则/现状混杂 | I06/I09。根入口保持不变量，旧事故与发布历史归档，阶段台账单列候选身份。[治理回执][governance] [阶段台账][phases] | 状态随真实验收更新。 |
+| G6 核心条款可能被截掉 | I06。根规则顺序与长度按F1e回执检查，核心前置。[治理回执][governance] | 各外部工具实际截断能力无统一保证。 |
+
+### 运行结果与Demo/Paper
+
+| 子项 | 本轮可核对的结果 | 剩余范围 |
+| --- | --- | --- |
+| O1 16.3%时段无结果 | I07。应有时段、登记、暂停、停机与首次失败分别纳入资格/覆盖账本。[覆盖回归][coverage] | V02/V04真实分母，D01已归因额度损失。 |
+| O2 Stage1全部proceed | I06。Gate含义为可分析，完整记录验证停止、失败与决策不同。[完整记录][golden] [报表回归][report] | V03查真实Gate，是否全proceed依实际样本。 |
+| O3 107次wait均Stage2停止 | I01/I08。候选冲突与等待理由可核对，原结果按时段和Gate进入统计。[角色回归][trader] [报表回归][report] | V03真实等待；D08强制反事实候选。 |
+| O4 唯一BTC限价未成 | I01/I02/I04。可达性权衡、合法stop-limit及两边路径提供可核对事实。[突破回归][stop] [复盘集成][review] | V04未来成交事实，D04立即市价。 |
+| O5 费用0.24–0.49R | I03。F3i/F3j区分冻结预计分腿费、实际费与敏感性。[报表回归][report] | B04固定1h，D07切源/周期。V02/V04费用，V05经济性。 |
+| O6 18候选10份费用不合格 | E06/I03。新门槛要求净收益正及净RR≥1，候选原p与结构价保留。[门槛回归][qualify] [报表回归][report] | B06旧处置。V04真实筛选和扣费后结果。 |
+| O7 13挂价两边都未触及 | I01/I04/I08。逐计划对双方完整小时是否触及、缺失、到期和成交分别计数。[跨所回归][basis] [复盘集成][review] | D04立即市价。V03/V04核对选价与结果。 |
+| O8 17卖1买 | I01/I08。按方向、Always In、阶段和市场背景输出，供V03核实输入与原解释。[报表回归][report] | V03/V04辨明自然方向差与工程性误判，未指定配平方向。 |
+| O9 四笔负收益与两笔保护失败 | I02/I03/I08。新SL协议、partial保护与实际成本、失败归属有本地证据。[执行回归][demo] [复盘集成][review] | X01历史原因，V01现场当前故障，V04/V05以后续实际结果判断。 |
+| O10 Paper无平仓及研究无完整样本 | I08。独立公共确认棒推进新版本反事实，冻结TTL及到期未成与未知分列。[结果驱动回归][outcome] [最终复核回归][final] | V04自然反事实/实际各自完整度。D08新大样本配对。 |
+| O11 14天11版本/3次参数变化 | I08。源码/资产/Profile/cohort冻结，登记、开窗和关窗不同操作，窗口不能回填或换版本续接。[冻结回归][freeze] [恢复回执][phases] | V04实际连续28天及周报。 |
+| O12 低频难以累计样本 | I01/I07/I08。启用已选择机会、保留漏时段和依赖区块，统计门槛可复算。[角色回归][trader] [统计回归][stat] | V04频率、V05样本量和区间，D08大型加速研究。 |
+
+### 报告20项风险与问题汇总
+
+| 子项 | 本轮可核对的结果 | 剩余范围 |
+| --- | --- | --- |
+| S1 无法评估优势 | I08。冻结、逐周事实、依赖区块与ITT工程可重放。[冻结回归][freeze] [统计回归][stat] | V04/V05自然表现，D08独立归因。 |
+| S2 出手频率塌缩 | I01/I07。纠正不对称交易指令，并识别非市场漏时段。[角色回归][trader] [覆盖回归][coverage] | V03/V04实测。D01额度，D04新权限，D08强制候选。 |
+| S3 机会集过窄 | I01/I02。趋势合法stop-limit、neutral单侧与候选对称。[角色回归][trader] [突破回归][stop] | B02高潮边界，D04其他新入场，D05管理，V03真实专业复核。 |
+| S4 缺组合风控 | I02。[执行回归][demo]验证既有保护，固定名义继续。 | 风险层主体D03。 |
+| S5 限价SL/OCO未知 | I02/E09。新的mixed-exit协议及拒绝归属、重启回归可查。[执行回归][demo] [切换核对][cutover] | X01历史未知与现场查证；V01当前故障和新组合。 |
+| S6 费用侵蚀优势 | I03。结构目标、分腿费用与新资格，估计与实际分列。[门槛回归][qualify] [报表回归][report] | V04/V05真实经济性，D07替换源/周期。 |
+| S7 额度/可用性 | I05/I07。Fast关、角色档位、原因、时效和告警可查。[Codex链回归][codex] [运行回归][runtime] | V02实测，D01配额与D02降级。 |
+| S8 未校准p闸门 | I03/E06。新净费用门槛守卫拒绝未登记概率用途。[资格回归][qualify] | B01毛方程、D06拟合与校准用法。 |
+| S9 成本和耗时 | I05。完整fresh、静态优先、重排、角色档位及失败指标有交付证据。[Codex链回归][codex] | 下文I05/I07报表缺口待修。V02达到或未达到性能门槛均须报告及处理。 |
+| S10 VPA单点 | I07。报告可用性失败，保留报告无增量的独立语义。[完整记录][golden] [运行回归][runtime] | D02降级，V02真实失败分布。 |
+| S11 XAU量能代表性 | I04。单venue及八周时段覆盖进入真实角色接口。[量能回归][volume] | V01验真实数据；D07全球黄金源。 |
+| S12 跨所/Demo差异 | I04/I08。可比时间、异步偏差、公共路径和实际成交分路。[跨所回归][basis] [复盘集成][review] | V01/V04真实差异。D07切换源，D09实盘配对。 |
+| S13 仅1h+4h | I04。日线贯穿快照、角色与reader。[多HTF回归][htf] | B04固定1h，D07其他周期，V01真实交付。 |
+| S14 缺事件/品种背景 | I04。现有产品、时段、范围和基差可查。[量能回归][volume] [跨所回归][basis] | D07额外数据，D03事件禁入。 |
+| S15 无学习闭环 | I08。事实复盘及TP1先于SL的标签，实际和反事实分开。[复盘集成][review] [最终复核回归][final] | V04实际样本，D06自动学习，D08影子候选。 |
+| S16 遗留复杂度 | I06。编排职责和legacy隔离、完整记录、optional与去孤儿。[完整记录][golden] [阶段台账][phases] | I10 Linux，D10历史退役及ICT迁包。 |
+| S17 固定2R冲突 | I01/I03。结构目标与净RR分别由模型、程序负责。[角色回归][trader] [资格回归][qualify] | B06旧协议，V04实际结果。 |
+| S18 治理漂移 | I06/I09。入口、编号、当前源码及所用证据同步。[治理回执][governance] | 持续按版本核对真实部署状态。 |
+| S19 凭据安全 | I11。Windows事实已脱敏，交易权限与分析权限分离有本地证据。[ACL回执][acl] [出站验收条目][egress-check] | X02历史平台描述，本人轮换及Linux认证/网络验收。 |
+| S20 子Agent产出低 | I05。v1选定Profile不带策略challenge。[候选回归][candidate] | B06旧研究隔离，D08重新研究。 |
+
+## 完整指南42项
+
+每行按原指南编号核对，选值、协议细节与验证门槛以[简化v1第4–7节][v1]为准。
+
+| 原指南 | v1采用与候选证据 | 边界或下一项必验 |
+| --- | --- | --- |
+| P0.1 密钥卫生 | I11核验Windows ACL、本地Git历史和标准profile。[ACL回执][acl] | X02平台差异。本人轮换、旧值失效及迁出待证。 |
+| P0.2 触发市价止损 | E09选择市价SL＋限价TP，确认回报、保护数量与partial。[执行回归][demo] | V01新能力回执、当前故障查证及处置。X01历史错误码。 |
+| P0.3 账户熔断与上限 | I02维持计划内既有保护与配置名义。[候选回归][candidate] [执行回归][demo] | D03亏损熔断及账户风险主体。 |
+| P0.4 告警和Fast | E01关Fast，I07增加安全分类、WARN和横幅。[候选回归][candidate] [运行回归][runtime] | D01配额。V02真实覆盖；告警渠道为日志及看板。 |
+| P0.5 治理文档 | I06短根入口、专项导航、编号及状态核对。[治理回执][governance] | X02核对独立ICT路径；保持当前状态标注。 |
+| P0.6 版本冻结窗口 | I08按实际cohort绑定，登记、启动和关闭分开，I12a异目录恢复可读。[冻结回归][freeze] [阶段台账][phases] | V04真实28天及周报。D03风险主体、D09实盘。 |
+| P1.1 因果快照 | I04/I08复用完整前向快照与原样重放，保全全HTF与v2量能。[多HTF][htf] [量能][volume] | D08任意历史构造器。V01真实数据。 |
+| P1.2 防记忆变换 | 自然前向以冻结登记确定知识与行情采集时点。[冻结回归][freeze] | 原历史变换D08。 |
+| P1.3 离线回放执行器 | I06/I08工程回放、独立结果驱动和六类完整记录。[完整记录][golden] [结果驱动][outcome] | D08新批量模型研究。 |
+| P1.4 ITT净R报表 | I03/I08冻结TTL、费用及依赖区块的ITT。[统计回归][stat] [最终复核回归][final] | 同棒顺序未知、越限未入、可见部分成交假设以E07及v1为准。V04真实数据。 |
+| P1.5 等待影子候选 | I01/I08采集实际候选/等待与已知结果。[角色回归][trader] [报表回归][report] | D08强制臂。V03看原等待，不能推断未考虑候选。 |
+| P1.6 概率可靠性 | I08原p、已知TP1/SL标签、分箱、精确区间、Brier/ECE。[统计回归][stat] [最终复核回归][final] | D06拟合。V04真实已决样本。 |
+| P1.7 对照基线 | I08保留明确零交易参照及结果完整性要求。[报表回归][report] | D08随机、EMA和多臂对照。 |
+| P2.1 按风险定仓 | 候选沿用现场名义及TTL，模板可读回。[候选回归][candidate] | 固定风险定仓D03，现场值V01。 |
+| P2.2 组合风险层 | I02保护继续，I04会话时段与量能范围。[执行回归][demo] [量能回归][volume] | D03组合及事件禁入，D07事件源。 |
+| P2.3 费用资格去概率化 | E06净收益正、净RR≥1，毛方程原p继续；运行时守卫拒绝新概率门槛。[门槛回归][qualify] | D06校准；V04实际处置。 |
+| P2.4 分腿费用和滑点 | E08分腿费、有来源的实际成本、敏感性；未知资金费显式留空。[报表回归][report] | D07补数据源，V01/V04实际费率/滑点。 |
+| P2.5 突破入场 | E07 stop-limit，tick、极限价、TTL与partial。[突破回归][stop] | D04普通market；V01独立能力回执。 |
+| P2.6 结构止盈与最低净RR | E05/E06结构TP及候选资格分别验收。[角色回归][trader] [资格回归][qualify] | D08固定RR对照，V03原输出。 |
+| P2.7 基差记录 | I04按采样时钟和产品检查双边可比、异步及单边触价。[跨所回归][basis] | D07切源、D09实盘配对，V01/V04真实路径。 |
+| P3.1 机会地图 | I01选定政策的[静态机会地图][map]，I08记录自然时段、方向、Gate及候选。[报表回归][report] | D08强制臂净R地图，V03自然样本。 |
+| P3.2 拆“分歧即等待” | I01同候选反证与正反对称。复用现有Draft解释字段。[角色回归][trader] | V03复核真实判断，无硬性Trade率。 |
+| P3.3 neutral区间 | B02清晰区间单侧H2/L2或失败突破，角色政策与Router共守。[角色回归][trader] | D04新增权限，V03真实区间。 |
+| P3.4 硬禁令条件化 | I01理论、权限及执行形式分层，按角色审查逆势、高潮、管理、量能。[交付清单][inventory] | B01–B03已选边界，D04新交易权限、D05管理，V03实际交付。 |
+| P3.5 程序侧管理 | I02继续冻结保护、partial与原TTL。[执行回归][demo] | D05时间止损、保本和管理角色。 |
+| P3.6 知识去噪 | I01/I05职责去重及E12交付全量案例与反证。[交付清单][inventory] [Codex链回归][codex] | D04微通道早入；D08省读对照。V02/V03实际。 |
+| P3.7 决策姿态 | E04直接选择balanced，Profile冻结。[候选回归][candidate] | D08姿态对照，V03原输出。 |
+| P4.1 缓存排序 | E11稳定文本靠前、资源canonical身份不变；保留任务cwd隔离。[Codex链回归][codex] | V02测实际缓存及完整使用。 |
+| P4.2 续接与fresh | E02选fresh全基线；用旧协议回归保护原续接。[Codex链回归][codex] [完整记录][golden] | D08配对；V02/V03实际效果。 |
+| P4.3 模型与Fast | E01/E03选择high/high/xhigh、Fast关、角色同档位修复。[Codex链回归][codex] | D08多臂，V02实际支持与用量。 |
+| P4.4 额度调度 | E13单并发、无额外错峰、动态停用关；三处预算和stale_before_retry。[运行回归][runtime] [覆盖回归][coverage] | D01额外配额/回退，V02运行。 |
+| P4.5 VPA降级 | I07报告可用性失败，不吞成市场wait；有效无增量保留。[完整记录][golden] | D02无VPA执行。V02归因。 |
+| P4.6 品种/量能 | I04单venue、八周因果时段缓存与独立record身份。[量能回归][volume] | D07其他市场证据，V01真实分页及产品。 |
+| P4.7 日线背景 | E10固定1h、全量4h＋日线，冻结和record均验证。[多HTF回归][htf] | D07新周期、D08配对。V01/V03实际。 |
+| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10已核对Windows及wheel。[完整记录][golden] [安装回执][artifact] | D10活动路径。Linux完整验收待做，浏览器按用户要求跳过。 |
+| P5.1 逐笔与错失复盘 | I08实际、反事实分路，原Setup、MAE/MFE和已知时间。[复盘集成][review] [最终复核回归][final] | D08强制错失复盘，V04自然周报。 |
+| P5.2 经验池 | I08事实复盘和既有关闭状态。[候选回归][candidate] [复盘集成][review] | D06经验写入、启用及非劣研究。 |
+| P5.3 概率校准 | I08原p及已知标签分开记录，guard禁止在新资格中使用。[资格回归][qualify] [统计回归][stat] | D06映射/拟合，V04已决样本。 |
+| P5.4 实验登记/节奏 | I08按v1单候选冻结，变版本前结束窗口。[冻结回归][freeze] | D08多臂。V02–V05保留负面结果及窗口变化。 |
+| P6.1 晋级门槛 | v1沿用样本量与证据要求，当前Demo观察口径。[简化v1][v1] | D09实盘门禁工具。V05有条件得出范围内证据。 |
+| P6.2 实盘账户隔离 | 当前执行与切换证书绑定Demo账户，历史不跨环境重标。[执行回归][demo] [切换核对][cutover] | D09实盘账户、凭据、服务。 |
+| P6.3 小额实盘和放量 | v1没有进入实盘或放量阶段。[简化v1][v1] | D09实盘配对、回撤和放量规则。 |
+
+## 工程缺口与三角色复核
+
+I05/I07、R8/S9的本地缺口仍应在V02开始前解决。[正式前向读取][forward-source]以监控当前`run_id`关联分析，覆盖账本保留首个终态但同任务后续完成会替换当前`run_id`。[监控写入][monitor-source] 因此单靠该关联无法让失败后重试成功的两次记录都进入同一候选的用量/墙钟报告。当前近期摘要不绑定连续冻结窗口，历史实验quality入口只取完成实验。需要可复算地关联每次完成和对应角色用量，明确缺失、未知及失败，分开计算完整成功链百分位和全部尝试成本。此项继续实施，未列D项。
+
+- **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。
+- **VPA** 核对单venue范围、确认时钟、VPA独立证据及联合解释权限。V03仍须查实际候选能否指出支持、削弱或无关的事实。独立增益与所有等待的机会成本按D08。
+- **架构** 核对当前候选身份、原始证据、失败/缺失和旧协议。Linux工程、现场三资产数据与Demo订单V01、至少20次完整自然运行V02、连续28天及周报V04、证据能支持的结论V05均未关闭。I11待本人轮换及Linux实测。I12待当前阻断取证、暂停排空、现场备份与切换核验。
+
+[audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
+[guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
+[v1]: ../../实施指南简化.md
+[phases]: pa_vpa_v1_implementation.md
+[artifact]: evidence/pa_vpa_v1_i12_artifact.json
+[junit]: evidence/pa_vpa_v1_i12_windows.xml
+[inventory]: evidence/pa_vpa_v1_f1_knowledge_inventory.json
+[governance]: evidence/pa_vpa_v1_f1e_governance.json
+[acl]: evidence/pa_vpa_v1_i11_windows_metadata.json
+[egress-check]: codex_egress_acceptance.md
+[map]: forward_opportunity_map_20261106.md
+[basis]: ../../tests/unit/test_forward_basis.py
+[candidate]: ../../tests/unit/test_forward_candidate.py
+[codex]: ../../tests/unit/test_forward_codex_runtime.py
+[coverage]: ../../tests/unit/test_forward_coverage.py
+[cutover]: pa_vpa_v1_implementation.md#i12b-切换证书核对完整的暂停和对账投影
+[dashboard]: ../../tests/unit/test_forward_dashboard_ui.py
+[delivery]: ../../tests/unit/test_runtime_guidance_delivery.py
+[demo]: ../../tests/unit/test_independent_demo.py
+[egress]: ../../tests/unit/test_codex_egress.py
+[failure]: ../../tests/unit/test_monitoring_failure_details.py
+[final]: ../../tests/unit/test_forward_final_review.py
+[freeze]: ../../tests/unit/test_forward_freeze.py
+[golden]: ../../tests/unit/test_forward_golden_records.py
+[htf]: ../../tests/unit/test_multiple_htf_forward.py
+[outcome]: ../../tests/unit/test_forward_outcome_driver.py
+[forward-source]: ../../pa_agent/operations/forward_report.py
+[monitor-source]: ../../pa_agent/monitoring/audit.py
+[qualify]: ../../tests/unit/test_forward_execution_policy.py
+[report]: ../../tests/unit/test_forward_report.py
+[review]: ../../tests/unit/test_forward_review_integration.py
+[runtime]: ../../tests/unit/test_forward_runtime.py
+[stat]: ../../tests/unit/test_forward_statistics.py
+[stop]: ../../tests/unit/test_stop_entry_forward.py
+[trader]: ../../tests/unit/test_forward_trader_guidance.py
+[volume]: ../../tests/unit/test_forward_volume_data.py

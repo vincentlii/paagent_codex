@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-16：PA/VPA v1逐项候选证据核对
+
+本地候选已对照73个审查子项与42个指南条目，逐行记录实现证据、后置及仍须验收的范围。正式性能报表仍须补齐同任务重试留痕与全尝试用量。三资产真实交付、Linux、现场及前向仍待核验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i09-逐项候选证据核对)。
+
 ## 2026-11-16：含维护切换修复的Windows候选
 
 cf88099隔离源码完成2900项not-live，312份包内容、八个CLI及19份交付文件摘要均通过核验。当前候选位于dist/pa-vpa-v1-20261116。Linux、认证、现场切换及真实前向依旧待验，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i12c-含切换修复的windows完整候选)。
