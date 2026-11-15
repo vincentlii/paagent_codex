@@ -85,13 +85,14 @@ def test_host_codec_preserves_binding_and_legacy_bytes_without_changing_market_i
 
 
 def test_prepared_cutover_requires_fresh_paused_host_and_idle_worker(tmp_path, monkeypatch):
+    import hashlib
     from pa_agent.execution.demo_contracts import DemoPaths
     from pa_agent.execution.demo_dispatch import require_cutover
     from pa_agent.execution.demo_spool import atomic_json
     from pa_agent.execution.demo_worker import main
     from tests.unit.test_demo_execution_flow import config
 
-    cfg, paths = config(), DemoPaths(tmp_path / "execution")
+    cfg, paths = config().model_copy(update={"entry_enabled": False}), DemoPaths(tmp_path / "execution")
     config_path, host_path = tmp_path / "config.json", tmp_path / "host.json"
     atomic_json(config_path, cfg.model_dump(mode="json"))
     monkeypatch.setenv("PA_AGENT_DEMO_CONFIG", str(config_path))
@@ -110,9 +111,14 @@ def test_prepared_cutover_requires_fresh_paused_host_and_idle_worker(tmp_path, m
     atomic_json(
         paths.projection,
         {
+            "schema_version": 1,
+            "environment": "okx_demo_v1",
             "state": "ready",
+            "generated_at_ms": now,
             "exchange_observed_at_ms": now,
-            "coverage": {"orders": True},
+            "reconciled_through_ms": now,
+            "coverage": dict.fromkeys(("orders", "algos", "fills", "bills", "positions", "account", "contracts"), True),
+            "fee_scope": hashlib.sha256(f"fee:{cfg.account_key}".encode()).hexdigest(),
             "total_active_trades": 0,
             "outside_orders": 0,
             "positions": [],

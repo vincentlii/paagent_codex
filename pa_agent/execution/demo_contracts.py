@@ -19,6 +19,17 @@ from pa_agent.ai.trade_execution_context import FeeSchedule, TradeExecutionConte
 Positive = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
 EventId = Annotated[str, Field(pattern=r"^[0-9]{1,64}$")]
 MAPPINGS = {"BTCUSDT": "BTC-USDT-SWAP", "ETHUSDT": "ETH-USDT-SWAP", "XAUUSDT": "XAU-USDT-SWAP"}
+RECONCILIATION_SECTIONS = frozenset({"orders", "algos", "fills", "bills", "positions", "account", "contracts"})
+
+
+def is_reconciled(coverage: object) -> bool:
+    return (isinstance(coverage, Mapping)
+            and RECONCILIATION_SECTIONS.issubset(coverage)
+            and all(value is True for value in coverage.values()))
+
+
+def demo_account_scope(account_key: str) -> str:
+    return hashlib.sha256(("fee:" + account_key).encode()).hexdigest()
 
 
 def definite_rejection_code(value: object) -> str | None:

@@ -505,6 +505,11 @@ systemd credential并仅GET账户、余额、品种、模式、杠杆及敞口�
 5. 保持Host当前Paper配置并Pause，等待Host/Codex队列空且无恢复阻塞。为目标okx_demo配置保留独立文件，作为Host用户显式设置PA_AGENT_DEMO_CONFIG指向该文件，执行`pa-agent-okx-demo --prepare-cutover`；它只读Host/Worker状态并写证书。
 6. Host和Worker改用相同目标配置，Host只接受配置指纹匹配的证书。新任务冻结执行代次；旧未绑定任务不能获得Demo资格。先确认面板主视图/数据时点，再按授权开放entry并恢复自然分析。
 
+签发证书需要启用目标Demo配置、明确关闭入场并绑定模拟账户标识。Host需要30秒内的暂停状态、
+三个整型队列计数均为零及明确的空恢复阻塞列表。Worker需要同一账户的完整七项对账、30秒内
+按顺序产生的已对账观察及投影、明确空仓，以及活动计划和交易所普通单与算法单合计均为零。
+这些检查读取当前投影。现场仍需按I12核对待成交请求、锁、权限和能力证据。
+
 Worker入场还要求Host control新鲜且running；Pause/停止新入场不停止既有保护/对账。
 受控验证通过前accepted_symbols保持空，不能把MockTransport测试当交易所支持证据。
 

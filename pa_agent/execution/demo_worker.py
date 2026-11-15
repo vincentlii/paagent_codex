@@ -9,7 +9,7 @@ from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 
-from pa_agent.execution.demo_contracts import DemoReceipt, DemoOrderRequest
+from pa_agent.execution.demo_contracts import DemoReceipt, DemoOrderRequest, demo_account_scope, is_reconciled
 from pa_agent.execution.demo_plans import bind_demo_limit
 from pa_agent.execution.demo_spool import read_json, atomic_json
 from pa_agent.execution.demo_store import ENTRY_TERMINAL, LEG_TERMINAL
@@ -126,7 +126,7 @@ class DemoWorker:
     def _account_block(self, snapshot):
         if snapshot.account_mode != "2" or snapshot.position_mode != "net_mode":
             return "account_mode_mismatch"
-        if not snapshot.coverage or not all(snapshot.coverage.values()):
+        if not is_reconciled(snapshot.coverage):
             return "reconciliation_gap"
         if (
             abs(snapshot.server_time_ms - self.now_ms()) > 5000
@@ -753,8 +753,7 @@ class DemoWorker:
     def can_handoff(self):
         """A pending entry can fill while offline; drain it under this worker first."""
         snapshot = self.snapshot
-        if (snapshot is None or self.error or not snapshot.coverage
-            or not all(snapshot.coverage.values())
+        if (snapshot is None or self.error or not is_reconciled(snapshot.coverage)
             or not 0 <= self.now_ms()-snapshot.observed_at_ms <= 30_000):
             return False
         if any(self.store.row(i.content_digest)["request"] for i in self.store.pending_intents()):
@@ -829,6 +828,10 @@ def _prepare_cutover(config, paths, *, now_ms):
     from pa_agent.execution.demo_dispatch import apply_execution_cutover, cutover_fingerprint
     from pa_agent.operations.runtime_state import RuntimeStatusStore
 
+    if not config.enabled or config.execution_target != "okx_demo" or config.entry_enabled:
+        raise ValueError("cutover_requires_enabled_demo_with_entry_disabled")
+    if not config.account_key:
+        raise ValueError("cutover_requires_account_identity")
     host_path = Path(
         os.environ.get("PA_AGENT_HOST_STATUS", "/var/lib/pa-agent-control/status/status.json")
     )
@@ -838,20 +841,37 @@ def _prepare_cutover(config, paths, *, now_ms):
     if host is None:
         raise ValueError("cutover_host_invalid")
     worker = read_json(paths.projection)
-    if not 0 <= now_ms - int(host.get("updated_at_ms", 0)) <= 30000:
+    if not isinstance(worker, dict):
+        raise ValueError("cutover_worker_invalid")
+    if not 0 <= now_ms - host["updated_at_ms"] <= 30000:
         raise ValueError("cutover_host_stale")
     scheduler = host.get("scheduler", {})
-    if any(type(scheduler.get(k)) is not int for k in ("running", "queued", "unfinished")):
+    if not isinstance(scheduler, dict) or any(
+        type(scheduler.get(k)) is not int for k in ("running", "queued", "unfinished")
+    ):
         raise ValueError("cutover_scheduler_unknown")
-    if not 0 <= now_ms - int(worker.get("exchange_observed_at_ms", 0)) <= 30000:
+    recovery = host.get("recovery_blocked_assets")
+    if not isinstance(recovery, list):
+        raise ValueError("cutover_recovery_unknown")
+    generated = worker.get("generated_at_ms")
+    observed = worker.get("exchange_observed_at_ms")
+    reconciled = worker.get("reconciled_through_ms")
+    if (type(generated) is not int or type(observed) is not int or type(reconciled) is not int
+            or reconciled != observed or not 0 <= observed <= generated <= now_ms
+            or now_ms - observed > 30000):
         raise ValueError("cutover_worker_stale")
     safe = (
-        worker.get("state") == "ready"
-        and worker.get("coverage")
-        and all(worker["coverage"].values())
+        type(worker.get("schema_version")) is int
+        and worker["schema_version"] == 1
+        and worker.get("environment") == "okx_demo_v1"
+        and worker.get("fee_scope") == demo_account_scope(config.account_key)
+        and worker.get("state") == "ready"
+        and is_reconciled(worker.get("coverage"))
+        and type(worker.get("total_active_trades")) is int
         and worker.get("total_active_trades") == 0
+        and type(worker.get("outside_orders")) is int
         and worker.get("outside_orders") == 0
-        and not worker.get("positions")
+        and worker.get("positions") == []
     )
     apply_execution_cutover(
         paused=host.get("service_state") == "paused",
@@ -859,7 +879,7 @@ def _prepare_cutover(config, paths, *, now_ms):
         and scheduler["queued"] == 0
         and scheduler["unfinished"] == 0,
         worker_idle=safe,
-        recovery_blocked=bool(host.get("recovery_blocked_assets")),
+        recovery_blocked=bool(recovery),
         config=config,
     )
     atomic_json(
@@ -943,7 +963,7 @@ def main(argv=None):
                 raise DemoUnavailable("account_identity_mismatch")
             if snapshot.account_mode != "2" or snapshot.position_mode != "net_mode":
                 raise DemoUnavailable("account_mode_mismatch")
-            if not snapshot.coverage or not all(snapshot.coverage.values()):
+            if not is_reconciled(snapshot.coverage):
                 raise DemoUnavailable("reconciliation_gap")
             if (
                 snapshot.orders

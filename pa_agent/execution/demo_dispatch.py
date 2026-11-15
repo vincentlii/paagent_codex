@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import os
-import hashlib
 from dataclasses import replace
 from types import SimpleNamespace
 
-from pa_agent.execution.demo_contracts import DemoConfig, DemoIntent, digest
+from pa_agent.execution.demo_contracts import DemoConfig, DemoIntent, demo_account_scope, digest
 from pa_agent.execution.demo_plans import compile_demo_intent
 from pa_agent.execution.demo_spool import read_json, atomic_json
 from pa_agent.operations.demo_settings import DemoExecutionPolicy
@@ -115,7 +114,7 @@ class OfficialExecutionDispatcher:
             projection = read_json(self.spool.paths.projection)
             observed = projection.get("exchange_observed_at_ms")
             if (projection.get("environment") == "okx_demo_v1" and projection.get("schema_version") == 1
-                and projection.get("fee_scope") == hashlib.sha256(("fee:" + self.config.account_key).encode()).hexdigest()
+                and projection.get("fee_scope") == demo_account_scope(self.config.account_key)
                 and self.config.account_key and type(observed) is int and 0 <= now-observed <= 30_000):
                 matches = [r for r in projection.get("fee_schedules", [])
                            if isinstance(r, dict) and r.get("inst_id") == inst]

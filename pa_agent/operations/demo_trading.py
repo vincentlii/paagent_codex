@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import math
 import json
-import hashlib
 from decimal import Decimal, InvalidOperation
 
-from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, client_id, definite_rejection_code
+from pa_agent.execution.demo_contracts import (
+    DemoIntent, DemoOrderRequest, client_id, definite_rejection_code, demo_account_scope, is_reconciled,
+)
 from pa_agent.operations.demo_plan_view import plan_view, order_ids
 
 NUMERIC_FIELDS = frozenset(
@@ -479,6 +480,7 @@ def build_demo_projection(store, snapshot, *, now_ms):
         except (KeyError, InvalidOperation):
             return None
 
+    reconciled = is_reconciled(snapshot.coverage)
     projection = safe_demo_projection(
         dict(
             schema_version=1,
@@ -487,9 +489,9 @@ def build_demo_projection(store, snapshot, *, now_ms):
             generated_at_ms=now_ms,
             exchange_observed_at_ms=snapshot.observed_at_ms,
             reconciled_through_ms=(
-                snapshot.observed_at_ms if all(snapshot.coverage.values()) else None
+                snapshot.observed_at_ms if reconciled else None
             ),
-            state="ready" if all(snapshot.coverage.values()) else "reconciliation_gap",
+            state="ready" if reconciled else "reconciliation_gap",
             coverage=dict(snapshot.coverage),
             price_rules=[{"inst_id": c.inst_id, "tick": str(c.tick)} for c in snapshot.contracts],
             fee_schedules=[f.model_dump(mode="json") for f in snapshot.fee_schedules],
@@ -516,7 +518,7 @@ def build_demo_projection(store, snapshot, *, now_ms):
         )
     )
     # Internal Worker→Host binding; public Dashboard projection strips it.
-    projection["fee_scope"] = hashlib.sha256(("fee:" + snapshot.account_key).encode()).hexdigest()
+    projection["fee_scope"] = demo_account_scope(snapshot.account_key)
     return projection
 
 

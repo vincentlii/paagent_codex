@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -63,7 +64,23 @@ def test_disabled_config_with_existing_active_ledger_does_not_silently_stop_mana
         "stale",
         "busy",
         "recovery",
+        "missing_recovery",
         "missing",
+        "incomplete_coverage",
+        "invalid_projection",
+        "false_coverage",
+        "truthy_coverage",
+        "missing_positions",
+        "invalid_positions",
+        "nonempty_positions",
+        "bool_count_worker",
+        "wrong_environment",
+        "wrong_account",
+        "missing_account_scope",
+        "entry_enabled",
+        "unknown_reconciliation",
+        "future_projection",
+        "string_exchange_time",
     ],
 )
 def test_cutover_reads_host_status_contract_without_spool_size_limit(
@@ -76,7 +93,8 @@ def test_cutover_reads_host_status_contract_without_spool_size_limit(
     from pa_agent.operations.runtime_state import RuntimeStatusStore
     from tests.unit.test_demo_execution_flow import config
 
-    cfg, paths = config(), DemoPaths(tmp_path / "execution")
+    cfg = config().model_copy(update={"entry_enabled": invalid == "entry_enabled"})
+    paths = DemoPaths(tmp_path / "execution")
     config_path, host_path = tmp_path / "config.json", tmp_path / "host.json"
     atomic_json(config_path, cfg.model_dump(mode="json"))
     monkeypatch.setenv("PA_AGENT_DEMO_CONFIG", str(config_path))
@@ -93,17 +111,48 @@ def test_cutover_reads_host_status_contract_without_spool_size_limit(
         }
     )
     assert host_path.stat().st_size > MAX_BYTES
-    atomic_json(
-        paths.projection,
-        {
-            "state": "ready",
-            "exchange_observed_at_ms": now,
-            "coverage": {"orders": True},
-            "total_active_trades": 0,
-            "outside_orders": 0,
-            "positions": [],
-        },
-    )
+    projection = {
+        "schema_version": 1,
+        "environment": "okx_demo_v1",
+        "state": "ready",
+        "generated_at_ms": now,
+        "exchange_observed_at_ms": now,
+        "reconciled_through_ms": now,
+        "coverage": dict.fromkeys(("orders", "algos", "fills", "bills", "positions", "account", "contracts"), True),
+        "fee_scope": hashlib.sha256(f"fee:{cfg.account_key}".encode()).hexdigest(),
+        "total_active_trades": 0,
+        "outside_orders": 0,
+        "positions": [],
+    }
+    if invalid == "incomplete_coverage":
+        projection["coverage"].pop("algos")
+    elif invalid == "invalid_projection":
+        projection = []
+    elif invalid == "false_coverage":
+        projection["coverage"]["bills"] = False
+    elif invalid == "truthy_coverage":
+        projection["coverage"]["fills"] = "true"
+    elif invalid == "missing_positions":
+        projection.pop("positions")
+    elif invalid == "invalid_positions":
+        projection["positions"] = {}
+    elif invalid == "nonempty_positions":
+        projection["positions"] = [{"pos": "1"}]
+    elif invalid == "bool_count_worker":
+        projection["outside_orders"] = False
+    elif invalid == "wrong_environment":
+        projection["environment"] = "paper"
+    elif invalid == "wrong_account":
+        projection["fee_scope"] = "0" * 64
+    elif invalid == "missing_account_scope":
+        projection.pop("fee_scope")
+    elif invalid == "unknown_reconciliation":
+        projection.pop("reconciled_through_ms")
+    elif invalid == "future_projection":
+        projection["generated_at_ms"] = now + 1
+    elif invalid == "string_exchange_time":
+        projection["exchange_observed_at_ms"] = str(now)
+    atomic_json(paths.projection, projection)
     raw = json.loads(host_path.read_text())
     if invalid == "schema":
         raw["schema_version"] = 99
@@ -121,6 +170,8 @@ def test_cutover_reads_host_status_contract_without_spool_size_limit(
         raw["scheduler"]["unfinished"] = 1
     elif invalid == "recovery":
         raw["recovery_blocked_assets"] = ["BTCUSDT"]
+    elif invalid == "missing_recovery":
+        raw.pop("recovery_blocked_assets")
     if invalid == "missing":
         host_path.unlink()
     else:
@@ -130,3 +181,40 @@ def test_cutover_reads_host_status_contract_without_spool_size_limit(
         require_cutover(paths, cfg)
     else:
         assert not (paths.intents / "cutover.json").exists()
+
+
+def test_cutover_reuses_complete_projection_from_entry_disabled_worker(tmp_path, monkeypatch):
+    from pa_agent.execution.demo_contracts import DemoPaths
+    from pa_agent.execution.demo_dispatch import require_cutover
+    from pa_agent.execution.demo_spool import DemoSpool, atomic_json
+    from pa_agent.execution.demo_store import DemoStore
+    from pa_agent.execution.demo_worker import DemoWorker, main
+    from pa_agent.operations.runtime_state import RuntimeStatusStore
+    from tests.unit.test_demo_execution_flow import config
+    from tests.unit.test_demo_worker import NOW, Exchange
+
+    cfg = config().model_copy(update={"entry_enabled": False})
+    paths = DemoPaths(tmp_path / "execution")
+    config_path, host_path = tmp_path / "config.json", tmp_path / "host.json"
+    atomic_json(config_path, cfg.model_dump(mode="json"))
+    RuntimeStatusStore(host_path, now_ms=lambda: NOW).write({
+        "service_state": "paused",
+        "scheduler": {"running": 0, "queued": 0, "unfinished": 0},
+        "recovery_blocked_assets": [],
+    })
+    monkeypatch.setenv("PA_AGENT_DEMO_CONFIG", str(config_path))
+    monkeypatch.setenv("PA_AGENT_EXECUTION_HOME", str(paths.root))
+    monkeypatch.setenv("PA_AGENT_HOST_STATUS", str(host_path))
+    monkeypatch.setattr("time.time", lambda: NOW / 1000)
+    exchange = Exchange()
+    worker = DemoWorker(cfg, paths, exchange, DemoStore(paths.state_db), DemoSpool(paths),
+                        now_ms=lambda: NOW)
+    try:
+        projection = worker.tick()
+        assert projection["state"] == "ready"
+        assert exchange.calls == []
+        assert worker.can_handoff()
+        assert main(["--prepare-cutover"]) == 0
+        require_cutover(paths, cfg)
+    finally:
+        worker.close()
