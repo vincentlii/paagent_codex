@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-15：v1出站组件已纳入Windows候选
+
+F4c对9160aa9独立源码完成2882项not-live，安装目录51份资源、260个Python文件及六个CLI核验通过。包含出站部署附件的候选位于dist/pa-vpa-v1-20261115-f4c。Linux、实际网络与认证、本人凭据操作和现场前向仍待验，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4c-合并出站组件后的windows完整候选)。
+
 ## 2026-11-15：v1出站控制本地工程
 
 F4b新增独立域名代理、分析用户防火墙及服务drop-in，完成120项本地受影响回归和安装器回滚验证。Linux内核/Squid/认证/CLI实际生效待验，I11保持开放。Windows元数据发现deepseek_api.txt的Users读取与Authenticated Users修改权限，用户确认轮换尚未完成。新出站文件尚未纳入F4a的697c2ce安装包，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4b-i11域名控制工程及windows元数据)。

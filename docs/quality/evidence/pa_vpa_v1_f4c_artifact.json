@@ -1,0 +1,77 @@
+{
+  "protocol": "pa_vpa_local_candidate_handoff_v1",
+  "source_commit": "9160aa9ae4c9dd029c426edcdf15f08dd0801915",
+  "source_tree": "2329bada3bed9f634c90c1e6f544b640a755c62f",
+  "source_files_unchanged_after_tests": 841,
+  "wheel": "pa_agent-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "362f43abdf4972749370e376195b4ad4f2d189072639983079999d9c17ced019",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "source_scope_document_sha256": {
+    "实施指南简化.md": "2326a1ae08a5e87633d9f48634a168ea7f152fb62793508ec5d75cc90ad679bb",
+    "PA+VPA+交易机器人优化与改造实施指南.pdf": "71262c3c732b5a51c4a824ac1ef4eea771f22c23f895ba8ea7cca559d488377f",
+    "PA+VPA+交易机器人全面审查报告.pdf": "902809da596b0e70ce359527cf52bd5e3b64158d85264e83fdd1152f14e677dc"
+  },
+  "runtime_assets_digest": "9d8b0cb061a060bc7d71ba5a0d85d320a72c986249c771ad920c36e953626232",
+  "runtime_only_asset_digest": "be6edc36efaf8369e717b28932fb8f12dedb4fb8e9bc4ce7361c3e121d979a57",
+  "runtime_assets_digest_method": "sha256(canonical_json(sorted relative-path to sha256 mapping))",
+  "egress_source_sha256": {
+    "deploy/egress/allowed-domains.txt": "599f5d6ecc64f695b20033fe29e34c2b34b00c9e52b3153e42905f48828da5ea",
+    "deploy/egress/codex.nft": "3647c30cf238f1f3d31cdef3a6b2c7a3818a884aa40ebfd4377dd0e15efa1993",
+    "deploy/egress/proxy.env": "fd454d6aca0e146f640adb8205569fc40f5113165a2d9b01b2a0446a8d62987b",
+    "deploy/egress/squid.conf": "34ce30ef03afb45db7c832b26cc3d90148cd7ab6e722f7a787436065b2723c58",
+    "deploy/install_codex_egress.sh": "3e7f04e7bef41de36a345de36daba9fb12fca569b53aeaa8fe310a5e86349206",
+    "deploy/systemd/pa-agent-codex-egress.service": "be5119d0189637316ffc44b8302555f062103bf9d807afb097dba5303117b0a2",
+    "deploy/systemd/pa-agent-codex-egress.conf": "f2713c97c669fafa767ec447c3e6a7989e03406c5ac18bbc201bb0ca26dd8959",
+    "deploy/systemd/pa-agent-codex-proxy.service": "8e15bc0fdc78b535a5e8275bb567925d1485479d5b2d93855952b4bb58bd7ebf",
+    "pa_agent/operations/codex_egress.py": "f412081ad4b3e088b4a4e7d9c3596a1eec3d10e6688c663136a4d9a4099abb1f"
+  },
+  "egress_policy_status": "engineering_bundle_requires_Linux_effectiveness_acceptance",
+  "validation": {
+    "windows_not_live": {
+      "tests": 2882,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "seconds": 176.138,
+      "junit": "checks/windows-not-live.xml"
+    },
+    "critical_ruff": "E9,F63,F7,F82 passed",
+    "locked_test_distributions": 68,
+    "locked_runtime_distributions": 44,
+    "installed_assets": 51,
+    "installed_python_files": 260,
+    "installed_cli_help": {
+      "pa_agent.headless": "passed",
+      "pa_agent.dashboard": "passed",
+      "pa_agent.agent_runtime.spool_worker": "passed",
+      "pa_agent.operations.forward_report": "passed",
+      "pa_agent.operations.forward_freeze_cli": "passed",
+      "pa_agent.operations.codex_egress": "passed"
+    },
+    "source_archive_installer_executable": true,
+    "browser": "skipped_by_user_2026-11-15",
+    "build_tools": {
+      "python": "3.11.15",
+      "build": "1.5.0",
+      "setuptools": "84.0.0",
+      "wheel": "0.48.0"
+    },
+    "all_package_payload_files": 312
+  },
+  "pending": [
+    "Linux full not-live and installed package",
+    "I11 effective domain control, DNS/SNI/seccomp, CLI and auth refresh",
+    "I11 owner credential rotation and storage",
+    "I12 fresh VPS reconciliation, backup/restore and safe cutover",
+    "V01 product-specific Demo canaries",
+    "V02/V03 natural runtime and professional review",
+    "V04/V05 fixed forward observation and conclusions"
+  ],
+  "status": "windows_local_candidate",
+  "manifest_sha256": "12b7aa63ce50723f2494d991462a55016d84336b05e1dd5ff202e8fed733b62a",
+  "handoff_checksum_files_verified": 19,
+  "installed_wheel_evidence_sha256": "e6fce1b30d0b6d6c97214192eaf7fb54906316d16bcc57d0db0deb53b1a885d4",
+  "candidate_directory": "dist/pa-vpa-v1-20261115-f4c",
+  "temporary_paths_cleaned": 15
+}
