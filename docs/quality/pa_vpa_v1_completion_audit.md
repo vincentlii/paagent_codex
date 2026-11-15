@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-核对对象为本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及候选身份见[交付回执][artifact]。阶段列的回归见[阶段台账][phases]，同候选的直接测试可按文件名在[Windows JUnit][junit]查到。表中“本地”只表示对应行为有源码、记录或测试证据。V01–V05和实际Linux、凭据处理均保持开放。
+逐项核对使用本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及原候选身份见[交付回执][artifact]，原候选的直接测试在[Windows JUnit][junit]。后续I09a/I09b已进入 `e8f663b` 的[新安装候选][current-artifact]和[2906项回归][current-junit]。阶段证据详见[阶段台账][phases]。表中“本地”只表示对应行为有源码、记录或测试证据。V01–V05和实际Linux、凭据处理均保持开放。
 
 ## 审查报告73个子项
 
@@ -158,7 +158,7 @@
 
 ## 工程缺口与三角色复核
 
-I05/I07、R8/S9的本地缺口由I09a/I09b补齐，晚于cf88099候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。最新阶段回执和实际V02边界见[阶段台账][phases]。
+I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 
 - **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。
 - **VPA** 核对单venue范围、确认时钟、VPA独立证据及联合解释权限。V03仍须查实际候选能否指出支持、削弱或无关的事实。独立增益与所有等待的机会成本按D08。
@@ -170,6 +170,8 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，晚于cf88099候选。原[正
 [phases]: pa_vpa_v1_implementation.md
 [artifact]: evidence/pa_vpa_v1_i12_artifact.json
 [junit]: evidence/pa_vpa_v1_i12_windows.xml
+[current-artifact]: evidence/pa_vpa_v1_i09_artifact.json
+[current-junit]: evidence/pa_vpa_v1_i09_windows.xml
 [inventory]: evidence/pa_vpa_v1_f1_knowledge_inventory.json
 [governance]: evidence/pa_vpa_v1_f1e_governance.json
 [acl]: evidence/pa_vpa_v1_i11_windows_metadata.json
