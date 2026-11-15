@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-16：前向账本备份与恢复演练
+
+I12a将已存在的前向冻结和观察账本纳入正常Host备份，恢复副本可经原Reader核对冻结窗口和行情事实。168项本地回归通过，现场一致备份与排空仍待核验，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i12a-前向账本备份与恢复演练)。
+
 ## 2026-11-15：v1出站组件已纳入Windows候选
 
 F4c对9160aa9独立源码完成2882项not-live，安装目录51份资源、260个Python文件及六个CLI核验通过。包含出站部署附件的候选位于dist/pa-vpa-v1-20261115-f4c。Linux、实际网络与认证、本人凭据操作和现场前向仍待验，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4c-合并出站组件后的windows完整候选)。

@@ -35,6 +35,14 @@ class RuntimePaths:
     runtime_status_path: Path
     runtime_control_path: Path
 
+    @property
+    def forward_observations_db_path(self) -> Path:
+        return self.state_root / "forward-observations.sqlite3"
+
+    @property
+    def forward_freeze_db_path(self) -> Path:
+        return self.state_root / "forward-freeze.sqlite3"
+
 
 def resolve_runtime_paths(
     *,

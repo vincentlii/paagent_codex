@@ -334,15 +334,17 @@ sudo systemctl enable --now pa-agent-backup.timer
 sudo systemctl list-timers pa-agent-backup.timer
 ```
 
-备份位于 `/var/backups/pa-agent`，默认保留 14 份，包含三个 SQLite online backup、原始
-`records/pending`、`experience`、Codex 冻结 Job 与角色接受标记，以及敏感字段剥离后的 `settings.json` 与
-控制状态。备份目录按私有数据保护；不主动复制 API key、Dashboard token 或 Codex auth，
-恢复后需单独重新配置凭据。恢复前必须先停止三项运行服务，并在隔离目录运行
-`python -m pa_agent.operations.backup --verify <备份目录>` 核对 manifest 的 SHA-256，
-再对三个数据库运行 `PRAGMA quick_check`。确认后按 manifest 路径恢复并校验 ownership；
-不得覆盖运行中的 SQLite，也不得把恢复的冻结 Job 当成可自动续跑任务。各 SQLite
-文件分别在线一致，文件树与多个数据库之间尚无全局事务；正式恢复前需在暂停状态
-核对任务、记录和接受标记，不能仅凭 manifest 校验宣称跨存储一致。
+备份位于 `/var/backups/pa-agent`，默认保留 14 份。分析、调度、Paper 三库使用 SQLite online backup。
+前向登记库 `forward-freeze.sqlite3` 和观察库 `forward-observations.sqlite3` 存在时，
+同批备份并逐库校验。manifest 的 `forward_databases` 标明已捕获的前向库，旧 manifest 仍可验证。
+同批保存 `records/pending`、`experience`、Codex 冻结 Job 与角色接受标记，以及脱敏后的
+`settings.json` 和控制状态。备份目录按私有数据保护，运行凭据按服务单独分发。
+
+恢复演练使用独立目录。先运行 `python -m pa_agent.operations.backup --verify <备份目录>` 核对 SHA-256，
+再对各数据库副本运行 `PRAGMA quick_check`。前向两库从备份的 `databases/` 对应复制到演练的
+`PA_AGENT_HOME` 根目录，通过前向报表读取并核对冻结ID、起止事件及相同时点的已知观察。
+正式切换按 I12 先暂停、排空并停止各自写入者，再做一致备份和恢复复核。检查 ownership，核对
+跨库任务、记录、接受标记及执行归属。已有任务的恢复仍由各自的冻结协议和正常恢复入口判定。
 
 `systemd-tmpfiles` 清理超过 7 天的孤立 Job/inbox/results/outbox，接受幂等 marker 单独保留 30 天；
 应用文件日志每日轮转并保留 14 份，systemd journal 仍由宿主机 journald 策略管理。
@@ -459,8 +461,9 @@ Paper 账本改成旧 PA 账户。恢复数据必须另行验证，不能与普�
 备份服务保持输入只读，但 SQLite WAL 读取可能需要创建 `-wal`/`-shm` 辅助文件；
 systemd 仅对 `records/audit` 与 `trade_records` 开放这一文件系统写入边界。
 不能对运行中的数据库使用 `immutable=1` 来绕过权限，否则可能遗漏 WAL 内容。
-发布前必须实际执行备份服务，并在隔离目录核对三份 SQLite 的 `quick_check` 与
-manifest；旧数据、冻结回执与登录凭据不得随版本替换删除。
+发布前实际执行备份服务，在隔离目录核对所有已捕获 SQLite 的 `quick_check` 与
+manifest，复核旧数据、冻结回执与登录凭据的保留情况。前向两库当前使用默认回滚日志；
+若环境另行启用 WAL，先在正常维护窗口验证既有sidecar权限与备份可读性。
 
 - Binance USD-M `XAUUSDT` 合约是否可用以启动时公开 metadata 为准；必须核对 tick size、
   quantity step 与 contract multiplier，不能从 symbol 名称猜测。

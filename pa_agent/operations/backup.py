@@ -25,6 +25,10 @@ _REQUIRED_FILES = {
     "configuration/settings.json",
     "configuration/control.json",
 }
+_FORWARD_DATABASES = {
+    "databases/forward-observations.sqlite3": "forward_observations_db_path",
+    "databases/forward-freeze.sqlite3": "forward_freeze_db_path",
+}
 _SECRET_KEYS = {
     "api_key",
     "api_key_encrypted",
@@ -48,10 +52,12 @@ def _sha256(path: Path) -> str:
 
 
 def _backup_sqlite(source: Path, target: Path) -> bool:
+    if source.is_symlink() or (source.exists() and not source.is_file()):
+        raise ValueError(f"backup database is not a regular file: {source}")
     if not source.is_file():
         return False
     target.parent.mkdir(parents=True, exist_ok=True)
-    source_uri = f"file:{source.resolve().as_posix()}?mode=ro"
+    source_uri = source.resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(source_uri, uri=True, timeout=10.0)) as input_db:
         with closing(sqlite3.connect(target)) as output_db:
             input_db.backup(output_db)
@@ -130,6 +136,11 @@ def verify_backup(directory: Path) -> list[str]:
         entries = manifest["files"]
         if manifest["schema_version"] != 1 or not isinstance(entries, list):
             raise ValueError("invalid backup manifest")
+        forward_databases = manifest.get("forward_databases", [])
+        if (not isinstance(forward_databases, list)
+                or any(type(name) is not str or name not in _FORWARD_DATABASES for name in forward_databases)
+                or len(set(forward_databases)) != len(forward_databases)):
+            raise ValueError("invalid forward database list")
     except (OSError, UnicodeError, json.JSONDecodeError, KeyError, TypeError, ValueError):
         return ["backup manifest is missing or invalid"]
     errors: list[str] = []
@@ -155,7 +166,7 @@ def verify_backup(directory: Path) -> list[str]:
             errors.append(f"backup file is missing or unsafe: {name}")
         elif _sha256(file) != str(entry.get("sha256") or ""):
             errors.append(f"backup file checksum differs: {name}")
-    for name in sorted(_REQUIRED_FILES - seen):
+    for name in sorted(_REQUIRED_FILES.union(forward_databases) - seen):
         errors.append(f"backup required file is missing: {name}")
     return errors
 
@@ -190,6 +201,12 @@ def create_backup(output_root: Path, *, keep: int = 14) -> Path:
             files.append(
                 {"path": target.relative_to(temporary).as_posix(), "sha256": _sha256(target)}
             )
+        included_forward_databases = []
+        for name, path_attribute in _FORWARD_DATABASES.items():
+            target = temporary / name
+            if _backup_sqlite(getattr(paths, path_attribute), target):
+                files.append({"path": name, "sha256": _sha256(target)})
+                included_forward_databases.append(name)
         for name, source in (
             ("settings.json", paths.settings_json_path),
             ("control.json", paths.runtime_control_path),
@@ -214,6 +231,7 @@ def create_backup(output_root: Path, *, keep: int = 14) -> Path:
             "created_at_utc": stamp,
             "credential_files_included": False,
             "configuration_credentials_removed": True,
+            "forward_databases": sorted(included_forward_databases),
             "files": sorted(files, key=lambda item: str(item["path"])),
         }
         manifest_path = temporary / "manifest.json"

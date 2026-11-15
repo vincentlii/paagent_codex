@@ -700,7 +700,7 @@ class HeadlessMonitor:
             if (getattr(self._paper_execution, 'demo_selected', False)
                     and self._applied_demo_execution_policy.min_net_rr is not None):
                 from pa_agent.operations.forward_report import read_forward_report, public_forward_summary
-                observation_path=self._paths.state_root/'forward-observations.sqlite3'
+                observation_path=self._paths.forward_observations_db_path
                 observer = self._get_forward_observer()
                 if observer is not None:
                     observer.refresh([s.prepared_task for s in self._states if s.config.enabled])
@@ -708,7 +708,7 @@ class HeadlessMonitor:
                     self._forward_projection = public_forward_summary(read_forward_report(
                         self._paper_execution.spool.paths.state_db, self._paths.analysis_audit_db_path,
                         self._paths.monitoring_audit_db_path, limit=2000,now_ms=now_ms,
-                        observations_db=observation_path,freeze_db=self._paths.state_root/'forward-freeze.sqlite3',
+                        observations_db=observation_path,freeze_db=self._paths.forward_freeze_db_path,
                         spool_paths=self._paper_execution.spool.paths))
                     from pa_agent.operations.forward_observations import ForwardObservationStore
                     try:
@@ -1126,7 +1126,7 @@ class HeadlessMonitor:
                 return None
             if self._forward_observer is None and self._forward_observer_factory is not None:
                 self._forward_observer = self._forward_observer_factory(
-                    self._paths.state_root / 'forward-observations.sqlite3')
+                    self._paths.forward_observations_db_path)
             return self._forward_observer
 
     def _ensure_source(self, state: _AssetState) -> Any:
