@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-16：含维护切换修复的Windows候选
+
+cf88099隔离源码完成2900项not-live，312份包内容、八个CLI及19份交付文件摘要均通过核验。当前候选位于dist/pa-vpa-v1-20261116。Linux、认证、现场切换及真实前向依旧待验，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i12c-含切换修复的windows完整候选)。
+
 ## 2026-11-16：切换证书的完整对账
 
 I12b要求显式禁入、同模拟账户、完整七项对账、明确空单空仓与新鲜时钟，正常Worker投影经切换CLI通过。225项本地回归通过，真实旧计划排空及切换仍待现场核验，见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i12b-切换证书核对完整的暂停和对账投影)。
