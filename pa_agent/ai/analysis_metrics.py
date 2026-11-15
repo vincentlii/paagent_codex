@@ -1,7 +1,52 @@
 """Versioned call measurements; legacy zero-filled counters are not evidence."""
 from __future__ import annotations
 
+import math
+
 from pa_agent.ai.role_contracts import AnalysisMetric
+
+
+PROVIDER_TOKEN_FIELDS = ("prompt_tokens", "cached_prompt_tokens", "completion_tokens", "total_tokens")
+_FORWARD_METRIC_FIELDS = (
+    *PROVIDER_TOKEN_FIELDS, "backend_wall_ms", "initial_context_bytes", "evidence_response_bytes",
+    "mcp_payload_bytes", "evidence_mcp_call_count", "evidence_latency_ms", "transport_attempt_count", "cost_usd",
+)
+
+
+def forward_role_measurements(record):
+    """Project only measured numbers and fixed role labels for the scheduler ledger."""
+    if record is None or not isinstance(getattr(record, "call_attempts", None), list):
+        return None
+    rows = []
+    for call in record.call_attempts:
+        if not isinstance(call, dict):
+            return None
+        stage = call.get("stage")
+        started = call.get("model_call_started")
+        metrics = call.get("metrics")
+        values = {}
+        prior_known = None
+        if isinstance(metrics, dict) and metrics.get("protocol_version") == "analysis_metrics_v1":
+            raw = metrics.get("values")
+            prior_known = metrics.get("prior_attempt_usage_known")
+            if isinstance(raw, dict):
+                for field in _FORWARD_METRIC_FIELDS:
+                    item = raw.get(field)
+                    if not isinstance(item, dict):
+                        continue
+                    value = item.get("value")
+                    if (item.get("status") == "actual" and type(value) in (int, float)
+                            and math.isfinite(value) and value >= 0):
+                        values[field] = value
+                    else:
+                        values[field] = None
+        rows.append({
+            "stage": stage if stage in ("stage1", "vpa_evidence", "stage2", "joint_stage2") else "unknown",
+            "model_call_started": started if type(started) is bool else None,
+            "prior_attempt_usage_known": prior_known if type(prior_known) is bool else None,
+            "values": values,
+        })
+    return rows
 
 
 def metric(value, unit, source, *, estimated=False):
@@ -27,7 +72,7 @@ def call_metrics(usage, runtime, *, wall_ms=None):
     values = {
         name: metric(getattr(usage, name, None) if name in reported else None,
                      "tokens", "provider_usage")
-        for name in ("prompt_tokens", "cached_prompt_tokens", "completion_tokens", "total_tokens")
+        for name in PROVIDER_TOKEN_FIELDS
     }
     for name, unit, estimated in (
         ("initial_context_bytes", "bytes", False),

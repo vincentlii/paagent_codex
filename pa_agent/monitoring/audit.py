@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
+from pa_agent.ai.analysis_metrics import forward_role_measurements
 from pa_agent.monitoring.scheduler import (
     AnalysisTask,
     JobCompletion,
@@ -114,13 +115,13 @@ class SchedulerAuditStore:
         task = completion.task
         values = self._task_fields(task)
         run_id = self._run_id(completion.result)
+        record = getattr(completion.result, "record", completion.result)
         analysis_status = self._analysis_status(completion)
         analysis_success = self._analysis_success(completion)
         error_type, error_message = completion.error_type, completion.error_message
         diagnostic = {}
         failure_reason = None
         if completion.status == "completed" and not analysis_success:
-            record = getattr(completion.result, "record", None)
             failure = getattr(record, "exception", None)
             failure = failure if isinstance(failure, dict) else {}
             outcome = getattr(record, "run_outcome", None)
@@ -201,6 +202,7 @@ class SchedulerAuditStore:
                 if first_completion:
                     self._remember_first_completion(connection, task.task_id)
                 if self._require_frozen_payload:
+                    self._remember_attempt(connection, task.task_id, record)
                     connection.execute(
                         "UPDATE monitoring_frozen_tasks SET active = 0 "
                         "WHERE task_id = ? AND NOT "
@@ -270,6 +272,13 @@ class SchedulerAuditStore:
                 "active INTEGER NOT NULL DEFAULT 1)"
             )
             connection.execute(
+                "CREATE TABLE IF NOT EXISTS monitoring_attempt_completions ("
+                "attempt_id INTEGER PRIMARY KEY, task_id TEXT NOT NULL, submission_count INTEGER NOT NULL, "
+                "completion_status TEXT NOT NULL, run_id TEXT, analysis_success INTEGER NOT NULL, "
+                "completed_at_ms INTEGER NOT NULL, runtime_failure_reason TEXT, queue_latency_ms REAL, "
+                "execution_latency_ms REAL, role_metrics_json TEXT, UNIQUE(task_id, submission_count))"
+            )
+            connection.execute(
                 "CREATE INDEX IF NOT EXISTS idx_monitoring_jobs_success "
                 "ON monitoring_jobs(task_id, analysis_success)"
             )
@@ -317,7 +326,7 @@ class SchedulerAuditStore:
             tasks.append(task)
         return tasks
 
-    def record_reconciled_success(self, task_id: str, run_id: str, status: str) -> bool:
+    def record_reconciled_success(self, task_id: str, run_id: str, status: str, *, record=None) -> bool:
         """Link an already-indexed successful record to its accepted task."""
         if status not in {"completed", "completed_with_warnings", "degraded_pa_only"}:
             return False
@@ -344,6 +353,7 @@ class SchedulerAuditStore:
                     return False
                 if first_completion:
                     self._remember_first_completion(connection, task_id)
+                self._remember_attempt(connection, task_id, record)
                 connection.execute(
                     "UPDATE monitoring_frozen_tasks SET active = 0 WHERE task_id = ?",
                     (task_id,),
@@ -370,6 +380,18 @@ class SchedulerAuditStore:
             f"SELECT {fields} FROM monitoring_jobs WHERE task_id = ? "
             "ON CONFLICT(task_id) DO NOTHING",
             (task_id,),
+        )
+
+    @staticmethod
+    def _remember_attempt(connection: sqlite3.Connection, task_id: str, record: Any) -> None:
+        fields = ("task_id, submission_count, completion_status, run_id, analysis_success, "
+                  "completed_at_ms, runtime_failure_reason, queue_latency_ms, execution_latency_ms")
+        metrics = forward_role_measurements(record)
+        connection.execute(
+            f"INSERT INTO monitoring_attempt_completions ({fields}, role_metrics_json) "
+            f"SELECT {fields}, ? FROM monitoring_jobs WHERE task_id = ? "
+            "ON CONFLICT(task_id, submission_count) DO NOTHING",
+            (json.dumps(metrics, separators=(",", ":")) if metrics is not None else None, task_id),
         )
 
     def load_task(self, task_id: str):

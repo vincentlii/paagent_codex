@@ -185,7 +185,12 @@ def test_saved_result_reconciles_without_a_second_model_call(tmp_path):
             "SELECT run_id, analysis_success FROM monitoring_first_completions WHERE task_id=?",
             (task.task_id,),
         ).fetchone()
+        attempts = connection.execute(
+            "SELECT run_id, analysis_success, queue_latency_ms, execution_latency_ms FROM "
+            "monitoring_attempt_completions WHERE task_id=?", (task.task_id,),
+        ).fetchall()
     assert first == (record.meta.run_id, 1)
+    assert attempts == [(record.meta.run_id, 1, None, None)]
 
 
 def test_first_completion_and_task_state_rollback_together(tmp_path):

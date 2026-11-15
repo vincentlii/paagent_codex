@@ -69,7 +69,7 @@ def reconcile_saved_tasks(
             and Path(indexed["record_path"]).resolve() == path.resolve()
             and indexed["run_status"] == status
             and scheduler_audit.record_reconciled_success(
-                task_id, record.meta.run_id, status,
+                task_id, record.meta.run_id, status, record=record,
             )
         ):
             blocked.append(task_id)
