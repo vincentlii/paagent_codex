@@ -1,0 +1,55 @@
+{
+  "protocol": "pa_vpa_linux_candidate_handoff_v1",
+  "candidate_directory": "dist/pa-vpa-v1-20261116-forward-anchors",
+  "source_commit": "9db7389477ba7de6e594ec0e215e76e734ec6881",
+  "source_archive": "source-9db7389.zip",
+  "source_archive_sha256": "565416bc73b4ca93d2a266f4384ccbf8835593dee55089b77f57a2ed4fdeb555",
+  "source_archive_files": 864,
+  "installer_sha256": "93e066072e49f5f432679785ea9127babe47631a6d78e45182e3d7d35ba400f4",
+  "wheel": "pa_agent-0.1.0-py3-none-any.whl",
+  "wheel_source_commit": "9db7389477ba7de6e594ec0e215e76e734ec6881",
+  "wheel_sha256": "faa8f58708738f2a655dd86f81a878f5d67707b3f8b7f6fff3b44f65ed4d07bf",
+  "wheel_payload_byte_match_count": 313,
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "runtime_assets_digest": "9d8b0cb061a060bc7d71ba5a0d85d320a72c986249c771ad920c36e953626232",
+  "source_scope_document_sha256": {
+    "实施指南简化.md": "2326a1ae08a5e87633d9f48634a168ea7f152fb62793508ec5d75cc90ad679bb",
+    "PA+VPA+交易机器人优化与改造实施指南.pdf": "71262c3c732b5a51c4a824ac1ef4eea771f22c23f895ba8ea7cca559d488377f",
+    "PA+VPA+交易机器人全面审查报告.pdf": "902809da596b0e70ce359527cf52bd5e3b64158d85264e83fdd1152f14e677dc"
+  },
+  "validation": {
+    "windows_full_runtime_baseline": {
+      "source_commit": "9db7389477ba7de6e594ec0e215e76e734ec6881",
+      "tests": 2932,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "seconds": 361.565,
+      "junit": "checks/windows-not-live.xml"
+    },
+    "windows_installed_wheel": {
+      "receipt": "installed-wheel.json",
+      "offline_anchors": 3
+    },
+    "install_boundary": {
+      "source_commit": "ebe5d199c9f8ded4a4f129c3275c6a0546faa576",
+      "suite": "checks/linux-install-boundary.xml",
+      "tests": 92,
+      "failures": 0,
+      "scope": "Windows Bash, systemctl and package command test doubles"
+    },
+    "linux_bash_syntax_windows_host": "passed",
+    "browser": "skipped_by_user_2026-11-15"
+  },
+  "pending": [
+    "Full Linux acceptance",
+    "Effective Linux egress and Codex auth",
+    "Credential rotation",
+    "Fresh VPS drain, backup and safe cutover",
+    "Actual Demo account and order canaries",
+    "V02–V05 forward evidence"
+  ],
+  "manifest_sha256": "ac4b340a697b5f3818e952e4b89383fcc133ccf068659c2cc44c1a5794273f76",
+  "handoff_checksum_files_verified": 23
+}

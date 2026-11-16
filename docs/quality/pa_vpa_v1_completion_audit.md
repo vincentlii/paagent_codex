@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-逐项核对使用本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及原候选身份见[交付回执][artifact]，原候选的直接测试在[Windows JUnit][junit]。后续I09a/I09b、V01两类探针和Dashboard回环修复已包含在 `1df25f3` [新安装候选][current-artifact]和[2915项回归][current-junit]。阶段证据详见[阶段台账][phases]。表中“本地”只表示对应行为有源码、记录或测试证据。V01–V05和实际Linux、凭据处理均保持开放。
+逐项核对使用本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及原候选身份见[交付回执][artifact]，原候选的直接测试在[Windows JUnit][junit]。后续I09a/I09b、V01两类探针和Dashboard回环修复已包含在 `1df25f3` [安装候选][current-artifact]和[2915项回归][current-junit]。当前`9db7389`另纳入安装边界及调度锚点，Windows完整2932项通过，源码和wheel来自同一提交。[当前交接清单](evidence/pa_vpa_v1_forward_anchors_artifact.json) 阶段证据详见[阶段台账][phases]。表中“本地”只表示对应行为有源码、记录或测试证据。V01–V05和实际Linux、凭据处理均保持开放。
 
 ## 审查报告73个子项
 
