@@ -1,5 +1,6 @@
 import hashlib
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -20,6 +21,41 @@ def test_running_default_never_loads_credentials_or_opens_network(tmp_path, monk
     monkeypatch.delenv("PA_AGENT_DEMO_CONFIG", raising=False)
     monkeypatch.setenv("PA_AGENT_EXECUTION_HOME", str(tmp_path))
     assert main([]) == 0
+    assert not tuple(tmp_path.rglob("*.sqlite3"))
+
+
+@pytest.mark.parametrize("fee_time", ["current", "stale", "missing"])
+def test_demo_probe_json_preserves_clock_and_product_fee_evidence(tmp_path, monkeypatch, capsys, fee_time):
+    from pa_agent.ai.trade_execution_context import FeeSchedule
+    from pa_agent.execution import demo_dispatch, okx_demo
+    from pa_agent.execution.demo_worker import main
+    from tests.unit.test_demo_execution_flow import config
+    from tests.unit.test_demo_worker import Exchange, NOW
+
+    has_fee = fee_time == "current"
+    fees = (FeeSchedule(inst_id="BTC-USDT-SWAP", maker="-0.0002", taker="-0.0005",
+                        observed_at_ms=NOW + 5000 if has_fee else NOW - 300_000),) if fee_time != "missing" else ()
+    snapshot = Exchange().snapshot().model_copy(update={
+        "server_time_received_at_ms": NOW + 100,
+        "fee_schedules": fees,
+    })
+
+    monkeypatch.setattr(demo_dispatch, "load_demo_config", config)
+    monkeypatch.setattr(okx_demo, "OkxDemoClient",
+                        lambda *args, **kwargs: SimpleNamespace(snapshot=lambda: snapshot, close=lambda: None))
+    monkeypatch.setattr(okx_demo, "load_demo_credentials", lambda path: "credential-fixture")
+    monkeypatch.setenv("CREDENTIALS_DIRECTORY", str(tmp_path))
+    monkeypatch.setenv("PA_AGENT_EXECUTION_HOME", str(tmp_path))
+    monkeypatch.setattr("time.time", lambda: (NOW + 7000) / 1000)
+    assert main(["--probe-json"]) == (0 if has_fee else 2)
+    text = capsys.readouterr().out
+    report = json.loads(text)
+    assert report["status"] == ("read_only_observed" if has_fee else "fee_schedule_unavailable")
+    assert report["clock"]["server_time_received_at_ms"] == NOW + 100
+    assert report["order_lifecycle_verified"] is False
+    assert report["contracts"][0]["inst_id"] == "BTC-USDT-SWAP"
+    assert bool(report["contracts"][0]["fee_schedule"]) is has_fee
+    assert "credential-fixture" not in text and "private-account" not in text
     assert not tuple(tmp_path.rglob("*.sqlite3"))
 
 

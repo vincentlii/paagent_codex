@@ -142,6 +142,25 @@ def setup(tmp_path, **config_changes):
     return worker, exchange, store, spool
 
 
+@pytest.mark.parametrize(("server_offset", "elapsed", "reason"), [
+    (0, 7000, ""),
+    (-6000, 7000, "stale_account"),
+    (6000, 7000, "stale_account"),
+    (0, 31000, "stale_account"),
+])
+def test_account_clock_compares_exchange_time_at_receipt(tmp_path, server_offset, elapsed, reason):
+    worker, exchange, _, _ = setup(tmp_path)
+    worker.now_ms = lambda: NOW + elapsed
+    snapshot = exchange.snapshot().model_copy(update={
+        "server_time_ms": NOW + 100 + server_offset,
+        "server_time_received_at_ms": NOW + 100,
+    })
+    try:
+        assert worker._account_block(snapshot) == reason
+    finally:
+        worker.close()
+
+
 def test_partial_is_protected_before_cancel_and_prices_never_move(tmp_path):
     worker, exchange, store, _ = setup(tmp_path)
     worker.tick()

@@ -128,10 +128,7 @@ class DemoWorker:
             return "account_mode_mismatch"
         if not is_reconciled(snapshot.coverage):
             return "reconciliation_gap"
-        if (
-            abs(snapshot.server_time_ms - self.now_ms()) > 5000
-            or not 0 <= self.now_ms() - snapshot.observed_at_ms <= 30000
-        ):
+        if not snapshot.has_current_account_clock(self.now_ms()):
             return "stale_account"
         known, exchange_ids = self._known_ids()
         if any(
@@ -888,8 +885,60 @@ def _prepare_cutover(config, paths, *, now_ms):
     )
 
 
+def _check_read_only_probe(config, snapshot, *, now_ms):
+    if config.account_key and config.account_key != snapshot.account_key:
+        raise DemoUnavailable("account_identity_mismatch")
+    if snapshot.account_mode != "2" or snapshot.position_mode != "net_mode":
+        raise DemoUnavailable("account_mode_mismatch")
+    if not is_reconciled(snapshot.coverage):
+        raise DemoUnavailable("reconciliation_gap")
+    if snapshot.orders or snapshot.algos or any(Decimal(p.get("pos", "")) != 0 for p in snapshot.positions):
+        raise DemoUnavailable("preflight_account_not_empty")
+    if not snapshot.has_current_account_clock(now_ms):
+        raise DemoUnavailable("clock_mismatch")
+    if (
+        set(config.symbols) != {c.inst_id for c in snapshot.contracts}
+        or len(config.symbols) != len(snapshot.contracts)
+        or any(Decimal(snapshot.leverage.get(inst, "0")) != config.leverage for inst in config.symbols)
+        or snapshot.available is None
+        or snapshot.available <= 0
+    ):
+        raise DemoUnavailable("preflight_contract_leverage_or_balance")
+
+
+def _probe_evidence(snapshot, *, now_ms):
+    contracts = []
+    for contract in snapshot.contracts:
+        fees = [f for f in snapshot.fee_schedules if f.inst_id == contract.inst_id
+                and 0 <= now_ms - f.observed_at_ms <= 300_000]
+        contracts.append({
+            **contract.model_dump(mode="json"),
+            "fee_schedule": fees[0].model_dump(mode="json") if len(fees) == 1 else None,
+        })
+    if snapshot.server_time_received_at_ms is None:
+        status = "server_clock_receipt_unavailable"
+    elif any(contract["fee_schedule"] is None for contract in contracts):
+        status = "fee_schedule_unavailable"
+    else:
+        status = "read_only_observed"
+    return {
+        "protocol": "okx_demo_read_only_probe_v1",
+        "status": status,
+        "account_scope": demo_account_scope(snapshot.account_key),
+        "clock": {
+            "snapshot_started_at_ms": snapshot.observed_at_ms,
+            "server_time_ms": snapshot.server_time_ms,
+            "server_time_received_at_ms": snapshot.server_time_received_at_ms,
+            "reported_at_ms": now_ms,
+        },
+        "coverage": snapshot.coverage,
+        "contracts": contracts,
+        "order_lifecycle_verified": False,
+    }
+
+
 def main(argv=None):
-    """No option enables real trading; --probe is explicit GET-only live access."""
+    """Run a Demo-only worker, or explicitly probe its account using GET."""
     import argparse
     import signal
     import threading
@@ -907,11 +956,13 @@ def main(argv=None):
         "--check", action="store_true", help="offline config check; no credentials or network"
     )
     group.add_argument("--probe", action="store_true", help="explicit private GET-only preflight")
+    group.add_argument("--probe-json", action="store_true", help="private GET-only contract, clock and fee evidence")
     group.add_argument("--backup", type=Path, help="consistent own-ledger backup; no network")
     group.add_argument(
         "--prepare-cutover", action="store_true", help="Host user: certify paused/idle cutover"
     )
     args = parser.parse_args(argv)
+    probe = args.probe or args.probe_json
     clock = lambda: int(time.time() * 1000)
     client, worker = None, None
     try:
@@ -944,7 +995,7 @@ def main(argv=None):
             _prepare_cutover(config, paths, now_ms=clock())
             print("OKX Demo cutover: accepted at paused/idle boundary")
             return 0
-        if not config.enabled and not args.probe:
+        if not config.enabled and not probe:
             active = paths.state_db.is_file() and bool(DemoStore(paths.state_db).pending_intents())
             if not active:
                 print("OKX Demo disabled")
@@ -957,32 +1008,14 @@ def main(argv=None):
         client = OkxDemoClient(
             load_demo_credentials(Path(credential_dir)), instruments=config.symbols
         )
-        if args.probe:
+        if probe:
             snapshot = client.snapshot()
-            if config.account_key and config.account_key != snapshot.account_key:
-                raise DemoUnavailable("account_identity_mismatch")
-            if snapshot.account_mode != "2" or snapshot.position_mode != "net_mode":
-                raise DemoUnavailable("account_mode_mismatch")
-            if not is_reconciled(snapshot.coverage):
-                raise DemoUnavailable("reconciliation_gap")
-            if (
-                snapshot.orders
-                or snapshot.algos
-                or any(Decimal(p.get("pos", "0")) != 0 for p in snapshot.positions)
-            ):
-                raise DemoUnavailable("preflight_account_not_empty")
-            if abs(snapshot.server_time_ms - clock()) > 5000:
-                raise DemoUnavailable("clock_mismatch")
-            if (
-                set(config.symbols) != {c.inst_id for c in snapshot.contracts}
-                or any(
-                    Decimal(snapshot.leverage.get(inst, "0")) != config.leverage
-                    for inst in config.symbols
-                )
-                or snapshot.available is None
-                or snapshot.available <= 0
-            ):
-                raise DemoUnavailable("preflight_contract_leverage_or_balance")
+            observed_at = clock()
+            _check_read_only_probe(config, snapshot, now_ms=observed_at)
+            if args.probe_json:
+                evidence = _probe_evidence(snapshot, now_ms=observed_at)
+                print(json.dumps(evidence, allow_nan=False))
+                return 0 if evidence["status"] == "read_only_observed" else 2
             print("OKX Demo read-only probe complete; account fingerprint: " + snapshot.account_key)
             print("Protection support and real order lifecycle: NOT verified")
             return 0
@@ -1010,9 +1043,11 @@ def main(argv=None):
                 stopped.wait(delay)
         return 0
     except (OSError, ValueError, RuntimeError, ArithmeticError):
-        print(
-            "OKX Demo operation failed; configuration, permissions or reconciliation require review"
-        )
+        if args.probe_json:
+            print(json.dumps({"protocol": "okx_demo_read_only_probe_v1", "status": "preflight_unavailable",
+                              "order_lifecycle_verified": False}))
+        else:
+            print("OKX Demo operation failed; configuration, permissions or reconciliation require review")
         return 2  # Never print raw validation/HTTP errors or credentials.
     finally:
         if worker is not None:

@@ -505,6 +505,7 @@ class OkxDemoClient:
     def snapshot(self, *, since_bill_id=None, since_fill_ids=None, sync_state=None):
         start = self.now_ms()
         server = self._request("GET", "/api/v5/public/time", private=False)
+        server_received = self.now_ms()
         config = self._request("GET", "/api/v5/account/config")
         balance = self._request("GET", "/api/v5/account/balance", query={"ccy": "USDT"})
         if len(server) != 1 or len(config) != 1 or not config[0].get("uid"):
@@ -572,6 +573,7 @@ class OkxDemoClient:
         return DemoSnapshot(
             observed_at_ms=start,
             server_time_ms=server_ms,
+            server_time_received_at_ms=server_received,
             account_key=account,
             account_mode=str(config[0].get("acctLv", "")),
             position_mode=str(config[0].get("posMode", "")),

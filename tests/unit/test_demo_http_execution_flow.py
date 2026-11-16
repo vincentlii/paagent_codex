@@ -140,6 +140,7 @@ def test_host_to_signed_http_partial_protection_exit_and_dashboard(tmp_path):
     worker = DemoWorker(cfg, paths, client, store, spool, now_ms=lambda: clock[0])
     try:
         worker.tick()
+        assert worker.snapshot.server_time_received_at_ms == NOW
         cid = next(iter(orders))
         assert orders[cid]["state"] == "live"
         orders[cid].update(state="partially_filled", accFillSz="0.4")

@@ -413,6 +413,18 @@ class DemoSnapshot(StrictModel):
     quotes: dict[str, dict[str, str]] = {}
     coverage: dict[str, bool] = {}
     event_sync: dict[str, DemoEventSync] = {}
+    server_time_received_at_ms: Annotated[int, Field(strict=True, gt=0)] | None = None
+
+    def has_current_account_clock(self, now_ms: int) -> bool:
+        """Check server skew against receipt and account freshness against current time."""
+        received_at = self.server_time_received_at_ms
+        if received_at is None:
+            # Historical projections and callers can lack a dedicated time receipt.
+            received_at = now_ms
+        return (self.server_time_ms > 0
+                and self.observed_at_ms <= received_at <= now_ms
+                and 0 <= now_ms - self.observed_at_ms <= 30_000
+                and abs(self.server_time_ms - received_at) <= 5_000)
 
 
 class DemoReceipt(StrictModel):
