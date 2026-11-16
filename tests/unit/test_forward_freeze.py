@@ -17,7 +17,9 @@ import pytest
 
 from pa_agent.config.settings import Settings
 from pa_agent.data.base import IndicatorBundle, KlineBar, KlineFrame
+from pa_agent.monitoring.audit import SchedulerAuditStore
 from pa_agent.monitoring.frozen_task_codec import encode_task
+from pa_agent.monitoring.scheduler import SubmissionResult
 from pa_agent.monitoring.task_factory import create_frozen_analysis_task
 from pa_agent.operations.analysis_profile import AnalysisProfile
 from pa_agent.operations.demo_settings import DemoExecutionPolicy
@@ -71,11 +73,12 @@ def task(
     runtime="b" * 64,
     created_at_ms=NOW,
     close=101,
+    symbol=None,
 ):
     p = p if p is not None else profile()
     ep = ep if ep is not None else policy()
     frame = KlineFrame(
-        symbol=p["symbol"],
+        symbol=symbol or p["symbol"],
         timeframe="1h",
         bars=(
             KlineBar(
@@ -517,6 +520,63 @@ def test_cli_preflight_register_start_end_are_separate_explicit_actions(api, tmp
         result = run_cli("--registry-db", str(path), *action)
         assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["status"] == "ended"
+
+
+def test_cli_uses_original_audit_anchors_for_all_candidate_assets(api, tmp_path):
+    from pa_agent.operations.forward_candidate import candidate_definition
+
+    p = candidate_definition()["runtime_control"]["analysis_profile"]
+    tasks = [task(p=p, symbol=symbol) for symbol in p["symbols"]]
+    ledger = tmp_path / "monitoring # snapshot.sqlite3"
+    store = SchedulerAuditStore(ledger, require_frozen_payload=True)
+    for t in tasks:
+        assert store.record_submission(t, SubmissionResult("accepted", t.task_id, t.asset_key))
+    before = ledger.read_bytes()
+    registry, args = cli_inputs(tmp_path)
+    Path(args[args.index("--profile-file") + 1]).write_text(json.dumps(p), encoding="utf-8")
+    db_args = ["--monitoring-db", str(ledger)]
+    for t in reversed(tasks):
+        db_args += ["--task-id", t.task_id]
+    checked = run_cli(*db_args, *args[2:])
+    assert checked.returncode == 0, checked.stderr
+    expected = definition(api, tasks, profile=p)
+    assert json.loads(checked.stdout) == expected
+    assert not registry.exists()
+    registered = run_cli(*db_args, *args[2:], "--register")
+    assert registered.returncode == 0, registered.stderr
+    assert api.ForwardFreezeStore(registry).list_windows()[0]["definition"] == expected
+    assert ledger.read_bytes() == before
+
+
+@pytest.mark.parametrize("change", ["missing_db", "missing_id", "duplicate", "digest", "cohort", "policy", "alias"])
+def test_cli_refuses_invalid_audit_anchor_without_writing(change, tmp_path):
+    registry, args = cli_inputs(tmp_path)
+    ledger = tmp_path / "monitoring.sqlite3"
+    t = task()
+    selected_id = "f" * 64 if change == "missing_id" else t.task_id
+    if change != "missing_db":
+        store = SchedulerAuditStore(ledger, require_frozen_payload=True)
+        assert store.record_submission(t, SubmissionResult("accepted", t.task_id, t.asset_key))
+        if change in {"digest", "cohort"}:
+            with sqlite3.connect(ledger) as connection:
+                if change == "digest":
+                    connection.execute("UPDATE monitoring_frozen_tasks SET payload_digest = 'example'")
+                else:
+                    connection.execute("UPDATE monitoring_jobs SET cohort_id = 'example'")
+    if change == "policy":
+        Path(args[args.index("--execution-policy-file") + 1]).write_text(
+            json.dumps(policy(notional_usdt="321")), encoding="utf-8"
+        )
+    if change == "alias":
+        args[args.index("--registry-db") + 1] = str(ledger)
+    before = ledger.read_bytes() if ledger.exists() else None
+    db_args = ["--monitoring-db", str(ledger), "--task-id", selected_id]
+    if change == "duplicate":
+        db_args += ["--task-id", selected_id]
+    result = run_cli(*db_args, *args[2:], "--register")
+    assert result.returncode == 2 and not result.stdout
+    assert not registry.exists()
+    assert (ledger.read_bytes() if ledger.exists() else None) == before
 
 
 def test_cli_rejects_extras_and_never_echoes_input_or_creates_db(api, tmp_path):

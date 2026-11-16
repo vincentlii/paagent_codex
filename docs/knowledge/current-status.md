@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-16：窗口登记读取调度账本锚点
+
+登记CLI可从只读调度备份副本按任务ID取得原冻结锚点，支持三个品种的原始cohort和摘要校验。543项相关非实盘回归通过，部署顺序补充开窗前待提交计划的终态核查。真实Linux和V04仍待验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i086-前向登记的调度锚点)。
+
 ## 2026-11-16：Linux安装与交接边界复核
 
 安装器现检查四应用服务、两备份服务和备份timer的实际退出状态，支持使用已校验的固定wheel。92项离线测试通过。Linux验收交接目录 `dist/pa-vpa-v1-20261116-linux-handoff` 包含ebe5d19源码与经过字节核对的wheel。Linux正式运行、私有Demo、凭据轮换及前向仍待验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i12-linux安装边界与交接)。

@@ -60,11 +60,19 @@ V02使用同一导出入口，另给`--freeze-db`与`--performance-freeze-id <fr
 
 安装后使用`python -m pa_agent.operations.forward_freeze_cli --help`；仓库工具`tools/register_forward_freeze.py`是同一入口的薄封装。
 
-1. 从实际已冻结任务导出codec envelope列表（`payload_json`和`payload_digest`），同时准备完整Profile及执行政策JSON。每个Profile品种需要真实任务锚点，不能用模板猜cohort。
-2. 传入`--frozen-task-file`、`--profile-file`、`--execution-policy-file`、已核验候选的`--source-commit`与包含Runtime和知识的联合清单SHA-256 `--runtime-assets-digest`。默认只预检、输出prepared定义，不建库、不启动任务。Fast默认关闭且须和全部锚点一致。
+1. 使用同一候选、Profile和政策实际受理的冻结任务，每个Profile品种选一个。用[已验证备份](../linux_headless_deployment.md)中的`monitoring.sqlite3`副本，按调度回执的任务ID传入`--monitoring-db <副本>`及每品种一个`--task-id <ID>`。运维也可在副本中用下方查询核对任务ID、品种和cohort。仅有调度回执、缺少实际冻结内容的任务不可做锚点。已有可信的任务导出文件可继续使用`--frozen-task-file`（包含`payload_json`、`payload_digest`的对象列表）。
+2. 同时传入`--profile-file`、`--execution-policy-file`、已核验候选的`--source-commit`与包含Runtime和知识的联合清单SHA-256 `--runtime-assets-digest`。CLI读取账本时校验冻结原文、摘要和调度身份，与导出文件共用原有Profile、政策与覆盖校验。默认只预检、输出prepared定义，不建库、不启动任务。输出只含登记所需的定义与身份摘要。Fast默认关闭且须和全部锚点一致。
 3. 明确登记才加`--register --registry-db <PA_AGENT_HOME下的forward-freeze.sqlite3>`；登记仍是prepared。commit与发布清单摘要由操作者对照候选manifest核验，CLI不把声明冒充现场验真。
 4. 实际开始观察时独立执行`--start <freeze_id> --registry-db ...`；默认为当时Host时钟，也可显式提供真实事件时间。更换版本/政策先以`--end <freeze_id> --reason ...`结束原窗口，再登记新定义；已结束同ID不可重开，重叠资产范围拒绝重叠窗口。
 5. `--list`只读；看板展示commit、完整Profile/政策、Runtime/知识摘要、cohort、登记/起止及去重已登记时段数。prepared不生成开始时间或样本数；锚点早于窗口开始不回填为前向样本。同收盘跨币的时段数不是独立市场样本数。首次复盘提示28天，不以天数代替有效样本证据。
+
+```sql
+SELECT j.task_id, j.symbol, j.cohort_id, j.snapshot_hash, j.task_created_at_ms
+FROM monitoring_jobs AS j
+JOIN monitoring_frozen_tasks AS f ON f.task_id = j.task_id
+ORDER BY j.task_created_at_ms DESC
+LIMIT 30;
+```
 
 本轮未运行任何上述真实状态登记/开始命令。Linux、目标市场API现场、mixed-exit/trigger独立验收及四周真实观察仍按用户安排后续进行；账户风控、持仓复核、拟合、额外市场源和实盘仍保持后置。
 

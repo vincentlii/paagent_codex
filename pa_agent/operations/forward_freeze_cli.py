@@ -1,4 +1,4 @@
-"""本地前向窗口预检/登记;只读显式导出文件,不读配置、生产 DB 或执行 API。
+"""前向窗口预检和登记，读取显式任务导出或调度账本副本，不调用执行 API。
 
 任务文件格式:[{'payload_json': encode_task(task)[0], 'payload_digest': encode_task(task)[1]}]。
 --runtime-assets-digest 为调用者核验的 Runtime 资产及知识清单联合 SHA-256。
@@ -14,8 +14,8 @@ import json
 import sqlite3
 import sys
 import time
+from contextlib import closing
 from pathlib import Path
-
 
 from pa_agent.monitoring.frozen_task_codec import decode_task, encode_task
 from pa_agent.operations.forward_freeze import ForwardFreezeStore, prepare_freeze
@@ -41,6 +41,17 @@ def _read(path):
     return _loads(path.read_text(encoding="utf-8"))
 
 
+def _decode_export(raw, digest):
+    if not isinstance(raw, str) or not isinstance(digest, str):
+        raise TypeError("invalid_task_export")
+    _loads(raw)
+    task = decode_task(raw, digest)
+    # The codec tolerates legacy fields. A new registration must preserve the exact envelope.
+    if encode_task(task) != (raw, digest):
+        raise ValueError("noncanonical_or_extra_task_fields")
+    return task
+
+
 def _tasks(path):
     rows = _read(path)
     if not isinstance(rows, list) or not rows:
@@ -49,16 +60,34 @@ def _tasks(path):
     for row in rows:
         if not isinstance(row, dict) or set(row) != {"payload_json", "payload_digest"}:
             raise ValueError("invalid_task_export")
-        if not isinstance(row["payload_json"], str) or not isinstance(row["payload_digest"], str):
-            raise TypeError("invalid_task_export")
-        original = _loads(row["payload_json"])
-        task = decode_task(row["payload_json"], row["payload_digest"])
-        # The codec tolerates some legacy fields; this new CLI must not ignore additions
-        # or silently fill old payload members for a new registration.
-        reencoded, _ = encode_task(task)
-        if _loads(reencoded) != original or reencoded != row["payload_json"]:
-            raise ValueError("noncanonical_or_extra_task_fields")
-        tasks.append(task)
+        tasks.append(_decode_export(row["payload_json"], row["payload_digest"]))
+    return tasks
+
+
+def _audited_tasks(path, task_ids):
+    if len(set(task_ids)) != len(task_ids):
+        raise ValueError("duplicate_task_id")
+    tasks = []
+    uri = path.resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, timeout=2)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
+        for task_id in task_ids:
+            row = db.execute(
+                "SELECT j.task_id, j.asset_key, j.source, j.venue, j.symbol, j.timeframe, "
+                "j.snapshot_hash, j.cohort_id, f.payload_json, f.payload_digest "
+                "FROM monitoring_jobs AS j JOIN monitoring_frozen_tasks AS f "
+                "ON f.task_id = j.task_id WHERE j.task_id = ?",
+                (task_id,),
+            ).fetchone()
+            if row is None:
+                raise ValueError("missing_audited_task")
+            task = _decode_export(row["payload_json"], row["payload_digest"])
+            for field in ("task_id", "asset_key", "source", "venue", "symbol", "timeframe",
+                          "snapshot_hash", "cohort_id"):
+                if getattr(task, field) != row[field]:
+                    raise ValueError("audit_task_identity_mismatch")
+            tasks.append(task)
     return tasks
 
 
@@ -69,7 +98,10 @@ def main(argv=None) -> int:
     action.add_argument("--start", metavar="FREEZE_ID")
     action.add_argument("--end", metavar="FREEZE_ID")
     action.add_argument("--list", action="store_true", help="只读展示,不建库")
-    parser.add_argument("--frozen-task-file", type=Path)
+    anchors = parser.add_mutually_exclusive_group()
+    anchors.add_argument("--frozen-task-file", type=Path)
+    anchors.add_argument("--monitoring-db", type=Path, help="只读调度账本副本")
+    parser.add_argument("--task-id", action="append", help="每个Profile品种指定一个已受理冻结任务，可重复传入")
     parser.add_argument("--source-commit")
     parser.add_argument("--runtime-assets-digest")
     parser.add_argument("--profile-file", type=Path)
@@ -80,7 +112,7 @@ def main(argv=None) -> int:
     parser.add_argument("--reason")
     args = parser.parse_args(argv)
     inputs = (
-        args.frozen_task_file,
+        args.frozen_task_file or args.monitoring_db,
         args.source_commit,
         args.runtime_assets_digest,
         args.profile_file,
@@ -92,6 +124,8 @@ def main(argv=None) -> int:
         parser.error("--reason is only valid with --end")
     if args.end and not args.reason:
         parser.error("--end requires --reason")
+    if bool(args.monitoring_db) != bool(args.task_id):
+        parser.error("--monitoring-db and --task-id must be supplied together")
     if args.start or args.end or args.list:
         if any(v is not None for v in inputs) or args.fast_mode:
             parser.error("window operations cannot also prepare a definition")
@@ -99,7 +133,7 @@ def main(argv=None) -> int:
             parser.error("--list does not accept an event time")
     elif any(v is None for v in inputs):
         parser.error(
-            "preflight/register requires task export, commit, runtime digest, profile and policy files"
+            "preflight/register requires task anchors, commit, runtime digest, profile and policy files"
         )
     at = args.recorded_at_ms if args.recorded_at_ms is not None else time.time_ns() // 1_000_000
     try:
@@ -111,8 +145,15 @@ def main(argv=None) -> int:
                 else store.end(args.end, at, args.reason) if args.end else store.list_windows()
             )
         else:
+            if args.monitoring_db is not None:
+                if (args.register and args.registry_db.exists()
+                        and args.monitoring_db.samefile(args.registry_db)):
+                    raise ValueError("registry_must_differ_from_monitoring_db")
+                tasks = _audited_tasks(args.monitoring_db, args.task_id)
+            else:
+                tasks = _tasks(args.frozen_task_file)
             definition = prepare_freeze(
-                _tasks(args.frozen_task_file),
+                tasks,
                 source_commit=args.source_commit,
                 runtime_assets_digest=args.runtime_assets_digest,
                 profile=_read(args.profile_file),
