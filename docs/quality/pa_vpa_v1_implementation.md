@@ -21,7 +21,7 @@
 | V01本地公开市场子项 | 三资产真实1h/4h/1d、Binance分页与八周缓存，以及OKX公开路径和双边盘口已取证 | V01目标Linux、Demo账户费率与产品订单能力、现场故障及切换待验 |
 | V01私有预检工程 | 修复OKX时钟匹配，可导出逐产品GET规格、费率及对账证据 | 真实账号、三品种实际订单能力与当前保护故障待验 |
 | I10 Dashboard本机回环 | Windows拒绝POST的连接中止已复现修复，87项直接回归和新版全量复验通过 | 真实浏览器按用户要求跳过 |
-| I12 Linux安装边界 | 拒绝仍在启动或排空的服务及备份活动，可安装同一份已校验wheel，暂停与回退顺序已更新 | 目标Linux与VPS现场按新版入口执行 |
+| I12 Linux安装边界 | 拒绝仍在启动或排空的服务及备份活动，可安装同一份已校验wheel，暂停与回退顺序已更新，Linux验收交接包已生成 | 目标Linux与VPS现场按新版入口执行 |
 
 ## F4a v1提交版Windows及安装包验收
 
@@ -151,7 +151,7 @@ PA/VPA复核覆盖独立证据、完整角色交付、旧模式与正式联合�
 
 PA复核确认切换期间无新交易权限，旧计划仍按原状态完成。VPA复核确认前向起点和产物身份连续，未通过验收的路径不算市场结果。架构复核确认在Bash替换systemctl及包管理命令后，错误状态和变更wheel内容会在安装前拒绝，通过时传递同一文件路径；同时复验旧源码入口、备份、切换和出站回滚。92项相关回归、Bash语法及关键静态通过。[离线回执](evidence/pa_vpa_v1_linux_install_boundary.xml) [systemctl状态与属性](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html) [uv重装选项](https://docs.astral.sh/uv/reference/cli/#uv-pip-install--reinstall-package)
 
-本阶段未调用真实systemd服务或安装VPS。安装器和文档晚于本地1df25f3包，wheel的Python和运行资产源码未改，现场移交需要使用包含本阶段的匹配源码包。实际Linux、认证/出站、凭据、当前保护事件、Demo能力和完整前向仍待验。
+本阶段未调用真实systemd服务或安装VPS。Linux验收交接目录为 `dist/pa-vpa-v1-20261116-linux-handoff`。它包含ebe5d19源码归档和新版安装器，沿用1df25f3已核验wheel，并复核全部313份wheel内容与新归档逐字节一致。21份交付摘要均已读回。保留2915项Windows完整运行基线以及92项新安装边界回执，各自绑定其源码。实际Linux、认证/出站、凭据、当前保护事件、Demo能力和完整前向仍待验。[交接清单](evidence/pa_vpa_v1_linux_handoff_artifact.json)
 
 ## F1a 知识交付修复
 

@@ -1,0 +1,52 @@
+{
+  "protocol": "pa_vpa_linux_candidate_handoff_v1",
+  "candidate_directory": "dist/pa-vpa-v1-20261116-linux-handoff",
+  "source_commit": "ebe5d199c9f8ded4a4f129c3275c6a0546faa576",
+  "source_archive": "source-ebe5d19.zip",
+  "source_archive_sha256": "616fe23a04c652663a31bf5827d9bf1933b8cc260b12ab46583c1ce91d01da55",
+  "source_archive_files": 862,
+  "installer_sha256": "93e066072e49f5f432679785ea9127babe47631a6d78e45182e3d7d35ba400f4",
+  "wheel": "pa_agent-0.1.0-py3-none-any.whl",
+  "wheel_source_commit": "1df25f3fece1a29130089747dfd380c26d91f36e",
+  "wheel_sha256": "4b511bc5dcb1292988541e85a6d11374fd5ef2f48cdda7264defa1ec6bd80b30",
+  "wheel_payload_byte_match_count": 313,
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "runtime_assets_digest": "9d8b0cb061a060bc7d71ba5a0d85d320a72c986249c771ad920c36e953626232",
+  "source_scope_document_sha256": {
+    "实施指南简化.md": "2326a1ae08a5e87633d9f48634a168ea7f152fb62793508ec5d75cc90ad679bb",
+    "PA+VPA+交易机器人优化与改造实施指南.pdf": "71262c3c732b5a51c4a824ac1ef4eea771f22c23f895ba8ea7cca559d488377f",
+    "PA+VPA+交易机器人全面审查报告.pdf": "902809da596b0e70ce359527cf52bd5e3b64158d85264e83fdd1152f14e677dc"
+  },
+  "validation": {
+    "windows_full_runtime_baseline": {
+      "source_commit": "1df25f3fece1a29130089747dfd380c26d91f36e",
+      "tests": 2915,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "warnings": 0,
+      "seconds": 267.93,
+      "junit": "checks/windows-not-live.xml"
+    },
+    "install_boundary": {
+      "source_commit": "ebe5d199c9f8ded4a4f129c3275c6a0546faa576",
+      "suite": "checks/linux-install-boundary.xml",
+      "tests": 92,
+      "failures": 0,
+      "scope": "Windows Bash, systemctl and package command test doubles"
+    },
+    "linux_bash_syntax_windows_host": "passed",
+    "browser": "skipped_by_user_2026-11-15"
+  },
+  "pending": [
+    "Full Linux acceptance",
+    "Effective Linux egress and Codex auth",
+    "Credential rotation",
+    "Fresh VPS drain, backup and safe cutover",
+    "Actual Demo account and order canaries",
+    "V02–V05 forward evidence"
+  ],
+  "manifest_sha256": "a167093700ef80f9fd92bd38345ff356ef84256b6e59c09d4f474f4d48da3ac8",
+  "handoff_checksum_files_verified": 21
+}

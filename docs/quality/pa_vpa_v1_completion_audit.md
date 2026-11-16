@@ -158,7 +158,7 @@
 
 ## 工程缺口与三角色复核
 
-I12安装入口在Bash替身下验证了过渡状态拒绝、备份停机边界和固定wheel校验。旧版Linux更新示例已改为四服务安全排空与两类备份顺序。真实服务、现场恢复、能力与前向仍待验。[Linux交接文档][linux-handoff]
+I12安装入口在Bash替身下验证了过渡状态拒绝、备份停机边界和固定wheel校验。旧版Linux更新示例已改为四服务安全排空与两类备份顺序。交接包包含ebe5d19源码与已核验wheel，全部313份wheel内容与新源归档逐字节一致。真实服务、现场恢复、能力与前向仍待验。[Linux交接文档][linux-handoff] [交接清单][handoff-artifact]
 
 V01的公开数据子项已有Windows现场回执。三个品种的Binance 1h/4h/日线、源tick、真实分页与八周量能缓存均取得证据，每个OKX映射可读回99个双方共同闭盘和1份时间可比的公开盘口。此次返回的数据覆盖K4/A6/A7及P2.7/P4.6/P4.7中的对应公开路径。目标Linux、私有Demo合约/费率及实际订单继续待验证。[公开市场回执][public-market]
 
@@ -180,6 +180,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [current-junit]: evidence/pa_vpa_v1_probe_windows.xml
 [public-market]: evidence/pa_vpa_v1_local_public_market_probe.json
 [linux-handoff]: ../linux_headless_deployment.md#7-更新与回滚
+[handoff-artifact]: evidence/pa_vpa_v1_linux_handoff_artifact.json
 [inventory]: evidence/pa_vpa_v1_f1_knowledge_inventory.json
 [governance]: evidence/pa_vpa_v1_f1e_governance.json
 [acl]: evidence/pa_vpa_v1_i11_windows_metadata.json
