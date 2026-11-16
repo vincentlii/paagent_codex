@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-16：Linux安装与交接边界复核
+
+安装器现检查四应用服务、两备份服务和备份timer的实际退出状态，支持使用已校验的固定wheel。92项离线测试通过。Linux正式运行、私有Demo、凭据轮换及前向仍待验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i12-linux安装边界与交接)。
+
 ## 2026-11-16：含两类预检的完整候选
 
 源码1df25f3包含市场多周期、Demo时钟与费率取证及Windows看板回环修复。2915项非实盘回归、313份包内容、八个CLI和20份交付文件摘要通过核验。现用候选位于 `dist/pa-vpa-v1-20261116-probes`。真实浏览器按用户要求跳过。目标Linux、私有Demo、本人凭据轮换与现场前向仍待验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i10-含市场和demo预检的完整候选)。

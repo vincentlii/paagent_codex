@@ -12,6 +12,7 @@ CODEX_GROUP=pa-agent-codex-spool
 CONDA_EXE=/opt/miniconda3/bin/conda
 ENV_PYTHON=/opt/miniconda3/envs/pa-agent/bin/python
 ENV_UV=/opt/miniconda3/envs/pa-agent/bin/uv
+PACKAGE_SOURCE=$APP_DIR
 
 if [ "$(id -u)" -ne 0 ]; then
   printf '%s\n' "Run this installer as root." >&2
@@ -26,11 +27,37 @@ if [ ! -x "$CONDA_EXE" ]; then
   exit 2
 fi
 
-for service in pa-agent.service pa-agent-codex-worker.service pa-agent-dashboard.service pa-agent-demo-worker.service; do
-  if systemctl is-active --quiet "$service"; then
-    printf '%s\n' "Stop PA Agent services before installing: $service is active." >&2
+if [ "$#" -ne 0 ]; then
+  if [ "$#" -ne 3 ] || [ "$1" != "--wheel" ]; then
+    printf '%s\n' 'Usage: bash deploy/install_vps.sh [--wheel PATH SHA256]' >&2
     exit 2
   fi
+  if [[ ${2##*/} != pa_agent-*.whl || ! $3 =~ ^[a-fA-F0-9]{64}$ || ! -f $2 ]]; then
+    printf '%s\n' 'A PA Agent wheel file and its SHA-256 are required.' >&2
+    exit 2
+  fi
+  PACKAGE_SOURCE=$(realpath -- "$2")
+  ACTUAL_SHA256=$(sha256sum < "$PACKAGE_SOURCE")
+  if [ "${ACTUAL_SHA256%% *}" != "${3,,}" ]; then
+    printf '%s\n' 'PA Agent wheel SHA-256 mismatch.' >&2
+    exit 2
+  fi
+fi
+
+for service in pa-agent.service pa-agent-codex-worker.service pa-agent-dashboard.service \
+               pa-agent-demo-worker.service pa-agent-backup.service pa-agent-demo-backup.service \
+               pa-agent-backup.timer; do
+  if ! state=$(systemctl show --property=ActiveState --value "$service"); then
+    printf 'Cannot verify PA Agent unit state: %s\n' "$service" >&2
+    exit 2
+  fi
+  case "$state" in
+    inactive|failed) ;;
+    *)
+      printf 'Stop PA Agent units before installing: %s is %s.\n' "$service" "${state:-unknown}" >&2
+      exit 2
+      ;;
+  esac
 done
 
 cd "$APP_DIR"
@@ -93,7 +120,8 @@ trap 'rm -f "$LOCK_REQUIREMENTS"' EXIT
 "$ENV_UV" pip install \
   --python "$ENV_PYTHON" \
   --no-deps \
-  "$APP_DIR"
+  --reinstall-package pa-agent \
+  "$PACKAGE_SOURCE"
 "$ENV_UV" pip check --python "$ENV_PYTHON"
 cd /
 "$ENV_PYTHON" -m pa_agent.agent_runtime.runtime_audit \

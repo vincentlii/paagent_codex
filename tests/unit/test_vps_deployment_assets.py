@@ -1,7 +1,14 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import os
+import shlex
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 from pa_agent.config.settings import Settings
 
@@ -103,7 +110,8 @@ def test_vps_environment_and_systemd_assets_are_headless_and_non_live() -> None:
     assert "--frozen" in installer
     assert "--require-hashes" in installer
     assert '--editable "$APP_DIR"' not in installer
-    assert '  "$APP_DIR"\n' in installer
+    assert 'PACKAGE_SOURCE=$APP_DIR' in installer
+    assert '  "$PACKAGE_SOURCE"\n' in installer
     assert "cd /\n" in installer
     assert 'trap \'rm -f "$LOCK_REQUIREMENTS"\' EXIT' in installer
     assert "YOUR_API_KEY" not in installer
@@ -179,13 +187,88 @@ def test_installer_rejects_active_services_before_mutating_the_release() -> None
     root = Path(__file__).resolve().parents[2]
     installer = (root / "deploy" / "install_vps.sh").read_text("utf-8")
 
-    guard = installer.index('systemctl is-active --quiet "$service"')
+    guard = installer.index('systemctl show --property=ActiveState --value "$service"')
     for service in (
         "pa-agent.service",
         "pa-agent-codex-worker.service",
         "pa-agent-dashboard.service",
+        "pa-agent-demo-worker.service",
+        "pa-agent-backup.service",
+        "pa-agent-demo-backup.service",
+        "pa-agent-backup.timer",
     ):
         assert service in installer[:guard]
     assert guard < installer.index('cd "$APP_DIR"')
     assert guard < installer.index('"$CONDA_EXE" env update')
-    assert 'Stop PA Agent services before installing' in installer
+    assert 'Stop PA Agent units before installing' in installer
+
+
+def _installer_preflight(tmp_path, *, state="inactive", unit="pa-agent-demo-worker.service", arguments=()):
+    bash = shutil.which("bash")
+    if bash is None and os.name == "nt" and shutil.which("git"):
+        candidate = Path(shutil.which("git")).resolve().parents[1] / "bin/bash.exe"
+        if candidate.is_file():
+            bash = str(candidate)
+    if bash is None:
+        pytest.skip("Bash is required for the installer boundary test")
+    source = (Path(__file__).resolve().parents[2] / "deploy/install_vps.sh").read_text("utf-8")
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    (source_dir / "pyproject.toml").touch()
+    preflight = source.split('cd "$APP_DIR"', 1)[0]
+    install = source[source.index("LOCK_REQUIREMENTS=$(mktemp)"):source.index('cd /\n')]
+    code = "\n".join([
+        "id() { printf '0\\n'; }",
+        'systemctl() { if [[ "${!#}" = "$CHECK_UNIT" ]]; then',
+        '    if [[ $CHECK_STATE = "query_error" ]]; then return 1; fi',
+        '    printf "%s\\n" "$CHECK_STATE"; [[ $1 = "show" || $CHECK_STATE = "active" ]];',
+        '  else printf "inactive\\n"; [[ $1 = "show" ]]; fi; }',
+        'record_uv() { printf "uv:%s\\n" "$@"; }',
+        preflight.replace("APP_DIR=/opt/pa-agent", f"APP_DIR={shlex.quote(source_dir.as_posix())}")
+                 .replace("CONDA_EXE=/opt/miniconda3/bin/conda", "CONDA_EXE=$(command -v bash)")
+                 .replace("ENV_UV=/opt/miniconda3/envs/pa-agent/bin/uv", "ENV_UV=record_uv"),
+        'cd "$APP_DIR"',
+        install,
+    ])
+    return subprocess.run([bash, "-c", code, "installer-test", *arguments], capture_output=True,
+                          text=True, timeout=20, env={**os.environ, "CHECK_STATE": state, "CHECK_UNIT": unit})
+
+
+@pytest.mark.parametrize("state,unit", [
+    ("active", "pa-agent.service"),
+    ("deactivating", "pa-agent-demo-worker.service"),
+    ("activating", "pa-agent-codex-worker.service"),
+    ("active", "pa-agent-backup.timer"),
+    ("", "pa-agent-demo-backup.service"),
+    ("query_error", "pa-agent-demo-worker.service"),
+])
+def test_installer_stops_before_packaging_if_a_unit_is_busy_or_unknown(tmp_path, state, unit):
+    result = _installer_preflight(tmp_path, state=state, unit=unit)
+    assert result.returncode == 2
+    assert unit in result.stderr
+    assert "uv:" not in result.stdout
+
+
+@pytest.mark.parametrize("valid", [True, False])
+def test_installer_uses_only_the_verified_candidate_wheel_when_requested(tmp_path, valid):
+    wheel = tmp_path / "candidate assets" / "pa_agent-0.1.0-py3-none-any.whl"
+    wheel.parent.mkdir()
+    wheel.write_bytes(b"synthetic wheel content")
+    expected = hashlib.sha256(wheel.read_bytes()).hexdigest() if valid else "0" * 64
+    result = _installer_preflight(tmp_path, arguments=("--wheel", wheel.as_posix(), expected))
+    if valid:
+        assert result.returncode == 0, result.stderr
+        assert any(line.startswith("uv:") and line.endswith(f"/candidate assets/{wheel.name}")
+                   for line in result.stdout.splitlines())
+        assert "uv:--reinstall-package\nuv:pa-agent\n" in result.stdout
+    else:
+        assert result.returncode == 2
+        assert "SHA-256" in result.stderr
+        assert "uv:" not in result.stdout
+
+
+def test_installer_keeps_the_default_source_install(tmp_path):
+    result = _installer_preflight(tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert f"uv:{(tmp_path / 'source').as_posix()}" in result.stdout
+    assert "uv:--reinstall-package\nuv:pa-agent\n" in result.stdout

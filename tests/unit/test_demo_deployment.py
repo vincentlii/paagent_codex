@@ -17,7 +17,7 @@ def test_demo_service_and_installer_keep_privileges_separate():
     assert "LoadCredential" not in backup
     assert "ReadWritePaths=/var/lib/pa-agent-execution/state /var/backups/pa-agent-demo" in backup
     installer = (ROOT / "deploy/install_vps.sh").read_text()
-    assert "pa-agent-demo-worker.service; do" in installer
+    assert "pa-agent-demo-worker.service pa-agent-backup.service" in installer
     assert "-m 2750" in installer and "pa-agent-execution-spool" in installer
     assert "pa-agent-execution/state" in installer and "-m 0700" in installer
     assert "systemctl start pa-agent-demo" not in installer

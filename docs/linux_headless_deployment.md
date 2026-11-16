@@ -436,27 +436,21 @@ Codex 本身不直接改代码、配置、Risk、Paper 或订单。
 
 ## 7. 更新与回滚
 
-更新前记录固定 commit、暂停调度并等待 Host/Worker idle，执行和验证账本备份。
-必须停止三个加载项目包的服务，再更新源码或安装包；安装器发现 active 服务即
-拒绝执行，防止运行进程混用新旧模块。单纯更新 pip 包或只重启 Dashboard 不够：
+集成候选按[简化v1 I10–I12](../实施指南简化.md#i10-本地与linux工程验收)顺序验收。准备固化交付目录，在其中运行 `sha256sum -c SHA256SUMS.txt` 并与阶段回执核对源码归档、wheel、依赖锁、知识和Runtime摘要。目标Linux用同一固定源码和 `uv.lock` 完成 `not live`、安装资源和静态检查。
+
+1. 先核对生产Host当前暂停代次与三项队列计数，再核对Codex空闲、无恢复阻塞以及Demo的当前完整对账。取当前保护异常的对应计划、执行状态和回报。历史暂停回执仅供定位。活动挂单、持仓、未知请求和partial继续由原Worker持锁管理，等待按原协议完成。新鲜对账明确空单空仓后才停写入服务。
+2. 记录原四服务与备份timer状态，暂停备份timer，再协调停止Host、分析Worker、Dashboard和Demo Worker。用上文对应服务执行Host与Demo的独立备份，保留原源码/wheel、配置、证书和授权文件。复核摘要及SQLite读回，在独立目录恢复并比对任务、回执、两份前向账本和执行归属。开始安装前等待两个备份服务退出。
+3. 将已核验归档放到 `/opt/pa-agent`，使用同一候选的wheel和清单摘要。安装器先查询四个应用服务、两个备份服务与备份timer，要求已结束或关闭。正在退出、启动、仍活动或无法确认状态时停止安装。首次源码安装仍可沿用第1节入口。
 
 ```bash
 cd /opt/pa-agent
-git rev-parse HEAD
-sudo systemctl stop pa-agent.service pa-agent-codex-worker.service pa-agent-dashboard.service
-sudo git fetch --all --tags
-sudo git switch <VERIFIED_BRANCH_OR_TAG>
-sudo bash deploy/install_vps.sh
+sudo bash deploy/install_vps.sh --wheel "$verified_wheel_path" "$verified_wheel_sha256"
 ```
 
-重新执行 `--check` 和 installed/source Runtime audit，并按变更风险决定是否需要数据
-probe/live canary；付费模型验收必须单独授权，不因重启默认触发。启动三项服务后先
-确认暂停状态、desired/applied 一致及无旧任务重复，再恢复原已获批调度。保留 auth、
-配置、失败回执、Frozen Job 和 `/var/lib/pa-agent`；不要重写旧记录或账本。
+`verified_wheel_path` 与 `verified_wheel_sha256` 取自上述已核验的交付目录和清单。安装器用冻结依赖并重装该wheel，随后核对已安装Runtime与源码资源。V01正式验收前同步完成[Linux出站控制与实测](quality/codex_egress_acceptance.md)、安装后 `--check`、公开 `--probe-data` 及私有Demo `--probe-json`。实际Codex认证刷新与完整冻结知识交付须单独取证。
 
-回滚仍先暂停和备份、等待 idle、停止三服务，再安装原固定提交并核对身份。GPT-only
-部署不可盲选 Direct（它可能没有 API key）；选择可用的旧版本与明确配置，不把联合
-Paper 账本改成旧 PA 账户。恢复数据必须另行验证，不能与普通代码回滚混为一谈。
+4. 以暂停且 `entry_enabled=false` 状态启动目标服务，依第9节核对目标账户、Host/Worker状态并准备目标配置。按XAU、BTC、ETH与普通限价、mixed-exit、trigger、原生附带保护的实际组合分别保留现场验收记录。当前保护故障闭环、目标验收名单及新切换证书明确后，才登记真实任务/cohort，按授权显式开启前向窗口。分品种的能力许可使用各自回执。记录各服务desired/applied配置、订单空闲和版本一致性。固定窗口及周报见[前向观察](quality/forward_observation_usage.md)。
+5. 回滚沿同一暂停、排空、备份、核验顺序。新Intent仍在管理时保留兼容Worker、库和凭据。确认新计划结束后才换回已核验原包和配置。旧数据恢复需独立验明读回，保留认证、失败回执和旧Frozen Job。
 
 ## 8. 运行边界
 
