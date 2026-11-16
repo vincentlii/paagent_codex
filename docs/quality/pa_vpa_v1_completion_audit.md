@@ -158,6 +158,8 @@
 
 ## 工程缺口与三角色复核
 
+V01的公开数据子项已有Windows现场回执。三个品种的Binance 1h/4h/日线、源tick、真实分页与八周量能缓存均取得证据，每个OKX映射可读回99个双方共同闭盘和1份时间可比的公开盘口。此次返回的数据覆盖K4/A6/A7及P2.7/P4.6/P4.7中的对应公开路径。目标Linux、私有Demo合约/费率及实际订单继续待验证。[公开市场回执][public-market]
+
 I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 
 - **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。
@@ -172,6 +174,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [junit]: evidence/pa_vpa_v1_i12_windows.xml
 [current-artifact]: evidence/pa_vpa_v1_i09_artifact.json
 [current-junit]: evidence/pa_vpa_v1_i09_windows.xml
+[public-market]: evidence/pa_vpa_v1_local_public_market_probe.json
 [inventory]: evidence/pa_vpa_v1_f1_knowledge_inventory.json
 [governance]: evidence/pa_vpa_v1_f1e_governance.json
 [acl]: evidence/pa_vpa_v1_i11_windows_metadata.json

@@ -295,6 +295,8 @@ canary 返回非零、sentinel 不匹配或 Skill 未观察到时必须保持 He
 sudo -u pa-agent env $COMMON_ENV "$BIN/pa-agent-headless" --probe-data
 ```
 
+配置 `higher_timeframes` 列表时，`--probe-data` 对每个启用品种分别检查所有配置周期，输出 `higher_timeframes` 明细。要求的周期缺少确认闭盘时，该品种报告失败。旧两项单周期字段继续对应列表首项。
+
 唯一结果必须显示 `"success": true`，并核对 `resolved_symbol`、
 `instrument_type`、`tick_size`、`quantity_step` 和 `contract_multiplier`。
 

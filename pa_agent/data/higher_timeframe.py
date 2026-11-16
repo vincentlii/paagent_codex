@@ -12,8 +12,7 @@ from pa_agent.data.validation import validate_analysis_frame
 
 logger = logging.getLogger(__name__)
 
-# One background timeframe is intentionally enough.  The entry timeframe still
-# owns the setup; this mapping only supplies a slower structural backdrop.
+# The legacy map supplies one structural backdrop when there is no explicit list.
 _DEFAULT_HIGHER_TIMEFRAME: dict[str, str | None] = {
     "1m": "15m",
     "2m": "15m",
@@ -42,6 +41,28 @@ def resolve_higher_timeframe(current_timeframe: str, override: str = "") -> str 
     if chosen:
         return None if chosen == current_timeframe else chosen
     return _DEFAULT_HIGHER_TIMEFRAME.get(current_timeframe)
+
+
+def resolve_higher_timeframes(
+    current_timeframe: str,
+    override: str = "",
+    timeframes: list[str] | tuple[str, ...] | None = None,
+) -> tuple[str, ...]:
+    """Select the same ordered background periods for analysis and preflight."""
+    if not timeframes:
+        target = resolve_higher_timeframe(current_timeframe, override)
+        return (target,) if target is not None else ()
+
+    from pa_agent.data.bar_close_wait import timeframe_to_seconds
+
+    current_duration = timeframe_to_seconds(current_timeframe)
+    selected = tuple(dict.fromkeys(timeframes))
+    if len(selected) > 3 or any(
+        timeframe_to_seconds(value) is None or current_duration is None
+        or timeframe_to_seconds(value) <= current_duration for value in selected
+    ):
+        raise ValueError("higher_timeframes must be up to three slower fixed-duration periods")
+    return selected
 
 
 def disabled_higher_timeframe_context(
@@ -76,26 +97,19 @@ def fetch_higher_timeframe_context(
     Failure is intentionally non-fatal.  PA continues on the current timeframe
     and receives an explicit unavailable marker rather than fabricated HTF text.
     """
+    selected = resolve_higher_timeframes(current_timeframe, override, timeframes)
     if timeframes:
-        from pa_agent.data.bar_close_wait import timeframe_to_seconds
-        current_duration = timeframe_to_seconds(current_timeframe)
-        selected = list(dict.fromkeys(timeframes))
-        if len(selected) > 3 or any(
-            timeframe_to_seconds(value) is None or current_duration is None
-            or timeframe_to_seconds(value) <= current_duration for value in selected
-        ):
-            raise ValueError("higher_timeframes must be up to three slower fixed-duration periods")
         values = [fetch_higher_timeframe_context(
             source=source, source_kind=source_kind, symbol=symbol,
             current_timeframe=current_timeframe, bar_count=bar_count, override=value,
             now_ms=now_ms, resolved_identity=resolved_identity) for value in selected]
         return {**values[0], "protocol_version": "multi_htf_v1", "additional": values[1:]}
-    target = resolve_higher_timeframe(current_timeframe, override)
-    if target is None:
+    if not selected:
         return disabled_higher_timeframe_context(
             current_timeframe,
             reason="no_higher_timeframe_mapping",
         )
+    target = selected[0]
     if source is None:
         return {
             "status": "unavailable",

@@ -44,6 +44,7 @@ class MarketDataProbeResult:
     identity: dict[str, Any] = field(default_factory=dict)
     instrument_spec: dict[str, Any] = field(default_factory=dict)
     error: str = ""
+    higher_timeframes: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -58,7 +59,7 @@ def probe_market_data(
 ) -> list[MarketDataProbeResult]:
     """Probe native market facts without invoking an AI provider."""
     from pa_agent.data.factory import create_data_source, resolved_identity_for_source
-    from pa_agent.data.higher_timeframe import resolve_higher_timeframe
+    from pa_agent.data.higher_timeframe import resolve_higher_timeframes
 
     factory = source_factory or (
         lambda asset: create_data_source(
@@ -76,8 +77,7 @@ def probe_market_data(
         closed = []
         identity = None
         spec = None
-        higher_timeframe = ""
-        higher_closed = []
+        higher_timeframes = []
         try:
             source = factory(asset)
             source.connect()
@@ -90,24 +90,13 @@ def probe_market_data(
             if identity is None or identity.provider != asset.source:
                 raise ValueError("source did not resolve an exact instrument identity")
             if settings.general.higher_timeframe_enabled:
-                higher_timeframe = str(resolve_higher_timeframe(
+                periods = resolve_higher_timeframes(
                     asset.timeframe,
                     settings.general.higher_timeframe_override,
-                ) or "")
-                if higher_timeframe:
-                    if higher_timeframe not in set(source.supported_timeframes()):
-                        raise ValueError(
-                            f"source does not support higher timeframe {higher_timeframe}"
-                        )
-                    higher_bars = source.fetch_snapshot_for_identity(
-                        identity,
-                        higher_timeframe,
-                        max(2, int(sample_bars)),
-                    )
-                    higher_closed = _validated_probe_bars(
-                        list(higher_bars),
-                        label="higher timeframe source",
-                    )
+                    settings.general.higher_timeframes,
+                )
+                if periods:
+                    higher_timeframes = _probe_higher_timeframes(source, identity, periods, sample_bars)
             current_spec = getattr(source, "current_instrument_spec", None)
             if callable(current_spec):
                 spec = current_spec()
@@ -128,6 +117,9 @@ def probe_market_data(
                 except Exception as exc:
                     if not error:
                         error = f"disconnect failed: {exc}"
+        period_errors = [f"{row['timeframe']}: {row['error']}" for row in higher_timeframes if row["error"]]
+        error = "; ".join(([error] if error else []) + period_errors)
+        primary = higher_timeframes[0] if higher_timeframes else {}
         results.append(MarketDataProbeResult(
             source=asset.source,
             symbol=asset.symbol,
@@ -137,8 +129,9 @@ def probe_market_data(
             newest_closed_ts=(
                 max(int(bar.ts_open) for bar in closed) if closed else None
             ),
-            higher_timeframe=higher_timeframe,
-            higher_closed_bars=len(higher_closed),
+            higher_timeframe=primary.get("timeframe", ""),
+            higher_closed_bars=primary.get("closed_bars", 0),
+            higher_timeframes=higher_timeframes,
             identity=(identity.to_dict() if identity is not None else {}),
             instrument_spec=(
                 spec.to_dict()
@@ -147,6 +140,23 @@ def probe_market_data(
             ),
             error=error,
         ))
+    return results
+
+
+def _probe_higher_timeframes(source, identity, periods, sample_bars):
+    supported = set(source.supported_timeframes())
+    results = []
+    for period in periods:
+        row = dict(timeframe=period, closed_bars=0, newest_closed_ts=None, error="")
+        try:
+            if period not in supported:
+                raise ValueError("source does not support the configured higher timeframe")
+            bars = source.fetch_snapshot_for_identity(identity, period, max(2, int(sample_bars)))
+            closed = _validated_probe_bars(list(bars), label="higher timeframe source")
+            row.update(closed_bars=len(closed), newest_closed_ts=max(int(bar.ts_open) for bar in closed))
+        except Exception as exc:
+            row["error"] = str(exc) or type(exc).__name__
+        results.append(row)
     return results
 
 

@@ -5,6 +5,7 @@ from pa_agent.data.base import KlineBar
 from pa_agent.data.contracts import ResolvedInstrumentIdentity
 from pa_agent.data.instrument import InstrumentSpec
 from pa_agent.headless import probe_market_data
+from pa_agent.operations.forward_candidate import candidate_definition
 
 
 class _Source:
@@ -96,3 +97,26 @@ def test_market_data_probe_isolates_assets_and_reports_native_facts() -> None:
     assert results[0].instrument_spec["tick_size"] == 0.01
     assert "venue unavailable" in results[1].error
     assert all(source.disconnected for source in sources.values())
+
+
+def test_forward_probe_checks_all_configured_higher_timeframes() -> None:
+    settings = Settings.model_validate(candidate_definition()["settings"])
+
+    class ForwardSource(_Source):
+        def supported_timeframes(self):
+            return ["1h", "4h", "1d"]
+
+        def fetch_snapshot_for_identity(self, identity, timeframe, n):
+            assert identity.resolved_symbol == self.symbol
+            if timeframe == "1d" and self.symbol == "XAUUSDT":
+                return []
+            return self.latest_snapshot(n)
+
+    results = probe_market_data(settings, source_factory=lambda asset: ForwardSource(asset.source))
+
+    assert [result.success for result in results] == [False, True, True]
+    assert all(result.higher_timeframe == "4h" and result.higher_closed_bars == 2 for result in results)
+    assert all([row["timeframe"] for row in result.higher_timeframes] == ["4h", "1d"] for result in results)
+    assert results[0].higher_timeframes[1]["closed_bars"] == 0
+    assert results[0].higher_timeframes[1]["error"]
+    assert results[1].higher_timeframes[1]["newest_closed_ts"] == 2000

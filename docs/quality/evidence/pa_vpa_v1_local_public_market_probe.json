@@ -1,0 +1,573 @@
+{
+  "protocol": "v1_local_public_source_preflight_v1",
+  "scope": "windows_public_binance_usdm",
+  "probe_started_at_ms": 1794837253808,
+  "probe_completed_at_ms": 1794837261463,
+  "capture_started_utc": "2026-11-16T13:54:13.808000+00:00",
+  "assets": [
+    {
+      "source": "binance_usdm",
+      "symbol": "XAUUSDT",
+      "timeframe": "1h",
+      "success": true,
+      "closed_bars": 2,
+      "newest_closed_ts": 1794830400000,
+      "higher_timeframe": "4h",
+      "higher_closed_bars": 2,
+      "identity": {
+        "provider": "binance_usdm",
+        "requested_symbol": "XAUUSDT",
+        "resolved_symbol": "XAUUSDT",
+        "venue": "BINANCE",
+        "market": "derivatives",
+        "instrument_type": "tradifi_perpetual",
+        "timezone_basis": "UTC",
+        "volume_kind": "real",
+        "volume_quality": "exchange"
+      },
+      "instrument_spec": {
+        "provider": "binance_usdm",
+        "venue": "BINANCE",
+        "symbol": "XAUUSDT",
+        "instrument_type": "tradifi_perpetual",
+        "tick_size": 0.01,
+        "quantity_step": 0.001,
+        "minimum_quantity": 0.001,
+        "maximum_quantity": 10000.0,
+        "minimum_notional": 5.0,
+        "contract_multiplier": 1.0
+      },
+      "error": "",
+      "higher_timeframes": [
+        {
+          "timeframe": "4h",
+          "closed_bars": 2,
+          "newest_closed_ts": 1794816000000,
+          "error": ""
+        },
+        {
+          "timeframe": "1d",
+          "closed_bars": 2,
+          "newest_closed_ts": 1794700800000,
+          "error": ""
+        }
+      ],
+      "probe_public_requests": [
+        {
+          "endpoint": "exchangeInfo",
+          "http_status": 200,
+          "received_at_ms": 1794837254350
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837254456,
+          "server_time_ms": 1794837254417
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837254541,
+          "query": {
+            "symbol": "XAUUSDT",
+            "interval": "1h",
+            "limit": 3
+          }
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837254626,
+          "server_time_ms": 1794837254587
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837254713,
+          "query": {
+            "symbol": "XAUUSDT",
+            "interval": "4h",
+            "limit": 3
+          }
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837254798,
+          "server_time_ms": 1794837254758
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837254883,
+          "query": {
+            "symbol": "XAUUSDT",
+            "interval": "1d",
+            "limit": 3
+          }
+        }
+      ],
+      "history_probe": {
+        "bars_requested": 1501,
+        "raw_bars": 1501,
+        "analysis_closed_bars": 100,
+        "analysis_cutoff_ms": 1794837257963,
+        "analysis_oldest_open_ms": 1794474000000,
+        "history_received_at_ms": 1794837258417,
+        "prior_to_observation_count": 0,
+        "reloaded_prior_window_bars": 1344,
+        "facts": {
+          "volume_scope": "single_venue_perp",
+          "volume_limitations": [
+            "underlying_market_not_represented"
+          ],
+          "market_session": "regular_weekly_hours",
+          "seasonality_history_bars": 1344,
+          "seasonality_history_start_ts_open": 1789635600000,
+          "seasonality_history_end_ts_open": 1794470400000,
+          "seasonality_history_is_causal": true,
+          "seasonality_history_target_start_ts_open": 1789635600000
+        },
+        "public_requests": [
+          {
+            "endpoint": "exchangeInfo",
+            "http_status": 200,
+            "received_at_ms": 1794837257933
+          },
+          {
+            "endpoint": "time",
+            "http_status": 200,
+            "received_at_ms": 1794837258053,
+            "server_time_ms": 1794837258010
+          },
+          {
+            "endpoint": "klines",
+            "http_status": 200,
+            "received_at_ms": 1794837258312,
+            "query": {
+              "symbol": "XAUUSDT",
+              "interval": "1h",
+              "limit": 1500
+            }
+          },
+          {
+            "endpoint": "klines",
+            "http_status": 200,
+            "received_at_ms": 1794837258405,
+            "query": {
+              "symbol": "XAUUSDT",
+              "interval": "1h",
+              "limit": 1,
+              "endTime": 1789437599999
+            }
+          }
+        ],
+        "status": "verified_paging_and_causal_cache"
+      }
+    },
+    {
+      "source": "binance_usdm",
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "success": true,
+      "closed_bars": 2,
+      "newest_closed_ts": 1794830400000,
+      "higher_timeframe": "4h",
+      "higher_closed_bars": 2,
+      "identity": {
+        "provider": "binance_usdm",
+        "requested_symbol": "BTCUSDT",
+        "resolved_symbol": "BTCUSDT",
+        "venue": "BINANCE",
+        "market": "derivatives",
+        "instrument_type": "perpetual",
+        "timezone_basis": "UTC",
+        "volume_kind": "real",
+        "volume_quality": "exchange"
+      },
+      "instrument_spec": {
+        "provider": "binance_usdm",
+        "venue": "BINANCE",
+        "symbol": "BTCUSDT",
+        "instrument_type": "perpetual",
+        "tick_size": 0.1,
+        "quantity_step": 0.001,
+        "minimum_quantity": 0.001,
+        "maximum_quantity": 1000.0,
+        "minimum_notional": 50.0,
+        "contract_multiplier": 1.0
+      },
+      "error": "",
+      "higher_timeframes": [
+        {
+          "timeframe": "4h",
+          "closed_bars": 2,
+          "newest_closed_ts": 1794816000000,
+          "error": ""
+        },
+        {
+          "timeframe": "1d",
+          "closed_bars": 2,
+          "newest_closed_ts": 1794700800000,
+          "error": ""
+        }
+      ],
+      "probe_public_requests": [
+        {
+          "endpoint": "exchangeInfo",
+          "http_status": 200,
+          "received_at_ms": 1794837255375
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837255495,
+          "server_time_ms": 1794837255456
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837255579,
+          "query": {
+            "symbol": "BTCUSDT",
+            "interval": "1h",
+            "limit": 3
+          }
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837255765,
+          "server_time_ms": 1794837255727
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837255851,
+          "query": {
+            "symbol": "BTCUSDT",
+            "interval": "4h",
+            "limit": 3
+          }
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837255935,
+          "server_time_ms": 1794837255896
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837256020,
+          "query": {
+            "symbol": "BTCUSDT",
+            "interval": "1d",
+            "limit": 3
+          }
+        }
+      ],
+      "history_probe": {
+        "bars_requested": 1501,
+        "raw_bars": 1501,
+        "analysis_closed_bars": 100,
+        "analysis_cutoff_ms": 1794837259321,
+        "analysis_oldest_open_ms": 1794474000000,
+        "history_received_at_ms": 1794837259684,
+        "prior_to_observation_count": 0,
+        "reloaded_prior_window_bars": 1344,
+        "facts": {
+          "volume_scope": "single_venue_perp",
+          "volume_limitations": [],
+          "market_session": "continuous_crypto",
+          "seasonality_history_bars": 1344,
+          "seasonality_history_start_ts_open": 1789635600000,
+          "seasonality_history_end_ts_open": 1794470400000,
+          "seasonality_history_is_causal": true,
+          "seasonality_history_target_start_ts_open": 1789635600000
+        },
+        "public_requests": [
+          {
+            "endpoint": "exchangeInfo",
+            "http_status": 200,
+            "received_at_ms": 1794837259290
+          },
+          {
+            "endpoint": "time",
+            "http_status": 200,
+            "received_at_ms": 1794837259406,
+            "server_time_ms": 1794837259366
+          },
+          {
+            "endpoint": "klines",
+            "http_status": 200,
+            "received_at_ms": 1794837259568,
+            "query": {
+              "symbol": "BTCUSDT",
+              "interval": "1h",
+              "limit": 1500
+            }
+          },
+          {
+            "endpoint": "klines",
+            "http_status": 200,
+            "received_at_ms": 1794837259673,
+            "query": {
+              "symbol": "BTCUSDT",
+              "interval": "1h",
+              "limit": 1,
+              "endTime": 1789437599999
+            }
+          }
+        ],
+        "status": "verified_paging_and_causal_cache"
+      }
+    },
+    {
+      "source": "binance_usdm",
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "success": true,
+      "closed_bars": 2,
+      "newest_closed_ts": 1794830400000,
+      "higher_timeframe": "4h",
+      "higher_closed_bars": 2,
+      "identity": {
+        "provider": "binance_usdm",
+        "requested_symbol": "ETHUSDT",
+        "resolved_symbol": "ETHUSDT",
+        "venue": "BINANCE",
+        "market": "derivatives",
+        "instrument_type": "perpetual",
+        "timezone_basis": "UTC",
+        "volume_kind": "real",
+        "volume_quality": "exchange"
+      },
+      "instrument_spec": {
+        "provider": "binance_usdm",
+        "venue": "BINANCE",
+        "symbol": "ETHUSDT",
+        "instrument_type": "perpetual",
+        "tick_size": 0.01,
+        "quantity_step": 0.001,
+        "minimum_quantity": 0.001,
+        "maximum_quantity": 10000.0,
+        "minimum_notional": 20.0,
+        "contract_multiplier": 1.0
+      },
+      "error": "",
+      "higher_timeframes": [
+        {
+          "timeframe": "4h",
+          "closed_bars": 2,
+          "newest_closed_ts": 1794816000000,
+          "error": ""
+        },
+        {
+          "timeframe": "1d",
+          "closed_bars": 2,
+          "newest_closed_ts": 1794700800000,
+          "error": ""
+        }
+      ],
+      "probe_public_requests": [
+        {
+          "endpoint": "exchangeInfo",
+          "http_status": 200,
+          "received_at_ms": 1794837256529
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837256885,
+          "server_time_ms": 1794837256844
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837256985,
+          "query": {
+            "symbol": "ETHUSDT",
+            "interval": "1h",
+            "limit": 3
+          }
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837257110,
+          "server_time_ms": 1794837257027
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837257193,
+          "query": {
+            "symbol": "ETHUSDT",
+            "interval": "4h",
+            "limit": 3
+          }
+        },
+        {
+          "endpoint": "time",
+          "http_status": 200,
+          "received_at_ms": 1794837257277,
+          "server_time_ms": 1794837257237
+        },
+        {
+          "endpoint": "klines",
+          "http_status": 200,
+          "received_at_ms": 1794837257360,
+          "query": {
+            "symbol": "ETHUSDT",
+            "interval": "1d",
+            "limit": 3
+          }
+        }
+      ],
+      "history_probe": {
+        "bars_requested": 1501,
+        "raw_bars": 1501,
+        "analysis_closed_bars": 100,
+        "analysis_cutoff_ms": 1794837260941,
+        "analysis_oldest_open_ms": 1794474000000,
+        "history_received_at_ms": 1794837261328,
+        "prior_to_observation_count": 0,
+        "reloaded_prior_window_bars": 1344,
+        "facts": {
+          "volume_scope": "single_venue_perp",
+          "volume_limitations": [],
+          "market_session": "continuous_crypto",
+          "seasonality_history_bars": 1344,
+          "seasonality_history_start_ts_open": 1789635600000,
+          "seasonality_history_end_ts_open": 1794470400000,
+          "seasonality_history_is_causal": true,
+          "seasonality_history_target_start_ts_open": 1789635600000
+        },
+        "public_requests": [
+          {
+            "endpoint": "exchangeInfo",
+            "http_status": 200,
+            "received_at_ms": 1794837260911
+          },
+          {
+            "endpoint": "time",
+            "http_status": 200,
+            "received_at_ms": 1794837261025,
+            "server_time_ms": 1794837260985
+          },
+          {
+            "endpoint": "klines",
+            "http_status": 200,
+            "received_at_ms": 1794837261231,
+            "query": {
+              "symbol": "ETHUSDT",
+              "interval": "1h",
+              "limit": 1500
+            }
+          },
+          {
+            "endpoint": "klines",
+            "http_status": 200,
+            "received_at_ms": 1794837261318,
+            "query": {
+              "symbol": "ETHUSDT",
+              "interval": "1h",
+              "limit": 1,
+              "endTime": 1789437599999
+            }
+          }
+        ],
+        "status": "verified_paging_and_causal_cache"
+      }
+    }
+  ],
+  "public_cross_venue": {
+    "scope": "configured public market endpoints; target requested with Demo header",
+    "started_at_ms": 1794837308772,
+    "completed_at_ms": 1794837312317,
+    "assets": [
+      {
+        "source_symbol": "XAUUSDT",
+        "target_inst_id": "XAU-USDT-SWAP",
+        "source_closed_bars": 99,
+        "target_closed_bars": 99,
+        "same_hour_closed_bars": 99,
+        "latest_paired_open_ms": 1794830400000,
+        "quote_comparison": {
+          "cohort_id": "local_public_probe",
+          "source_symbol": "XAUUSDT",
+          "target_inst_id": "XAU-USDT-SWAP",
+          "protocol": "dual_book_comparison_v2",
+          "sample_count": 1,
+          "unknown_count": 0,
+          "unknown_reasons": {},
+          "p05_bps": -63.43449726708956,
+          "p50_bps": -63.43449726708956,
+          "p95_bps": -63.43449726708956,
+          "scope": "time_comparable_public_books_not_fill_benchmark",
+          "bounded_recent_limit": 100000,
+          "truncated": false
+        }
+      },
+      {
+        "source_symbol": "BTCUSDT",
+        "target_inst_id": "BTC-USDT-SWAP",
+        "source_closed_bars": 99,
+        "target_closed_bars": 99,
+        "same_hour_closed_bars": 99,
+        "latest_paired_open_ms": 1794830400000,
+        "quote_comparison": {
+          "cohort_id": "local_public_probe",
+          "source_symbol": "BTCUSDT",
+          "target_inst_id": "BTC-USDT-SWAP",
+          "protocol": "dual_book_comparison_v2",
+          "sample_count": 1,
+          "unknown_count": 0,
+          "unknown_reasons": {},
+          "p05_bps": 19.33585114007048,
+          "p50_bps": 19.33585114007048,
+          "p95_bps": 19.33585114007048,
+          "scope": "time_comparable_public_books_not_fill_benchmark",
+          "bounded_recent_limit": 100000,
+          "truncated": false
+        }
+      },
+      {
+        "source_symbol": "ETHUSDT",
+        "target_inst_id": "ETH-USDT-SWAP",
+        "source_closed_bars": 99,
+        "target_closed_bars": 99,
+        "same_hour_closed_bars": 99,
+        "latest_paired_open_ms": 1794830400000,
+        "quote_comparison": {
+          "cohort_id": "local_public_probe",
+          "source_symbol": "ETHUSDT",
+          "target_inst_id": "ETH-USDT-SWAP",
+          "protocol": "dual_book_comparison_v2",
+          "sample_count": 1,
+          "unknown_count": 0,
+          "unknown_reasons": {},
+          "p05_bps": -1.2496216423360704,
+          "p50_bps": -1.2496216423360704,
+          "p95_bps": -1.2496216423360704,
+          "scope": "time_comparable_public_books_not_fill_benchmark",
+          "bounded_recent_limit": 100000,
+          "truncated": false
+        }
+      }
+    ]
+  },
+  "engineering_baseline": "55d3cff8ceb96ae231b97baf9633c5090518f891",
+  "implementation_bytes_lf_sha256": {
+    "pa_agent/headless.py": "88ab44bb52f28c690b56c98650a689af02d3db9522508f7633ab4b86711b898c",
+    "pa_agent/data/higher_timeframe.py": "f86fdc775aed0e5b053528164701191657c82b46cb74c6ede2ca73487b8f2d95",
+    "pa_agent/data/binance_usdm.py": "a66e7b61800ea25fa4d0a6176aa8e2d9162f3b66ce73b945f07fed35079f69fa",
+    "pa_agent/monitoring/forward_observer.py": "a2a0d44124f9d51837f1ef178870096cbde648b517c5d4300096d1e07b5eaeba"
+  },
+  "test_environment_dependencies": {
+    "curl-cffi": "0.16.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.13.4"
+  }
+}
