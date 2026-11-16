@@ -559,6 +559,27 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
             self._json(403, {"error": "host_mismatch"})
             return False
 
+        def _discard_rejected_body(self, length: int) -> None:
+            if not 1 <= length <= _MAX_BODY_BYTES or self.headers.get("Transfer-Encoding"):
+                return
+            # Closing with unread bytes can reset the socket before the client receives the 404.
+            deadline = time.monotonic() + 1
+            previous_timeout = self.connection.gettimeout()
+            try:
+                while length:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        break
+                    self.connection.settimeout(remaining)
+                    chunk = self.rfile.read1(length)
+                    if not chunk:
+                        break
+                    length -= len(chunk)
+            except OSError:
+                pass
+            finally:
+                self.connection.settimeout(previous_timeout)
+
         def do_GET(self) -> None:
             if not self._valid_host():
                 return
@@ -592,7 +613,12 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
             path = urlsplit(self.path).path
             if path != "/api/login" and not self._authorized():
                 return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = -1
             if path not in {"/api/login", "/api/logout", "/api/control", "/api/profile", "/api/run-once", "/api/fast-mode", "/api/demo-execution-settings"}:
+                self._discard_rejected_body(length)
                 self._json(404, {"error": "not_found"})
                 return
             if self.headers.get("X-PA-Agent-Control") != "1":
@@ -602,10 +628,6 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
             if origin and origin != f"http://{self.headers.get('Host')}":
                 self._json(403, {"error": "origin_mismatch"})
                 return
-            try:
-                length = int(self.headers.get("Content-Length", "0"))
-            except ValueError:
-                length = -1
             if not 1 <= length <= _MAX_BODY_BYTES:
                 self._json(400, {"error": "invalid_body_size"})
                 return

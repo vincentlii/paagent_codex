@@ -3,6 +3,8 @@ from __future__ import annotations
 import base64
 import http.client
 import json
+import select
+import socket
 import subprocess
 import sys
 import threading
@@ -107,6 +109,39 @@ def test_trading_page_and_projection_require_auth_and_never_write_controls(tmp_p
         assert not paths.runtime_control_path.exists()
         assert not paths.paper_trading_db_path.exists()
         assert not paths.analysis_audit_db_path.exists()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def test_read_only_trading_post_rejection_handles_a_separate_body_packet(tmp_path, monkeypatch):
+    paths = _paths(tmp_path)
+    server, thread = _running_server(paths)
+    headers_received = threading.Event()
+    handler = server.RequestHandlerClass
+    original = handler.parse_request
+
+    def parse_request(self):
+        parsed = original(self)
+        headers_received.set()
+        return parsed
+
+    monkeypatch.setattr(handler, "parse_request", parse_request)
+    address, port = server.server_address
+    try:
+        with socket.create_connection((address, port), timeout=5) as client:
+            auth = _authorization("a-secure-test-token")
+            client.sendall((f"POST /api/trading HTTP/1.1\r\nHost: {address}:{port}\r\n"
+                            f"Authorization: {auth}\r\nContent-Length: 2\r\n\r\n").encode("ascii"))
+            assert headers_received.wait(5)
+            assert not select.select([client], [], [], 0.2)[0]
+            client.sendall(b"{}")
+            response = http.client.HTTPResponse(client)
+            response.begin()
+            assert response.status == 404
+            assert json.loads(response.read()) == {"error": "not_found"}
+        assert not paths.runtime_control_path.exists()
     finally:
         server.shutdown()
         server.server_close()

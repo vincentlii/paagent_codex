@@ -1,0 +1,12 @@
+{
+  "source_commit": "e702ac2",
+  "scope": "windows_locked_not_live_first_attempt",
+  "tests": 2914,
+  "failures": 1,
+  "passed": 2913,
+  "seconds": 305.486,
+  "full_junit_sha256": "1b0d9b190511779778c18795073328d851cbd13a7a08d1d260afb8e874e1bb81",
+  "test_file": "tests.unit.test_dashboard",
+  "test_name": "test_trading_page_and_projection_require_auth_and_never_write_controls",
+  "failure": "ConnectionAbortedError, WinError 10053 on HTTP response to POST /api/trading"
+}
