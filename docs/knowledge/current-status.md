@@ -18,13 +18,17 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-16：含两类预检的完整候选
+
+源码1df25f3包含市场多周期、Demo时钟与费率取证及Windows看板回环修复。2915项非实盘回归、313份包内容、八个CLI和20份交付文件摘要通过核验。现用候选位于 `dist/pa-vpa-v1-20261116-probes`。真实浏览器按用户要求跳过。目标Linux、私有Demo、本人凭据轮换与现场前向仍待验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i10-含市场和demo预检的完整候选)。
+
 ## 2026-11-16：Demo预检时钟及取证
 
 Demo适配器将服务端时差计算绑定到回复接收时点，区分后续快照采集耗时。新增只读逐产品费用与规格回执。私有分支已通过本地替身回归，真实账号、订单能力及现场故障仍待验。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#v01-demo私有预检时钟及取证)。
 
 ## 2026-11-16：三品种公开数据预验收
 
-修复市场探针遗漏配置日线。Windows本地实测Binance三资产1h/4h/日线、分页和八周缓存，及OKX公开目标路径。实际执行账户与Linux仍需现场验证。本次探针修复待纳入完整候选。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#v01-本地三品种公开市场预验收)。
+修复市场探针遗漏配置日线。Windows本地实测Binance三资产1h/4h/日线、分页和八周缓存，及OKX公开目标路径。实际执行账户与Linux仍需现场验证。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#v01-本地三品种公开市场预验收)。
 
 ## 2026-11-16：PA/VPA v1逐项候选证据核对
 
