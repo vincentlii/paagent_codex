@@ -22,6 +22,10 @@ verification_scope:
 
 用户授权后，将XAU原生附带OCO的唯一已成交子单回报补入原unknown行。两次新鲜GET核验父派发价与子单价3926、125张全部成交，原冻结Entry3976.4、SL3992.2、TP3944.8保持。原Worker PID3049641、重启次数0，自行结案并完整对账ready。活动计划、挂单及持仓均零，Host仍paused75且队列空。首次操作夹具按独立OCO校验被拒，改为核对现场entry_attached绑定并隔离重放后执行。[授权恢复回执](../quality/evidence/pa_vpa_v1_i02_authorized_xau_recovery.json)
 
+## 2026-11-18：候选正式账户预检
+
+11月18日用户授权完整Demo只读预检后，固定536c5a9正式入口通过23次GET，原账户绑定、时钟、空仓空单、全部覆盖与三品种规格/费率通过。实际订单组合能力继续待验。[现场预检](../quality/evidence/pa_vpa_v1_v01_candidate_private_preflight.json)
+
 ## 2026-11-17：I11 Linux组件及nft导出修复
 
 隔离Squid、nft、安装回滚与代理联动已验证。原代理进程按DNS TTL在IPv4和IPv6间切换，拒绝私网重绑定并从有效解析恢复。修订io_uring拒绝语义后，0.162.0真实CLI以分析UID在systemd、nft和Squid组合下完成模拟HTTPS与stdio MCP，直连探针与CLI在相同限制的独立临时单元执行。536c5a9在Windows和目标Ubuntu各通过2967项及wheel核验。生产网络安装、实际解析、认证和完整冻结任务仍待验收。[I11组件台账](../quality/pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)

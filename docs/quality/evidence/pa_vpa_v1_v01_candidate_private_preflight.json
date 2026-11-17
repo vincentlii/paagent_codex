@@ -1,0 +1,126 @@
+{
+  "cli_exit": 0,
+  "probe": {
+    "protocol": "okx_demo_read_only_probe_v1",
+    "status": "read_only_observed",
+    "account_scope": "72adb9381d546c473941ab762dcf90e4cf3495d2d31595528589f0db8e88a4a3",
+    "clock": {
+      "snapshot_started_at_ms": 1794933801316,
+      "server_time_ms": 1794933801357,
+      "server_time_received_at_ms": 1794933801387,
+      "reported_at_ms": 1794933802910
+    },
+    "coverage": {
+      "orders": true,
+      "algos": true,
+      "fills": true,
+      "bills": true,
+      "positions": true,
+      "account": true,
+      "contracts": true
+    },
+    "contracts": [
+      {
+        "inst_id": "BTC-USDT-SWAP",
+        "ct_type": "linear",
+        "settle_ccy": "USDT",
+        "tick": "0.01",
+        "lot": "0.01",
+        "minimum": "0.01",
+        "maximum_limit": "100000000",
+        "maximum_market": "35000",
+        "ct_val": "0.01",
+        "ct_mult": "1",
+        "observed_at_ms": 1794933801316,
+        "fee_schedule": {
+          "inst_id": "BTC-USDT-SWAP",
+          "maker": "-0.0002",
+          "taker": "-0.0005",
+          "observed_at_ms": 1794933802443
+        }
+      },
+      {
+        "inst_id": "ETH-USDT-SWAP",
+        "ct_type": "linear",
+        "settle_ccy": "USDT",
+        "tick": "0.01",
+        "lot": "0.01",
+        "minimum": "0.01",
+        "maximum_limit": "100000000",
+        "maximum_market": "200000",
+        "ct_val": "0.1",
+        "ct_mult": "1",
+        "observed_at_ms": 1794933801316,
+        "fee_schedule": {
+          "inst_id": "ETH-USDT-SWAP",
+          "maker": "-0.0002",
+          "taker": "-0.0005",
+          "observed_at_ms": 1794933802618
+        }
+      },
+      {
+        "inst_id": "XAU-USDT-SWAP",
+        "ct_type": "linear",
+        "settle_ccy": "USDT",
+        "tick": "0.1",
+        "lot": "1",
+        "minimum": "1",
+        "maximum_limit": "100000000",
+        "maximum_market": "20000",
+        "ct_val": "0.001",
+        "ct_mult": "1",
+        "observed_at_ms": 1794933801316,
+        "fee_schedule": {
+          "inst_id": "XAU-USDT-SWAP",
+          "maker": "-0.0002",
+          "taker": "-0.0005",
+          "observed_at_ms": 1794933802791
+        }
+      }
+    ],
+    "order_lifecycle_verified": false
+  },
+  "scope": {
+    "method_counts": {
+      "GET": 23
+    },
+    "endpoint_counts": {
+      "/api/v5/public/time": 1,
+      "/api/v5/account/config": 1,
+      "/api/v5/account/balance": 1,
+      "/api/v5/account/positions": 1,
+      "/api/v5/trade/orders-pending": 1,
+      "/api/v5/trade/orders-algo-pending": 6,
+      "/api/v5/trade/fills": 1,
+      "/api/v5/account/bills": 1,
+      "/api/v5/account/instruments": 1,
+      "/api/v5/account/trade-fee": 3,
+      "/api/v5/account/leverage-info": 3,
+      "/api/v5/market/ticker": 3
+    },
+    "actual_snapshot_observed": true,
+    "configuration_loaded": true,
+    "credentials_loaded": true,
+    "orders_count": 0,
+    "algos_count": 0,
+    "nonzero_positions": 0
+  },
+  "observed_at_ms": 1794933802910,
+  "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "original_account_binding": true,
+  "production_database_accessed": false,
+  "production_state_written": false,
+  "credentials_content_exported": false,
+  "temporary_source_removed": true,
+  "authorized_on": "2026-11-18",
+  "raw_sha256": "be272d467e13ac88bbd8d1e668e04e435d0efe883dc0fe8d233fb93d500b52fb",
+  "probe_harness_sha256": "4446702509c824311f0ac3654e0a8911c71a646c3d440345bd608ed81085dec1",
+  "fixture_diagnostics": {
+    "first_no_network_attempt": "Preflight returned unavailable before GET",
+    "diagnosis": "Harness omitted actual supplementary service groups, so config read failed",
+    "correction": "Copied effective group IDs from the running execution service process metadata",
+    "original_unavailable_receipt_sha256": "5bc730c31706f094017d905d6c072f722b22fa15bab8e7b915c66d33af39e66b",
+    "diagnostic_sha256": "1a38c8fa50598b368f97bb854ca99cfeae77c28838b65f3434d803d948a635f6"
+  },
+  "remaining": "New capability lifecycle canaries, actual candidate deployment, Codex authentication and complete role jobs"
+}
