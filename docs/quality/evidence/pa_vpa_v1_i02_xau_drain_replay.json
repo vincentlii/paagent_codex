@@ -1,0 +1,173 @@
+{
+  "protocol": "pa_vpa_v1_xau_drain_replay_v1",
+  "observation_ms": 1794923751002,
+  "projection_exchange_observed_ms": 1794923745186,
+  "host_generation": 75,
+  "plan_hash_prefix": "4f1d8e995826",
+  "oco_client_hash_prefix": "611680ee5163",
+  "read_only_export_sha256": "5becf02f7fa1ce3a894730fc291227f6b0334caac339f104f6eec670d1c5e8de",
+  "production_child_state": "unknown",
+  "production_child_body_empty": true,
+  "production_trade_state": "active",
+  "deployed_source": "65859ad8cda637c71c4a22ce6bcc2a2b78e76f82",
+  "candidate_source": "5ae88ccfd8104919dc1207ba2a03a4168ccf071f",
+  "replay_scope": "Local temporary SQLite, synthetic IDs, same observed XAU prices and quantities. Latest durable parent facts and earlier read-only GET child facts. Script and private export retained only in ignored dist.",
+  "deployed": {
+    "normal": {
+      "ticks": [
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "active",
+          "remaining": "125",
+          "reserved_exit": "125",
+          "can_handoff": false
+        },
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "active",
+          "remaining": "125",
+          "reserved_exit": "125",
+          "can_handoff": false
+        },
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "active",
+          "remaining": "125",
+          "reserved_exit": "125",
+          "can_handoff": false
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true
+    },
+    "one_child_observation": {
+      "ticks": [
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": false
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true
+    }
+  },
+  "candidate": {
+    "normal": {
+      "ticks": [
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true
+    },
+    "conflict": {
+      "ticks": [
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "active",
+          "remaining": "125",
+          "reserved_exit": "125",
+          "can_handoff": false
+        },
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "active",
+          "remaining": "125",
+          "reserved_exit": "125",
+          "can_handoff": false
+        },
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "active",
+          "remaining": "125",
+          "reserved_exit": "125",
+          "can_handoff": false
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true
+    },
+    "guarded": {
+      "ticks": [
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true,
+      "one_child_row_changed": true,
+      "atomic_rejections": 7
+    }
+  },
+  "production_state_modified": false,
+  "remaining": "Fresh scoped Demo GETs and single guarded intake require write authorization. Fresh old-worker close and full exchange reconciliation required before stop or deployment."
+}
