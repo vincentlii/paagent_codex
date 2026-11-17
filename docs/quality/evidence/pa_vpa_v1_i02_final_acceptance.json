@@ -26,7 +26,7 @@
   "live_deselected": 7,
   "new_regression_cases": 34,
   "wheel": {
-    "wheel_sha256": "c690c3c9bb5e562933fb4b5b1922fd0c6a6b5b3f4220333fcfdb72d709a2fd85",
+    "wheel_sha256": "e17f449c944b7dc0dd9582134ac217763c25eb53d7087476302e96f75734daa2",
     "package_files": 313,
     "assets": 51,
     "cli_help": [
@@ -42,8 +42,9 @@
     ],
     "headless_no_qt_or_ict": true,
     "installed_path": "D:\\new_paagent_codex_vnext\\dist\\pa-vpa-i02-20261117\\installed",
-    "source_basis": "9db7389 archive plus exactly current demo_worker.py and test_limit_demo_exits.py",
-    "installed_python_files": 261
+    "source_basis": "git archive 8eba059, package contents equal the tested source",
+    "installed_python_files": 261,
+    "source_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be"
   },
   "linux": {
     "preliminary_20_case_version": {
@@ -71,5 +72,17 @@
     "final_self_review_and_regressions": "passed"
   },
   "production_recovery": "pending",
-  "historical_PH30": "pending_archive_investigation"
+  "historical_PH30": "pending_archive_investigation",
+  "delivery_manifest": {
+    "source_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be",
+    "source_archive": "source-8eba059.zip",
+    "wheel": "pa_agent-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "e17f449c944b7dc0dd9582134ac217763c25eb53d7087476302e96f75734daa2",
+    "package_files_verified": 313,
+    "windows_tests": 2966,
+    "live_deselected": 7,
+    "linux_final_revision": "pending",
+    "production_recovery": "pending",
+    "runtime_dependency_lock": "uv.lock"
+  }
 }
