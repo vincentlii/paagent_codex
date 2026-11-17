@@ -323,14 +323,16 @@
     "proxy-test.py": "9cf69db4ae4fb56e7cec5d54a090c58e0d8669b1014c2e648dcf806dcd0076a5",
     "dns-result.json": "a04ecae4955541521f79f893b20146fddb111ba17e2e88178d31cb507499ebe5",
     "abi-result.json": "8342bf4cba5770da1af1cecbc8db5ec8481cc7d43bfbb4eb714567d27990eabd",
-    "abi-probe.s": "ce2fa2679efff30af95059b8f27e770c04b40ab99ce980764ae8fa4352a1a9d1"
+    "abi-probe.s": "ce2fa2679efff30af95059b8f27e770c04b40ab99ce980764ae8fa4352a1a9d1",
+    "installer-fault-result.json": "6c157a9579d6154ea9da052f8dba539d3431c736d1b192d7c47575e0a18e4402",
+    "systemd-recovery-result.json": "3078384445962fa5dfa33c683a58ccc3516efe9381d178e8c024138d6063a7f7"
   },
   "remaining": [
     "Production installation and exact service merge",
     "Actual Codex CLI and complete frozen knowledge path through proxy",
     "Authentication refresh by owner",
     "DNS TTL refresh in a running proxy and production resolver paths",
-    "Installation and recovery fault injection"
+    "Production reboot, service ordering, recovery and merged environment on the installed configuration"
   ],
   "production_network_changed": false,
   "production_db_or_credentials_accessed": false,
@@ -447,5 +449,113 @@
     "temporary_binary_removed": true,
     "systemd_run_exit_interpretation": "Wrapper exit is generic failure; exact process signal is read from unit completion statistics",
     "signal_evidence": "Exact systemd unit completion statistics, independent of the wrapper exit code"
+  },
+  "installer_fault_injection": {
+    "scope": "isolated temporary paths and standalone network namespace, real shell/nft/Squid/OpenSSL, systemctl and targeted IO faults injected",
+    "installer_sha256": "3e7f04e7bef41de36a345de36daba9fb12fca569b53aeaa8fe310a5e86349206",
+    "passed": true,
+    "cases": [
+      {
+        "fault": "success",
+        "exit": 0,
+        "target_state_restored": false,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/pa-agent-egress/allowed-domains.txt",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/pa-agent-egress/codex.nft",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/pa-agent-egress/squid.conf",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/pa-agent-egress/proxy.env",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/pa-agent-egress/peek-cert.pem",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/pa-agent-egress/peek-key.pem",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/systemd/system/pa-agent-codex-egress.service",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/systemd/system/pa-agent-codex-proxy.service",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "etc/systemd/system/pa-agent-codex-worker.service.d/egress.conf",
+        "exit": 42,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 1
+      },
+      {
+        "fault": "reload",
+        "exit": 41,
+        "target_state_restored": true,
+        "backups_retained": false,
+        "reload_attempts": 2
+      },
+      {
+        "fault": "reload-restore",
+        "exit": 41,
+        "target_state_restored": true,
+        "backups_retained": true,
+        "reload_attempts": 2
+      },
+      {
+        "fault": "copy-restore",
+        "exit": 41,
+        "target_state_restored": false,
+        "backups_retained": true,
+        "reload_attempts": 2
+      }
+    ],
+    "temporary_root_removed": true
+  },
+  "systemd_recovery": {
+    "scope": "Transient systemd units, inert commands, isolated network, real dependency transitions",
+    "proxy_failure_stopped_dependent": true,
+    "proxy_restart_left_dependent_stopped": true,
+    "explicit_worker_restart_passed": true,
+    "failed_firewall_dependency_prevented_worker": true,
+    "fixture_units_stopped": 5,
+    "passed": true
   }
 }

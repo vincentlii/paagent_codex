@@ -52,7 +52,7 @@
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
 | R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile；证据只含元数据。[脱敏回执][acl] | X02其他平台描述。本人尚未轮换和使旧值失效。 |
-| R17 无出站白名单 | I11。实际Squid九项安全断言、双公网地址与私网重绑定、私有netns真实UID nft和systemd替代ABI已验。修复nft归档CRLF的5ae88cc通过双平台2967项及wheel核验。[Linux组件](evidence/pa_vpa_v1_i11_linux_components.json) [现场验收条目][egress-check] | 生产配置合并、真实CLI与MCP、认证刷新、持续DNS刷新和安装故障恢复仍须实测。 |
+| R17 无出站白名单 | I11。Squid九项安全断言、双公网地址与私网重绑定、私有netns真实UID nft、systemd替代ABI、安装回滚与代理依赖联动已有隔离回执。修复nft归档CRLF的5ae88cc通过双平台2967项及wheel核验。[Linux组件](evidence/pa_vpa_v1_i11_linux_components.json) [现场验收条目][egress-check] | 生产配置合并与实际维护顺序、真实CLI与MCP、认证刷新、持续DNS刷新待现场验证。 |
 
 ### 开发治理
 
