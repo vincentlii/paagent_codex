@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "source_archive_sha256": "5731127044bc6558daf932132ed1ce0c0e9ed67dd57d2945b2e67eb3e51cef1c",
+  "scope": "real backup CLI under isolated mapped systemd service paths, frozen synthetic fixtures and reader restore",
+  "host_backup_manifest_verified": true,
+  "demo_backup_manifest_verified": true,
+  "host_and_demo_database_quick_checks": 6,
+  "host_db_logical_restore_match": true,
+  "synthetic_demo_ledger_logical_restore_match": true,
+  "demo_backup_rejected_while_worker_lock_held": true,
+  "restored_task_payloads": 3,
+  "restored_frozen_jobs": 1,
+  "restored_acceptance_markers_fixture": 1,
+  "restored_forward_registration": true,
+  "restored_forward_observation": true,
+  "restored_demo_closed_frozen_plans": 3,
+  "restored_demo_protocols": [
+    "okx_demo_intent_v1",
+    "okx_demo_intent_v2",
+    "okx_demo_intent_v3"
+  ],
+  "restored_demo_receipts_equal": true,
+  "credentials_fixture_excluded": true,
+  "logical_source_state_unchanged": true,
+  "actual_model_calls": 0,
+  "production_data_touched": false,
+  "temporary_tree_removed": true,
+  "raw_sha256": "7fb5c1a149356443d3cca415bbeb72bebc977373d726eaf10bf6b4e9b25cc67d",
+  "probe_sha256": "37e395b9f2c11557a744bd49ceec0190183526428e13bc0d9fb3d702cf690e85",
+  "failed_fixture_attempts": [
+    {
+      "sha256": "f6e29a135328046721be92773bd270b129aabb7407923b32d28f7a76e3166732",
+      "reason": "Fixture candlestick missing positive sequence ID"
+    },
+    {
+      "sha256": "39336b68d127b131948a6484aea123f98205f95d8a7e57bdc689b0f0f8fc91db",
+      "reason": "Fixture treated new registration return value as receipt instead of reading durable row"
+    }
+  ],
+  "remaining": "After controlled XAU close, actual stopped-service consistent backup and staged restore; deployment and per-product live Demo capability verification."
+}

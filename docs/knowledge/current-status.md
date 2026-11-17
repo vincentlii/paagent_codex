@@ -28,11 +28,15 @@ verification_scope:
 
 ## 2026-11-17：目标Linux公开行情验收
 
-目标Ubuntu公开行情验收完成。最终8eba059的Binance三资产各取得1600根连续闭盘1h及完整八周1344根因果缓存，4h/日线各39根；OKX三产品与tick、1h/4h/日线读取通过。XAU公开tick在Binance为0.01、OKX为0.1。Demo私有规格及组合能力仍需独立核对，见[Linux公开数据验收](../quality/pa_vpa_v1_implementation.md#v01-目标linux公开行情产品及八周缓存)。
+目标Ubuntu的Binance三资产各取得1600根连续闭盘1h及完整八周1344根因果缓存，4h/日线各39根。OKX公开三产品、tick和多周期读取通过。在Demo新鲜投影中另核对三品种费率和tick，实际订单能力仍需现场按组合验收。[Linux公开数据验收](../quality/pa_vpa_v1_implementation.md#v01-目标linux公开行情产品及八周缓存) [Demo费率与tick](../quality/evidence/pa_vpa_v1_v01_demo_fee_tick_projection.json)
 
-## 2026-11-17：PH-30本地归档查证
+## 2026-11-17：PH-30历史取证
 
-PH-30本地归档核查已确认旧源码的数字拒绝码丢失机制；10月24日性能ZIP的实际观察时间早于目标故障，10月28日导出的查询窗口也不覆盖原订单。外部备份所在E盘当前未挂载。原拒绝原因、VPS原库及保留日志仍待核对，见[本地归档查证](../quality/pa_vpa_v1_implementation.md#i02a-ph-30本地归档查证)。
+PH-30旧源码保存rejected状态时丢弃数字码。故障后、发布前的封存备份核对了两笔空的OCO回报和独立应急成交。故障窗口journal无记录，原Demo账户的两次精确查询只返回当次51603。E盘外部备份卷尚未挂载，历史原拒绝码保留未知。[历史取证](../quality/evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json)
+
+## 2026-11-17：I12隔离备份与恢复
+
+536c5a9在目标Ubuntu用两个真实服务用户和临时systemd单元完成双备份与恢复演练。六库、三品种冻结任务和三代Demo原计划回执读回一致。Demo排他锁持有期间备份被拒。生产一致备份与切换仍须等当前XAU计划恢复并重新对账。[I12回执](../quality/evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json)
 
 ## 2026-11-17：目标Ubuntu工程验收
 

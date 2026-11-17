@@ -348,6 +348,8 @@ sudo systemctl list-timers pa-agent-backup.timer
 正式切换按 I12 先暂停、排空并停止各自写入者，再做一致备份和恢复复核。检查 ownership，核对
 跨库任务、记录、接受标记及执行归属。已有任务的恢复仍由各自的冻结协议和正常恢复入口判定。
 
+固定536c5a9已在目标Ubuntu通过隔离双备份与恢复演练，包含实际systemd用户、权限、Demo Worker锁、两套manifest、六库及三代Demo协议读回。实际生产停写后的备份和复核仍依本节执行。[I12演练回执](quality/evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json)
+
 `systemd-tmpfiles` 清理超过 7 天的孤立 Job/inbox/results/outbox，接受幂等 marker 单独保留 30 天；
 应用文件日志每日轮转并保留 14 份，systemd journal 仍由宿主机 journald 策略管理。
 
