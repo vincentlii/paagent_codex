@@ -1,0 +1,68 @@
+{
+  "protocol": "pa_vpa_ph30_local_archive_check_v1",
+  "checked_on": "2026-11-17",
+  "scope": "Read-only bounded local archives and release observations, no production or historical result changes",
+  "early_archive": {
+    "path": "docs/changelog/releases/20261024-performance-audit/evidence.zip",
+    "sha256": "f571ba28eeff1a86ebdff0ff6bb09931442e404f0874fdbd5a8feb9e363bb42e",
+    "verified_members": 11,
+    "observed_at_ms": 1792772016947,
+    "observed_utc": "2026-10-23T16:13:36.947000+00:00",
+    "source_commit": "8887ad0141ce3644bab96501771b165832db52fc",
+    "table_counts": {
+      "intents": 330,
+      "legs": 17,
+      "triggered_orders": 2,
+      "fills": 20,
+      "bills": 20,
+      "events": 0
+    },
+    "rejected_oco_rows": 0,
+    "limitation": "Snapshot precedes the two PH-30 target failures and cannot establish their error codes"
+  },
+  "source_backup": {
+    "path": "docs/changelog/backups/20261026-limit-exits/source-before.zip",
+    "sha256": "3d2d91ac511c8c02e7d580628813d772a2264619e4ce753eab813c8dae93e7a8",
+    "handlers": [
+      {
+        "member": "pa_agent/execution/demo_worker.py",
+        "member_sha256": "269f1d805b3b0cdc54031434748192dca52af5c7713c57f6b9f97bfb73d399b7",
+        "line": 270,
+        "code": "        except DemoRequestRejected:\n            self.store.update_leg(cid, \"rejected\")\n            self.store.update(intent.content_digest, protection=\"protection_failed\")\n            return False\n        except (DemoRequestUnknown, DemoUnavailable):"
+      },
+      {
+        "member": "pa_agent/execution/demo_worker.py",
+        "member_sha256": "269f1d805b3b0cdc54031434748192dca52af5c7713c57f6b9f97bfb73d399b7",
+        "line": 318,
+        "code": "        except DemoRequestRejected:\n            self.store.update_leg(cid, \"rejected\")\n        except (DemoRequestUnknown, DemoUnavailable):\n            pass\n        self.store.record_observation("
+      },
+      {
+        "member": "pa_agent/execution/demo_independent.py",
+        "member_sha256": "bf6b3e54491a968f57b00b552d619dcc90dac2945a2074efa1c250147b4db5b7",
+        "line": 209,
+        "code": "        except DemoRequestRejected:\n            self.store.update_leg(cid, \"rejected\")\n            # Only the unreserved part may be closed. Other plans and live/unknown exits are excluded.\n            w._emergency(intent, request, quantity)\n        except (DemoRequestUnknown, DemoUnavailable):"
+      }
+    ],
+    "conclusion": "Both serial and independent protection rejection handlers persisted only rejected status without the exception numeric code"
+  },
+  "later_inventory": {
+    "path": "docs/changelog/releases/20261028-postrelease-audit/inventory.py.output",
+    "sha256": "27738f87cc43f5139fa93251f8b64c107fddfe595d337a26ff0722e5902e4e44",
+    "start_ms": 1793032853294,
+    "end_ms": 1793188395125,
+    "filtered_intents": 1,
+    "rejected_oco_rows": 0,
+    "limitation": "Query selected intents generated during this later window, historical PH-30 intents are outside the query scope"
+  },
+  "external_archive": {
+    "record": "docs/changelog/releases/20261029-backup-archive/external-verified.json",
+    "drive_mounted": false,
+    "archive_available": false
+  },
+  "unresolved": [
+    "Original numeric reject codes of both PH-30 orders",
+    "Remaining archived logs and retained execution DB on VPS",
+    "Verified external archive contents when its volume is available"
+  ],
+  "classification": "Historical code-loss mechanism corroborated, specific rejection causes remain unknown"
+}
