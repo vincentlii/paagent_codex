@@ -101,7 +101,7 @@
 | S13 仅1h+4h | I04。日线贯穿快照、角色与reader。[多HTF回归][htf] | B04固定1h，D07其他周期，V01真实交付。 |
 | S14 缺事件/品种背景 | I04。现有产品、时段、范围和基差可查。[量能回归][volume] [跨所回归][basis] | D07额外数据，D03事件禁入。 |
 | S15 无学习闭环 | I08。事实复盘及TP1先于SL的标签，实际和反事实分开。[复盘集成][review] [最终复核回归][final] | V04实际样本，D06自动学习，D08影子候选。 |
-| S16 遗留复杂度 | I06。编排职责和legacy隔离、完整记录、optional与去孤儿。[完整记录][golden] [阶段台账][phases] | I10 Linux，D10历史退役及ICT迁包。 |
+| S16 遗留复杂度 | I06。编排职责和legacy隔离、完整记录、optional与去孤儿。I10在目标Ubuntu通过工程验收。[完整记录][golden] [Linux回执](evidence/pa_vpa_v1_linux_acceptance.json) | D10历史退役及ICT迁包。 |
 | S17 固定2R冲突 | I01/I03。结构目标与净RR分别由模型、程序负责。[角色回归][trader] [资格回归][qualify] | B06旧协议，V04实际结果。 |
 | S18 治理漂移 | I06/I09。入口、编号、当前源码及所用证据同步。[治理回执][governance] | 持续按版本核对真实部署状态。 |
 | S19 凭据安全 | I11。Windows事实已脱敏，交易权限与分析权限分离有本地证据。[ACL回执][acl] [出站验收条目][egress-check] | X02历史平台描述，本人轮换及Linux认证/网络验收。 |
@@ -147,7 +147,7 @@
 | P4.5 VPA降级 | I07报告可用性失败，不吞成市场wait；有效无增量保留。[完整记录][golden] | D02无VPA执行。V02归因。 |
 | P4.6 品种/量能 | I04单venue、八周因果时段缓存与独立record身份。[量能回归][volume] | D07其他市场证据，V01真实分页及产品。 |
 | P4.7 日线背景 | E10固定1h、全量4h＋日线，冻结和record均验证。[多HTF回归][htf] | D07新周期、D08配对。V01/V03实际。 |
-| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10已核对Windows及wheel。[完整记录][golden] [安装回执][artifact] | D10活动路径。Linux完整验收待做，浏览器按用户要求跳过。 |
+| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10通过Windows及目标Ubuntu完整非实盘、静态和wheel检查。[完整记录][golden] [Linux JUnit](evidence/pa_vpa_v1_linux_not_live.xml) | D10活动路径，浏览器按用户要求跳过。 |
 | P5.1 逐笔与错失复盘 | I08实际、反事实分路，原Setup、MAE/MFE和已知时间。[复盘集成][review] [最终复核回归][final] | D08强制错失复盘，V04自然周报。 |
 | P5.2 经验池 | I08事实复盘和既有关闭状态。[候选回归][candidate] [复盘集成][review] | D06经验写入、启用及非劣研究。 |
 | P5.3 概率校准 | I08原p及已知标签分开记录，guard禁止在新资格中使用。[资格回归][qualify] [统计回归][stat] | D06映射/拟合，V04已决样本。 |

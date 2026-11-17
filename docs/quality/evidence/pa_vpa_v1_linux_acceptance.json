@@ -1,0 +1,33 @@
+{
+  "protocol": "pa_vpa_linux_engineering_acceptance_v1",
+  "source_commit": "9db7389477ba7de6e594ec0e215e76e734ec6881",
+  "candidate_archive_sha256": "d15bb3bc979901417aae9135aed483c1fe2f271f58db2ae1a41b46edb8688fdf",
+  "bundle_checksums_verified": 23,
+  "tests": {
+    "tests": 2932,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seconds": 165.276,
+  "wheel_sha256": "faa8f58708738f2a655dd86f81a878f5d67707b3f8b7f6fff3b44f65ed4d07bf",
+  "installed": {
+    "python": "3.11.15",
+    "package_files": 313,
+    "assets": 51,
+    "cli_help": 8,
+    "headless_no_qt_or_ict": true
+  },
+  "environment": {
+    "system": "Linux",
+    "release": "6.8.0-124-generic",
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "completed_at_ms": 1794845404753,
+  "evidence_archive_sha256": "c64db9776782ebb1d07cb454ba5ef1574ed079c06e4d561484fd656a14de4054",
+  "distro": "Ubuntu 24.04.4 LTS",
+  "test_python": "3.11.15",
+  "live_deselected": 7,
+  "warnings": 2
+}
