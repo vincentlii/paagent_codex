@@ -112,6 +112,12 @@ PA复核确认市场与结构判断由原分析角色负责。VPA复核确认网
 
 直接系统调用的三项拒绝均返回ENOSYS，AF_UNIX仍不可用，AF_INET/AF_INET6和stdio可用。32位探针对照可运行，候选限制下由systemd记录SIGSYS。配置回归先红后绿，44项出站及部署回归通过。PA与VPA复核确认只处理CLI可用性，分析内容和权限沿原角色。架构复核检查窄范围errno、ABI与地址族实效、零真实模型调用，及实际MCP通过范围。正式出站路径上的完整冻结任务及认证刷新继续待验。[CLI与系统调用回执](evidence/pa_vpa_v1_i11_cli_systemd.json)
 
+### I11d 单个代理进程的DNS刷新
+
+按简化v1 I11.2–I11.4、完整指南P0.1的安全交接和审查报告R17核对。目标Ubuntu从候选536c5a9取Squid配置，在无默认路由的临时网络命名空间中运行一个代理。探针只替换测试路径、监听端口和解析器，ACL及TLS检查沿原配置。DNS响应TTL为4秒，测试夹具的负缓存TTL为1秒。每次切换都等前一条应答到期，并记录下一条DNS应答、实际连接目标和客户端证书验证。Squid的内部DNS缓存与TTL语义见官方文档。[Squid DNS缓存](https://wiki.squid-cache.org/SquidFaq/InnerWorkings) [负缓存设置](https://www.squid-cache.org/Doc/config/negative_dns_ttl/)
+
+同一个代理进程先把白名单域名解析到两个不同IPv4和一个IPv6测试地址，三次均按目标IP完成受信TLS并收到对应响应。DNS随后返回127.0.0.3，代理记录TCP_DENIED/HIER_NONE，私网测试端点收到零次连接。恢复到首个地址后原代理重新连通。五阶段都有新DNS应答，代理停止并删除临时证书和探针目录。PA与VPA复核确认分析事实和角色判断继续由原链持有。架构复核确认隔离环境的运行中缓存更新和目标复核，保留生产解析、真实认证和完整冻结任务边界。[DNS刷新证据](evidence/pa_vpa_v1_i11_squid_dns_ttl.json)
+
 ### I10 兼容修复后的固定候选复验
 
 按简化v1 I10/I11、完整指南P0.1和P4.8、审查报告R17核对。固定源码536c5a9与重建wheel已在Windows和目标Ubuntu通过完整2967项非live、关键静态、独立安装、313份安装内容、九个CLI及Headless无Qt/ICT导入。7项live两端均排除。51份知识和Runtime资源与既有批准摘要相同。两端测试后均核对886份归档文件。Windows首轮因临时路径过长在两个旧研究challenge用例出现FileNotFoundError，保留回执。缩短pytest临时路径后，两个原用例及完整套件均通过。目标Ubuntu的systemd-analyze另外解析了归档中的原始drop-in，退出0。候选交接目录为`dist/pa-vpa-i11-uring-20261117`，模板以暂停、Fast关闭和Demo禁入生成，实际金额和有效期需从现场控制状态固化。PA/VPA复核比对完整知识摘要和旧链回归，架构复核绑定源码、锁、包体、故障回执与隔离环境。正式运行与收益仍按V01–V05实测。[候选回执](evidence/pa_vpa_v1_i11_uring_acceptance.json)

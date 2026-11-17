@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "squid_config_sha256": "34ce30ef03afb45db7c832b26cc3d90148cd7ab6e722f7a787436065b2723c58",
+  "scope": "single Squid process, no default routes, controlled DNS TTL and local TLS servers under unmodified candidate ACL",
+  "ttl_seconds": 4,
+  "fixture_negative_dns_ttl_seconds": 1,
+  "stages": [
+    {
+      "address": "192.0.2.11",
+      "dns_answer_count": 1,
+      "connect": 200,
+      "trusted_tls": true,
+      "body": "192.0.2.11"
+    },
+    {
+      "address": "192.0.2.12",
+      "dns_answer_count": 1,
+      "connect": 200,
+      "trusted_tls": true,
+      "body": "192.0.2.12"
+    },
+    {
+      "address": "2001:db8::12",
+      "dns_answer_count": 1,
+      "connect": 200,
+      "trusted_tls": true,
+      "body": "2001:db8::12"
+    },
+    {
+      "address": "127.0.0.3",
+      "dns_answer_count": 1,
+      "connect": 200,
+      "trusted_tls": false,
+      "error": "SSLCertVerificationError"
+    },
+    {
+      "address": "192.0.2.11",
+      "dns_answer_count": 1,
+      "connect": 200,
+      "trusted_tls": true,
+      "body": "192.0.2.11"
+    }
+  ],
+  "proxy_pid": 3600538,
+  "proxy_stopped": true,
+  "decisions": [
+    "NONE_NONE 0 HIER_NONE -",
+    "NONE_NONE 200 HIER_NONE -",
+    "TCP_TUNNEL 200 HIER_DIRECT 192.0.2.11",
+    "NONE_NONE 200 HIER_NONE -",
+    "TCP_TUNNEL 200 HIER_DIRECT 192.0.2.12",
+    "NONE_NONE 200 HIER_NONE -",
+    "TCP_TUNNEL 200 HIER_DIRECT 2001:db8::12",
+    "TCP_DENIED 200 HIER_NONE -",
+    "NONE_NONE 200 HIER_NONE -",
+    "TCP_TUNNEL 200 HIER_DIRECT 192.0.2.11"
+  ],
+  "private_socket_connections": 0,
+  "temporary_fixtures_removed": true,
+  "raw_sha256": "a5818ac64b33e48a8f02feb5315a6e206d70848dd387d8cc998614b2835ddfe2",
+  "probe_sha256": "1d93a4f259b9bd431a315a1b2c35b35882aa1d88188b77b01cc3bfecd8cb9759",
+  "real_model_calls": 0,
+  "production_network_modified": false,
+  "remaining": "Real public DNS, endpoint rotation, authentication, and full frozen job on installed production path"
+}
