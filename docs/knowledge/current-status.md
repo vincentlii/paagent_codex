@@ -22,6 +22,10 @@ verification_scope:
 
 暂停第75代的旧Demo中，一笔XAU限价止盈子单已全部成交。新鲜GET表明父OCO的原TP3944.8、实际派发价3926，唯一买入平空子单委托价及均价3926，125张成交。旧校验仅接受原TP/SL相等，无法消费实际退出数量。本轮增加新鲜父子绑定和更优TP的恢复核对，补齐native派发上限、晚到入场增量及父身份覆盖边界。最终8eba059在Windows及目标Ubuntu各通过完整2966项，313份安装文件、九个CLI及归档源码核验通过。SSH按原部署身份恢复，新鲜投影仍为paused75、队列零、Demo活动计划1。旧计划现场受控恢复、关闭和切换仍待完成。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i02-当前xau退出阻断取证与恢复校验)和[脱敏事实](../quality/evidence/pa_vpa_v1_current_exit_diagnosis.json)。
 
+## 2026-11-17：目标Linux公开行情验收
+
+目标Ubuntu公开行情验收完成。最终8eba059的Binance三资产各取得1600根连续闭盘1h及完整八周1344根因果缓存，4h/日线各39根；OKX三产品与tick、1h/4h/日线读取通过。XAU公开tick在Binance为0.01、OKX为0.1。Demo私有规格及组合能力仍需独立核对，见[Linux公开数据验收](../quality/pa_vpa_v1_implementation.md#v01-目标linux公开行情产品及八周缓存)。
+
 ## 2026-11-17：PH-30本地归档查证
 
 PH-30本地归档核查已确认旧源码的数字拒绝码丢失机制；10月24日性能ZIP的实际观察时间早于目标故障，10月28日导出的查询窗口也不覆盖原订单。外部备份所在E盘当前未挂载。原拒绝原因、VPS原库及保留日志仍待核对，见[本地归档查证](../quality/pa_vpa_v1_implementation.md#i02a-ph-30本地归档查证)。

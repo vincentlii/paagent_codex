@@ -1,0 +1,187 @@
+{
+  "protocol": "pa_vpa_v01_linux_public_market_v1",
+  "source_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be",
+  "environment": "Target Ubuntu 24.04 isolated, ordinary ubuntu user",
+  "private_requests": false,
+  "source_fetch_bars_requested": 1601,
+  "binance": [
+    {
+      "source": "binance_usdm",
+      "symbol": "XAUUSDT",
+      "success": true,
+      "closed_bars": 1600,
+      "gaps": 0,
+      "identity": {
+        "provider": "binance_usdm",
+        "requested_symbol": "XAUUSDT",
+        "resolved_symbol": "XAUUSDT",
+        "venue": "BINANCE",
+        "market": "derivatives",
+        "instrument_type": "tradifi_perpetual",
+        "timezone_basis": "UTC",
+        "volume_kind": "real",
+        "volume_quality": "exchange"
+      },
+      "history_bars": 1344,
+      "history_causal": true,
+      "history_start": 1789711200000,
+      "history_end": 1794546000000,
+      "analysis_cutoff": 1794549600000.0,
+      "tick_size": 0.01,
+      "higher_timeframes": {
+        "4h": 39,
+        "1d": 39
+      }
+    },
+    {
+      "source": "binance_usdm",
+      "symbol": "BTCUSDT",
+      "success": true,
+      "closed_bars": 1600,
+      "gaps": 0,
+      "identity": {
+        "provider": "binance_usdm",
+        "requested_symbol": "BTCUSDT",
+        "resolved_symbol": "BTCUSDT",
+        "venue": "BINANCE",
+        "market": "derivatives",
+        "instrument_type": "perpetual",
+        "timezone_basis": "UTC",
+        "volume_kind": "real",
+        "volume_quality": "exchange"
+      },
+      "history_bars": 1344,
+      "history_causal": true,
+      "history_start": 1789711200000,
+      "history_end": 1794546000000,
+      "analysis_cutoff": 1794549600000.0,
+      "tick_size": 0.1,
+      "higher_timeframes": {
+        "4h": 39,
+        "1d": 39
+      }
+    },
+    {
+      "source": "binance_usdm",
+      "symbol": "ETHUSDT",
+      "success": true,
+      "closed_bars": 1600,
+      "gaps": 0,
+      "identity": {
+        "provider": "binance_usdm",
+        "requested_symbol": "ETHUSDT",
+        "resolved_symbol": "ETHUSDT",
+        "venue": "BINANCE",
+        "market": "derivatives",
+        "instrument_type": "perpetual",
+        "timezone_basis": "UTC",
+        "volume_kind": "real",
+        "volume_quality": "exchange"
+      },
+      "history_bars": 1344,
+      "history_causal": true,
+      "history_start": 1789711200000,
+      "history_end": 1794546000000,
+      "analysis_cutoff": 1794549600000.0,
+      "tick_size": 0.01,
+      "higher_timeframes": {
+        "4h": 39,
+        "1d": 39
+      }
+    }
+  ],
+  "okx": {
+    "reported_at_ms": 1794916780374,
+    "source_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be",
+    "rows": [
+      {
+        "source": "okx_swap",
+        "symbol": "XAU-USDT-SWAP",
+        "success": true,
+        "identity": {
+          "provider": "okx_swap",
+          "requested_symbol": "XAU-USDT-SWAP",
+          "resolved_symbol": "XAU-USDT-SWAP",
+          "venue": "OKX",
+          "market": "derivatives",
+          "instrument_type": "linear_swap",
+          "timezone_basis": "UTC",
+          "volume_kind": "real",
+          "volume_quality": "exchange"
+        },
+        "closed_bars": 2,
+        "tick_size": 0.1,
+        "newest_closed": 1794909600000.0,
+        "higher_timeframes": {
+          "4h": 2,
+          "1d": 2
+        }
+      },
+      {
+        "source": "okx_swap",
+        "symbol": "BTC-USDT-SWAP",
+        "success": true,
+        "identity": {
+          "provider": "okx_swap",
+          "requested_symbol": "BTC-USDT-SWAP",
+          "resolved_symbol": "BTC-USDT-SWAP",
+          "venue": "OKX",
+          "market": "derivatives",
+          "instrument_type": "linear_swap",
+          "timezone_basis": "UTC",
+          "volume_kind": "real",
+          "volume_quality": "exchange"
+        },
+        "closed_bars": 2,
+        "tick_size": 0.1,
+        "newest_closed": 1794909600000.0,
+        "higher_timeframes": {
+          "4h": 2,
+          "1d": 2
+        }
+      },
+      {
+        "source": "okx_swap",
+        "symbol": "ETH-USDT-SWAP",
+        "success": true,
+        "identity": {
+          "provider": "okx_swap",
+          "requested_symbol": "ETH-USDT-SWAP",
+          "resolved_symbol": "ETH-USDT-SWAP",
+          "venue": "OKX",
+          "market": "derivatives",
+          "instrument_type": "linear_swap",
+          "timezone_basis": "UTC",
+          "volume_kind": "real",
+          "volume_quality": "exchange"
+        },
+        "closed_bars": 2,
+        "tick_size": 0.01,
+        "newest_closed": 1794909600000.0,
+        "higher_timeframes": {
+          "4h": 2,
+          "1d": 2
+        }
+      }
+    ]
+  },
+  "artifacts_sha256": {
+    "result.json": "2930ea7efc30bce453ec15d6b75578b9b416df26adef113cee76ccc2d128c8e1",
+    "okx-result.json": "d3c6f05cef6b0f56d52be44bcce1102a420df1436aa0d1007eeb09619ad7902f",
+    "probe.py": "385b671a89a8e8048453b03681f3cd52876e09899198d0c5ec227c1566477855",
+    "run.log": "dd41ec4e0da637b4ada09ab5059374483fb3cb9f5b10c1e630dbdc2da36bb5ea"
+  },
+  "limitations": [
+    "Probe only, no production analysis tasks or orders",
+    "OKX public product metadata does not certify Demo private fees or capabilities",
+    "XAU volume represents the specified Binance perpetual only",
+    "No actual performance, probability calibration or profitability conclusion"
+  ],
+  "i11_preflight": {
+    "nft_version": "1.0.9",
+    "squid_installed": false,
+    "codex_worker_user": "pa-agent-codex",
+    "codex_worker_active": true,
+    "egress_and_proxy_units": "not-found"
+  }
+}
