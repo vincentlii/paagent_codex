@@ -1,0 +1,113 @@
+{
+  "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "files": {
+    "source-536c5a9.zip": "5731127044bc6558daf932132ed1ce0c0e9ed67dd57d2945b2e67eb3e51cef1c",
+    "pa_agent-0.1.0-py3-none-any.whl": "ea330f3892b81eae6dd034d3e8b7b3e349448acd887a35a92109e96d8b805ecd"
+  },
+  "source_files": 886,
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "policy_sha256": "669a34a25cc7ccf46f94f908c86b671a0ad803aa604b2b9b68af3050548857e8",
+  "policy_lf_sha256": "c4912e59906dc18bba71fb93218e937ff59b6548c197c1c275a38490d4160293",
+  "nft_sha256": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+  "status": "isolated_engineering_accepted",
+  "platforms": {
+    "windows": {
+      "status": "passed",
+      "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2967",
+        "time": "192.813",
+        "timestamp": "2026-11-17T22:34:38.059086+08:00",
+        "hostname": "GOD"
+      },
+      "source_files_unchanged": 886,
+      "package_files": 313,
+      "cli_help": [
+        "pa-agent-okx-demo",
+        "pa-agent-headless",
+        "pa-agent-dashboard",
+        "pa-agent-codex-worker",
+        "pa-agent-backup",
+        "pa-agent-paper-report",
+        "pa-agent-aabb",
+        "pa-agent-backend-aabb",
+        "pa-agent-aabb-monitor"
+      ],
+      "wheel_sha256": "ea330f3892b81eae6dd034d3e8b7b3e349448acd887a35a92109e96d8b805ecd",
+      "headless_no_qt_or_ict": true,
+      "junit_file": "pa_vpa_v1_i11_uring_full_windows.xml",
+      "junit_sha256": "09f887a97ab019da94fdad7c4e298e0e7015784a2161a39fade7e47ddb0a0e9d",
+      "static_check": "passed"
+    },
+    "linux": {
+      "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+      "started_ms": 1794925805932,
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2967",
+        "time": "183.444",
+        "timestamp": "2026-11-17T22:30:06.604360+08:00",
+        "hostname": "VM-0-8-ubuntu"
+      },
+      "package_files": 313,
+      "cli_help": [
+        "pa-agent-okx-demo",
+        "pa-agent-headless",
+        "pa-agent-dashboard",
+        "pa-agent-codex-worker",
+        "pa-agent-backup",
+        "pa-agent-paper-report",
+        "pa-agent-aabb",
+        "pa-agent-backend-aabb",
+        "pa-agent-aabb-monitor"
+      ],
+      "source_files_unchanged": 886,
+      "wheel_sha256": "ea330f3892b81eae6dd034d3e8b7b3e349448acd887a35a92109e96d8b805ecd",
+      "policy_sha256": "669a34a25cc7ccf46f94f908c86b671a0ad803aa604b2b9b68af3050548857e8",
+      "nft_sha256": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+      "nft_crlf_count": 0,
+      "live_deselected": 7,
+      "headless_no_qt_or_ict": true,
+      "status": "passed",
+      "finished_ms": 1794925998067,
+      "junit_file": "pa_vpa_v1_i11_uring_full_linux.xml",
+      "junit_sha256": "4b25699ee3bc68b4a68fbc59b06ad8dc271c9fd053144a93e30acb1f14b40d3d",
+      "static_check": "passed"
+    }
+  },
+  "resources_equal_to_reference": 51,
+  "drop_in_offline_systemd_parse": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/etc/systemd/system/tat_agent.service:7: PIDFile= references a path below legacy directory /var/run/, updating /var/run/tat_agent.pid → /run/tat_agent.pid; please update the unit file accordingly.\n",
+    "unit_config_sha256": "669a34a25cc7ccf46f94f908c86b671a0ad803aa604b2b9b68af3050548857e8",
+    "windows_crlf_in_archive": 15
+  },
+  "first_windows_attempt": {
+    "tests_passed": 2965,
+    "failures": 2,
+    "affected": "legacy challenge tests under long Windows pytest temp path",
+    "short_path_confirmation": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "2",
+      "time": "1.653",
+      "timestamp": "2026-11-17T22:34:35.538169+08:00",
+      "hostname": "GOD"
+    },
+    "first_junit_sha256": "f0d2d20a2c4f929687276e2d5a81058394b3d06231dbbc5bde4177d8be310003"
+  },
+  "live_deselected_each": 7,
+  "candidate_template_sha256": "708bdd6cb00d22ecf586c564e9cad337dbf1c4b214f37d2d324b4dd35d1cd4fe",
+  "production_release": false,
+  "forward_window_started": false
+}
