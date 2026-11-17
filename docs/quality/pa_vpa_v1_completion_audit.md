@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-逐项核对使用本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及原候选身份见[交付回执][artifact]，原候选的直接测试在[Windows JUnit][junit]。后续I09a/I09b、V01两类探针和Dashboard回环修复已包含在 `1df25f3` [安装候选][current-artifact]和[2915项回归][current-junit]。当前`9db7389`另纳入安装边界及调度锚点，Windows完整2932项通过，源码和wheel来自同一提交。[当前交接清单](evidence/pa_vpa_v1_forward_anchors_artifact.json) 阶段证据详见[阶段台账][phases]。表中“本地”只表示对应行为有源码、记录或测试证据。V01–V05和实际Linux、凭据处理均保持开放。
+逐项核对使用本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及原候选身份见[交付回执][artifact]，原候选的直接测试在[Windows JUnit][junit]。后续I09a/I09b、V01两类探针和Dashboard回环修复已包含在 `1df25f3` [安装候选][current-artifact]和[2915项回归][current-junit]。`9db7389`另纳入安装边界及调度锚点，Windows与目标Ubuntu各通过完整2932项，源码和wheel来自同一提交。[当前交接清单](evidence/pa_vpa_v1_forward_anchors_artifact.json) [Ubuntu工程验收](evidence/pa_vpa_v1_linux_acceptance.json) 后续I02已取得当前XAU父子回报并修复恢复校验，阶段证据详见[阶段台账][phases]。表中“本地”只表示对应行为有源码、记录或测试证据。I11实际网络及凭据处理、I12切换与V01–V05剩余验收保持开放。
 
 ## 审查报告73个子项
 
@@ -23,7 +23,7 @@
 | 子项 | 本轮可核对的结果 | 剩余范围 |
 | --- | --- | --- |
 | A1 固定名义及组合风控 | I02。[候选模板][candidate]保留已配置名义与TTL，[执行状态机][demo]验证计划保护。 | D03账户/组合风险。V01现场记录实际值。 |
-| A2 限价SL与OCO拒绝 | I02/E09。现行协议市价SL、限价TP。F3k保存拒绝码与计划归属，I12b完整对账；本地覆盖partial和unknown。[执行回归][demo] [切换核对][cutover] | PH-30仍需现场查证原回报，X01只说明历史无法从现有回执恢复。当前 `limit_exit_parameters_mismatch` 和新能力仍挂V01。 |
+| A2 限价SL与OCO拒绝 | I02/E09。新协议市价SL、限价TP。F3k保存拒绝码与计划归属，I12b完整对账。2026-11-17确认当前XAU的父派发价与唯一已成交子单一致，修复更优TP限价的恢复核对并回归partial/unknown/重启。[现场事实](evidence/pa_vpa_v1_current_exit_diagnosis.json) [阶段台账][phases] | PH-30仍需归档核查，当前修复仍需受控恢复并确认现场旧计划真正关闭。新组合能力仍挂V01。 |
 | A3 未校准p闸门 | I03/E06。F3a拒绝把任意p/编号引入新费用门槛；收益与净RR独立计算。[门槛回归][qualify] | B01毛Trader Equation，D06拟合及概率参与执行。 |
 | A4 VPA单点 | I01/I07。联合失败、有效无增量与市场等待走不同记录路径。[完整记录][golden] [运行失败回归][runtime] | D02无VPA降级执行。V02统计真实影响。 |
 | A5 吞吐和可用性 | I05/I07/E13。候选单并发；提交、启动、重试时效和耗尽/短限流/未知分类经I07各阶段测试。[运行回归][runtime] [覆盖回归][coverage] | D01额度/后端，D02降级。V02验证性能，失败继续排查。 |

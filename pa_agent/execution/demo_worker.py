@@ -16,6 +16,46 @@ from pa_agent.execution.demo_store import ENTRY_TERMINAL, LEG_TERMINAL
 from pa_agent.execution.okx_demo import DemoRequestRejected, DemoRequestUnknown, DemoUnavailable
 
 
+def _oco_child_ids(parent):
+    ids = set(json.loads(parent.get("child_order_ids", "[]")))
+    ids.update(parent[key] for key in ("actualOrdId", "ordId") if parent.get(key))
+    return ids
+
+
+def _adjusted_limit_tp(intent, leg, params, parent, child, mode, entry=None):
+    """Bind a better TP limit to the fresh parent dispatch and frozen exit budget."""
+    if not (
+        parent.get("algoId")
+        and parent["algoId"] == json.loads(leg["response"]).get("algoId")
+        and parent.get("algoClOrdId") == leg["client_id"]
+        and parent.get("ordType") == "oco"
+        and parent.get("state") == "effective"
+        and parent.get("actualSide") == "tp"
+        and parent.get("side") == params["side"]
+        and parent.get("reduceOnly") == "true"
+        and parent.get("failCode") in (None, "", "0")
+        and _oco_child_ids(parent) == {child["ordId"]}
+    ):
+        return False
+    price = Decimal(child["px"])
+    improves = 0 < price < intent.tp1 if params["side"] == "buy" else price > intent.tp1
+    stop_price = intent.stop if mode == "limit" else Decimal(-1)
+    parent_size, cap = Decimal(parent["sz"]), Decimal(params["quantity"])
+    quantity_valid = parent_size == cap
+    if "attached_entry_client_id" in params:
+        quantity_valid = (entry is not None
+                          and params["attached_entry_client_id"] == entry["client_id"]
+                          and 0 < parent_size <= cap)
+    return (
+        price.is_finite() and improves
+        and Decimal(parent["tpOrdPx"]) == intent.tp1
+        and Decimal(parent["slOrdPx"]) == stop_price
+        and Decimal(parent["actualPx"]) == price
+        and quantity_valid
+        and 0 < Decimal(parent["actualSz"]) == Decimal(child["sz"]) <= parent_size
+    )
+
+
 class WorkerLock:
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -204,6 +244,12 @@ class DemoWorker:
             if (not (intent.disposition == "trigger" and leg["leg"] == "entry")
                     and result.get(identity_field) not in (None, leg["client_id"])):
                 raise DemoUnavailable("order_client_identity_mismatch")
+            if leg["leg"] == "oco":
+                bound_leg = next(row for row in self.store.legs(intent.content_digest)
+                                 if row["client_id"] == leg["client_id"])
+                previous_algo = json.loads(bound_leg["response"]).get("algoId")
+                if previous_algo and result.get("algoId") != previous_algo:
+                    raise DemoUnavailable("order_algo_identity_mismatch")
             mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
             if leg["leg"] == "emergency" and mode in {"limit", "stop_market_tp_limit"}:
                 params = json.loads(leg["params"])
@@ -226,20 +272,20 @@ class DemoWorker:
                     result = result | {"_fill_observed_at_ms": self.now_ms()}
             self.store.update_leg(leg["client_id"], result.get("state", "unknown"), result)
             if leg["leg"] == "oco":
-                ids = json.loads(result.get("child_order_ids", "[]"))
-                ids.extend([result[key] for key in ("actualOrdId", "ordId") if result.get(key)])
-                self.store.register_triggered(leg["client_id"], intent.inst_id, tuple(set(ids)))
+                self.store.register_triggered(leg["client_id"], intent.inst_id, tuple(_oco_child_ids(result)))
         return result
 
     def _exits_terminal(self, intent):
         complete = True
-        for leg in self.store.legs(intent.content_digest):
+        legs = self.store.legs(intent.content_digest)
+        entry = next((leg for leg in legs if leg["leg"] == "entry"), None)
+        for leg in legs:
             if leg["leg"] != "oco" or (leg["status"] != "effective" and not any(
                 c["parent_client_id"] == leg["client_id"]
                 for c in self.store.triggered_orders(intent.content_digest)
             )):
                 continue
-            self._leg_query(intent, leg)  # A trigger may expose its child IDs only on a later read.
+            parent = self._leg_query(intent, leg)  # A trigger may expose its child IDs only on a later read.
             children = [
                 c
                 for c in self.store.triggered_orders(intent.content_digest)
@@ -258,6 +304,7 @@ class DemoWorker:
                 ):
                     complete = False
                     continue
+                parent_side = json.loads(leg["response"]).get("actualSide")
                 mode = intent.trade_execution_context.protection_mode if intent.trade_execution_context else "market"
                 if mode in {"limit", "stop_market_tp_limit"}:
                     params = json.loads(leg["params"])
@@ -266,7 +313,6 @@ class DemoWorker:
                         # The exposure ledger then flags quantities above known entry
                         # inconsistent, rather than losing an already observed exit.
                         child_type = result.get("ordType")
-                        parent_side = json.loads(leg["response"]).get("actualSide")
                         price_valid = (
                             child_type == "limit" and Decimal(result["px"]) in {intent.stop, intent.tp1}
                             if mode == "limit" else
@@ -274,6 +320,11 @@ class DemoWorker:
                             or (child_type == "limit" and Decimal(result["px"]) == intent.tp1
                                 and parent_side in (None, "", "tp"))
                         )
+                        if (not price_valid and child_type == "limit"
+                                and len(children) == 1
+                                and _adjusted_limit_tp(intent, leg, params, parent, result, mode, entry)):
+                            price_valid = True
+                            parent_side = "tp"
                         valid = (price_valid and result.get("reduceOnly") == "true"
                                  and result.get("side") == params["side"]
                                  and 0 < Decimal(result["sz"]) <= Decimal(params["quantity"])
@@ -285,7 +336,6 @@ class DemoWorker:
                         complete = False
                         continue
                 self.store.observe_triggered(leg["client_id"], child["order_id"], result)
-                parent_side = json.loads(leg['response']).get('actualSide')
                 if parent_side in ('tp','sl'):
                     from pa_agent.operations.forward_labels import EXIT_CLASSIFICATION
                     self._record_observation(intent,EXIT_CLASSIFICATION,

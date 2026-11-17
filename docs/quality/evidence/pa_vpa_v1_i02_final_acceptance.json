@@ -1,0 +1,75 @@
+{
+  "protocol": "pa_vpa_i02_exit_recovery_acceptance_v1",
+  "base_commit": "9db7389477ba7de6e594ec0e215e76e734ec6881",
+  "verified_source_files": 864,
+  "source_overlay": {
+    "pa_agent/execution/demo_worker.py": {
+      "sha256": "df046032cfe0ebb085daffc7b70ea511d3500602dd885b98db78b8a570a23dd1",
+      "lf_sha256": "ff75b7eb6359e2edb31515f764dc3b681652a42eaf720cb6a09fae637af1aa13"
+    },
+    "tests/unit/test_limit_demo_exits.py": {
+      "sha256": "86e8149bce827fcb77458f5de0f5d8fe9f4f4db2552bea4f5443ca8db8ef55b9",
+      "lf_sha256": "86e8149bce827fcb77458f5de0f5d8fe9f4f4db2552bea4f5443ca8db8ef55b9"
+    }
+  },
+  "python": "3.11.15",
+  "windows": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "2966",
+    "time": "219.537",
+    "timestamp": "2026-11-17T19:29:44.071704+08:00",
+    "hostname": "GOD"
+  },
+  "live_deselected": 7,
+  "new_regression_cases": 34,
+  "wheel": {
+    "wheel_sha256": "c690c3c9bb5e562933fb4b5b1922fd0c6a6b5b3f4220333fcfdb72d709a2fd85",
+    "package_files": 313,
+    "assets": 51,
+    "cli_help": [
+      "pa-agent-okx-demo",
+      "pa-agent-headless",
+      "pa-agent-dashboard",
+      "pa-agent-codex-worker",
+      "pa-agent-backup",
+      "pa-agent-paper-report",
+      "pa-agent-aabb",
+      "pa-agent-backend-aabb",
+      "pa-agent-aabb-monitor"
+    ],
+    "headless_no_qt_or_ict": true,
+    "installed_path": "D:\\new_paagent_codex_vnext\\dist\\pa-vpa-i02-20261117\\installed",
+    "source_basis": "9db7389 archive plus exactly current demo_worker.py and test_limit_demo_exits.py",
+    "installed_python_files": 261
+  },
+  "linux": {
+    "preliminary_20_case_version": {
+      "tests": 2952,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 178.213,
+      "code_lf_sha256": "953280cd2851447c5b9c1f0fe86549c66497c53f392132b304b411cb07a5f297"
+    },
+    "intermediate_28_case_version": {
+      "started_pid": 3425429,
+      "result": "not_read_after_browser_tool_became_unavailable"
+    },
+    "final_34_case_version": "pending_transfer_and_verification"
+  },
+  "review": {
+    "independent_reviewers": 1,
+    "findings_fixed": [
+      "native_partial_quantity_cap",
+      "parent_identity_before_observation_overwrite",
+      "late_entry_increment_after_native_dispatch"
+    ],
+    "final_independent_signoff": "not_received",
+    "final_self_review_and_regressions": "passed"
+  },
+  "production_recovery": "pending",
+  "historical_PH30": "pending_archive_investigation"
+}

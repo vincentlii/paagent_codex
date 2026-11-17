@@ -168,6 +168,317 @@ def test_triggered_unfilled_then_partial_limit_never_reposts_or_hands_off(runtim
     assert not any(c[0] == "emergency" for c in exchange.calls)
 
 
+@pytest.mark.parametrize(
+    "entry_side, receipt_issue",
+    [
+        ("sell", None),
+        ("buy", None),
+        ("sell", "worse_price"),
+        ("sell", "wrong_actual_price"),
+        ("sell", "wrong_frozen_price"),
+        ("sell", "wrong_actual_size"),
+        ("sell", "stop_trigger"),
+        ("sell", "missing_parent_identity"),
+        ("sell", "missing_fresh_parent"),
+        ("sell", "ambiguous_child_ids"),
+        ("sell", "missing_actual_price"),
+        ("sell", "nonfinite_price"),
+        ("sell", "wrong_child_side"),
+        ("sell", "not_reduce_only"),
+        ("sell", "oversized_child"),
+    ],
+)
+def test_filled_limit_tp_with_venue_adjusted_price(runtime, monkeypatch, entry_side, receipt_issue):
+    from pa_agent.execution.demo_worker import DemoWorker
+
+    worker, exchange, store, spool = setup_limit(runtime)
+    if entry_side == "sell":
+        p = limit_plan(side="sell", stop="51000", tp1="48000")
+        exit_side, actual_price = "buy", "47980"
+    else:
+        p = limit_plan()
+        exit_side, actual_price = "sell", "52020"
+    spool.publish(p)
+    worker.tick()
+    exchange.fill(store, p)
+    worker.tick()
+    leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+    oid = "adjustedtp"
+    algo = exchange.algos[leg["client_id"]]
+    algo.update(state="effective", actualSide="tp", actualPx=actual_price, actualSz="1",
+                ordId=oid, child_order_ids=json.dumps([oid]))
+    child = dict(instId=p.inst_id, ordId=oid, state="filled", accFillSz="1", sz="1",
+                 side=exit_side, ordType="limit", px=actual_price, avgPx=actual_price,
+                 reduceOnly="true")
+    # Simulate a prior blocked worker that persisted the parent and bound child,
+    # while the child itself still has no verified observation.
+    store.update_leg(leg["client_id"], "effective", algo)
+    store.register_triggered(leg["client_id"], p.inst_id, (oid,))
+    if receipt_issue == "worse_price":
+        algo["actualPx"] = child["px"] = "48020"
+    elif receipt_issue == "wrong_actual_price":
+        algo["actualPx"] = "47990"
+    elif receipt_issue == "wrong_frozen_price":
+        algo["tpOrdPx"] = "47980"
+    elif receipt_issue == "wrong_actual_size":
+        algo["actualSz"] = ".4"
+    elif receipt_issue == "stop_trigger":
+        algo["actualSide"] = "sl"
+    elif receipt_issue == "missing_parent_identity":
+        del algo["algoClOrdId"]
+    elif receipt_issue == "missing_fresh_parent":
+        monkeypatch.setattr(exchange, "get_algo", lambda *_: {})
+    elif receipt_issue == "ambiguous_child_ids":
+        algo["child_order_ids"] = json.dumps([oid, "anotherchild"])
+    elif receipt_issue == "missing_actual_price":
+        del algo["actualPx"]
+    elif receipt_issue == "nonfinite_price":
+        algo["actualPx"] = child["px"] = "NaN"
+    elif receipt_issue == "wrong_child_side":
+        child["side"] = "sell"
+    elif receipt_issue == "not_reduce_only":
+        child["reduceOnly"] = "false"
+    elif receipt_issue == "oversized_child":
+        algo["actualSz"] = child["sz"] = child["accFillSz"] = "2"
+    exchange.orders[oid] = child
+    exchange.position = "0"
+    calls_before = list(exchange.calls)
+    worker.close()
+    restored = DemoWorker(worker.config, worker.paths, exchange, store, spool,
+                          now_ms=lambda: exchange.now)
+    try:
+        restored.request_shutdown()
+        projection = restored.tick()
+        exposure = store.plan_exposure(p.content_digest)
+        if receipt_issue is None:
+            assert exposure.exited == 1 and exposure.remaining == exposure.reserved_exit == 0
+            exchange.now += 2
+            restored.tick()
+            assert store.row(p.content_digest)["trade_state"] == "closed"
+            assert restored.can_handoff()
+        else:
+            assert projection["reason"] == "limit_exit_parameters_mismatch"
+            assert exposure.exited == 0 and exposure.remaining == exposure.reserved_exit == 1
+            assert store.row(p.content_digest)["trade_state"] == "active"
+            assert not restored.can_handoff()
+        assert exchange.calls == calls_before
+        assert store.legs(p.content_digest)[-1]["params"] == leg["params"]
+    finally:
+        restored.close()
+
+
+@pytest.mark.parametrize("mode", ["limit", "stop_market_tp_limit"])
+@pytest.mark.parametrize("entry_side", ["buy", "sell"])
+def test_adjusted_tp_live_partial_and_filled_keep_one_exit_budget(runtime, mode, entry_side):
+    from tests.unit.test_mixed_demo_exits import mixed_plan, setup_mixed
+
+    setup, make_plan = (setup_limit, limit_plan) if mode == "limit" else (setup_mixed, mixed_plan)
+    worker, exchange, store, spool = setup(runtime)
+    changes = {} if entry_side == "buy" else dict(side="sell", stop="51000", tp1="48000")
+    p = make_plan(**changes)
+    spool.publish(p)
+    worker.tick()
+    exchange.fill(store, p)
+    worker.tick()
+    leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+    actual_price = "52020" if entry_side == "buy" else "47980"
+    algo = exchange.algos[leg["client_id"]]
+    algo.update(state="effective", actualSide="tp", actualPx=actual_price, actualSz="1",
+                ordId="adjustedtp", child_order_ids='["adjustedtp"]')
+    child = dict(instId=p.inst_id, ordId="adjustedtp", state="live", accFillSz="0", sz="1",
+                 side="sell" if entry_side == "buy" else "buy", ordType="limit",
+                 px=actual_price, reduceOnly="true")
+    exchange.orders["adjustedtp"] = child
+    calls_before = list(exchange.calls)
+    worker.request_shutdown()
+    worker.tick()
+    assert store.plan_exposure(p.content_digest).reserved_exit == 1
+    assert not worker.can_handoff()
+    child.update(state="partially_filled", accFillSz=".4", avgPx=actual_price)
+    exchange.position = ".6" if entry_side == "buy" else "-.6"
+    worker.tick()
+    exposure = store.plan_exposure(p.content_digest)
+    assert exposure.exited == D(".4") and exposure.remaining == exposure.reserved_exit == D(".6")
+    assert not worker.can_handoff()
+    child.update(state="filled", accFillSz="1")
+    exchange.position = "0"
+    exchange.now += 2
+    worker.tick()
+    worker.tick()  # Replay the same terminal GET without adding its fill twice.
+    assert store.plan_exposure(p.content_digest).exited == 1
+    assert store.row(p.content_digest)["trade_state"] == "closed"
+    assert worker.can_handoff()
+    assert exchange.calls == calls_before
+
+
+def test_adjusted_tp_replays_recorded_xau_dispatch_prices_and_quantity():
+    from types import SimpleNamespace
+
+    from pa_agent.execution.demo_worker import _adjusted_limit_tp
+
+    # Private order IDs are replaced consistently. Price and quantity fields
+    # reproduce the read-only Demo observations from 2026-11-17.
+    parent = dict(instId="XAU-USDT-SWAP", algoId="parent", algoClOrdId="client",
+                  ordType="oco", state="effective", side="buy", reduceOnly="true",
+                  sz="125", actualSz="125", actualSide="tp", actualPx="3926",
+                  tpOrdPx="3944.8", slOrdPx="3992.2", failCode="0",
+                  ordId="child", child_order_ids='["child"]')
+    child = dict(instId="XAU-USDT-SWAP", ordId="child", ordType="limit", state="filled",
+                 side="buy", reduceOnly="true", px="3926", sz="125", accFillSz="125",
+                 avgPx="3926")
+    intent = SimpleNamespace(tp1=D("3944.8"), stop=D("3992.2"))
+    params = dict(side="buy", quantity="125")
+    leg = dict(client_id="client", response=json.dumps(parent), params=json.dumps(params))
+    assert _adjusted_limit_tp(intent, leg, params, parent, child, "limit")
+    assert parent["tpOrdPx"] == "3944.8" and child["px"] == "3926"
+
+
+@pytest.mark.parametrize("mode", ["limit", "stop_market_tp_limit"])
+@pytest.mark.parametrize("child_size", [".4", ".6"])
+@pytest.mark.parametrize("entry_total", [".4", ".6"])
+def test_adjusted_native_tp_uses_partial_entry_quantity_after_restart(runtime, mode, child_size, entry_total):
+    from pa_agent.execution.demo_worker import DemoWorker
+    from tests.unit.test_mixed_demo_exits import mixed_plan, setup_mixed
+    from tests.unit.test_native_demo_protection import native_plan, setup_native
+
+    if mode == "limit":
+        worker, exchange, store, spool = setup_native(runtime)
+        p = native_plan()
+    else:
+        worker, exchange, store, spool = setup_mixed(runtime, attached=True)
+        p = mixed_plan(attached=True)
+    spool.publish(p)
+    worker.tick()
+    exchange.fill(store, p, ".4")
+    worker.tick()
+    entry = next(row for row in store.legs(p.content_digest) if row["leg"] == "entry")
+    exchange.orders[entry["client_id"]]["state"] = "canceled"
+    worker.tick()
+    leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+    assert json.loads(leg["params"])["quantity"] == "1"
+    algo = exchange.algos[leg["client_id"]]
+    algo.update(state="effective", actualSide="tp", actualPx="52020", actualSz=child_size,
+                ordId="partialnative", child_order_ids='["partialnative"]')
+    exchange.orders["partialnative"] = dict(
+        instId=p.inst_id, ordId="partialnative", state="filled", accFillSz=child_size, sz=child_size,
+        side="sell", ordType="limit", px="52020", avgPx="52020", reduceOnly="true")
+    exchange.orders[entry["client_id"]]["accFillSz"] = entry_total
+    exchange.position = str(D(entry_total) - D(".4"))
+    calls_before = list(exchange.calls)
+
+    def unknown_close(**params):
+        from pa_agent.execution.okx_demo import DemoRequestUnknown
+
+        exchange.calls.append(("emergency", params))
+        raise DemoRequestUnknown("emergency")
+
+    exchange.close_position = unknown_close
+    worker.close()
+    restored = DemoWorker(worker.config, worker.paths, exchange, store, spool,
+                          now_ms=lambda: exchange.now)
+    try:
+        restored.request_shutdown()
+        projection = restored.tick()
+        exchange.now += 2
+        restored.tick()
+        exposure = store.plan_exposure(p.content_digest)
+        if child_size == ".4":
+            assert exposure.entered == D(entry_total) and exposure.exited == D(".4")
+            assert exposure.remaining == exposure.reserved_exit == D(entry_total) - D(".4")
+            assert restored.can_handoff() == (entry_total == ".4")
+            if entry_total == ".4":
+                assert store.row(p.content_digest)["trade_state"] == "closed"
+            else:
+                emergency = exchange.calls[len(calls_before):]
+                assert len(emergency) == 1 and emergency[0][0] == "emergency"
+                assert emergency[0][1]["quantity"] == D(".2")
+        else:
+            expected = "limit_exit_parameters_mismatch" if mode == "limit" else "mixed_exit_parameters_mismatch"
+            assert projection["reason"] == expected
+            assert exposure.exited == 0 and exposure.remaining == exposure.reserved_exit == D(entry_total)
+            assert not restored.can_handoff()
+        if child_size != ".4" or entry_total == ".4":
+            assert exchange.calls == calls_before
+    finally:
+        restored.close()
+
+
+@pytest.mark.parametrize("mode", ["limit", "stop_market_tp_limit"])
+def test_adjusted_native_tp_before_entry_observation_keeps_inconsistent_ledger(runtime, mode):
+    from tests.unit.test_mixed_demo_exits import mixed_plan, setup_mixed
+    from tests.unit.test_native_demo_protection import native_plan, setup_native
+
+    if mode == "limit":
+        worker, exchange, store, spool = setup_native(runtime)
+        p = native_plan()
+    else:
+        worker, exchange, store, spool = setup_mixed(runtime, attached=True)
+        p = mixed_plan(attached=True)
+    spool.publish(p)
+    worker.tick()
+    exchange.fill(store, p, ".4")
+    entry = next(row for row in store.legs(p.content_digest) if row["leg"] == "entry")
+    exchange.orders[entry["client_id"]].update(state="canceled", accFillSz="0")
+    leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+    exchange.algos[leg["client_id"]].update(
+        state="effective", actualSide="tp", actualPx="52020", actualSz=".4",
+        ordId="earlyadjusted", child_order_ids='["earlyadjusted"]')
+    exchange.orders["earlyadjusted"] = dict(
+        instId=p.inst_id, ordId="earlyadjusted", state="filled", accFillSz=".4", sz=".4",
+        side="sell", ordType="limit", px="52020", reduceOnly="true")
+    exchange.position = "0"
+    worker.tick()
+    exposure = store.plan_exposure(p.content_digest)
+    assert exposure.entered == 0 and exposure.exited == D(".4")
+    assert exposure.inconsistent and not worker.can_handoff()
+    assert store.row(p.content_digest)["trade_state"] == "active"
+    assert not any(kind in {"oco", "emergency"} for kind, _ in exchange.calls)
+
+
+@pytest.mark.parametrize("mode", ["limit", "stop_market_tp_limit"])
+@pytest.mark.parametrize("change", ["replacement", "omission"])
+def test_adjusted_tp_rejects_changed_parent_id_before_persisting(runtime, mode, change):
+    from pa_agent.execution.demo_worker import DemoWorker
+    from tests.unit.test_mixed_demo_exits import mixed_plan, setup_mixed
+
+    setup, make_plan = (setup_limit, limit_plan) if mode == "limit" else (setup_mixed, mixed_plan)
+    worker, exchange, store, spool = setup(runtime)
+    p = make_plan()
+    spool.publish(p)
+    worker.tick()
+    exchange.fill(store, p)
+    worker.tick()
+    leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+    original_id = json.loads(leg["response"])["algoId"]
+    algo = exchange.algos[leg["client_id"]]
+    algo.update(state="effective", actualSide="tp", actualPx="52020", actualSz="1",
+                ordId="changedparent", child_order_ids='["changedparent"]')
+    if change == "replacement":
+        algo["algoId"] = "replacement"
+    else:
+        del algo["algoId"]
+    exchange.orders["changedparent"] = dict(
+        instId=p.inst_id, ordId="changedparent", state="filled", accFillSz="1", sz="1",
+        side="sell", ordType="limit", px="52020", reduceOnly="true")
+    for _ in range(2):
+        assert worker.tick()["reason"] == "order_algo_identity_mismatch"
+        stored_leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+        assert json.loads(stored_leg["response"])["algoId"] == original_id
+        assert store.plan_exposure(p.content_digest).exited == 0
+    assert not worker.can_handoff()
+    assert not any(kind == "emergency" for kind, _ in exchange.calls)
+    worker.close()
+    restored = DemoWorker(worker.config, worker.paths, exchange, store, spool,
+                          now_ms=lambda: exchange.now)
+    try:
+        assert restored.tick()["reason"] == "order_algo_identity_mismatch"
+        stored_leg = next(row for row in store.legs(p.content_digest) if row["leg"] == "oco")
+        assert json.loads(stored_leg["response"])["algoId"] == original_id
+        assert store.plan_exposure(p.content_digest).exited == 0
+    finally:
+        restored.close()
+
+
 def test_limit_exit_is_frozen_across_codec_and_changes_treatment_not_market():
     from dataclasses import replace
 
