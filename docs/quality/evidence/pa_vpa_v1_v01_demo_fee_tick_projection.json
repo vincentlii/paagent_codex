@@ -1,0 +1,48 @@
+{
+  "scope": "Production Demo sanitized fee/tick projection and unsigned public time only",
+  "observed_at_ms": 1794926020499,
+  "projection_exchange_observed_at_ms": 1794926014606,
+  "projection_updated_at_ms": 1794926016373,
+  "reconciled_through_ms": 1794926014606,
+  "public_clock": {
+    "http_status": 200,
+    "request_at_ms": 1794926020332,
+    "received_at_ms": 1794926020498,
+    "server_time_ms": 1794926020476,
+    "clock_delta_at_midpoint_ms": 61
+  },
+  "demo_state": "blocked",
+  "products": [
+    {
+      "instrument": "XAU-USDT-SWAP",
+      "tick": "0.1",
+      "fee": {
+        "maker": "-0.0002",
+        "taker": "-0.0005",
+        "observed_at_ms": 1794925754282
+      }
+    },
+    {
+      "instrument": "BTC-USDT-SWAP",
+      "tick": "0.01",
+      "fee": {
+        "maker": "-0.0002",
+        "taker": "-0.0005",
+        "observed_at_ms": 1794925753927
+      }
+    },
+    {
+      "instrument": "ETH-USDT-SWAP",
+      "tick": "0.01",
+      "fee": {
+        "maker": "-0.0002",
+        "taker": "-0.0005",
+        "observed_at_ms": 1794925754105
+      }
+    }
+  ],
+  "historical_probe_differences": "Generic urllib request returned HTTP 403. This request uses the Demo client HTTP framing and disables environment proxy.",
+  "products_with_fresh_tick_and_fee": 3,
+  "production_changes": false,
+  "remaining": "Private capability certification, mixed/trigger/native canaries, and current XAU recovery"
+}
