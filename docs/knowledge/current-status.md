@@ -20,7 +20,7 @@ verification_scope:
 
 ## 2026-11-17：当前XAU退出阻断已有回报和本地修复
 
-暂停第75代的旧Demo中，一笔XAU限价止盈子单已全部成交。新鲜GET表明父OCO的原TP3944.8、实际派发价3926，唯一买入平空子单委托价及均价3926，125张成交。旧校验仅接受原TP/SL相等，无法消费实际退出数量。本轮增加新鲜父子绑定和更优TP的恢复核对，补齐native派发上限、晚到入场增量及父身份覆盖边界，最终Windows完整2966项通过，313份安装文件核验通过。前一版Linux2952项通过，最终修订仍需传送并复验。旧计划现场受控恢复、关闭和切换仍待完成。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i02-当前xau退出阻断取证与恢复校验)和[脱敏事实](../quality/evidence/pa_vpa_v1_current_exit_diagnosis.json)。
+暂停第75代的旧Demo中，一笔XAU限价止盈子单已全部成交。新鲜GET表明父OCO的原TP3944.8、实际派发价3926，唯一买入平空子单委托价及均价3926，125张成交。旧校验仅接受原TP/SL相等，无法消费实际退出数量。本轮增加新鲜父子绑定和更优TP的恢复核对，补齐native派发上限、晚到入场增量及父身份覆盖边界。最终8eba059在Windows及目标Ubuntu各通过完整2966项，313份安装文件、九个CLI及归档源码核验通过。SSH按原部署身份恢复，新鲜投影仍为paused75、队列零、Demo活动计划1。旧计划现场受控恢复、关闭和切换仍待完成。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i02-当前xau退出阻断取证与恢复校验)和[脱敏事实](../quality/evidence/pa_vpa_v1_current_exit_diagnosis.json)。
 
 ## 2026-11-17：PH-30本地归档查证
 

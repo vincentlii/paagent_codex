@@ -57,9 +57,46 @@
     },
     "intermediate_28_case_version": {
       "started_pid": 3425429,
-      "result": "not_read_after_browser_tool_became_unavailable"
+      "result": {
+        "tests": 2960,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 179.097
+      }
     },
-    "final_34_case_version": "pending_transfer_and_verification"
+    "final_34_case_version": {
+      "source_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be",
+      "started_ms": 1794916050416,
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2966",
+        "time": "183.738",
+        "timestamp": "2026-11-17T19:47:31.197535+08:00",
+        "hostname": "VM-0-8-ubuntu"
+      },
+      "package_files": 313,
+      "cli_help": [
+        "pa-agent-okx-demo",
+        "pa-agent-headless",
+        "pa-agent-dashboard",
+        "pa-agent-codex-worker",
+        "pa-agent-backup",
+        "pa-agent-paper-report",
+        "pa-agent-aabb",
+        "pa-agent-backend-aabb",
+        "pa-agent-aabb-monitor"
+      ],
+      "status": "passed",
+      "finished_ms": 1794916245419,
+      "source_files_unchanged": 875,
+      "wheel_sha256": "e17f449c944b7dc0dd9582134ac217763c25eb53d7087476302e96f75734daa2",
+      "headless_no_qt_or_ict": true,
+      "live_deselected": 7
+    }
   },
   "review": {
     "independent_reviewers": 1,
@@ -81,8 +118,24 @@
     "package_files_verified": 313,
     "windows_tests": 2966,
     "live_deselected": 7,
-    "linux_final_revision": "pending",
+    "linux_final_revision": "passed",
     "production_recovery": "pending",
     "runtime_dependency_lock": "uv.lock"
+  },
+  "latest_host_projection": {
+    "observed_at_ms": 1794916152179,
+    "generation": 75,
+    "desired_state": "paused",
+    "service_state": "paused",
+    "queued": 0,
+    "running": 0,
+    "unfinished": 0,
+    "demo_state": "blocked",
+    "reason": "limit_exit_parameters_mismatch",
+    "active_trades": 1,
+    "positions_rows": 0,
+    "outside_orders": 0,
+    "coverage_all_seven": true,
+    "production_recovery": "pending"
   }
 }
