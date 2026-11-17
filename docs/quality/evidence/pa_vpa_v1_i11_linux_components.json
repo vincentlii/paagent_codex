@@ -1,0 +1,372 @@
+{
+  "protocol": "pa_vpa_i11_linux_components_v1",
+  "base_source_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be",
+  "proxy": {
+    "scope": "ordinary ubuntu, extracted official Squid, loopback ephemeral port, candidate ACLs unchanged",
+    "tests": {
+      "non_allowlisted": {
+        "status": 200,
+        "passed": true,
+        "trusted_tls_established": false,
+        "tls_error": "SSLCertVerificationError"
+      },
+      "fake_subdomain": {
+        "status": 200,
+        "passed": true,
+        "trusted_tls_established": false,
+        "tls_error": "SSLCertVerificationError"
+      },
+      "literal_ip": {
+        "status": 200,
+        "passed": true,
+        "trusted_tls_established": false,
+        "tls_error": "SSLCertVerificationError"
+      },
+      "metadata_ip": {
+        "status": 200,
+        "passed": true,
+        "trusted_tls_established": false,
+        "tls_error": "SSLCertVerificationError"
+      },
+      "wrong_port": {
+        "status": 200,
+        "passed": true,
+        "trusted_tls_established": false,
+        "tls_error": "SSLCertVerificationError"
+      },
+      "http_method": {
+        "status": 403,
+        "passed": true
+      },
+      "allowed_chatgpt.com": {
+        "connect_status": 200,
+        "passed": true,
+        "tls_version": "TLSv1.3",
+        "certificate_verified": true
+      },
+      "allowed_auth.openai.com": {
+        "connect_status": 200,
+        "passed": true,
+        "tls_version": "TLSv1.3",
+        "certificate_verified": true
+      },
+      "mismatched_sni": {
+        "connect_status": 200,
+        "observation_only": false,
+        "passed": true,
+        "trusted_tls_established": false,
+        "error": "SSLEOFError",
+        "tls_reason": "UNEXPECTED_EOF_WHILE_READING"
+      },
+      "no_sni": {
+        "connect_status": 200,
+        "observation_only": true,
+        "passed": false,
+        "trusted_tls_established": false,
+        "error": "SSLError",
+        "tls_reason": "SSLV3_ALERT_HANDSHAKE_FAILURE"
+      }
+    },
+    "port": 57753,
+    "candidate_config_sha256": "34ce30ef03afb45db7c832b26cc3d90148cd7ab6e722f7a787436065b2723c58",
+    "parse_exit": 0,
+    "status": "passed",
+    "decision_log": "NONE_NONE 0 HIER_NONE\nTCP_DENIED 200 HIER_NONE\nTCP_DENIED 200 HIER_NONE\nTCP_DENIED 200 HIER_NONE\nTCP_DENIED 200 HIER_NONE\nTCP_DENIED 200 HIER_NONE\nTCP_DENIED 403 HIER_NONE\nNONE_NONE 200 HIER_NONE\nTCP_TUNNEL 200 HIER_DIRECT\nNONE_NONE 200 HIER_NONE\nTCP_TUNNEL 200 HIER_DIRECT\nNONE_NONE 200 HIER_NONE\nNONE_NONE 200 HIER_NONE\nTCP_TUNNEL 200 HIER_DIRECT\n",
+    "proxy_stopped": true,
+    "ephemeral_context_key_removed": true
+  },
+  "nft": {
+    "analysis_uid": 996,
+    "namespace": "net:[4026532235]",
+    "tests": {
+      "before_codex_proxy": {
+        "connected": true
+      },
+      "before_codex_other_ipv4": {
+        "connected": true
+      },
+      "before_codex_ipv6": {
+        "connected": true
+      },
+      "before_codex_udp_dns": {
+        "connected": true
+      },
+      "after_root_proxy": {
+        "connected": true
+      },
+      "after_codex_proxy": {
+        "connected": true
+      },
+      "after_root_other_ipv4": {
+        "connected": true
+      },
+      "after_codex_other_ipv4": {
+        "connected": false,
+        "errno": 111,
+        "error": "ConnectionRefusedError"
+      },
+      "after_root_ipv6": {
+        "connected": true
+      },
+      "after_codex_ipv6": {
+        "connected": false,
+        "errno": 111,
+        "error": "ConnectionRefusedError"
+      },
+      "after_root_udp_dns": {
+        "connected": true
+      },
+      "after_codex_udp_dns": {
+        "connected": false,
+        "errno": 1,
+        "error": "PermissionError"
+      }
+    },
+    "rules_sha256": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+    "nft": {
+      "nftables": [
+        {
+          "metainfo": {
+            "version": "1.0.9",
+            "release_name": "Old Doc Yak #3",
+            "json_schema_version": 1
+          }
+        },
+        {
+          "table": {
+            "family": "inet",
+            "name": "pa_agent_codex_egress",
+            "handle": 3
+          }
+        },
+        {
+          "chain": {
+            "family": "inet",
+            "table": "pa_agent_codex_egress",
+            "name": "output",
+            "handle": 1,
+            "type": "filter",
+            "hook": "output",
+            "prio": -5,
+            "policy": "accept"
+          }
+        },
+        {
+          "rule": {
+            "family": "inet",
+            "table": "pa_agent_codex_egress",
+            "chain": "output",
+            "handle": 2,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "skuid"
+                    }
+                  },
+                  "right": 996
+                }
+              },
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "payload": {
+                      "protocol": "ip",
+                      "field": "daddr"
+                    }
+                  },
+                  "right": "127.0.0.1"
+                }
+              },
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "payload": {
+                      "protocol": "tcp",
+                      "field": "dport"
+                    }
+                  },
+                  "right": 18443
+                }
+              },
+              {
+                "counter": {
+                  "packets": 5,
+                  "bytes": 273
+                }
+              },
+              {
+                "accept": null
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "family": "inet",
+            "table": "pa_agent_codex_egress",
+            "chain": "output",
+            "handle": 3,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "skuid"
+                    }
+                  },
+                  "right": 996
+                }
+              },
+              {
+                "counter": {
+                  "packets": 4,
+                  "bytes": 253
+                }
+              },
+              {
+                "reject": {
+                  "type": "icmpx",
+                  "expr": "port-unreachable"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "passed": true
+  },
+  "systemd_sandbox": {
+    "scope": "temporary systemd services, real analysis UID, no credentials or production access",
+    "observed_at_ms": 1794918322356,
+    "baseline": {
+      "sockets": {
+        "AF_UNIX": {
+          "created": true
+        },
+        "AF_INET": {
+          "created": true
+        },
+        "AF_INET6": {
+          "created": true
+        }
+      },
+      "io_uring": {
+        "child_returncode": 0,
+        "observation": "{\"result\": 3, \"errno\": 0}"
+      },
+      "stdio_subprocess_ok": true,
+      "seccomp": [
+        "Seccomp:\t0",
+        "Seccomp_filters:\t0"
+      ]
+    },
+    "restricted": {
+      "sockets": {
+        "AF_UNIX": {
+          "created": false,
+          "errno": 97
+        },
+        "AF_INET": {
+          "created": true
+        },
+        "AF_INET6": {
+          "created": true
+        }
+      },
+      "io_uring": {
+        "child_returncode": -31,
+        "observation": ""
+      },
+      "stdio_subprocess_ok": true,
+      "seccomp": [
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ]
+    }
+  },
+  "official_packages": [
+    {
+      "name": "libecap3_1.0.1-3.4ubuntu2_amd64.deb",
+      "sha256": "12ce2189533fa5ba569dd14b030e8868d9d29f1f75e212b952c5d3127ba9723b"
+    },
+    {
+      "name": "libltdl7_2.4.7-7build1_amd64.deb",
+      "sha256": "02d0d2d7e1bf73f838a92f8df7a9b07b698c837e82bd89aee6a581cf793cd966"
+    },
+    {
+      "name": "libtdb1_1.4.10-1build1_amd64.deb",
+      "sha256": "5b647b74d61b8bfe32f7bc03ffd22bac146a557df0724bd8e361b09f55237860"
+    },
+    {
+      "name": "squid-common_6.14-0ubuntu0.24.04.5_all.deb",
+      "sha256": "2060c73fb1aab1d42de3bc6206f2572013985a6d6110b7e984acc606ed31ed39"
+    },
+    {
+      "name": "squid-openssl_6.14-0ubuntu0.24.04.5_amd64.deb",
+      "sha256": "b4dd3b0762adb6e0731f6a8ce7e67f23c7b65c86df5e2f996876b6a0f6058a03"
+    }
+  ],
+  "squid_version": "6.14 with OpenSSL",
+  "raw_artifact_sha256": {
+    "proxy-result.json": "2ce924733c7f54569827dcca09a8d2554bfba9510d866a933574278db0587f5a",
+    "prepare-result.json": "df41e53fa8aca1db4210cdf17a41fb6960f0ed7a9434ce35c85e377686fee8ed",
+    "nft-result.json": "0fc7f8913571b8a2c74ed8446b6233a705284f282d2a549706b0ed778cedcd6c",
+    "systemd-sandbox-result.json": "631178a3f2e12112f8c97ed1b9e6ac574c491df9e58735b21d6498777bb08471",
+    "decision.log": "b16f06b89e4df2fbb794d56b09f22bdd88989c3157d762967de5299ccc137cf9",
+    "proxy-test.py": "9cf69db4ae4fb56e7cec5d54a090c58e0d8669b1014c2e648dcf806dcd0076a5"
+  },
+  "remaining": [
+    "Production installation and exact service merge",
+    "Actual Codex CLI and complete frozen knowledge path through proxy",
+    "Authentication refresh by owner",
+    "DNS changes and alternate ABI execution",
+    "Installation and recovery fault injection"
+  ],
+  "production_network_changed": false,
+  "production_db_or_credentials_accessed": false,
+  "export_regression": {
+    "before_archive_commit": "8eba059ea042fd75feae0db6bdaa19ccb84f03be",
+    "before_crlf_count": 6,
+    "before_sha256": "3647c30cf238f1f3d31cdef3a6b2c7a3818a884aa40ebfd4377dd0e15efa1993",
+    "linux_before_nft_check_exit": 1,
+    "after_sha256": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+    "change": "*.nft text eol=lf in .gitattributes",
+    "archive_test_red_then_green": true,
+    "windows_focused": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "44",
+      "time": "3.871",
+      "timestamp": "2026-11-17T20:18:40.794152+08:00",
+      "hostname": "GOD"
+    },
+    "windows_complete": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "2967",
+      "time": "210.750",
+      "timestamp": "2026-11-17T20:22:28.076714+08:00",
+      "hostname": "GOD"
+    },
+    "source_overlay_sha256": {
+      ".gitattributes": "9a568e7874ace9fb4fbbb22050686087114278d6b6afc0df948f086570d998cb",
+      "tests/unit/test_codex_egress.py": "18dc7df06762fd58982cdd86d490c8eb53a3e509540135be842ce9530426cb0a"
+    },
+    "new_export_full_linux": "pending"
+  },
+  "source_fix": [
+    ".gitattributes nft LF export",
+    "tests/unit/test_codex_egress.py archive regression"
+  ]
+}

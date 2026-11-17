@@ -55,6 +55,28 @@ def test_cli_invalid_policy_does_not_disclose_input_and_creates_no_state(tmp_pat
     assert not (tmp_path / "state").exists()
 
 
+def test_windows_git_archive_keeps_nftables_rules_lf(tmp_path):
+    import io
+    import zipfile
+
+    git = shutil.which("git")
+    if git is None:
+        pytest.skip("Git is required to verify source archive conversion")
+    root = Path(__file__).resolve().parents[2]
+    (tmp_path / ".gitattributes").write_bytes((root / ".gitattributes").read_bytes())
+    rules = (root / "deploy/egress/codex.nft").read_bytes().replace(b"\r\n", b"\n")
+    (tmp_path / "codex.nft").write_bytes(rules)
+    environment = {**os.environ, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+    command = [git, "-c", "core.autocrlf=true", "-C", str(tmp_path)]
+    subprocess.run(command + ["init", "--quiet"], env=environment, check=True, capture_output=True)
+    subprocess.run(command + ["add", ".gitattributes", "codex.nft"], env=environment,
+                   check=True, capture_output=True)
+    tree = subprocess.check_output(command + ["write-tree"], env=environment, text=True).strip()
+    archive = subprocess.check_output(command + ["archive", "--format=zip", tree], env=environment)
+    with zipfile.ZipFile(io.BytesIO(archive)) as contents:
+        assert contents.read("codex.nft") == rules
+
+
 def test_deployed_policy_requires_proxy_and_scopes_direct_denial_to_analysis_user():
     root = Path(__file__).resolve().parents[2]
     proxy = (root / "deploy/egress/squid.conf").read_text("utf-8")

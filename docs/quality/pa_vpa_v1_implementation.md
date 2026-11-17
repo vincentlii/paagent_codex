@@ -64,6 +64,22 @@ OKX三品种公开线性永续身份、真实tick及1h/4h/日线各两根闭盘�
 
 PA复核覆盖价格窗口与HTF的真实来源。VPA复核覆盖八周因果样本和单品种/单venue量能范围。架构复核覆盖分页、排序、去重、缓存正常入口、严格已知时间及跨所产品tick。原始公开结果、探针及日志保留在本轮交接目录下，生产数据和旧冻结身份沿原记录。I11只读环境预检另确认nft 1.0.9存在、Squid及两个专用出站服务尚未安装，实际网络验收继续开放。生产SQLite只读取证在自动审批拒绝后已向用户请求明确授权，旧计划恢复仍待完成。
 
+## I11a 目标Linux代理、nft与systemd组件
+
+对照简化v1 I11.2–I11.4、完整指南P0.1的安全交接，以及审查报告安全R17。在普通ubuntu隔离目录从Ubuntu官方APT下载/解包Squid 6.14 OpenSSL及必要依赖；以回环随机端口运行候选代理配置。只调整解包资源路径、测试UID与诊断日志位置，原ACL和TLS规则进入实际验证。原始失败、修订探针及回执保留于本轮`dist/pa-vpa-i11-nft-20261117`。[Linux组件证据](evidence/pa_vpa_v1_i11_linux_components.json)
+
+实际两个白名单域名的TLS 1.3及公网证书链验证通过。非白名单、伪子域、IP字面量、元数据IP、非443端口和普通HTTP被拒绝；前五项CONNECT先返回200，后续未能建立可信TLS，诊断日志为TCP_DENIED/HIER_NONE。错配SNI为SSLEOFError。无SNI单列观察，代理出现TCP_TUNNEL/HIER_DIRECT，随后TLS返回SSLV3_ALERT_HANDSHAKE_FAILURE。九项安全断言通过，无SNI结果保留原样。Squid官方说明SSL-bump的拒绝也可先返回CONNECT 200，取证不能只判断该预响应。[官方说明](https://ml-archives.squid-cache.org/squid-users/2025-May/027563.html)
+
+真实nft加载发现Windows归档问题，8eba059的codex.nft导出含6个CRLF，nft 1.0.9在命令末尾拒绝非法字符。Git中的原规则已为LF，原gitattributes只固定sh/service，core.autocrlf=true仍转换nft。新增Windows真实Git临时仓库write-tree/archive回归先红；补`*.nft text eol=lf`后通过。规则语句按原内容导出。
+
+在私有网络命名空间中先验证真实pa-agent-codex UID的IPv4、IPv6和UDP连接均可达，再加载真实Windows导出的LF规则。仅指定IPv4代理端口可达，其他IPv4、IPv6及UDP/DNS被拒绝；root同目标正向对照全部可达，规则计数留存。进入时断言命名空间与宿主不同，进程结束回收测试网络。
+
+两个自动回收的systemd临时单元验证实际分析UID的socket和seccomp边界。基线AF_UNIX可创建、io_uring可初始化；候选限制下AF_UNIX返回EAFNOSUPPORT，io_uring测试子进程被SIGSYS终止，seccomp为filter模式。两组stdio回声子进程均通过。该证据验证组件与stdio机制，完整Codex CLI/MCP及认证刷新仍需实际任务验收。
+
+44项出站/部署回归及干净源码2967项Windows完整非live通过，live排除7项；关键静态及差异检查通过。[聚焦回执](evidence/pa_vpa_v1_i11_nft_export_windows.xml) [完整Windows回执](evidence/pa_vpa_v1_i11_nft_full_windows.xml) 前两次代理夹具分别因解包辅助程序路径和CONNECT预响应断言失败而保留；补齐路径和TLS阶段观测后运行以上安全断言。临时代理均已停止，测试上下文私钥已删除。
+
+PA复核确认市场与结构判断由原分析角色负责。VPA复核确认网络失败仍由运行可用性处理。架构复核将真实归档格式、用户级内核规则、代理TLS及systemd约束分别取证。新导出修订仍需合入下一份固定候选并复验Linux完整套件与wheel。生产合并配置、真实CLI/知识/认证、DNS变化、替代ABI执行和故障注入等继续按I11原清单完成。生产库只读取证授权仍待用户确认，旧XAU现场恢复继续开放。
+
 ## F4a v1提交版Windows及安装包验收
 
 按简化v1 I10、完整指南P4.8（第35–36页）的not-live/完整记录/wheel资源验收、审查报告架构与开发治理问题核对。候选源码为`697c2cea0cf70d775bfdf342e57dfb79645d89b6`，以git archive导出824份已提交文件，完整测试后逐字节核对全部未变。工作区其余修改和独立ICT不在候选中。锁文件SHA-256为`abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed`。
