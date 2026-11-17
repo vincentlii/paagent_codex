@@ -1,0 +1,205 @@
+{
+  "scope": "Target Ubuntu transient service and actual CLI, local fixture Responses, zero real model calls",
+  "pre_fix_source_commit": "5ae88ccfd8104919dc1207ba2a03a4168ccf071f",
+  "actual_posix_permissions": {
+    "scope": "effective POSIX access checks using analysis service UID. Only metadata and CLI version.",
+    "forbidden": {
+      "records": {
+        "present": true,
+        "read": false,
+        "write": false
+      },
+      "paper_ledger": {
+        "present": true,
+        "read": false,
+        "write": false
+      },
+      "execution_ledger": {
+        "present": true,
+        "read": false,
+        "write": false
+      },
+      "provider_key": {
+        "present": true,
+        "read": false,
+        "write": false
+      },
+      "codex_deepseek_env": {
+        "present": true,
+        "read": false,
+        "write": false
+      }
+    },
+    "runtime": {
+      "app_src": {
+        "present": true,
+        "read": true,
+        "write": false
+      },
+      "agent_config": {
+        "present": true,
+        "read": true,
+        "write": false
+      },
+      "rules": {
+        "present": true,
+        "read": true,
+        "write": false
+      },
+      "frozen_jobs": {
+        "present": true,
+        "read": true,
+        "write": false
+      },
+      "runtime": {
+        "present": true,
+        "read": true,
+        "write": true
+      },
+      "outbox": {
+        "present": true,
+        "read": true,
+        "write": true
+      }
+    },
+    "auth_file_metadata": {
+      "present": true,
+      "mode": "0o600"
+    },
+    "cli_version": "codex-cli 0.162.0"
+  },
+  "systemd_variants": [
+    {
+      "case": "stock",
+      "exit": 1,
+      "diagnostic": {
+        "legacy_project_docs": false,
+        "exit": -31,
+        "requests": 0,
+        "policy_copies": [],
+        "knowledge_copies": [],
+        "stderr": "",
+        "stdout": "",
+        "complete_baseline_equal": false,
+        "complete_instructions_equal": true,
+        "top_level_tools": []
+      }
+    },
+    {
+      "case": "native_without_uring_filter",
+      "exit": 0,
+      "diagnostic": {
+        "legacy_project_docs": false,
+        "exit": 0,
+        "requests": 2,
+        "policy_copies": [
+          1,
+          1
+        ],
+        "knowledge_copies": [
+          0,
+          1
+        ],
+        "only_frozen_evidence_tools": true,
+        "complete_baseline_equal": true,
+        "complete_instructions_equal": true,
+        "top_level_tools": [
+          {
+            "type": "custom",
+            "name": "exec"
+          },
+          {
+            "type": "function",
+            "name": "wait"
+          },
+          {
+            "type": "function",
+            "name": "request_user_input"
+          },
+          {
+            "type": "function",
+            "name": "request_user_input_async"
+          }
+        ]
+      }
+    },
+    {
+      "case": "scoped_enosys",
+      "exit": 0,
+      "diagnostic": {
+        "legacy_project_docs": false,
+        "exit": 0,
+        "requests": 2,
+        "policy_copies": [
+          1,
+          1
+        ],
+        "knowledge_copies": [
+          0,
+          1
+        ],
+        "only_frozen_evidence_tools": true,
+        "complete_baseline_equal": true,
+        "complete_instructions_equal": true,
+        "top_level_tools": [
+          {
+            "type": "custom",
+            "name": "exec"
+          },
+          {
+            "type": "function",
+            "name": "wait"
+          },
+          {
+            "type": "function",
+            "name": "request_user_input"
+          },
+          {
+            "type": "function",
+            "name": "request_user_input_async"
+          }
+        ]
+      }
+    }
+  ],
+  "actual_syscall_checks": {
+    "scope": "Exact candidate address-family and syscall directives on actual analysis UID, transient private network units",
+    "policy_sha256": "c4912e59906dc18bba71fb93218e937ff59b6548c197c1c275a38490d4160293",
+    "io_uring": {
+      "setup": {
+        "returncode": -1,
+        "errno": "ENOSYS"
+      },
+      "enter": {
+        "returncode": -1,
+        "errno": "ENOSYS"
+      },
+      "register": {
+        "returncode": -1,
+        "errno": "ENOSYS"
+      }
+    },
+    "address_families": {
+      "AF_UNIX": "EAFNOSUPPORT",
+      "AF_INET": "available",
+      "AF_INET6": "available"
+    },
+    "stdio": true,
+    "elf32_baseline_exit": 0,
+    "elf32_with_candidate_signal": "SIGSYS",
+    "temporary_files_removed": true
+  },
+  "isolated_credential_reads": false,
+  "production_services_modified": false,
+  "raw_files_sha256": {
+    "production-permission-metadata.json": "2febb40027506c91f94ac4524bdab6acf503cd4c37035be40efd537c83654971",
+    "real-cli-local-delivery.json": "b72cfe6eb9a4c69935392215673d53e4a47df154c2c2dfff09106a9b715e1d9a",
+    "systemd-cli-diagnostic.json": "580a0f70c780ffa1b76f7a6ccebbb195a285565548dba8894ab70b8e6ae2b51e",
+    "systemd-cli-io-uring-diagnostic.json": "43381aa470f27586284826d840cdb2701e3fc81ca99d2588258661fed25c32e9",
+    "systemd-uring-gate-result.json": "337fb11fbdaa50f7accd0025d945f6e01aaa185b82ea1a7b5b4dd50e57709964"
+  },
+  "remaining": [
+    "Exact fixed candidate not-live and install resource re-verification",
+    "Actual Codex authentication refresh and full frozen product job over production proxy"
+  ]
+}

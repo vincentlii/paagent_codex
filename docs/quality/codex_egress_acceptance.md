@@ -25,7 +25,7 @@ Codex内置的命令网络代理不覆盖客户端模型/认证连接，也不�
 
 MCP的stdio通信无额外网络放行。Worker服务限制新建套接字族为IPv4/IPv6，约束通过本地AF_UNIX解析服务委托DNS的通道。实际CLI、缓存认证与stdio兼容属于Linux必验。v1不开放旧研究的本地HTTP挑战端点。交易执行Worker使用自己的用户和服务，域名代理与防火墙规则只绑定分析用户。
 
-Worker同时限制系统调用ABI为native，禁用io_uring相关syscall，并隐藏常见本地解析/DBus路径。Linux必须验证这些systemd/seccomp限制实际生效，覆盖普通socket、替代ABI及io_uring路径。
+Worker同时限制系统调用ABI为native，并隐藏常见本地解析/DBus路径。三个io_uring调用返回ENOSYS，兼容会探测该能力的CLI，同时继续拒绝这三个调用。目标Linux已复核stdio、地址族、替代ABI及io_uring拒绝效果。[CLI与系统调用回执](evidence/pa_vpa_v1_i11_cli_systemd.json)
 
 Squid以精确dstdomain和-n规则禁用IP URL的反向DNS匹配，拒绝非CONNECT和非443连接。UID级防火墙约束直接连接、NO_PROXY和UDP绕行。代理解析目标域名，适应正常DNS/CDN地址变化。日志禁用URL访问记录及缓存调试输出，端点验证只记录固定测试名称和状态。[Squid ACL](https://www.squid-cache.org/Doc/config/acl/) [日志配置](https://www.squid-cache.org/Doc/config/access_log/) [nftables元信息匹配](https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes)
 

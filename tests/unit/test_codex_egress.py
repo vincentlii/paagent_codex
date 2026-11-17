@@ -113,7 +113,10 @@ def test_deployed_policy_requires_proxy_and_scopes_direct_denial_to_analysis_use
     assert "UnsetEnvironment=NO_PROXY no_proxy" in override
     assert "RestrictAddressFamilies=\nRestrictAddressFamilies=AF_INET AF_INET6" in override
     assert "SystemCallArchitectures=native" in override
-    assert "SystemCallFilter=~io_uring_setup io_uring_enter io_uring_register" in override
+    syscall_filters = [line for line in override.splitlines() if line.startswith("SystemCallFilter=")]
+    assert syscall_filters == [
+        "SystemCallFilter=~io_uring_setup:ENOSYS io_uring_enter:ENOSYS io_uring_register:ENOSYS"
+    ]
     assert "InaccessiblePaths=-/run/systemd/resolve -/run/dbus -/run/nscd -/run/user" in override
     environment = (root / "deploy/egress/proxy.env").read_text("utf-8")
     for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
