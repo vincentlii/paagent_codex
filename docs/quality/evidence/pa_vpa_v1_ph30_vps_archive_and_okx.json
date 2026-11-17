@@ -1,0 +1,146 @@
+{
+  "protocol": "pa_vpa_ph30_archived_and_venue_check_v1",
+  "archived_check": {
+    "scope": "Locked pre-release archive dated 2026-10-26, targeted BTC/XAU OCO and emergency fill summaries",
+    "backup_created_at_ms": 1792948253064,
+    "archive_sqlite_sha256": "3773e52e1d0a4234588d218368b32788c2b0ca3866268cd3eda1e17964983485",
+    "manifest_sha256": "ac0bce62e15b1dc94571d7b088449bb27290b43cfb14793a7c365a0ed3d04ad8",
+    "quick_check": "ok",
+    "rows": [
+      {
+        "instrument": "BTC-USDT-SWAP",
+        "intent_prefix": "e0d7a6e84798",
+        "oco_client_prefix": "6c8e435e2e6e",
+        "oco_generation": 1,
+        "terminal_trade_state": "closed",
+        "oco_response_empty": true,
+        "has_exchange_algo_id": false,
+        "oco_submit_numeric_fields": {},
+        "rejection_event_numeric_fields": [],
+        "emergency_filled": true,
+        "emergency_observed_at_ms": 1792850916589,
+        "emergency_observed_cst": "2026-10-24T22:08:36.589000+08:00"
+      },
+      {
+        "instrument": "XAU-USDT-SWAP",
+        "intent_prefix": "88826c61c0cb",
+        "oco_client_prefix": "970b94733188",
+        "oco_generation": 1,
+        "terminal_trade_state": "closed",
+        "oco_response_empty": true,
+        "has_exchange_algo_id": false,
+        "oco_submit_numeric_fields": {},
+        "rejection_event_numeric_fields": [],
+        "emergency_filled": true,
+        "emergency_observed_at_ms": 1792909165200,
+        "emergency_observed_cst": "2026-10-25T14:19:25.200000+08:00"
+      }
+    ],
+    "window_begin_ms": 1792836000000,
+    "window_end_ms": 1792944000000,
+    "sidecar_sizes": {
+      "-wal": 0,
+      "-shm": 32768
+    },
+    "opened_production_database": false,
+    "production_credentials_accessed": false,
+    "mutations": 0
+  },
+  "journal_check": {
+    "role_unit": "pa-agent-demo-worker.service",
+    "window_begin_utc": "2026-10-24T10:00:00+00:00",
+    "window_end_utc": "2026-10-25T16:00:00+00:00",
+    "matching_unit_journal_rows": 0,
+    "oco_rejection_message_count": 0,
+    "oco_messages_with_explicit_numeric_code": 0,
+    "observed_journal_head_ms": [
+      1792002288495
+    ],
+    "latest_journal_tail_ms": [
+      1793206462031
+    ],
+    "retained_sources": {
+      "known_post_incident_demo_backup": {
+        "present": true,
+        "top_level_file_count": 5,
+        "known_archive_metadata_present": true,
+        "execution_database_present": true,
+        "top_level_log_files": 0,
+        "archive_files": 0
+      },
+      "known_followup_demo_backup": {
+        "present": true,
+        "top_level_file_count": 5,
+        "known_archive_metadata_present": true,
+        "execution_database_present": true,
+        "top_level_log_files": 0,
+        "archive_files": 0
+      },
+      "known_latest_archive_period_demo_backup": {
+        "present": true,
+        "top_level_file_count": 5,
+        "known_archive_metadata_present": true,
+        "execution_database_present": true,
+        "top_level_log_files": 0,
+        "archive_files": 0
+      },
+      "structure_protection_release": {
+        "present": true,
+        "top_level_file_count": 43,
+        "known_archive_metadata_present": false,
+        "execution_database_present": false,
+        "top_level_log_files": 20,
+        "archive_files": 2
+      },
+      "archive_operation_receipts": {
+        "present": true,
+        "top_level_file_count": 10,
+        "known_archive_metadata_present": false,
+        "execution_database_present": false,
+        "top_level_log_files": 0,
+        "archive_files": 0
+      }
+    },
+    "checked_at_ms": 1794927269264,
+    "opened_database": false,
+    "printed_journal_messages": false
+  },
+  "venue_check": {
+    "status": "observed",
+    "queries": [
+      {
+        "instrument": "BTC-USDT-SWAP",
+        "client_prefix": "6c8e435e2e6e",
+        "sampled_at_ms": 1794927639175,
+        "current_lookup": "get_rejected",
+        "current_get_response_code": "51603"
+      },
+      {
+        "instrument": "XAU-USDT-SWAP",
+        "client_prefix": "970b94733188",
+        "sampled_at_ms": 1794927639255,
+        "current_lookup": "get_rejected",
+        "current_get_response_code": "51603"
+      }
+    ],
+    "archive_account_bound": true,
+    "exact_get_count": 2,
+    "prod_database_opened": false,
+    "credential_content_exported": false,
+    "note": "GET lookup response codes are not the original submission reject codes."
+  },
+  "official_okx_placement_lookup_distinction": "https://my.okx.com/docs-v5/en/?language=python",
+  "current_get_51603_semantics": "Order not found in this lookup. Does not identify the original submit response.",
+  "classification": "Original numeric rejection codes unavailable from observed journal, manifest-verified backup and exact OKX Demo lookups.",
+  "external_verified_archive_access": false,
+  "remaining_external_source": "The separately verified E drive backup has not been opened because the volume is absent.",
+  "raw_sha256": {
+    "ph30-journal-inventory.json": "4d973ded22a935ac16b057065512142b89abfae9bf919913227c0f13bd279323",
+    "ph30-pre-release-archive.json": "654339e81b094d92337523f2c521170e853425a5e0d8b06af48c47a5de7cdde4",
+    "ph30-okx-get-result.json": "9c7ee0fc227849e7db61b6e47b7bb53c36c6209a7d03501c1fbddbe4b9bd2b92"
+  },
+  "probe_sha256": {
+    "ph30-pre-release-probe.py": "3654e2b0e677fbcb11c57dd763d2e6ccf53443559bc5db5b5bc8f66eae7a0da6",
+    "ph30-okx-get-only.py": "493681949caede454b7622cd38f4df25fb6dfb2ea08f497a794042ab40a245dd"
+  }
+}
