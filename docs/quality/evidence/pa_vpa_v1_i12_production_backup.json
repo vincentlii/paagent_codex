@@ -1,0 +1,16 @@
+{
+  "phase": "I12 authorized production backup and independent restore",
+  "observed_date": "2026-11-18",
+  "authorization": "maintenance install approved, retain entry disabled",
+  "old_commit": "65859ad8cda637c71c4a22ce6bcc2a2b78e76f82",
+  "target_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "prerequisites": {"host_paused_generation": 75, "queues_empty": true, "recovery_blocked_assets_empty": true, "codex_inbox_empty": true, "spool_pending": 0, "fresh_demo_complete_coverage": true, "active_plans": 0, "outside_orders": 0, "positions": 0},
+  "coordinated_stop": {"applications": 4, "backup_timer_stopped": true, "force_kill": false},
+  "rollback_preservation": {"source_and_original_python_environment": true, "private_configuration_and_auth": "server private only"},
+  "host": {"members": 5790, "manifest_sha256": "dd0429f4d02ca5d04a4aa70fc1f670d9ef280c727616eddf3b4620fee93bbeb9", "all_member_hashes_verified": true, "independent_restore_equal": true, "identity": "pa-agent", "retention": "one-shot keep 1000, previous backups retained"},
+  "demo": {"members": 924, "manifest_sha256": "240879180f3b75f6bc14283928fa51cd119975a72eb52914687eeb2c585a33b2", "all_member_hashes_verified": true, "independent_restore_equal": true, "identity": "pa-agent-execution", "worker_lock": "normal backup entry"},
+  "sqlite": {"databases": 4, "quick_check": "all ok", "source_backup_restore_logical_dump_and_table_counts": "equal", "forward_ledgers": "absent on old production, not fabricated"},
+  "finished_at_ms": 1794936807199,
+  "remote_private_receipts": "/var/backups/pa-agent/releases/pa-vpa-v1-20261118",
+  "boundaries": ["Candidate not installed at this phase", "Services remain stopped after backup", "No orders submitted", "No forward window started"]
+}
