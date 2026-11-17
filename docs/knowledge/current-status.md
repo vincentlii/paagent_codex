@@ -24,7 +24,7 @@ verification_scope:
 
 ## 2026-11-17：I11 Linux组件及nft导出修复
 
-隔离Squid的九项安全断言通过，无SNI行为单列。私有网络命名空间验证真实分析UID只可达指定代理，IPv4/IPv6/UDP绕行被拒绝，其他用户正向对照通过。systemd限制下AF_UNIX及io_uring被阻断，stdio子进程可用。真实nft加载另发现Windows归档将规则转为CRLF，已补nft的LF属性并新增先红后绿的Git导出回归。Windows2967项通过，新固定候选的Linux整体验收及生产网络安装仍待完成。见[I11组件台账](../quality/pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)。
+隔离Squid九项安全断言通过，两处公网地址可达，映射到私网地址被拒，无SNI单列。私有网络命名空间验证真实分析UID的IPv4/IPv6/UDP绕行被拒，指定代理及其他用户正向对照通过。systemd限制下AF_UNIX、io_uring和替代ABI被阻断，stdio子进程可用。修复nft归档CRLF的固定5ae88cc在Windows和目标Ubuntu各通过2967项及wheel核验。持续DNS刷新、生产网络安装、真实CLI/MCP和认证仍待验收。[I11组件台账](../quality/pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
 
 ## 2026-11-17：目标Linux公开行情验收
 

@@ -320,13 +320,16 @@
     "nft-result.json": "0fc7f8913571b8a2c74ed8446b6233a705284f282d2a549706b0ed778cedcd6c",
     "systemd-sandbox-result.json": "631178a3f2e12112f8c97ed1b9e6ac574c491df9e58735b21d6498777bb08471",
     "decision.log": "b16f06b89e4df2fbb794d56b09f22bdd88989c3157d762967de5299ccc137cf9",
-    "proxy-test.py": "9cf69db4ae4fb56e7cec5d54a090c58e0d8669b1014c2e648dcf806dcd0076a5"
+    "proxy-test.py": "9cf69db4ae4fb56e7cec5d54a090c58e0d8669b1014c2e648dcf806dcd0076a5",
+    "dns-result.json": "a04ecae4955541521f79f893b20146fddb111ba17e2e88178d31cb507499ebe5",
+    "abi-result.json": "8342bf4cba5770da1af1cecbc8db5ec8481cc7d43bfbb4eb714567d27990eabd",
+    "abi-probe.s": "ce2fa2679efff30af95059b8f27e770c04b40ab99ce980764ae8fa4352a1a9d1"
   },
   "remaining": [
     "Production installation and exact service merge",
     "Actual Codex CLI and complete frozen knowledge path through proxy",
     "Authentication refresh by owner",
-    "DNS changes and alternate ABI execution",
+    "DNS TTL refresh in a running proxy and production resolver paths",
     "Installation and recovery fault injection"
   ],
   "production_network_changed": false,
@@ -363,10 +366,86 @@
       ".gitattributes": "9a568e7874ace9fb4fbbb22050686087114278d6b6afc0df948f086570d998cb",
       "tests/unit/test_codex_egress.py": "18dc7df06762fd58982cdd86d490c8eb53a3e509540135be842ce9530426cb0a"
     },
-    "new_export_full_linux": "pending"
+    "new_export_full_linux": {
+      "source_commit": "5ae88ccfd8104919dc1207ba2a03a4168ccf071f",
+      "junit": "pa_vpa_v1_i11_nft_full_linux.xml",
+      "result": "pa_vpa_v1_i11_nft_linux_acceptance.json",
+      "tests_passed": 2967,
+      "archive_source_files_unchanged": 882,
+      "nft_crlf_count": 0
+    }
   },
   "source_fix": [
     ".gitattributes nft LF export",
     "tests/unit/test_codex_egress.py archive regression"
-  ]
+  ],
+  "dns_address_inputs": {
+    "scope": "isolated hosts_file inputs, candidate ACLs, no system resolver changes",
+    "resolved_public_addresses": [
+      "104.18.32.47",
+      "172.64.155.209"
+    ],
+    "stages": [
+      {
+        "name": "public_a",
+        "mapped_ip": "104.18.32.47",
+        "trusted_tls": true,
+        "connect_status": 200,
+        "tls_version": "TLSv1.3",
+        "decisions": [
+          "NONE_NONE 0 HIER_NONE -",
+          "NONE_NONE 200 HIER_NONE -",
+          "TCP_TUNNEL 200 HIER_DIRECT 104.18.32.47"
+        ],
+        "passed": true
+      },
+      {
+        "name": "public_b",
+        "mapped_ip": "172.64.155.209",
+        "trusted_tls": true,
+        "connect_status": 200,
+        "tls_version": "TLSv1.3",
+        "decisions": [
+          "NONE_NONE 0 HIER_NONE -",
+          "NONE_NONE 200 HIER_NONE -",
+          "TCP_TUNNEL 200 HIER_DIRECT 172.64.155.209"
+        ],
+        "passed": true
+      },
+      {
+        "name": "private_rebind",
+        "mapped_ip": "127.0.0.1",
+        "trusted_tls": false,
+        "connect_status": 200,
+        "error": "SSLCertVerificationError",
+        "reason": "CERTIFICATE_VERIFY_FAILED",
+        "decisions": [
+          "NONE_NONE 0 HIER_NONE -",
+          "TCP_DENIED 200 HIER_NONE -"
+        ],
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "temporary_key_removed": true,
+    "proxy_stopped": true
+  },
+  "alternate_abi": {
+    "scope": "temporary services, real analysis UID, 32-bit socket creation and close only, no connect",
+    "observed_at_ms": 1794919607151,
+    "elf32_sha256": "dc555b68cdcdb4c7612296ebba250540d158cb22a782b43f00dc1e00ca045f48",
+    "baseline": {
+      "returncode": 0,
+      "stderr": ""
+    },
+    "native": {
+      "returncode": 1,
+      "verified_unit_signal": "SIGSYS",
+      "matched_completion_line": "Main processes terminated with: code=dumped/status=SYS"
+    },
+    "passed": true,
+    "temporary_binary_removed": true,
+    "systemd_run_exit_interpretation": "Wrapper exit is generic failure; exact process signal is read from unit completion statistics",
+    "signal_evidence": "Exact systemd unit completion statistics, independent of the wrapper exit code"
+  }
 }

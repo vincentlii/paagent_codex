@@ -1,0 +1,34 @@
+{
+  "source_commit": "5ae88ccfd8104919dc1207ba2a03a4168ccf071f",
+  "started_ms": 1794918922995,
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "2967",
+    "time": "182.285",
+    "timestamp": "2026-11-17T20:35:23.346192+08:00",
+    "hostname": "VM-0-8-ubuntu"
+  },
+  "package_files": 313,
+  "cli_help": [
+    "pa-agent-okx-demo",
+    "pa-agent-headless",
+    "pa-agent-dashboard",
+    "pa-agent-codex-worker",
+    "pa-agent-backup",
+    "pa-agent-paper-report",
+    "pa-agent-aabb",
+    "pa-agent-backend-aabb",
+    "pa-agent-aabb-monitor"
+  ],
+  "status": "passed",
+  "finished_ms": 1794919113960,
+  "source_files_unchanged": 882,
+  "wheel_sha256": "9524f8785dbfafb89eb03eb4d848ee4a65939f33b97f60fa46224698ab3323f8",
+  "nft_sha256": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+  "nft_crlf_count": 0,
+  "headless_no_qt_or_ict": true,
+  "live_deselected": 7
+}

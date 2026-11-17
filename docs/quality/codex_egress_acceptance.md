@@ -1,6 +1,6 @@
 # Codex域名出站控制与验收
 
-本项对应简化v1 I11和审查报告R17。目标Ubuntu已完成隔离Squid九项安全断言、私有网络命名空间中的真实分析UID nft验证及临时systemd的AF_UNIX/io_uring/stdio对照。实际加载另发现Windows导出nft为CRLF，已补LF属性及真实Git归档回归。组件证据与仍需现场完成的范围见[v1阶段台账](pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)。真实CLI、认证刷新、生产合并和恢复等仍待验收，I11保持开放。真实浏览器验收已由用户在2026-11-15明确跳过。
+本项对应简化v1 I11和审查报告R17。目标Ubuntu已完成隔离Squid九项安全断言、两处公网地址与私网重绑定测试、真实分析UID的隔离nft验证，以及临时systemd的AF_UNIX、io_uring、替代ABI和stdio对照。实际加载发现Windows导出nft为CRLF，已补LF属性和Git归档回归。固定5ae88cc的Windows与目标Ubuntu非live完整套件各通过2967项。持续解析、真实CLI/MCP、认证刷新、生产配置合并和故障恢复仍待验收，I11保持开放。真实浏览器验收已由用户在2026-11-15明确跳过。[阶段证据](pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
 
 ## 访问链与控制位置
 
