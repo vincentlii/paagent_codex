@@ -1,6 +1,6 @@
 # Codex域名出站控制与验收
 
-本项对应简化v1 I11和审查报告R17。目标Ubuntu已完成隔离Squid九项安全断言、单进程DNS TTL刷新、IPv4/IPv6地址切换与私网拒绝、真实分析UID的隔离nft、安装回滚、代理恢复、Worker依赖及systemd系统调用验证。候选536c5a9修复了旧出站配置终止真实CLI的问题，Windows与目标Ubuntu非live各通过2967项。真实CLI已在临时systemd下完成模拟Responses与stdio MCP任务。正式代理路径的完整冻结任务、实际解析和认证刷新、生产配置合并及维护顺序仍待验。真实浏览器验收已由用户在2026-11-15明确跳过。[阶段证据](pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
+本项对应简化v1 I11和审查报告R17。目标Ubuntu已完成隔离Squid九项安全断言、单进程DNS TTL刷新、IPv4/IPv6切换与私网拒绝、隔离nft、安装回滚、代理恢复、Worker依赖及systemd系统调用验证。候选536c5a9修复了旧配置终止真实CLI的问题，Windows与目标Ubuntu非live各通过2967项。真实CLI已在同一个隔离场景中通过systemd、nft和Squid完成两次TLS Responses及样例stdio MCP。正式代理下的完整任务、实际解析和认证刷新、生产配置合并及维护顺序仍待验。真实浏览器验收已由用户在2026-11-15明确跳过。[阶段证据](pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
 
 ## 访问链与控制位置
 

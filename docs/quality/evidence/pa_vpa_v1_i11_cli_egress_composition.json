@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "source_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "squid_config_sha256": "34ce30ef03afb45db7c832b26cc3d90148cd7ab6e722f7a787436065b2723c58",
+  "proxy_stopped": true,
+  "tls_decisions": [
+    "NONE_NONE 0 HIER_NONE -",
+    "NONE_NONE 200 HIER_NONE -",
+    "TCP_TUNNEL 200 HIER_DIRECT 192.0.2.11",
+    "NONE_NONE 200 HIER_NONE -",
+    "TCP_TUNNEL 200 HIER_DIRECT 192.0.2.11",
+    "TCP_DENIED 200 HIER_NONE -"
+  ],
+  "working_v4_v6_upstream_controls": true,
+  "scope": "Actual Codex CLI at analysis UID; exact candidate nft and service filters, Squid HTTPS tunnel; synthetic Responses",
+  "delivery": {
+    "legacy_project_docs": false,
+    "exit": 0,
+    "requests": 2,
+    "policy_copies": [
+      1,
+      1
+    ],
+    "knowledge_copies": [
+      0,
+      1
+    ],
+    "only_frozen_evidence_tools": true,
+    "complete_baseline_equal": true,
+    "complete_instructions_equal": true,
+    "top_level_tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      },
+      {
+        "type": "function",
+        "name": "request_user_input"
+      },
+      {
+        "type": "function",
+        "name": "request_user_input_async"
+      }
+    ]
+  },
+  "request_paths": [
+    "/v1/responses",
+    "/v1/responses"
+  ],
+  "actual_model_calls": 0,
+  "guard": {
+    "namespace": "net:[4026532235]",
+    "uid": 996,
+    "direct_ipv4_denied": true,
+    "direct_ipv6_denied": true,
+    "dns_udp_denied": true,
+    "proxy_env_loaded": true,
+    "no_proxy_override_removed": true
+  },
+  "nft_proxy_accept_and_direct_reject_packets": [
+    27,
+    5
+  ],
+  "nft_sha256": "e8e13838b33f71133e2640a6da78788d89842dc42c979ba388efe93b1e49cd34",
+  "candidate_unit_sha256": "669a34a25cc7ccf46f94f908c86b671a0ad803aa604b2b9b68af3050548857e8",
+  "candidate_proxy_env_sha256": "fd454d6aca0e146f640adb8205569fc40f5113165a2d9b01b2a0446a8d62987b",
+  "temporary_fixtures_removed": true,
+  "raw_sha256": "f224a3babb3cb8baca99a328231b2beafd5fb2a0d3e746793c44711ef9bcfe4e",
+  "probe_sha256": "f85c91dbdfc2e9549dae4272bebb2effa750ae39a741d4e9bdadb9af6c6e3223",
+  "production_services_modified": false,
+  "production_credentials_accessed": false,
+  "remaining": "Real Codex account refresh and full three-role product job through installed production proxy"
+}

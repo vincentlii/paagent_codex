@@ -52,7 +52,7 @@
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
 | R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile；证据只含元数据。[脱敏回执][acl] | X02其他平台描述。本人尚未轮换和使旧值失效。 |
-| R17 无出站白名单 | I11。代理、nft、ABI、回滚与依赖联动已有隔离回执。修订systemd限制后真实CLI可完成合成stdio MCP任务。单代理进程按DNS TTL刷新并切换IPv4/IPv6，阻断私网并从有效DNS恢复。536c5a9双平台工程复验通过。[Linux组件](evidence/pa_vpa_v1_i11_linux_components.json) [DNS刷新](evidence/pa_vpa_v1_i11_squid_dns_ttl.json) [CLI约束修复](evidence/pa_vpa_v1_i11_cli_systemd.json) [候选回执](evidence/pa_vpa_v1_i11_uring_acceptance.json) | 生产配置合并与维护顺序、实际解析与认证刷新、正式代理路径完整冻结任务。 |
+| R17 无出站白名单 | I11。候选systemd、nft和Squid组合下真实CLI已完成隔离HTTPS和样例stdio MCP，直连及NO_PROXY绕行被拒。DNS TTL刷新、IPv4/IPv6切换、私网拒绝、回滚和依赖联动已验。536c5a9双平台工程复验通过。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [DNS刷新](evidence/pa_vpa_v1_i11_squid_dns_ttl.json) [候选回执](evidence/pa_vpa_v1_i11_uring_acceptance.json) | 生产配置合并与维护顺序、实际解析与认证刷新、正式代理路径完整冻结任务。 |
 
 ### 开发治理
 

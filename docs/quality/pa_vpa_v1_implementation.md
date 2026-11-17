@@ -118,6 +118,12 @@ PA复核确认市场与结构判断由原分析角色负责。VPA复核确认网
 
 同一个代理进程先把白名单域名解析到两个不同IPv4和一个IPv6测试地址，三次均按目标IP完成受信TLS并收到对应响应。DNS随后返回127.0.0.3，代理记录TCP_DENIED/HIER_NONE，私网测试端点收到零次连接。恢复到首个地址后原代理重新连通。五阶段都有新DNS应答，代理停止并删除临时证书和探针目录。PA与VPA复核确认分析事实和角色判断继续由原链持有。架构复核确认隔离环境的运行中缓存更新和目标复核，保留生产解析、真实认证和完整冻结任务边界。[DNS刷新证据](evidence/pa_vpa_v1_i11_squid_dns_ttl.json)
 
+### I11e 分析账号的完整出站路径
+
+按简化v1 I11.2–I11.4、完整指南P0.1的安全交接和审查报告R17核对。在目标Ubuntu同一个无外网路由的隔离网络中，加载候选536c5a9的原始nft规则和Squid ACL。临时systemd单元使用真实分析UID，读取候选代理环境文件，并应用候选地址族、ABI、io_uring、目录权限与NO_PROXY限制。直接IPv4和IPv6的正向对照均可连接相同目标。分析UID的IPv4、IPv6直连和UDP DNS被拒，刻意注入的两个NO_PROXY变量均被移除，代理白名单计数和直连拒绝计数分别为27和5。
+
+0.162.0真实Codex CLI使用仅在夹具中受信的临时CA，两次HTTPS Responses通过Squid完成。实际TLS连接目标与日志匹配，stdio MCP输出的样例冻结基线和指令与期望逐项相等，工具范围只含允许的证据工具。生产凭据未读取，模拟服务无实际模型调用。临时单元、Squid、网络和测试证书随探针清理。PA与VPA复核确认专业约束和证据范围未因走代理改变。架构复核将服务环境、内核出站、端到端TLS与MCP放在同一进程路径验证。真实账号刷新、生产合并后的解析和三个角色的完整正式任务继续待验。[组合验收证据](evidence/pa_vpa_v1_i11_cli_egress_composition.json)
+
 ### I10 兼容修复后的固定候选复验
 
 按简化v1 I10/I11、完整指南P0.1和P4.8、审查报告R17核对。固定源码536c5a9与重建wheel已在Windows和目标Ubuntu通过完整2967项非live、关键静态、独立安装、313份安装内容、九个CLI及Headless无Qt/ICT导入。7项live两端均排除。51份知识和Runtime资源与既有批准摘要相同。两端测试后均核对886份归档文件。Windows首轮因临时路径过长在两个旧研究challenge用例出现FileNotFoundError，保留回执。缩短pytest临时路径后，两个原用例及完整套件均通过。目标Ubuntu的systemd-analyze另外解析了归档中的原始drop-in，退出0。候选交接目录为`dist/pa-vpa-i11-uring-20261117`，模板以暂停、Fast关闭和Demo禁入生成，实际金额和有效期需从现场控制状态固化。PA/VPA复核比对完整知识摘要和旧链回归，架构复核绑定源码、锁、包体、故障回执与隔离环境。正式运行与收益仍按V01–V05实测。[候选回执](evidence/pa_vpa_v1_i11_uring_acceptance.json)

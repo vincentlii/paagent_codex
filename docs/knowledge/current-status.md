@@ -24,7 +24,7 @@ verification_scope:
 
 ## 2026-11-17：I11 Linux组件及nft导出修复
 
-隔离Squid、nft、安装回滚与代理联动已验证。原代理进程按DNS TTL在IPv4和IPv6间切换，拒绝私网重绑定并从有效解析恢复。0.162.0的真实CLI在旧systemd配置下被SIGSYS终止，修订为三个io_uring调用返回ENOSYS后通过回环模拟和stdio MCP，AF_UNIX与替代ABI限制继续生效。536c5a9在Windows和目标Ubuntu各通过2967项及wheel核验。生产网络安装、实际解析、认证和完整冻结任务仍待验收。[I11组件台账](../quality/pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
+隔离Squid、nft、安装回滚与代理联动已验证。原代理进程按DNS TTL在IPv4和IPv6间切换，拒绝私网重绑定并从有效解析恢复。修订io_uring拒绝语义后，0.162.0真实CLI以分析UID在systemd、nft和Squid组合下完成模拟HTTPS与stdio MCP，直连探针与CLI在相同限制的独立临时单元执行。536c5a9在Windows和目标Ubuntu各通过2967项及wheel核验。生产网络安装、实际解析、认证和完整冻结任务仍待验收。[I11组件台账](../quality/pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
 
 ## 2026-11-17：目标Linux公开行情验收
 
