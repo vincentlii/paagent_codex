@@ -1,0 +1,170 @@
+{
+  "protocol": "pa_vpa_v1_authorized_single_xau_recovery_v1",
+  "authorized_on": "2026-11-18",
+  "plan_hash_prefix": "4f1d8e995826",
+  "oco_client_hash_prefix": "611680ee5163",
+  "first_attempt": {
+    "transport_exit": 0,
+    "runner_sha256": "faa37f9bcafc9be6dfa359ec7fad9ae4e1b218cb9e314bece80afcbe2f37ff4b",
+    "intake_sha256": "b0cd26fffb522dc405d15599b330706d2605d7a163c3746374eb5fb9150b52f1",
+    "receipt": {
+      "status": "abort",
+      "result": "frozen_plan_changed",
+      "worker_pid": 3049641
+    }
+  },
+  "single_native_recovery": {
+    "transport_exit": 0,
+    "runner_sha256": "ba6bc2055f9c2f2ee0c91f8336ae4c74ca0a6fbbd44ef361b46ed19e55d8e4a6",
+    "intake_sha256": "8aa9d0f48ce0873d882b7930129220f67c83d824e105498b58d5bab906f313e9",
+    "receipt": {
+      "status": "committed",
+      "result": {
+        "child_observations_written": 1,
+        "entered": "125",
+        "exited": "125",
+        "get_started_at_ms": 1794933476438,
+        "get_completed_at_ms": 1794933476611,
+        "parent_state": "effective",
+        "parent_actual_side": "tp",
+        "parent_actual_price": "3926",
+        "child_state": "filled",
+        "child_quantity": "125",
+        "child_filled_quantity": "125"
+      },
+      "worker_pid": 3049641
+    }
+  },
+  "post_worker_reconciliation": {
+    "observed_at_ms": 1794933516823,
+    "host": {
+      "desired": "paused",
+      "active": "paused",
+      "generation": 75,
+      "queued": 0,
+      "running": 0,
+      "unfinished": 0
+    },
+    "demo": {
+      "state": "ready",
+      "reason": null,
+      "total_active_trades": 0,
+      "outside_orders": 0,
+      "exchange_observed_at_ms": 1794933507862,
+      "generated_at_ms": 1794933509316,
+      "reconciled_through_ms": 1794933507862,
+      "coverage": {
+        "account": true,
+        "algos": true,
+        "bills": true,
+        "contracts": true,
+        "fills": true,
+        "orders": true,
+        "positions": true
+      }
+    },
+    "position_rows": 0,
+    "plan": {
+      "trade_state": "closed",
+      "protection": "none",
+      "entered": "125",
+      "schema_version": "okx_demo_intent_v2",
+      "native": true,
+      "child_state": "filled",
+      "child_filled": "125",
+      "child_price": "3926",
+      "original_entry": "3976.4",
+      "original_stop": "3992.2",
+      "original_tp1": "3944.8",
+      "frozen_body_sha256": "4442a827116d88f807d89c2ba620694417189fa0466e5b75b1df4b8aa1ff5c52",
+      "request_sha256": "4db083d42fd6e121318a21f49c7f5eebcce258eafa18efc4fd257304225e5217"
+    },
+    "service": {
+      "MainPID": "3049641",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running"
+    }
+  },
+  "correction": "The original one-shot intake fixture assumed an independent OCO. The fresh frozen plan is entry-attached. The first transaction aborted without change, then exact entry/parent binding and pinned account checks were added and replayed before the authorized one-row update.",
+  "native_local_replay": {
+    "deployed": {
+      "ticks": [
+        {
+          "projection": "blocked",
+          "reason": "limit_exit_parameters_mismatch",
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": false
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true
+    },
+    "candidate": {
+      "ticks": [
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        },
+        {
+          "projection": "ready",
+          "reason": null,
+          "trade_state": "closed",
+          "remaining": "0",
+          "reserved_exit": "0",
+          "can_handoff": true
+        }
+      ],
+      "exchange_mutations": 0,
+      "frozen_intent_unchanged": true,
+      "one_child_row_changed": true,
+      "atomic_rejections": 7
+    }
+  },
+  "prod_exchange_posts": 0,
+  "production_process_restarted": false,
+  "deployed_source_changed": false,
+  "raw_files_sha256": {
+    "xau-single-recovery-execution.json": "c68c5e6a824bd78ccce20713bdc32e0a34c710aff4f0edd8d8daaf2af59be1bc",
+    "xau-single-recovery-execution-native.json": "853a9eb5d0b452956a43acf85a55738d5e6bf69735dc6d7211cbd722b502a7c4",
+    "xau-single-recovery-observation.json": "6b6ff75ed1425d00813cd6c7d4616a52634113a414ca6a20119878141058aacc",
+    "xau-native-replay-deployed.json": "2ef27d0f9347a49fb79f1f3136b827ae0e772aedb3f0446bd8154b25123a72bd",
+    "xau-native-replay-candidate.json": "85a701d58f012268f70a0a8aa4204307ce9b1c6adee99f5cce7865e09cc7e589"
+  },
+  "script_sha256": {
+    "xau-drain-vps-runner.py": "ba6bc2055f9c2f2ee0c91f8336ae4c74ca0a6fbbd44ef361b46ed19e55d8e4a6",
+    "xau-drain-observation.py": "8aa9d0f48ce0873d882b7930129220f67c83d824e105498b58d5bab906f313e9",
+    "xau-drain-replay.py": "a2250760c74616853c900fc55e1243558a54802c76e531b78ca59c0618abbf39"
+  },
+  "remaining": "Production consistent backup, actual account preflight, controlled candidate installation, and V01 new capabilities / V02–V05."
+}

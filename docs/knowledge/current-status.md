@@ -18,9 +18,9 @@ verification_scope:
 
 # 当前状态
 
-## 2026-11-17：当前XAU退出阻断已有回报和本地修复
+## 2026-11-18：当前XAU退出阻断已恢复闭环
 
-暂停第75代的旧Demo中，一笔XAU限价止盈子单已全部成交。新鲜GET表明父OCO的原TP3944.8、实际派发价3926，唯一买入平空子单委托价及均价3926，125张成交。旧校验仅接受原TP/SL相等，无法消费实际退出数量。本轮增加新鲜父子绑定和更优TP的恢复核对，补齐native派发上限、晚到入场增量及父身份覆盖边界。最终8eba059在Windows及目标Ubuntu各通过完整2966项，313份安装文件、九个CLI及归档源码核验通过。SSH按原部署身份恢复，新鲜投影仍为paused75、队列零、Demo活动计划1。旧计划现场受控恢复、关闭和切换仍待完成。见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#i02-当前xau退出阻断取证与恢复校验)和[脱敏事实](../quality/evidence/pa_vpa_v1_current_exit_diagnosis.json)。
+用户授权后，将XAU原生附带OCO的唯一已成交子单回报补入原unknown行。两次新鲜GET核验父派发价与子单价3926、125张全部成交，原冻结Entry3976.4、SL3992.2、TP3944.8保持。原Worker PID3049641、重启次数0，自行结案并完整对账ready。活动计划、挂单及持仓均零，Host仍paused75且队列空。首次操作夹具按独立OCO校验被拒，改为核对现场entry_attached绑定并隔离重放后执行。[授权恢复回执](../quality/evidence/pa_vpa_v1_i02_authorized_xau_recovery.json)
 
 ## 2026-11-17：I11 Linux组件及nft导出修复
 
@@ -36,7 +36,7 @@ PH-30旧源码保存rejected状态时丢弃数字码。故障后、发布前的�
 
 ## 2026-11-17：I12隔离备份与恢复
 
-536c5a9在目标Ubuntu用两个真实服务用户和临时systemd单元完成双备份与恢复演练。六库、三品种冻结任务和三代Demo原计划回执读回一致。Demo排他锁持有期间备份被拒。生产一致备份与切换仍须等当前XAU计划恢复并重新对账。[I12回执](../quality/evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json)
+536c5a9在目标Ubuntu用两个真实服务用户和临时systemd单元完成双备份与恢复演练。六库、三品种冻结任务和三代Demo原计划回执读回一致。Demo排他锁持有期间备份被拒。当前XAU已恢复，生产停写后的实际备份、恢复复核及版本切换继续待验。[I12回执](../quality/evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json)
 
 ## 2026-11-17：目标Ubuntu工程验收
 
