@@ -1,0 +1,47 @@
+{
+  "candidate": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "installation": {
+    "source_files_exact_archive_bytes": 886,
+    "wheel_files_exact_install_bytes": 313,
+    "tracked_worktree_clean": true,
+    "runtime_permission_audit_passed": true,
+    "squid_version": "6.14",
+    "nft_uid_table_loaded": true,
+    "codex_worker_enabled_with_egress_dependencies": true
+  },
+  "startup": {
+    "finished_at_ms": 1794937400218,
+    "application_services_active": 4,
+    "application_restarts": 0,
+    "backup_timer_active": true,
+    "host_state": "paused",
+    "applied_control_generation": 78,
+    "fast": false,
+    "concurrency": 1,
+    "demo_entry_enabled": false,
+    "notional_usdt": "500",
+    "limit_validity_hours": 5,
+    "min_net_rr": "1",
+    "stop_exit_mode": "market",
+    "stop_limit_max_bps": "5",
+    "stop_limit_max_risk_fraction": "0.1",
+    "mixed_exit_and_trigger_certificates_reused": false,
+    "demo_full_coverage": true,
+    "demo_state": "ready",
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0,
+    "forward_started": false
+  },
+  "postchecks": {
+    "source_credential_and_ledger_checks_as_analysis_uid": "pass",
+    "dashboard_unauthenticated_status": 401,
+    "preserved_host_tree_members": 5785,
+    "unchanged_demo_intent_body_request_and_state": 922,
+    "unchanged_historical_host_table_counts": true,
+    "initial_market_probe": "temporary unit missing three required Host writable mounts; exit 2 before market requests",
+    "installed_market_probe": {"exit": 0, "products": ["XAUUSDT", "BTCUSDT", "ETHUSDT"], "closed_bar_timeframes": ["1h", "4h", "1d"], "closed_bars_per_timeframe_and_product": 2, "source": "binance_usdm"},
+    "installed_demo_get_probe": {"exit": 0, "full_coverage": true, "product_specs_and_fees": 3, "order_lifecycle_verified": false},
+    "codex_skill_canary": {"cli_version": "0.162.0", "first_attempt": "failed with exit 1; specific cause unknown", "same_policy_followup": "passed", "auth_refresh_verified": false, "full_frozen_task_verified": false}
+  }
+}

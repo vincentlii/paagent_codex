@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-19：固定候选已在VPS暂停、禁入运行
+
+用户授权后，536c5a9完成生产双备份、独立恢复、固定源码和wheel安装。Host第78代暂停配置生效，Fast关、单并发，Demo禁入且完整对账空仓空单。已安装版本的三品种行情、Demo只读账户和实际Codex代理Skill检查通过。认证刷新、完整冻结任务、各产品新订单组合和正式前向仍需验收。[阶段回执](../quality/evidence/pa_vpa_v1_i12_paused_install.json)
+
 ## 2026-11-18：当前XAU退出阻断已恢复闭环
 
 用户授权后，将XAU原生附带OCO的唯一已成交子单回报补入原unknown行。两次新鲜GET核验父派发价与子单价3926、125张全部成交，原冻结Entry3976.4、SL3992.2、TP3944.8保持。原Worker PID3049641、重启次数0，自行结案并完整对账ready。活动计划、挂单及持仓均零，Host仍paused75且队列空。首次操作夹具按独立OCO校验被拒，改为核对现场entry_attached绑定并隔离重放后执行。[授权恢复回执](../quality/evidence/pa_vpa_v1_i02_authorized_xau_recovery.json)
