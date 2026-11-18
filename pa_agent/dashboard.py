@@ -36,6 +36,7 @@ from pa_agent.operations.trading import safe_trading_projection
 from pa_agent.operations.demo_settings import DemoExecutionPolicy, validate_demo_settings, is_serialized_demo_policy
 
 _MAX_BODY_BYTES = 4096
+_MAX_REJECTED_BODY_BYTES = 2 * _MAX_BODY_BYTES
 _SESSION_COOKIE = "pa_agent_dashboard_session"
 _SESSION_SECONDS = 8 * 60 * 60
 _RUNTIME_FIELDS = (
@@ -559,10 +560,10 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
             self._json(403, {"error": "host_mismatch"})
             return False
 
-        def _discard_rejected_body(self, length: int) -> None:
-            if not 1 <= length <= _MAX_BODY_BYTES or self.headers.get("Transfer-Encoding"):
+        def _discard_rejected_body(self, length: int, *, max_bytes: int = _MAX_BODY_BYTES) -> None:
+            if not 1 <= length <= max_bytes or self.headers.get("Transfer-Encoding"):
                 return
-            # Closing with unread bytes can reset the socket before the client receives the 404.
+            # Closing with unread bytes can reset the socket before the client receives the error.
             deadline = time.monotonic() + 1
             previous_timeout = self.connection.gettimeout()
             try:
@@ -629,6 +630,7 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
                 self._json(403, {"error": "origin_mismatch"})
                 return
             if not 1 <= length <= _MAX_BODY_BYTES:
+                self._discard_rejected_body(length, max_bytes=_MAX_REJECTED_BODY_BYTES)
                 self._json(400, {"error": "invalid_body_size"})
                 return
             try:

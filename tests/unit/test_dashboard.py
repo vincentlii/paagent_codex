@@ -115,7 +115,11 @@ def test_trading_page_and_projection_require_auth_and_never_write_controls(tmp_p
         thread.join(timeout=5)
 
 
-def test_read_only_trading_post_rejection_handles_a_separate_body_packet(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("path", "body", "status", "error"), [
+    ("/api/trading", b"{}", 404, "not_found"),
+    ("/api/profile", b" " * 4097, 400, "invalid_body_size"),
+])
+def test_post_rejection_handles_a_separate_body_packet(tmp_path, monkeypatch, path, body, status, error):
     paths = _paths(tmp_path)
     server, thread = _running_server(paths)
     headers_received = threading.Event()
@@ -132,15 +136,16 @@ def test_read_only_trading_post_rejection_handles_a_separate_body_packet(tmp_pat
     try:
         with socket.create_connection((address, port), timeout=5) as client:
             auth = _authorization("a-secure-test-token")
-            client.sendall((f"POST /api/trading HTTP/1.1\r\nHost: {address}:{port}\r\n"
-                            f"Authorization: {auth}\r\nContent-Length: 2\r\n\r\n").encode("ascii"))
+            client.sendall((f"POST {path} HTTP/1.1\r\nHost: {address}:{port}\r\n"
+                            f"Authorization: {auth}\r\nX-PA-Agent-Control: 1\r\n"
+                            f"Content-Length: {len(body)}\r\n\r\n").encode("ascii"))
             assert headers_received.wait(5)
             assert not select.select([client], [], [], 0.2)[0]
-            client.sendall(b"{}")
+            client.sendall(body)
             response = http.client.HTTPResponse(client)
             response.begin()
-            assert response.status == 404
-            assert json.loads(response.read()) == {"error": "not_found"}
+            assert response.status == status
+            assert json.loads(response.read()) == {"error": error}
         assert not paths.runtime_control_path.exists()
     finally:
         server.shutdown()
