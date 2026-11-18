@@ -10,6 +10,7 @@ PROVIDER_TOKEN_FIELDS = ("prompt_tokens", "cached_prompt_tokens", "completion_to
 _FORWARD_METRIC_FIELDS = (
     *PROVIDER_TOKEN_FIELDS, "backend_wall_ms", "initial_context_bytes", "evidence_response_bytes",
     "mcp_payload_bytes", "evidence_mcp_call_count", "evidence_latency_ms", "transport_attempt_count", "cost_usd",
+    "process_ms", "last_evidence_to_process_end_ms",
 )
 
 
@@ -116,6 +117,10 @@ def call_metrics(usage, runtime, *, wall_ms=None):
     for name in ("process_ms", "queue_ms", "worker_wall_ms", "spool_wall_ms",
                  "last_evidence_to_final_ms"):
         values[name] = metric(timings.get(name), "milliseconds", "host_clock")
+    if runtime.get("evidence_transport_policy") is not None:
+        values["last_evidence_to_process_end_ms"] = metric(
+            timings.get("last_evidence_to_process_end_ms"), "milliseconds", "host_clock",
+        )
     values["backend_wall_ms"] = metric(wall_ms, "milliseconds", "host_monotonic")
     values["cost_usd"] = metric(None, "usd", "billing_not_reported")
     transport_count = len(runtime.get("transport_attempts") or ())

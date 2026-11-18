@@ -258,6 +258,8 @@ class CodexCliWorker:
                     check=False,
                 )
             except subprocess.TimeoutExpired as exc:
+                parent_completed_at = int(time.time() * 1000)
+                process_ms = (time.monotonic() - process_started) * 1000
                 parent_stdout = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else str(exc.stdout or "")
                 if uses_result_envelope(job):
                     failure = CodexWorkerStopped(AnalysisRoleStop(
@@ -427,7 +429,21 @@ class CodexCliWorker:
                                 else (time.monotonic() - process_started) * 1000)
                         if audit_tmp.is_file():
                             try:
-                                observed["evidence_events"] = list(self._read_evidence_audit(audit_tmp, job))
+                                events = self._read_evidence_audit(audit_tmp, job)
+                                observed["evidence_events"] = list(events)
+                                if process_ms is not None and parent_started_at and parent_completed_at:
+                                    last_response = max(
+                                        (event["completed_at_epoch_ms"] for event in events
+                                         if event.get("status") == "ok"
+                                         and type(event.get("mcp_payload_bytes")) is int
+                                         and event["mcp_payload_bytes"] > 0
+                                         and type(event.get("completed_at_epoch_ms")) is int),
+                                        default=0,
+                                    )
+                                    elapsed = parent_completed_at - last_response
+                                    if (parent_started_at <= last_response <= parent_completed_at
+                                            and 0 <= elapsed <= process_ms + 1):
+                                        observed["timings"]["last_evidence_to_process_end_ms"] = elapsed
                             except CodexWorkerError:
                                 pass
                         worker_failure.runtime_observation = safe_worker_observation(observed)
@@ -1825,7 +1841,9 @@ def safe_worker_observation(value: Any) -> dict[str, Any]:
                 and 0 <= source[key] < 2**63 and math.isfinite(source[key])}
 
     result = {}
-    timings = numeric_fields(value.get("timings"), ("process_ms", "worker_wall_ms"))
+    timings = numeric_fields(value.get("timings"), (
+        "process_ms", "worker_wall_ms", "last_evidence_to_process_end_ms",
+    ))
     if timings:
         result["timings"] = timings
     events = value.get("evidence_events")

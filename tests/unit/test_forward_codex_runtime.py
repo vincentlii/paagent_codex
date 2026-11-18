@@ -48,7 +48,8 @@ def test_transport_choice_cannot_disappear_or_change_at_the_frozen_job_boundary(
 
 @pytest.mark.parametrize("repair,fail_role,audit_retry", [
     (False, None, False), (True, None, False), (False, "stage2", False),
-    (False, "stage2_host", False), (False, None, True),
+    (False, "stage2_host", False), (False, "stage2_timeout", False),
+    (False, "stage2_timeout_bad_clock", False), (False, None, True),
 ])
 def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines(
     tmp_path, monkeypatch, repair, fail_role, audit_retry,
@@ -209,6 +210,14 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
         assert json.dumps(job.resources(), sort_keys=True, ensure_ascii=False) == frozen_content
         transport_sizes.append((len(prompt.encode("utf-8")), len(delivered) + int(audit_retry and role == "stage2"),
             sum(len(result["content"][0]["text"].encode("utf-8")) for result in delivered)))
+        if fail_role in {"stage2_timeout", "stage2_timeout_bad_clock"} and role == "stage2":
+            if fail_role == "stage2_timeout_bad_clock":
+                audit = Path(mcp_args[mcp_args.index("--audit-output") + 1])
+                raw = json.loads(audit.read_text(encoding="utf-8"))
+                for event in raw["events"]:
+                    event["completed_at_epoch_ms"] = 1
+                audit.write_text(json.dumps(raw), encoding="utf-8")
+            raise subprocess.TimeoutExpired(command, kwargs["timeout"])
         if role == fail_role:
             return subprocess.CompletedProcess(command, 1, stdout=json.dumps({
                 "type": "turn.failed", "error": {"status_code": 402}}), stderr="PRIVATE SECRET")
@@ -241,7 +250,10 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
     expected = [("stage1", "high")] * (2 if repair else 1) + [("vpa_evidence", "high"), ("stage2", "xhigh")]
     assert actual_calls == expected, json.dumps(record.exception)
     if fail_role:
-        assert record.exception["failure_kind"] == ("invalid_request" if fail_role == "stage2_host" else "rate_limited")
+        assert record.exception["failure_kind"] == {
+            "stage2_host": "invalid_request", "stage2": "rate_limited",
+            "stage2_timeout": "role_stopped", "stage2_timeout_bad_clock": "role_stopped",
+        }[fail_role]
         assert record.call_attempts[-1]["effective_reasoning_effort"] == ("xhigh" if fail_role == "stage2_host" else None)
         assert "PRIVATE" not in json.dumps(record.model_dump(mode="json"))
     else:
@@ -264,3 +276,17 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
         assert metrics["worker_wall_ms"]["status"] == "actual"
         assert metrics["evidence_response_bytes"]["status"] == "actual"
         assert metrics["evidence_latency_ms"]["status"] == "actual"
+    if fail_role in {"stage2_timeout", "stage2_timeout_bad_clock"}:
+        from pa_agent.ai.analysis_metrics import forward_role_measurements
+
+        assert record.role_stop.status == "incomplete"
+        metrics = record.call_attempts[-1]["metrics"]["values"]
+        observed = metrics["last_evidence_to_process_end_ms"]
+        if fail_role == "stage2_timeout":
+            assert observed["status"] == "actual"
+            assert 0 <= observed["value"] <= metrics["process_ms"]["value"] + 1
+        else:
+            assert observed["status"] == "unknown"
+            assert observed["value"] is None
+        assert metrics["last_evidence_to_final_ms"]["status"] == "unknown"
+        assert forward_role_measurements(record)[-1]["values"]["last_evidence_to_process_end_ms"] == observed["value"]
