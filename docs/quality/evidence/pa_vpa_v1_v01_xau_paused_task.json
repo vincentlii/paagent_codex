@@ -26,6 +26,22 @@
   ],
   "known_partial_usage_tokens": 157454,
   "stage2_total_usage_observed": false,
+  "offline_reconstruction": {
+    "three_frozen_job_digests_verified": true,
+    "same_cutoff": true,
+    "role_timeout_seconds": {"stage1": 300, "vpa_evidence": 240, "stage2": 300},
+    "stage2_receipt_complete": true,
+    "stage2_baseline_bytes": 421464,
+    "matches_observed_mcp_payload_size": true,
+    "stage2_resources": {
+      "read_knowledge_module": {"count": 15, "payload_bytes": 255246},
+      "get_job_manifest": {"count": 1, "payload_bytes": 1740},
+      "get_market_core": {"count": 1, "payload_bytes": 35489},
+      "get_upstream_artifact": {"count": 1, "payload_bytes": 16385},
+      "get_price_frame": {"count": 2, "payload_bytes": 74380},
+      "get_htf_evidence": {"count": 3, "payload_bytes": 22817}
+    }
+  },
   "recorded_diagnostic": {"phase": "process_budget", "category": "timeout", "budget_source": "cycle"},
   "diagnostic_note": "The deployed spool loses the distinction between role and cycle budget when passing the shorter deadline. The original classification is preserved; elapsed time and the frozen Stage 2 role ceiling are consistent with the role deadline.",
   "boundaries": {"count_as_natural_forward": false, "has_joint_decision": false, "complete_task_success": false, "auth_refresh_proven": false}

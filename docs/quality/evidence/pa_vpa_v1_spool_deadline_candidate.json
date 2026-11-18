@@ -1,0 +1,22 @@
+{
+  "candidate": "37a2234b95767af29229c4c458edd506f5832577",
+  "deployed_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "files_sha256": {
+    "source.zip": "b8ed7a30469f1f3330e98a45a7e30bf385b5520ea1d8f99d42ace87a49a68a25",
+    "pa_agent-0.1.0-py3-none-any.whl": "318ede71aae18a699fe7cc5de4b73ef5824cbf26b82e0900b258b391e1a4f183",
+    "windows-not-live.xml": "09ec67a7c3bc1f592a7d226af65120b86bf1c57fee7cdd674fcea380ea8262a0",
+    "linux-not-live.xml": "03ff7afde37b0f36502ef8a4f3bcbfa33680ff274365bccaa89a5eee8dcd9664"
+  },
+  "full_not_live": {
+    "Windows": {"passed": 2969, "deselected": 7, "failed": 0, "wall_seconds": 358.85},
+    "Ubuntu": {"passed": 2969, "deselected": 7, "failed": 0, "wall_seconds": 185.78}
+  },
+  "verified_source_files_after_test": 899,
+  "windows_wheel": {"equal_files": 313, "console_cli_help_passed": 9, "headless_no_qt_or_ict": true},
+  "linux_wheel": "upload complete; independent install receipt unavailable after SSH banner timeout",
+  "packaged_change_from_production": ["pa_agent/agent_runtime/spool_worker.py"],
+  "resource_changes_from_production": 0,
+  "critical_ruff": "passed",
+  "earlier_attempts_retained": ["short diagnostic rerun after Windows default path error", "full Windows sandbox observation stopped on SDK test; targeted and full escalated reruns passed"],
+  "result_artifacts": "dist/pa-vpa-v1-spool-37a2234"
+}

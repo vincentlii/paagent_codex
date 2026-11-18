@@ -44,7 +44,7 @@
 | R6 首Prompt动态摘要 | I05/E11。F2b稳定角色说明在动态任务身份前，首轮实际字节、取证响应与供应方usage分别保存。[Codex链回归][codex] | V02真实首轮/全程用量。 |
 | R7 每任务cwd | E11/B06。沿用每任务隔离，F2a检查会话模式暨身份。[Codex链回归][codex] | V02观察成本，D08跨任务缓存归因。 |
 | R8 多轮上下文和token | I05/E12。F2b角色内无损去重，重复MCP回执、审计失败重发及I09b正式观察报表有回归。[Codex链回归][codex] [阶段台账][phases] | B05完整必读内容。V02实测。 |
-| R9 Stage1推理迟延 | I05/E03。F2a候选Stage1 high，冻结身份、CLI参数及角色时间可检验。[Codex链回归][codex] | V02墙钟、V03质量。 |
+| R9 Stage1推理迟延 | I05/E03。候选Stage1 high、独立会话；已安装版本首次XAU Stage1校验通过，耗时91.8秒。同次Stage 2触及300秒预算。[Codex链回归][codex] [现场回执](evidence/pa_vpa_v1_v01_xau_paused_task.json) | V02整体墙钟、自然覆盖及V03三品种专业复核。 |
 | R10 Fast成本 | E01。前向Profile冻结Fast关，设置不接受与该Profile矛盾的Fast配置。[候选回归][candidate] [Codex链回归][codex] | V02真实requested/effective用量。 |
 | R11 无告警 | I07。低覆盖、长时熔断/认证阻断走Host WARN和Dashboard横幅。[运行回归][runtime] [界面回归][dashboard] | 当前渠道为日志/看板。V02真实触发。 |
 | R12 耗尽与短时限流混类 | I07。保留安全诊断子类和既有熔断策略，网络/认证/预算另列。[失败回归][failure] | D01配额策略。V02实际类别分布。 |
@@ -52,7 +52,7 @@
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
 | R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile；证据只含元数据。[脱敏回执][acl] | X02其他平台描述。本人尚未轮换和使旧值失效。 |
-| R17 无出站白名单 | I11。候选systemd、nft和Squid组合下真实CLI已完成隔离HTTPS和样例stdio MCP，直连及NO_PROXY绕行被拒。DNS TTL刷新、IPv4/IPv6切换、私网拒绝、回滚和依赖联动已验。536c5a9双平台工程复验通过。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [DNS刷新](evidence/pa_vpa_v1_i11_squid_dns_ttl.json) [候选回执](evidence/pa_vpa_v1_i11_uring_acceptance.json) | 生产配置合并与维护顺序、实际解析与认证刷新、正式代理路径完整冻结任务。 |
+| R17 无出站白名单 | I11。systemd、nft与Squid组合的隔离回归覆盖域名策略、DNS更新、拒绝直连和代理恢复。536c5a9已安装，生产代理下真实Skill检查通过。XAU任务取得独立PA/VPA结果及联合Stage 2完整基线回执。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [生产任务](evidence/pa_vpa_v1_v01_xau_paused_task.json) | 真实认证刷新及完整联合结论。该任务在Stage 2预算终态。 |
 
 ### 开发治理
 

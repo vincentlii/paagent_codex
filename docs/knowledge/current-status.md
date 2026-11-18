@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-19：首次真实冻结任务定位到联合Stage 2预算
+
+536c5a9在暂停、禁入下接受一次XAU任务。PA和VPA通过，Stage 2完整冻结材料已交付，300秒预算内未返回草稿。失败计入原回执，末段用量未知。37a2234修复spool角色/整链预算归因，Windows及Ubuntu各2969项通过，现场仍运行原候选。需继续验收完整分析、认证刷新、Demo订单生命周期和前向。最后一次现场对账空仓空单，后续SSH握手超时。[阶段回执](../quality/evidence/pa_vpa_v1_v01_xau_paused_task.json)
+
 ## 2026-11-19：固定候选已在VPS暂停、禁入运行
 
 用户授权后，536c5a9完成生产双备份、独立恢复、固定源码和wheel安装。Host第78代暂停配置生效，Fast关、单并发，Demo禁入且完整对账空仓空单。已安装版本的三品种行情、Demo只读账户和实际Codex代理Skill检查通过。认证刷新、完整冻结任务、各产品新订单组合和正式前向仍需验收。[阶段回执](../quality/evidence/pa_vpa_v1_i12_paused_install.json)
