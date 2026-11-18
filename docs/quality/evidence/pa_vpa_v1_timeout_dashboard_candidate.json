@@ -1,0 +1,26 @@
+{
+  "candidate": "6040972822a9b4294d5abcd5663fff8d35a1a30c",
+  "last_observed_vps_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "files_sha256": {
+    "source.zip": "b4abc093dc756d97995dcd2f60980f80545ef0c6bf9b3065ce8dd62f634f8cf0",
+    "pa_agent-0.1.0-py3-none-any.whl": "8b2e45b700d772c31685067c0c25c7fa24bfe0996c9fb10c837250a7bd6a61d5",
+    "windows-not-live.xml": "44d1eb6d222e6476812b5a75f1944d2f25585243995c4421c3cc5eb76e133e9d"
+  },
+  "prior_failed_windows_full_candidate": {
+    "commit_prefix": "8a2c167",
+    "passed": 2970,
+    "failed": 1,
+    "failure": "test_new_writes_preserve_origin_header_and_body_size_guards: WinError 10053",
+    "junit_sha256": "25110c2659c6f8536643f82677973636f4b4cd4e889d2920a0c3e3877f1278fb"
+  },
+  "full_not_live": {
+    "windows": {"passed": 2972, "live_deselected": 7, "failed": 0, "wall_seconds": 371.55},
+    "ubuntu": "pending; SSH did not return its banner"
+  },
+  "verified_source_members": 900,
+  "windows_wheel": {"equal_files": 313, "console_cli_help_passed": 9, "headless_no_qt_or_ict": true},
+  "resource_changes_from_last_deployed": 0,
+  "critical_ruff": "passed",
+  "result_artifacts": "dist/pa-vpa-v1-http-6040972",
+  "deployed": false
+}

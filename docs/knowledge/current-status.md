@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-19：本地候选6040972通过Windows复验
+
+加入失败角色的MCP响应审计至CLI进程结束耗时，修复看板拒绝超长控制请求时的Windows连接中止。固定包Windows 2972项通过，313份文件逐字节核验，目标Ubuntu验收待连接恢复。最后一次可验证的现场仍是暂停并禁入的536c5a9；新候选、Demo委托验收及前向均待现场。[候选回执](../quality/evidence/pa_vpa_v1_timeout_dashboard_candidate.json)
+
 ## 2026-11-19：首次真实冻结任务定位到联合Stage 2预算
 
 536c5a9在暂停、禁入下接受一次XAU任务。PA和VPA通过，Stage 2完整冻结材料已交付，300秒预算内未返回草稿。失败计入原回执，末段用量未知。37a2234修复spool角色/整链预算归因，Windows及Ubuntu各2969项通过，现场仍运行原候选。需继续验收完整分析、认证刷新、Demo订单生命周期和前向。最后一次现场对账空仓空单，后续SSH握手超时。[阶段回执](../quality/evidence/pa_vpa_v1_v01_xau_paused_task.json)
