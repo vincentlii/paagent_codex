@@ -88,11 +88,15 @@ def _spooled_failure(
     circuit=None,
     fallback=False,
     stderr="PRIVATE https://secret.example/?token=SECRET authentication",
+    cycle_wall_seconds=3,
+    process_timeout=False,
 ):
     runtime = {"model": "gpt-5.6-terra", "reasoning_effort": "high"}
     published = FrozenAgentJobStore(tmp_path / "jobs").publish(_job(runtime_identity=runtime))
 
     def process(command, **kwargs):
+        if process_timeout:
+            raise subprocess.TimeoutExpired(command, kwargs["timeout"])
         return subprocess.CompletedProcess(
             command,
             1,
@@ -123,7 +127,7 @@ def _spooled_failure(
         worker=CodexSpoolClient(spool),
         publish_job=lambda *args: published,
         runtime_identity=runtime,
-        cycle_wall_seconds=3,
+        cycle_wall_seconds=cycle_wall_seconds,
         circuit_breaker=circuit,
         request_full_chain_fallback=fallback,
     )
@@ -150,6 +154,17 @@ def _spooled_failure(
             pending.result(timeout=5)
     assert len(callbacks) == 1
     return caught.value
+
+
+@pytest.mark.parametrize(("cycle_seconds", "budget_source"), [(3, "cycle"), (900, "role")])
+def test_spool_preserves_which_budget_limited_the_process(tmp_path, cycle_seconds, budget_source):
+    error = _spooled_failure(
+        tmp_path, None, cycle_wall_seconds=cycle_seconds, process_timeout=True,
+    )
+    diagnostic = error.attempts[-1]["worker_diagnostic"]
+    assert diagnostic["phase"] == "process_budget"
+    assert diagnostic["category"] == "timeout"
+    assert diagnostic["budget_source"] == budget_source
 
 
 @pytest.mark.parametrize(

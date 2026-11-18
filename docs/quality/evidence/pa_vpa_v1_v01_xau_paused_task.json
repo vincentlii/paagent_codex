@@ -1,0 +1,32 @@
+{
+  "candidate": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "task": "8274e11fd29ea0be482984db5f70e1acb339b63b6978c3ca026c1c5c49ddf68d",
+  "snapshot": "8cc9efaf7d7463e529d9cdba539c19e97e20b5f7c717a3150ae14b48507972f2",
+  "cohort": "60f703289adba3bfe4c5f2ab1a8514d0d70d78801333a4c51e964c55731771b0",
+  "record_sha256": "82dd9ccc5645bd23dc403532ccec04988631b1526b21d89e0560ef4a8f96c8d4",
+  "symbol": "XAUUSDT",
+  "timeframe": "1h",
+  "control_generation": 79,
+  "requested_at_ms": 1795018570575,
+  "terminal_verified_at_ms": 1795019125736,
+  "submission_count": 1,
+  "host_state": "paused",
+  "demo_entry_enabled": false,
+  "active_plans": 0,
+  "outside_orders": 0,
+  "positions": 0,
+  "pipeline": "pa_vpa_joint",
+  "official_path": "none",
+  "status": "incomplete",
+  "execution_wall_ms": 463092.143,
+  "roles": [
+    {"role": "stage1", "effort": "high", "session": "ephemeral", "status": "validated", "latency_ms": 91772.805, "total_tokens": 107765, "cached_prompt_tokens": 19712, "mcp_calls": 1, "mcp_payload_bytes": 206880},
+    {"role": "vpa_evidence", "effort": "high", "session": "ephemeral", "status": "validated", "latency_ms": 66737.764, "total_tokens": 49689, "cached_prompt_tokens": 8192, "mcp_calls": 1, "mcp_payload_bytes": 91918},
+    {"role": "stage2", "effort": "xhigh", "session": "ephemeral", "status": "role_stopped", "latency_ms": 300243.346, "total_tokens": null, "cached_prompt_tokens": null, "mcp_calls": 1, "mcp_payload_bytes": 421464, "evidence_resources_observed": 23, "evidence_denied": 0, "evidence_latency_ms": 42.139}
+  ],
+  "known_partial_usage_tokens": 157454,
+  "stage2_total_usage_observed": false,
+  "recorded_diagnostic": {"phase": "process_budget", "category": "timeout", "budget_source": "cycle"},
+  "diagnostic_note": "The deployed spool loses the distinction between role and cycle budget when passing the shorter deadline. The original classification is preserved; elapsed time and the frozen Stage 2 role ceiling are consistent with the role deadline.",
+  "boundaries": {"count_as_natural_forward": false, "has_joint_decision": false, "complete_task_success": false, "auth_refresh_proven": false}
+}

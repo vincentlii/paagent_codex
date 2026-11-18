@@ -96,10 +96,9 @@ class CodexSpoolClient:
             result = self._config.result_root / f"{request_id}.json"
             self._config.inbox_root.mkdir(parents=True, exist_ok=True)
             self._config.result_root.mkdir(parents=True, exist_ok=True)
-            effective_timeout = min(
-                float(job.budget.max_wall_seconds),
-                max(1.0, float(timeout_seconds)),
-            ) if timeout_seconds is not None else float(job.budget.max_wall_seconds)
+            role_timeout = float(job.budget.max_wall_seconds)
+            cycle_timeout = max(1.0, float(timeout_seconds)) if timeout_seconds is not None else role_timeout
+            effective_timeout = min(role_timeout, cycle_timeout)
             dispatch_started = time.monotonic()
             _atomic_json(
                 dispatch,
@@ -114,6 +113,7 @@ class CodexSpoolClient:
                         effective_timeout + self._config.response_grace_seconds + 30.0,
                     ),
                     "deadline_epoch": time.time() + effective_timeout,
+                    "deadline_budget_source": "cycle" if cycle_timeout < role_timeout else "role",
                     "dispatched_at_epoch": time.time(),
                     "persist_session": bool(persist_session),
                     "resume_thread_id": resume_thread_id,
@@ -343,10 +343,12 @@ class CodexSpoolService:
     def _execute(self, claimed: Path) -> None:
         request_id = claimed.stem
         result_path = self._spool.result_root / f"{request_id}.json"
+        deadline_budget_source = None
         try:
             raw = json.loads(claimed.read_text(encoding="utf-8"))
             if raw.get("schema_version") not in {1, 2, 3} or raw.get("request_id") != request_id:
                 raise CodexWorkerOutputError("invalid isolated dispatch identity")
+            deadline_budget_source = raw.get("deadline_budget_source")
             digest = str(raw.get("job_digest") or "")
             published = self._spool.job_root / digest
             job = FrozenAgentJobStore(self._spool.job_root).open(digest)
@@ -428,6 +430,12 @@ class CodexSpoolService:
             }
             diagnostic = safe_worker_diagnostic(getattr(exc, "diagnostic", None))
             if diagnostic:
+                # The CLI timeout includes spool queue time, so its numeric value
+                # cannot identify which of the two Host budgets set the deadline.
+                if (diagnostic["phase"] == "process_budget"
+                        and diagnostic["category"] == "timeout"
+                        and deadline_budget_source in ("role", "cycle")):
+                    diagnostic["budget_source"] = deadline_budget_source
                 envelope["diagnostic"] = diagnostic
                 envelope["acceptance_key"] = job.manifest.acceptance_key
             if getattr(exc, "collaboration", None):
