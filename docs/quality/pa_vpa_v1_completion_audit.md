@@ -90,7 +90,7 @@
 | S2 出手频率塌缩 | I01/I07。纠正不对称交易指令，并识别非市场漏时段。[角色回归][trader] [覆盖回归][coverage] | V03/V04实测。D01额度，D04新权限，D08强制候选。 |
 | S3 机会集过窄 | I01/I02。趋势合法stop-limit、neutral单侧与候选对称。[角色回归][trader] [突破回归][stop] | B02高潮边界，D04其他新入场，D05管理，V03真实专业复核。 |
 | S4 缺组合风控 | I02。[执行回归][demo]验证既有保护，固定名义继续。 | 风险层主体D03。 |
-| S5 限价SL/OCO未知 | I02/E09。mixed-exit、拒绝归属与重启回归可查。当前XAU实际退出已恢复结案，完整新鲜对账ready。PH-30原码缺失有单独取证。[现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [历史取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) | X01原始拒绝码及未挂载外盘，V01新组合现场能力待验。 |
+| S5 限价SL/OCO未知 | I02/E09。mixed-exit、拒绝归属与重启回归可查。当前XAU实际退出已恢复结案，完整新鲜对账ready。PH-30原码缺失有单独取证。突破父单ACK后触发失败的数字码也已通过本地回归，单独归入入场腿。[现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [历史取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) [突破回归][stop] | X01原始拒绝码及未挂载外盘，V01新组合现场能力待验。 |
 | S6 费用侵蚀优势 | I03。结构目标、分腿费用与新资格，估计与实际分列。[门槛回归][qualify] [报表回归][report] | V04/V05真实经济性，D07替换源/周期。 |
 | S7 额度/可用性 | I05/I07。Fast关、角色档位、原因、时效和告警可查。[Codex链回归][codex] [运行回归][runtime] | V02实测，D01配额与D02降级。 |
 | S8 未校准p闸门 | I03/E06。新净费用门槛守卫拒绝未登记概率用途。[资格回归][qualify] | B01毛方程、D06拟合与校准用法。 |
@@ -164,7 +164,7 @@ I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校
 
 V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、真实分页和八周量能缓存。每个OKX公开映射取得99个共同闭盘及一份时间可比的盘口。已安装版本再次核对三品种近期闭盘、tick及来源身份，覆盖K4/A6/A7与P2.7/P4.6/P4.7的对应数据路径。[公开市场回执][public-market] [暂停安装回执](evidence/pa_vpa_v1_i12_paused_install.json)
 
-V01的私有预验收入口可保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。旧时钟比较会把后续GET耗时误算成时差，也可能抵消同方向的真实时差。本地替身覆盖这两种情形；真实账号、订单回报和当前故障仍需现场证据。[阶段台账][phases]
+V01的私有预验收入口保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。固定536c5a9使用目标Demo账户完成23次GET。三品种规格与费率、时钟、全覆盖和空仓空单已取证，真实新组合订单回报继续按V01验收。[私有只读预检](evidence/pa_vpa_v1_v01_candidate_private_preflight.json)
 
 I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 

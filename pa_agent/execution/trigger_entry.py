@@ -51,6 +51,8 @@ def observe_trigger_entry(worker, intent, leg, request):
         # Effective without an identified child is never evidence of zero fills.
         if state not in {"live", "canceled", "order_failed"} or metadata.get("_entry_triggered"):
             return {}
+        if state == "order_failed" and "failCode" in parent:
+            metadata["failCode"] = parent["failCode"]
         return metadata | {"instId": intent.inst_id, "clOrdId": request.client_id,
                            "state": "rejected" if state == "order_failed" else state, "accFillSz": "0"}
     child = worker.client.get_order(intent.inst_id, order_id=child_id)

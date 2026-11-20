@@ -157,6 +157,28 @@ def test_trigger_requires_separate_capability_acceptance(runtime):
     assert not any(c[0] == 'trigger' for c in ex.calls)
 
 
+@pytest.mark.parametrize('fail_code,visible', [('51008', '51008'), ('50004', None)])
+def test_trigger_parent_failure_preserves_exchange_code_after_ack(runtime, fail_code, visible):
+    import json
+
+    w, ex, store, spool = setup_trigger(runtime)
+    p = trigger_plan()
+    spool.publish(p)
+    w.tick()
+    request = next(c[1] for c in ex.calls if c[0] == 'trigger')
+    ex.algos[request.client_id].update(state='order_failed', failCode=fail_code)
+
+    result = w.tick()
+
+    entry = next(leg for leg in store.legs(p.content_digest) if leg['leg'] == 'entry')
+    assert entry['status'] == 'rejected'
+    assert json.loads(entry['response'])['failCode'] == fail_code
+    assert result['orders'][0]['entry_rejection_code'] == visible
+    assert result['orders'][0]['protection_rejection_code'] is None
+    assert store.plan_exposure(p.content_digest).entered == 0
+    assert [c[0] for c in ex.calls if c[0] in {'trigger', 'oco', 'emergency'}] == ['trigger']
+
+
 @pytest.mark.parametrize('mode', ['limit', 'trigger', 'attached_trigger'])
 def test_entry_rejection_keeps_own_code_without_attributing_it_to_protection(runtime, mode):
     import json
