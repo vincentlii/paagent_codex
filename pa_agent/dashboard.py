@@ -623,10 +623,12 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
                 self._json(404, {"error": "not_found"})
                 return
             if self.headers.get("X-PA-Agent-Control") != "1":
+                self._discard_rejected_body(length)
                 self._json(403, {"error": "control_header_required"})
                 return
             origin = self.headers.get("Origin")
             if origin and origin != f"http://{self.headers.get('Host')}":
+                self._discard_rejected_body(length)
                 self._json(403, {"error": "origin_mismatch"})
                 return
             if not 1 <= length <= _MAX_BODY_BYTES:

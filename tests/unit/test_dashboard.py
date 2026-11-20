@@ -115,11 +115,14 @@ def test_trading_page_and_projection_require_auth_and_never_write_controls(tmp_p
         thread.join(timeout=5)
 
 
-@pytest.mark.parametrize(("path", "body", "status", "error"), [
-    ("/api/trading", b"{}", 404, "not_found"),
-    ("/api/profile", b" " * 4097, 400, "invalid_body_size"),
+@pytest.mark.parametrize(("path", "body", "controls", "status", "error"), [
+    pytest.param("/api/trading", b"{}", "X-PA-Agent-Control: 1\r\n", 404, "not_found", id="route"),
+    pytest.param("/api/profile", b" " * 4097, "X-PA-Agent-Control: 1\r\n", 400, "invalid_body_size", id="size"),
+    pytest.param("/api/control", b'{"action":"pause"}', "", 403, "control_header_required", id="control-header"),
+    pytest.param("/api/control", b'{"action":"pause"}', "X-PA-Agent-Control: 1\r\nOrigin: http://attacker.invalid\r\n",
+                 403, "origin_mismatch", id="origin"),
 ])
-def test_post_rejection_handles_a_separate_body_packet(tmp_path, monkeypatch, path, body, status, error):
+def test_post_rejection_handles_a_separate_body_packet(tmp_path, monkeypatch, path, body, controls, status, error):
     paths = _paths(tmp_path)
     server, thread = _running_server(paths)
     headers_received = threading.Event()
@@ -137,7 +140,7 @@ def test_post_rejection_handles_a_separate_body_packet(tmp_path, monkeypatch, pa
         with socket.create_connection((address, port), timeout=5) as client:
             auth = _authorization("a-secure-test-token")
             client.sendall((f"POST {path} HTTP/1.1\r\nHost: {address}:{port}\r\n"
-                            f"Authorization: {auth}\r\nX-PA-Agent-Control: 1\r\n"
+                            f"Authorization: {auth}\r\n{controls}"
                             f"Content-Length: {len(body)}\r\n\r\n").encode("ascii"))
             assert headers_received.wait(5)
             assert not select.select([client], [], [], 0.2)[0]
