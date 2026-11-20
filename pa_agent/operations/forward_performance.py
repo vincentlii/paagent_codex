@@ -202,7 +202,9 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
                                                 journal_complete=journal_complete)
                                 for field in PROVIDER_TOKEN_FIELDS},
         }
-    coverage = read_forward_coverage(monitoring_db, now_ms=end, start_exclusive_ms=start, limit=limit)
+    coverage = read_forward_coverage(
+        monitoring_db, now_ms=end, start_exclusive_ms=start, ledger_observed_at_ms=now_ms, limit=limit,
+    )
     coverage_scopes = {(asset["asset_key"], asset["cohort_id"]) for asset in assets}
     coverage["groups"] = [item for item in coverage["groups"]
                           if (item["asset_key"], item["cohort_id"]) in coverage_scopes]

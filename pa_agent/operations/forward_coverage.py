@@ -180,7 +180,7 @@ def _load_jobs(db, tables, limit, *, now_ms):
     return rows
 
 
-def _scheduled_fields(windows, jobs, *, start_ms, now_ms, truncated):
+def _scheduled_fields(windows, jobs, *, start_ms, now_ms, ledger_observed_at_ms, truncated):
     result = {
         "expected_source_closes": None,
         "scheduled_successful_closes": None,
@@ -218,8 +218,8 @@ def _scheduled_fields(windows, jobs, *, start_ms, now_ms, truncated):
             }
         )
     if any(
-        window["last_seen_at_ms"] > now_ms
-        or (window["closed_at_ms"] is not None and window["closed_at_ms"] > now_ms)
+        window["last_seen_at_ms"] > ledger_observed_at_ms
+        or (window["closed_at_ms"] is not None and window["closed_at_ms"] > ledger_observed_at_ms)
         for window in windows
     ):
         result["scheduled_coverage_status"] = "clock_regressed"
@@ -274,7 +274,7 @@ def _scheduled_fields(windows, jobs, *, start_ms, now_ms, truncated):
     return result
 
 
-def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
+def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, ledger_observed_at_ms, truncated):
     closes = defaultdict(list)
     outcomes = Counter()
     failures = Counter(dict.fromkeys(_FAILURES, 0))
@@ -349,12 +349,13 @@ def _group(asset, cohort, jobs, windows, *, start_ms, now_ms, truncated):
         **({"failure_reasons": dict(reasons)} if reasons else {}),
         **{f"{kind}_latency_p{percent}_ms": _percentile(samples, percent/100)
            for kind, samples in latencies.items() for percent in (50,90)},
-        **_scheduled_fields(windows, jobs, start_ms=start_ms, now_ms=now_ms, truncated=truncated),
+        **_scheduled_fields(windows, jobs, start_ms=start_ms, now_ms=now_ms,
+                            ledger_observed_at_ms=ledger_observed_at_ms, truncated=truncated),
     )
 
 
 def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_hours=24,
-                          start_exclusive_ms=None):
+                          start_exclusive_ms=None, ledger_observed_at_ms=None):
     """Return legacy registered groups plus recent schedule/failure/latency fields.
 
     Groups are (asset_key, cohort_id); scheduled identities additionally match
@@ -371,10 +372,17 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
     No windows => scheduled fields None/unknown. Truncated task history keeps
     the known expected count but withholds scheduled outcomes and denominator
     ratios. Missing/old DBs are read-only and never create tables or files.
+    A finished forward window can have a cutoff (now_ms) earlier than the
+    report clock (ledger_observed_at_ms). The latter only checks the clock on
+    the eligibility intervals; closes and task receipts still use the cutoff.
     """
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
     if _epoch(now_ms, milliseconds=True) is None:
         raise ValueError("now_ms must be a nonnegative integer epoch millisecond")
+    if ledger_observed_at_ms is None:
+        ledger_observed_at_ms = now_ms
+    if _epoch(ledger_observed_at_ms, milliseconds=True) is None or ledger_observed_at_ms < now_ms:
+        raise ValueError("ledger observation clock must be at or after the coverage cutoff")
     if type(lookback_hours) is not int or lookback_hours <= 0:
         raise ValueError("lookback_hours must be a positive integer")
     if type(limit) is not int or not 0 < limit < 2**63 - 1:
@@ -445,6 +453,7 @@ def read_forward_coverage(db_path: Path, *, limit=20000, now_ms=None, lookback_h
                 grouped_windows[(asset, cohort)],
                 start_ms=start_ms,
                 now_ms=now_ms,
+                ledger_observed_at_ms=ledger_observed_at_ms,
                 truncated=truncated,
             )
             for asset, cohort in sorted(keys, key=lambda key: tuple(str(v) for v in key))

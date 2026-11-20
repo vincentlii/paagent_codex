@@ -7,6 +7,7 @@ import pytest
 from pa_agent.ai.analysis_metrics import metric
 from pa_agent.monitoring import audit
 from pa_agent.monitoring.analysis_runner import AnalysisRunResult
+from pa_agent.monitoring.forward_slots import ForwardSlotStore
 from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
 from pa_agent.operations import forward_freeze
 from pa_agent.operations.forward_candidate import candidate_definition
@@ -154,6 +155,27 @@ def test_formal_performance_uses_frozen_scope_and_includes_failed_retry(tmp_path
     assert report["successful_full_chains"]["status"] == "insufficient_samples"
     assert report["journal_complete"] is True
     assert report["coverage"]["coverage_window"]["start_exclusive_ms"] == start
+
+    end = clock[0]
+    freeze.end(definition["freeze_id"], at_ms=end, reason="window_complete")
+    assets = definition["assets"][0]
+    identity = {key: assets[key] for key in ("asset_key", "cohort_id", "source", "venue", "symbol", "timeframe")}
+    slots = ForwardSlotStore(path)
+    slots.set_active(**identity, at_ms=start)
+    clock[0] += 3_600_000
+    slots.set_active(**identity, at_ms=clock[0])
+    assert slots.close_active(at_ms=clock[0] + 1, reason="paused") == 1
+
+    report = performance(clock[0] + 1)
+    coverage = report["coverage"]
+    assert coverage["coverage_window"]["end_inclusive_ms"] == end
+    group, = coverage["groups"]
+    assert group["scheduled_coverage_status"] == "known"
+    assert group["expected_source_closes"] == group["scheduled_successful_closes"] == 1
+    assert group["scheduled_success_coverage"] == 1.0
+    group, = performance(clock[0])["coverage"]["groups"]
+    assert group["scheduled_coverage_status"] == "clock_regressed"
+
     with sqlite3.connect(path) as connection:
         connection.execute("DELETE FROM monitoring_attempt_completions WHERE analysis_success=0")
     incomplete = performance(clock[0])
