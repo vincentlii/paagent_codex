@@ -1,0 +1,48 @@
+{
+  "candidate": "dfee86bfbb7dc35a0ac6288bc7f06897fdd4f8df",
+  "target": "Tencent Cloud Lighthouse Ubuntu",
+  "channel": "OrcaTerm TAT and instance file manager",
+  "intake_sha256": "0ce38b3bcf68fe883ad677753ba56ca0b146eb5bb89ec62a7756b2570a80fef3",
+  "source_sha256": "1034675e26b693406444273c064e0db0db6934002cf428e6ad491bed56ed302d",
+  "lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "source_members": 902,
+  "source_verified_after": true,
+  "ubuntu_not_live": {
+    "exit": 0,
+    "passed": 2976,
+    "live_deselected": 7,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wall_seconds": 193.95
+  },
+  "ubuntu_wheel": {
+    "sha256": "36c118349fc35445e9d336f00e3c39c849ff1537ca21ffe5c9d11d9145d7df60",
+    "package_files_equal": 313,
+    "resource_files_equal": 51,
+    "headless_no_qt_ict": true,
+    "cli_help_passed": 9,
+    "forward_report_help_passed": true
+  },
+  "raw_remote_receipt": {
+    "path": "/home/ubuntu/pa-vpa-result-dfee86b.zip",
+    "sha256": "a0370c3d48f52170e00602d432a62a3ed3df4c37d09b971f127cb5aef15db886",
+    "observed_from": "remote result.json, parsed JUnit summary and CLI output",
+    "browser_transfer_reported_success": true,
+    "local_copy_verified": false
+  },
+  "production_read_only": {
+    "commit": "536c5a9",
+    "host": "paused",
+    "generation": 79,
+    "unfinished": 0,
+    "demo_entry_enabled": false,
+    "demo": "ready",
+    "coverage_true_count": 7,
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0,
+    "demo_projection_age_ms": 9273,
+    "formal_candidate_installed": false
+  }
+}

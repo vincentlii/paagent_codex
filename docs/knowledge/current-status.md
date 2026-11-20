@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-20：dfee86b通过目标Ubuntu候选验收
+
+腾讯云TAT和文件管理器完成固定归档的传输及隔离验收。Windows、目标Ubuntu各2976项非实盘通过，313份安装文件、九个CLI和前向报表入口均通过。现场读取的536c5a9仍暂停、禁入，新鲜对账空仓空单。目标Ubuntu验收已闭环，应用目录尚未切换，V01真实分析与订单组合及V02–V05继续验收。[目标Ubuntu回执](../quality/evidence/pa_vpa_v1_closed_window_coverage_linux.json)
+
 ## 2026-11-20：dfee86b通过Windows候选复验
 
 修复正式前向报表对已结束冻结窗口的覆盖率读取。收窗截取时段与完成回执，导出时钟校验资格账本。固定归档2976项非实盘回归通过，保留首轮单项耗时失败及复跑回执。腾讯云终端短连确认SSH和四个应用服务运行，公网SSH握手仍超时，目标Ubuntu及新鲜控制和对账状态待验。[候选回执](../quality/evidence/pa_vpa_v1_closed_window_coverage_candidate.json)
