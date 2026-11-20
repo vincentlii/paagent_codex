@@ -1,0 +1,52 @@
+{
+  "candidate": "f6bf7643ff85a020ce412208a0431f8e04173cd4",
+  "last_observed_vps_commit": "536c5a901c83447061670bd3fa0c43560d8ef932",
+  "files_sha256": {
+    "source.zip": "4428f090b88404e6ad0cc3720c3ebcf8c175bba5a85608c5601c7203348e68d0",
+    "pa_agent-0.1.0-py3-none-any.whl": "ff9c9e295d4c6b4e5efa62500653990965855c8b3208af068099c5486628e3ff",
+    "windows-not-live.xml": "ceda352dc1b98cb77d3de5136d10732b2654f93ca273af7f8fad2502f76b543d"
+  },
+  "prior_windows_attempt": {
+    "candidate": "ef3a2e1c443010cd3ac368c0e6cc536fbcea052c",
+    "passed": 2973,
+    "failed": [
+      "tests.unit.test_dashboard::test_browser_password_login_works_without_basic_auth_dialog"
+    ],
+    "junit_sha256": "ad4e86d36fd215ba4c67dfc2eb66792222015910675ea0723a16dee7a8491478"
+  },
+  "full_not_live": {
+    "windows": {
+      "tests": 2976,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "wall_seconds": 262.43
+    },
+    "ubuntu": "pending target host access; SSH timed out before banner"
+  },
+  "verified_source_members": 901,
+  "windows_wheel": {
+    "commit": "f6bf7643ff85a020ce412208a0431f8e04173cd4",
+    "package_files_equal": 313,
+    "changed_since_ef3a2e1": [
+      "pa_agent/dashboard.py"
+    ],
+    "wheel_sha256": "ff9c9e295d4c6b4e5efa62500653990965855c8b3208af068099c5486628e3ff",
+    "headless_no_qt_ict": true,
+    "console_clis": [
+      "pa-agent-aabb",
+      "pa-agent-aabb-monitor",
+      "pa-agent-backend-aabb",
+      "pa-agent-backup",
+      "pa-agent-codex-worker",
+      "pa-agent-dashboard",
+      "pa-agent-headless",
+      "pa-agent-okx-demo",
+      "pa-agent-paper-report"
+    ]
+  },
+  "critical_ruff": "passed",
+  "deployed": false,
+  "result_artifacts": "dist/pa-vpa-v1-control-f6bf764"
+}

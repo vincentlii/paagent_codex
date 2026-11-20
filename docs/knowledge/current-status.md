@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-20：f6bf764通过Windows候选验收
+
+突破父单ACK后触发失败，数字码随已核验回报进入原入场腿。看板补齐缺控制头和跨源请求的有界拒绝。固定归档2976项非实盘回归通过，313份安装文件和九个CLI已核验。目标Ubuntu仍受SSH握手阻塞，安装版本最后核验为暂停、禁入的536c5a9。完整分析、Demo现场订单组合及前向继续按V01–V05验收。[候选回执](../quality/evidence/pa_vpa_v1_trigger_control_candidate.json)
+
 ## 2026-11-19：本地候选6040972通过Windows复验
 
 加入失败角色的MCP响应审计至CLI进程结束耗时，修复看板拒绝超长控制请求时的Windows连接中止。固定包Windows 2972项通过，313份文件逐字节核验，目标Ubuntu验收待连接恢复。最后一次可验证的现场仍是暂停并禁入的536c5a9；新候选、Demo委托验收及前向均待现场。[候选回执](../quality/evidence/pa_vpa_v1_timeout_dashboard_candidate.json)
