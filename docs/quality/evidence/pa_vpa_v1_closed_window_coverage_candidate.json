@@ -1,0 +1,66 @@
+{
+  "candidate": "dfee86bfbb7dc35a0ac6288bc7f06897fdd4f8df",
+  "files_sha256": {
+    "source.zip": "1034675e26b693406444273c064e0db0db6934002cf428e6ad491bed56ed302d",
+    "pa_agent-0.1.0-py3-none-any.whl": "36c118349fc35445e9d336f00e3c39c849ff1537ca21ffe5c9d11d9145d7df60",
+    "windows-not-live.xml": "2bea8c883132b75efbcf2220d2b364642b2fdb90cdddea6187d23228e2f0a805",
+    "windows-not-live-first.xml": "df52923aae9a6110f7e64bd4419ba5de451d2baa7db4937b27539660d4f92863",
+    "windows-focused.xml": "5f874c05c84f8faf9ef967fed7bf12f70986bba9ae3aae87d01f7430813875eb",
+    "windows-prompt-retest.xml": "26b1438a0159d639feec74b67f928d2e8166d1ae1f03ab7b477cc1462b427476"
+  },
+  "verified_source_members": 902,
+  "first_windows_attempt": {
+    "passed": 2975,
+    "failure": "test_stage2_prompt_assembly_overhead",
+    "baseline_ms": 3.77054,
+    "enabled_ms": 5.0802,
+    "seconds": 369.15
+  },
+  "windows_prompt_retest": 2,
+  "windows_focused_regression": 208,
+  "full_not_live": {
+    "windows": {
+      "tests": 2976,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "wall_seconds": 411.11
+    },
+    "ubuntu": "not run; candidate transfer unavailable"
+  },
+  "windows_wheel": {
+    "commit": "dfee86bfbb7dc35a0ac6288bc7f06897fdd4f8df",
+    "package_files_equal": 313,
+    "changed_since_f6bf764": [
+      "pa_agent/operations/forward_coverage.py",
+      "pa_agent/operations/forward_performance.py"
+    ],
+    "headless_no_qt_ict": true,
+    "console_clis": [
+      "pa-agent-aabb",
+      "pa-agent-aabb-monitor",
+      "pa-agent-backend-aabb",
+      "pa-agent-backup",
+      "pa-agent-codex-worker",
+      "pa-agent-dashboard",
+      "pa-agent-headless",
+      "pa-agent-okx-demo",
+      "pa-agent-paper-report"
+    ],
+    "forward_report_help": true,
+    "wheel_sha256": "36c118349fc35445e9d336f00e3c39c849ff1537ca21ffe5c9d11d9145d7df60"
+  },
+  "critical_ruff": "passed",
+  "deployed": false,
+  "target_observation": {
+    "channel": "Tencent Cloud OrcaTerm",
+    "all_four_application_services_active": true,
+    "ssh_service_and_socket_active": true,
+    "port_22_listening": true,
+    "connection_then_disconnected": true,
+    "public_ssh": "timed out before banner",
+    "fresh_application_projection_verified": false
+  },
+  "result_artifacts": "dist/pa-vpa-v1-coverage-dfee86b"
+}

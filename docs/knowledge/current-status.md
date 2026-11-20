@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-20：dfee86b通过Windows候选复验
+
+修复正式前向报表对已结束冻结窗口的覆盖率读取。收窗截取时段与完成回执，导出时钟校验资格账本。固定归档2976项非实盘回归通过，保留首轮单项耗时失败及复跑回执。腾讯云终端短连确认SSH和四个应用服务运行，公网SSH握手仍超时，目标Ubuntu及新鲜控制和对账状态待验。[候选回执](../quality/evidence/pa_vpa_v1_closed_window_coverage_candidate.json)
+
 ## 2026-11-20：f6bf764通过Windows候选验收
 
 突破父单ACK后触发失败，数字码随已核验回报进入原入场腿。看板补齐缺控制头和跨源请求的有界拒绝。固定归档2976项非实盘回归通过，313份安装文件和九个CLI已核验。目标Ubuntu仍受SSH握手阻塞，安装版本最后核验为暂停、禁入的536c5a9。完整分析、Demo现场订单组合及前向继续按V01–V05验收。[候选回执](../quality/evidence/pa_vpa_v1_trigger_control_candidate.json)
