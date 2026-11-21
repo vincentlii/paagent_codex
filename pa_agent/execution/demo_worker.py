@@ -630,13 +630,19 @@ class DemoWorker:
     def _submit_limit(self, intent, snapshot):
         if self._stopping:
             return
-        if intent.disposition == "trigger" and intent.inst_id not in self.config.trigger_accepted_symbols:
-            self._finish(intent, "trigger_entry_not_live_accepted")
-            return
         mixed = bool(intent.trade_execution_context
                      and intent.trade_execution_context.protection_mode == "stop_market_tp_limit")
-        if mixed and intent.inst_id not in self.config.mixed_exit_accepted_symbols:
-            self._finish(intent, "mixed_exit_not_live_accepted")
+        if mixed:
+            binding = intent.trade_execution_context.protection_binding or "independent"
+            if not any(
+                (entry.inst_id, entry.disposition, entry.protection_binding)
+                == (intent.inst_id, intent.disposition, binding)
+                for entry in self.config.mixed_exit_acceptances
+            ):
+                self._finish(intent, "mixed_exit_not_live_accepted")
+                return
+        elif intent.disposition == "trigger" and intent.inst_id not in self.config.trigger_accepted_symbols:
+            self._finish(intent, "trigger_entry_not_live_accepted")
             return
         if intent.trade_execution_context is not None:
             fees = [f for f in snapshot.fee_schedules if f.inst_id == intent.inst_id

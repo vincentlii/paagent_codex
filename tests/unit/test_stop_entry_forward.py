@@ -36,13 +36,13 @@ def test_stop_limit_cap_is_independent_of_callers_decimal_precision():
         assert StopLimitEntryPolicy().limit_price(D('100'),D('99'),'buy',D('.01'))==D('100.05')
 
 
-def trigger_plan(**changes):
+def trigger_plan(*, mixed=False, **changes):
     from tests.unit.test_demo_plans import intent
     from tests.unit.test_limit_demo_exits import limit_context
     from pa_agent.ai.execution_price_policy import ExecutionPricePolicy
     policy = StopLimitEntryPolicy()
     attached = changes.pop('attached', False)
-    context = limit_context(exit_order_type='stop_market_tp_limit' if attached else None,
+    context = limit_context(exit_order_type='stop_market_tp_limit' if mixed or attached else None,
                             protection_binding='entry_attached' if attached else None,
                             commission_gate='net_rr_v1', min_net_rr='1', stop_entry_policy=policy)
     prices = dict(order_type='突破单', order_direction='做多', entry_price=50200,
@@ -157,6 +157,25 @@ def test_trigger_requires_separate_capability_acceptance(runtime):
     assert not any(c[0] == 'trigger' for c in ex.calls)
 
 
+@pytest.mark.parametrize('attached', [False, True])
+@pytest.mark.parametrize('accepted', [False, True])
+def test_mixed_trigger_uses_only_its_verified_combination(runtime, attached, accepted):
+    from tests.unit.test_mixed_demo_exits import mixed_acceptance
+
+    w, ex, store, spool = setup_trigger(runtime)
+    # A limit receipt for the same protection form cannot authorize a trigger.
+    combination = mixed_acceptance('trigger' if accepted else 'limit', attached=attached)
+    w.config = w.config.model_copy(update={'mixed_exit_acceptances': (combination,),
+        'trigger_accepted_symbols': () if accepted else ('BTC-USDT-SWAP',)})
+    p = trigger_plan(mixed=True, attached=attached)
+    spool.publish(p)
+    w.tick()
+    assert any(c[0] == 'trigger' for c in ex.calls) is accepted
+    if not accepted:
+        assert not store.legs(p.content_digest)
+        assert store.row(p.content_digest)['reason'] == 'mixed_exit_not_live_accepted'
+
+
 @pytest.mark.parametrize('fail_code,visible', [('51008', '51008'), ('50004', None)])
 def test_trigger_parent_failure_preserves_exchange_code_after_ack(runtime, fail_code, visible):
     import json
@@ -185,9 +204,12 @@ def test_entry_rejection_keeps_own_code_without_attributing_it_to_protection(run
 
     from pa_agent.execution.okx_demo import DemoRequestRejected
     from tests.unit.test_independent_demo import plan
+    from tests.unit.test_mixed_demo_exits import mixed_acceptance
 
     w, ex, store, spool = runtime if mode=='limit' else setup_trigger(runtime)
-    w.config = w.config.model_copy(update={'mixed_exit_accepted_symbols': ('BTC-USDT-SWAP',)})
+    w.config = w.config.model_copy(update={
+        'mixed_exit_acceptances': (mixed_acceptance('trigger', attached=True),),
+    })
     p = plan() if mode=='limit' else trigger_plan(attached=mode=='attached_trigger')
     attempts = []
 
@@ -369,8 +391,12 @@ def test_price_grid_v1_keeps_old_breakout_behavior():
 
 def test_native_protection_is_bound_to_trigger_child_fills_not_parent_ack(runtime):
     import json
+    from tests.unit.test_mixed_demo_exits import mixed_acceptance
+
     w, ex, store, spool = setup_trigger(runtime)
-    w.config = w.config.model_copy(update={'mixed_exit_accepted_symbols': ('BTC-USDT-SWAP',)})
+    w.config = w.config.model_copy(update={
+        'mixed_exit_acceptances': (mixed_acceptance('trigger', attached=True),),
+    })
     p = trigger_plan(attached=True)
     spool.publish(p)
     w.tick()

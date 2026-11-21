@@ -55,6 +55,18 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
 
 
+class MixedExitAcceptance(StrictModel):
+    inst_id: str
+    disposition: Literal["limit", "trigger"]
+    protection_binding: Literal["independent", "entry_attached"]
+
+    @model_validator(mode="after")
+    def check_instrument(self) -> Self:
+        if self.inst_id not in MAPPINGS.values():
+            raise ValueError("unsupported_instrument")
+        return self
+
+
 class DemoConfig(StrictModel):
     enabled: bool = False
     entry_enabled: bool = False
@@ -69,7 +81,8 @@ class DemoConfig(StrictModel):
     accepted_symbols: tuple[str, ...] = ()
     independent_accepted_symbols: tuple[str, ...] = ()
     attached_accepted_symbols: tuple[str, ...] = ()
-    mixed_exit_accepted_symbols: tuple[str, ...] = ()
+    mixed_exit_accepted_symbols: tuple[str, ...] = ()  # Historical config shape only.
+    mixed_exit_acceptances: tuple[MixedExitAcceptance, ...] = ()
     trigger_accepted_symbols: tuple[str, ...] = ()
 
     @model_serializer(mode="wrap")
@@ -79,6 +92,8 @@ class DemoConfig(StrictModel):
             value.pop("attached_accepted_symbols", None)
         if not self.mixed_exit_accepted_symbols:
             value.pop("mixed_exit_accepted_symbols", None)
+        if not self.mixed_exit_acceptances:
+            value.pop("mixed_exit_acceptances", None)
         if not self.trigger_accepted_symbols:
             value.pop("trigger_accepted_symbols", None)
         return value
@@ -87,6 +102,8 @@ class DemoConfig(StrictModel):
     def check(self) -> Self:
         if self.notional_usdt != 500 or self.leverage != 3:
             raise ValueError("fixed_500_leverage_3_protocol")
+        if len(set(self.mixed_exit_acceptances)) != len(self.mixed_exit_acceptances):
+            raise ValueError("duplicate_mixed_exit_acceptance")
         if any(
             s not in MAPPINGS.values()
             for s in (self.symbols + self.accepted_symbols + self.independent_accepted_symbols

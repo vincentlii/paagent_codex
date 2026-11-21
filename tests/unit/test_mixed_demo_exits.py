@@ -6,11 +6,19 @@ from decimal import Decimal as D
 import httpx
 import pytest
 
+from pa_agent.execution.demo_contracts import MixedExitAcceptance
 from tests.unit.test_okx_demo_client import client
 from tests.unit.test_independent_demo import runtime as runtime
 from tests.unit.test_limit_demo_exits import limit_context, setup_limit
 
 MODE = "stop_market_tp_limit"
+
+
+def mixed_acceptance(disposition, *, attached, inst_id="BTC-USDT-SWAP"):
+    return MixedExitAcceptance(
+        inst_id=inst_id, disposition=disposition,
+        protection_binding="entry_attached" if attached else "independent",
+    )
 
 
 def mixed_plan(name="mixed", *, attached=False, **changes):
@@ -26,7 +34,7 @@ def setup_mixed(runtime, *, attached=False):
     from tests.unit.test_native_demo_protection import setup_native
 
     w, ex, store, spool = setup_native(runtime) if attached else setup_limit(runtime)
-    w.config = w.config.model_copy(update={"mixed_exit_accepted_symbols": ("BTC-USDT-SWAP",),
+    w.config = w.config.model_copy(update={"mixed_exit_acceptances": (mixed_acceptance("limit", attached=attached),),
                                          "attached_accepted_symbols": ()})
     original = ex.fill if attached else ex.place_oco
     if attached:
@@ -95,20 +103,48 @@ def test_legacy_request_config_bytes_and_new_whitelist_binding():
     assert DemoOrderRequest.model_validate_json(old.model_dump_json()).model_dump_json() == old.model_dump_json()
     old_cfg = DemoConfig()
     assert "mixed_exit_accepted_symbols" not in old_cfg.model_dump(mode="json")
+    assert "mixed_exit_acceptances" not in old_cfg.model_dump(mode="json")
     accepted = DemoConfig(mixed_exit_accepted_symbols=("BTC-USDT-SWAP",))
     assert cutover_fingerprint(old_cfg) != cutover_fingerprint(accepted)
     with pytest.raises(ValueError):
         DemoConfig(mixed_exit_accepted_symbols=("unsupported",))
+    combination = mixed_acceptance("limit", attached=False)
+    exact = DemoConfig(mixed_exit_acceptances=(combination,))
+    assert DemoConfig.model_validate_json(exact.model_dump_json()) == exact
+    assert cutover_fingerprint(exact) != cutover_fingerprint(accepted)
+    with pytest.raises(ValueError, match="duplicate_mixed_exit_acceptance"):
+        DemoConfig(mixed_exit_acceptances=(combination, combination))
+    with pytest.raises(ValueError, match="unsupported_instrument"):
+        mixed_acceptance("limit", attached=False, inst_id="unsupported")
 
 
 @pytest.mark.parametrize("attached", [False, True])
 def test_mixed_rejects_legacy_acceptance_before_any_entry(runtime, attached):
     w, ex, store, spool = setup_limit(runtime)
-    w.config = w.config.model_copy(update={"attached_accepted_symbols": ("BTC-USDT-SWAP",)})
+    w.config = w.config.model_copy(update={
+        "attached_accepted_symbols": ("BTC-USDT-SWAP",),
+        "mixed_exit_accepted_symbols": ("BTC-USDT-SWAP",),
+    })
     p = mixed_plan(attached=attached)
     spool.publish(p)
     w.tick()
     assert store.row(p.content_digest)["reason"] == "mixed_exit_not_live_accepted"
+    assert not ex.calls
+
+
+@pytest.mark.parametrize("received", [
+    mixed_acceptance("limit", attached=True),
+    mixed_acceptance("trigger", attached=False),
+    mixed_acceptance("limit", attached=False, inst_id="ETH-USDT-SWAP"),
+])
+def test_limit_with_independent_mixed_exit_requires_exact_combination(runtime, received):
+    w, ex, store, spool = setup_limit(runtime)
+    w.config = w.config.model_copy(update={"mixed_exit_acceptances": (received,)})
+    p = mixed_plan()
+    spool.publish(p)
+    w.tick()
+    assert store.row(p.content_digest)["reason"] == "mixed_exit_not_live_accepted"
+    assert not store.legs(p.content_digest)
     assert not ex.calls
 
 
@@ -158,7 +194,7 @@ def test_mixed_partial_unknown_restart_keeps_exact_reserved_budget(runtime, atta
     assert store.plan_exposure(p.content_digest).reserved_exit == D(".4")
     w.close()
     # Removing permission must never disable management of an existing plan.
-    cfg = w.config.model_copy(update={"mixed_exit_accepted_symbols": ()})
+    cfg = w.config.model_copy(update={"mixed_exit_acceptances": ()})
     restored = DemoWorker(cfg, w.paths, ex, store, spool, now_ms=lambda: ex.now)
     try:
         restored.request_shutdown()

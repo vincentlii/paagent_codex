@@ -24,6 +24,8 @@ F2b新增显式Profile选择`evidence_transport_policy=stable_forward_evidence_v
 
 新 `exit_order_type=stop_market_tp_limit` 使用last触发市价SL、原价限价TP。应急使用reduce-only市价，实际回报和数量归属完整核对，触发/ACK不等于成交。TP未成交、滑点、资金费风险继续披露。新能力使用独立验收名单，不能凭旧双限价验收证书放行。
 
+混合退出的新入场逐笔按 `mixed_exit_acceptances` 匹配执行品种、入场方式（`limit` / `trigger`）以及冻结的保护绑定（`independent` / `entry_attached`）。同品种的其他组合及旧品种名单均不产生新许可。配置只加入已有独立现场回执的组合，非空名单进入切换指纹。空名单保持旧序列化。历史请求及其保护由原计划继续管理。
+
 新 `commission_gate=net_rr_v1` 要求净收益为正、净收益/净风险至少冻结值。首版最低1.0。未校准p保留为原始候选和诊断，既有毛Trader Equation保留。普通限价不保证maker；费用采用每腿确定成交类型，无法保证被动则保守取费率，不计返佣。滑点与资金费未知不填零。
 
 突破使用stop-limit，last触发，最差入场距离不超过触发价5bps且不超过原结构风险0.1R，向严格侧按真实tick取整。父algo与入场child明确区分于退出child，TTL同时管理待触发母单和未成交入场余量。跳空超限不追市价，OHLC无法证明顺序或排队成交时保留不确定。

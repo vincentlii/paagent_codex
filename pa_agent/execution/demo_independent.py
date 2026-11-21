@@ -92,9 +92,6 @@ class IndependentPlanManager:
             return
         mixed = bool(intent.trade_execution_context
                      and intent.trade_execution_context.protection_mode == "stop_market_tp_limit")
-        if mixed and intent.inst_id not in w.config.mixed_exit_accepted_symbols:
-            w._finish(intent, "mixed_exit_not_live_accepted")
-            return
         if (intent.trade_execution_context and intent.trade_execution_context.protection_binding
                 and not mixed and intent.inst_id not in w.config.attached_accepted_symbols):
             w._finish(intent, "attached_protection_not_live_accepted")
