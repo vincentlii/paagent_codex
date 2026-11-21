@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-逐项核对使用本地候选源码 `cf88099ff8bbbf81b05e2c9496886787ccb8f1aa`。原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。三份源文件摘要及原候选身份见[交付回执][artifact]，原候选的直接测试在[Windows JUnit][junit]。后续I09a/I09b、V01两类探针和Dashboard回环修复已包含在 `1df25f3` [安装候选][current-artifact]和[2915项回归][current-junit]。`9db7389`另纳入安装边界及调度锚点，Windows与目标Ubuntu各通过完整2932项，源码和wheel来自同一提交。[当前交接清单](evidence/pa_vpa_v1_forward_anchors_artifact.json) [Ubuntu工程验收](evidence/pa_vpa_v1_linux_acceptance.json) 后续I02已取得当前XAU父子回报并修复恢复校验，最终8eba059的Windows与目标Ubuntu各通过2966项及安装包核验，阶段证据详见[阶段台账][phases]。表中“本地”只表示对应行为有源码、记录或测试证据。I11实际网络及凭据处理、I12切换与V01–V05剩余验收保持开放。
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前固定候选 `cf4071a` 的Windows和目标Ubuntu各通过2983项非实盘回归，核对相同的904份源码和313份安装文件。生产仍为已授权安装的 `536c5a9`，Host暂停且Demo禁入。`cf4071a` 的现场更新、I11剩余认证与凭据处理、V01–V05按各自证据继续验收。[当前Windows回执][exact-windows] [当前Ubuntu回执][exact-linux]
 
 ## 审查报告73个子项
 
@@ -9,7 +9,7 @@
 | 子项 | 本轮可核对的结果 | 剩余范围 |
 | --- | --- | --- |
 | K1 硬禁令压缩机会 | I01/I02。F1a交付对比覆盖趋势限价、合法突破及neutral区间单侧边界。用[政策/角色回归][trader]与[突破回归][stop]核对机会和订单同权。 | B01/B02保留角色分工与高潮限制。D04逆势等新权限，D05管理。V03抽查实际模型是否误拒。 |
-| K2 教材入场方式不能执行 | I02/E07。连同[stop-limit入场及恢复][stop]和F3h最坏价资格，检查待触发计划、越限、成交和剩余保护。 | D04立即市价。V01逐品种的trigger及mixed-exit组合。 |
+| K2 教材入场方式不能执行 | I02/E07。连同[stop-limit入场及恢复][stop]和F3h最坏价资格，检查待触发计划、越限、成交和剩余保护。`cf4071a` 在执行入口按品种、入场方式和保护绑定精确核对mixed-exit许可。[当前Windows回执][exact-windows] | D04立即市价。V01逐品种逐组合取证后填写对应许可。 |
 | K3 PA与VPA目标张力 | I01/B01。F1a、F2a实际交付中，普通PA看价格，联合读取已验收VPA并可解释对同一候选的支持或挑战。[交付回归][delivery] | V03实际采用方式。D08独立归因。 |
 | K4 XAU量能代表性 | I04。单交易所永续范围、时段、星期×小时、历史覆盖和未知值进入VPA与record。[量能数据回归][volume] | V01真实产品与分页。D07全球黄金、现货及GC。 |
 | K5 信息过载 | I01/I05。F1a清理职责冲突，F2b静态优先、重复取证回执和完整资源逐字段校验。[正常链使用回归][codex] | B05保留完整知识。V02用量、V03专业效果，D08省读对照。 |
@@ -29,7 +29,7 @@
 | A5 吞吐和可用性 | I05/I07/E13。候选单并发；提交、启动、重试时效和耗尽/短限流/未知分类经I07各阶段测试。[运行回归][runtime] [覆盖回归][coverage] | D01额度/后端，D02降级。V02验证性能，失败继续排查。 |
 | A6 主周期写死 | I04/B04。1h主周期，4h和日线原始事实、指标、冻结身份与记录往返。[多HTF回归][htf] | D07周线/任意主周期。V01现场交付。 |
 | A7 跨所执行 | I04/I08。F3b–F3d冻结双报价、提交前报价、分位和单边触价；Demo真实、公共路径和反事实分别查询。[跨所回归][basis] [复盘集成][review] | V01/V04真实两边路径。D07切源，D09实盘配对；仍有客观路径差。 |
-| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]加I12c安装回执。 | B06兼容，D10活跃历史路径与独立ICT迁包。I10 Linux复验。 |
+| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]及当前候选I10目标Ubuntu工程回归已核验。[当前Ubuntu回执][exact-linux] | B06兼容，D10活跃历史路径与独立ICT迁包。I12当前候选现场安装。 |
 | A9 知识与实现漂移 | I06/I09。F1e同步规范入口、ADR编号与当前/历史状态；本表从当前候选复核。[治理回执][governance] | 按后续事实维护状态；真实运行保持V01–V05。 |
 
 ### Codex、Runtime Skills与MCP
@@ -162,6 +162,8 @@ I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校
 
 隔离恢复验证了六库、三品种冻结任务、三代Demo计划回执及持锁拒绝备份。生产排空后另完成两套真实备份及四个现有库的独立恢复，逐行逻辑摘要与源库相同。[双备份演练](evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json) [生产备份回执](evidence/pa_vpa_v1_i12_production_backup.json)
 
+`cf4071a` 更新使用相同的发布脚本、环境锁和Runtime资产。出站隔离沿用现有配置，安装后核对部署字节和权限。16项安装器定向回归覆盖活动或无法查询的服务阻断、wheel校验和安装路径。新预检发现线上已有前向观察库，更新时应按停写后的实际库状态比较备份和独立恢复。当前隔离演练已验证4种前向库组合和5种破损场景，实际停写和一致备份须在本次更新授权后执行。[I12g阶段核对](pa_vpa_v1_implementation.md#i12g-cf4071a-维护预检与前向账本恢复复核)
+
 V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、真实分页和八周量能缓存。每个OKX公开映射取得99个共同闭盘及一份时间可比的盘口。已安装版本再次核对三品种近期闭盘、tick及来源身份，覆盖K4/A6/A7与P2.7/P4.6/P4.7的对应数据路径。[公开市场回执][public-market] [暂停安装回执](evidence/pa_vpa_v1_i12_paused_install.json)
 
 V01的私有预验收入口保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。固定536c5a9使用目标Demo账户完成23次GET。三品种规格与费率、时钟、全覆盖和空仓空单已取证，真实新组合订单回报继续按V01验收。[私有只读预检](evidence/pa_vpa_v1_v01_candidate_private_preflight.json)
@@ -178,8 +180,8 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [phases]: pa_vpa_v1_implementation.md
 [artifact]: evidence/pa_vpa_v1_i12_artifact.json
 [junit]: evidence/pa_vpa_v1_i12_windows.xml
-[current-artifact]: evidence/pa_vpa_v1_probe_artifact.json
-[current-junit]: evidence/pa_vpa_v1_probe_windows.xml
+[exact-windows]: evidence/pa_vpa_v1_exact_capability_candidate.json
+[exact-linux]: evidence/pa_vpa_v1_exact_capability_linux.json
 [public-market]: evidence/pa_vpa_v1_local_public_market_probe.json
 [linux-handoff]: ../linux_headless_deployment.md#7-更新与回滚
 [handoff-artifact]: evidence/pa_vpa_v1_linux_handoff_artifact.json
