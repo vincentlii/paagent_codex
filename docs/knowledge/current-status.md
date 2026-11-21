@@ -20,7 +20,7 @@ verification_scope:
 
 ## 2026-11-21：混合退出独立组合许可
 
-新混合入场同时匹配品种、入场方式与冻结保护绑定，旧品种名单不再为新混合订单提供许可。旧请求按原协议续管。候选 `cf4071a` 的Windows 2983项非实盘及独立安装通过，接替 `dfee86b` 继续目标Ubuntu验收。现场尚未切换，V01实际组合与其余前向门槛仍开放。[候选回执](../quality/evidence/pa_vpa_v1_exact_capability_candidate.json)
+新混合入场同时匹配品种、入场方式与冻结保护绑定，旧品种名单不再为新混合订单提供许可。旧请求按原协议续管。固定 `cf4071a` 的Windows和目标Ubuntu各2983项非实盘，均通过独立安装。现场只读复核 `536c5a9` 暂停79、队列零，Demo禁入、空仓空单。候选切换待授权，V01实际组合与其余前向门槛仍开放。[Windows回执](../quality/evidence/pa_vpa_v1_exact_capability_candidate.json) [目标Ubuntu回执](../quality/evidence/pa_vpa_v1_exact_capability_linux.json)
 
 ## 2026-11-20：dfee86b通过目标Ubuntu候选验收
 

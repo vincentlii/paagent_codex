@@ -1,0 +1,50 @@
+{
+  "candidate": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "target": "Tencent Cloud Lighthouse Ubuntu",
+  "channel": "OrcaTerm TAT and instance file manager",
+  "intake_sha256": "b3e43baf2e0422135d98f01e5958bf3822c4f142d5b6b557d168b0d8ea6c5a69",
+  "source_sha256": "d4f9d44e59e4dad7ca46744537ade40ca888ca133dbae997009f23f5319450e6",
+  "lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "source_members": 904,
+  "source_verified_after": true,
+  "ubuntu_not_live": {
+    "exit": 0,
+    "passed": 2983,
+    "live_deselected": 7,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wall_seconds": 192.75
+  },
+  "ubuntu_wheel": {
+    "sha256": "2fdec772cf8bf5c7c61cc79908c370828d5f8f406fbe1d535d488a93e1a9e206",
+    "package_files_equal": 313,
+    "resource_files_equal": 51,
+    "headless_no_qt_ict": true,
+    "cli_help_passed": 9,
+    "forward_report_help_passed": true,
+    "critical_ruff": "passed"
+  },
+  "raw_remote_receipt": {
+    "path": "/home/ubuntu/pa-vpa-result-cf4071a.zip",
+    "sha256": "48f72682405a1935b1261dfbbc3d5339bf3d758a3e4d1093bd86f0dd045804ce",
+    "observed_from": "remote result.json, parsed JUnit summary, wheel and CLI output"
+  },
+  "production_read_only": {
+    "commit": "536c5a9",
+    "host": "paused",
+    "generation": 79,
+    "queued": 0,
+    "running": 0,
+    "unfinished": 0,
+    "demo_entry_enabled": false,
+    "demo": "ready",
+    "coverage_true_count": 7,
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0,
+    "host_projection_age_ms": 148,
+    "demo_projection_age_ms": 6512,
+    "formal_candidate_installed": false
+  }
+}
