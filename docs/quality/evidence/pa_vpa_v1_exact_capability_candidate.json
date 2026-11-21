@@ -1,0 +1,49 @@
+{
+  "candidate": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "replaces_cutover_candidate": "dfee86b",
+  "files_sha256": {
+    "source.zip": "d4f9d44e59e4dad7ca46744537ade40ca888ca133dbae997009f23f5319450e6",
+    "pa_agent-0.1.0-py3-none-any.whl": "2fdec772cf8bf5c7c61cc79908c370828d5f8f406fbe1d535d488a93e1a9e206",
+    "windows-not-live.xml": "df51452db17c3a9789b8b236476e4d6aea9f4ee1e68f217d33613b576023b42d",
+    "pa-vpa-intake-cf4071a.zip": "b3e43baf2e0422135d98f01e5958bf3822c4f142d5b6b557d168b0d8ea6c5a69"
+  },
+  "verified_source_members": 904,
+  "windows_focused_regression": 251,
+  "full_not_live": {
+    "windows": {
+      "tests": 2983,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "live_deselected": 7,
+      "wall_seconds": 215.7
+    },
+    "ubuntu": "pending; console login required and public SSH timed out"
+  },
+  "windows_wheel": {
+    "commit": "cf4071a7465a07e08401d2840178e3386eb5b765",
+    "package_files_equal": 313,
+    "changed_since_dfee86b": [
+      "pa_agent/execution/demo_contracts.py",
+      "pa_agent/execution/demo_independent.py",
+      "pa_agent/execution/demo_worker.py"
+    ],
+    "headless_no_qt_ict": true,
+    "console_clis": [
+      "pa-agent-aabb",
+      "pa-agent-aabb-monitor",
+      "pa-agent-backend-aabb",
+      "pa-agent-backup",
+      "pa-agent-codex-worker",
+      "pa-agent-dashboard",
+      "pa-agent-headless",
+      "pa-agent-okx-demo",
+      "pa-agent-paper-report"
+    ],
+    "forward_report_help": true,
+    "wheel_sha256": "2fdec772cf8bf5c7c61cc79908c370828d5f8f406fbe1d535d488a93e1a9e206"
+  },
+  "critical_ruff": "passed",
+  "deployed": false,
+  "result_artifacts": "dist/pa-vpa-v1-capability-cf4071a"
+}

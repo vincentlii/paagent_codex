@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-21：混合退出独立组合许可
+
+新混合入场同时匹配品种、入场方式与冻结保护绑定，旧品种名单不再为新混合订单提供许可。旧请求按原协议续管。候选 `cf4071a` 的Windows 2983项非实盘及独立安装通过，接替 `dfee86b` 继续目标Ubuntu验收。现场尚未切换，V01实际组合与其余前向门槛仍开放。[候选回执](../quality/evidence/pa_vpa_v1_exact_capability_candidate.json)
+
 ## 2026-11-20：dfee86b通过目标Ubuntu候选验收
 
 腾讯云TAT和文件管理器完成固定归档的传输及隔离验收。Windows、目标Ubuntu各2976项非实盘通过，313份安装文件、九个CLI和前向报表入口均通过。现场读取的536c5a9仍暂停、禁入，新鲜对账空仓空单。目标Ubuntu验收已闭环，应用目录尚未切换，V01真实分析与订单组合及V02–V05继续验收。[目标Ubuntu回执](../quality/evidence/pa_vpa_v1_closed_window_coverage_linux.json)
