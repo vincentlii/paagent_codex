@@ -1035,6 +1035,53 @@ def test_pause_during_snapshot_preparation_blocks_submission(tmp_path) -> None:
     assert source.connected == 1
 
 
+@pytest.mark.parametrize("scenario", ["running", "paused", "pause_during_fetch"])
+def test_once_cli_respects_current_frozen_candidate_control(tmp_path, monkeypatch, scenario):
+    import json
+
+    from pa_agent import headless
+    from pa_agent.operations.forward_candidate import candidate_definition
+
+    monitor, _, _, service, _ = _native_monitor(tmp_path)
+    candidate = candidate_definition(joint_stage2_effort="high")
+    control = candidate["runtime_control"]
+    control["desired_state"] = "paused" if scenario == "paused" else "running"
+    control_path = monitor._paths.runtime_control_path
+    control_path.parent.mkdir(parents=True)
+    control_path.write_text(json.dumps(control), encoding="utf-8")
+    if scenario == "paused":
+        monitor._control_store.request_run_once(expected_generation=0, actor="dashboard")
+    elif scenario == "pause_during_fetch":
+        def source_factory(_asset):
+            monitor._control_store.set_desired_state("paused", actor="operator")
+            return _BinanceSource()
+        monitor._source_factory = source_factory
+    monitor._settings.analysis_pipeline = Settings.model_validate(candidate["settings"]).analysis_pipeline
+    monitor._backend_switcher = lambda mode: mode == "codex_only"
+    monkeypatch.setattr(headless, "build_headless_monitor", lambda *_: monitor)
+    monkeypatch.setattr(headless, "load_runtime_settings", lambda _: SimpleNamespace(settings=monitor._settings))
+    monkeypatch.setattr(headless, "validate_headless_configuration", lambda *_: [])
+    monkeypatch.setattr("pa_agent.util.logging.configure_logging", lambda **_: None)
+
+    try:
+        # The replacement analysis service captures admissions without a model or exchange call.
+        assert headless.main(["--once", "--state-dir", str(tmp_path / "state")]) == 1
+
+        if scenario != "running":
+            assert service.submitted == []
+            if scenario == "paused":
+                assert not monitor._paths.runtime_status_path.exists()
+        else:
+            assert {task.symbol for task in service.submitted} == {"XAUUSDT", "BTCUSDT", "ETHUSDT"}
+            for task in service.submitted:
+                payload = task.payload
+                assert payload.analysis_backend_mode == "codex_only"
+                assert payload.analysis_profile_fingerprint == control["profile_fingerprint"]
+                assert payload.analysis_backend_identity["role_reasoning_effort"]["stage2"] == "high"
+    finally:
+        monitor.shutdown()
+
+
 def test_backend_control_applies_only_after_scheduler_is_idle(tmp_path) -> None:
     applied = []
     monitor, _source, _audit, service, _clock = _monitor(tmp_path)

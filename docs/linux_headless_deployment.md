@@ -306,6 +306,8 @@ sudo -u pa-agent env $COMMON_ENV "$BIN/pa-agent-headless" --probe-data
 sudo -u pa-agent env $COMMON_ENV "$BIN/pa-agent-headless" --once
 ```
 
+`--once` 使用当前运行控制的后端、分析配置和执行政策。控制状态必须为运行，取完数据后提交前会重新核对状态。验证时使用独立状态目录。已经暂停的常驻 Host 使用看板的“Run Once”单独提交一次，保持其余调度暂停。
+
 4. 查看 paper 账户、订单和研究 disposition：
 
 ```bash

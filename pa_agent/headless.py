@@ -437,7 +437,7 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="probe configured market data without calling the AI provider",
     )
-    mode.add_argument("--once", action="store_true", help="analyze the latest closed snapshot once")
+    mode.add_argument("--once", action="store_true", help="analyze the latest closed snapshots once while running")
     parser.add_argument("--settings", type=Path, help="settings JSON path")
     parser.add_argument("--state-dir", type=Path, help="writable runtime state directory")
     parser.add_argument("--prompt-dir", type=Path, help="read-only prompt asset directory")
@@ -488,6 +488,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             sort_keys=True,
         ))
         return 0 if results and all(result.success for result in results) else 1
+    if args.once:
+        from pa_agent.operations.runtime_state import RuntimeControlStore
+
+        control = RuntimeControlStore(paths.runtime_control_path).read()
+        if control.error or control.desired_state != "running":
+            print("One-shot analysis requires an unpaused runtime control.", file=sys.stderr)
+            return 1
 
     from pa_agent.util.logging import configure_logging
 
@@ -508,7 +515,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             previous_handlers[value] = signal.signal(value, request_stop)
     try:
         if args.once:
-            cycle = monitor.poll_once()
+            cycle = monitor.poll_once_from_control()
+            if cycle is None:
+                return 1
             idle = monitor.wait_idle(
                 analysis_batch_timeout_seconds(
                     settings.monitoring,

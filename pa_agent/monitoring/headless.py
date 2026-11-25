@@ -219,6 +219,18 @@ class HeadlessMonitor:
     def request_stop(self) -> None:
         self._stop.set()
 
+    def poll_once_from_control(self) -> PollCycleResult | None:
+        """Run the CLI batch under the current control without consuming a paused request."""
+        control = self._control_store.read()
+        if control.desired_state != "running":
+            logger.warning("One-shot analysis blocked by runtime control: %s", control.error or "paused")
+            return None
+        paused, error = self._apply_control(control, verify_latest=True)
+        if paused:
+            logger.warning("One-shot analysis blocked by runtime control: %s", error or "paused")
+            return None
+        return self.poll_once(submission_allowed=self._submission_matches_applied_control)
+
     def poll_once(
         self,
         *,
