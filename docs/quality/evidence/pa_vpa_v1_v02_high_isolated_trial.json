@@ -1,0 +1,196 @@
+{
+  "candidate": "6f47a4f9505ac7b508e18e9993ea74359f1c1c9b",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "machine": "Windows",
+  "sample_origin": "manual",
+  "authorized_symbols": [
+    "XAUUSDT",
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "max_snapshot_attempts_per_symbol": 1,
+  "fast": false,
+  "host_exit": 0,
+  "paused": true,
+  "execution_enabled": false,
+  "production_mutation": false,
+  "orders_submitted": 0,
+  "counts_as_v02_natural_sample": false,
+  "started_at_utc": "2026-11-25T16:46:00.645227+00:00",
+  "finished_at_utc": "2026-11-25T16:56:21.354263+00:00",
+  "local_receipt_sha256": "d351c305ac09ce66d1744d2ef99c0dd7b81343d1f46f705245d576cab24b7311",
+  "isolated_worker_stopped": true,
+  "isolated_auth_logged_out_file_absent": true,
+  "samples": [
+    {
+      "symbol": "XAUUSDT",
+      "source": "binance_usdm",
+      "timeframe": "1h",
+      "source_close_ms": 1795622400000,
+      "task_id": "b80b830318596f4d6e2c11e7bfea386d8db7250e5b79fde0bf4afe55a00135d4",
+      "run_id": "d3892e8dfb4048a9a8853ef0f278cd35",
+      "snapshot_hash": "1ad355d902a62d3ad61a9014cd53cfd139203ea34ff2ce22724ebd022a9b7c60",
+      "cohort_id": "28e1955962d5537ef8e2e5f1210efb19f82382173d894c2463f920edb03cdef9",
+      "analysis_status": "completed_with_warnings",
+      "decision": "wait",
+      "snapshot_attempts": 1,
+      "known_reported_tokens": {
+        "prompt_tokens": 330090,
+        "cached_prompt_tokens": 60928,
+        "completion_tokens": 8280,
+        "total_tokens": 338370
+      },
+      "warnings": [
+        {
+          "stage": "stage1",
+          "code": "stage1_quality",
+          "message": "key_signals[0] contains an unbounded new-high/new-low claim; cite a concrete K#-K# comparison or a matching PA.PAIR/PA.WINDOW/PA.COMPARE fact"
+        },
+        {
+          "stage": "vpa_evidence",
+          "code": "professional_prose_warning",
+          "message": "vpa_report.observations[1].interpretation unverified comparator claim: multiple evidence selectors cannot be bound uniquely; vpa_report.hypothesis_assessments[0].reason unverified comparator claim: multiple evidence selectors cannot be bound uniquely"
+        }
+      ],
+      "record_sha256": "d04ac909ad581a89cdf8df41908c99a84b6795697f0d13228c1447421ca8296a",
+      "terminal_node": "10.2",
+      "queue_latency_ms": 0,
+      "execution_latency_ms": 199188,
+      "roles": {
+        "stage1": {
+          "total_tokens": 110873,
+          "backend_wall_ms": 89172,
+          "initial_context_bytes": 4169,
+          "mcp_payload_bytes": 206872,
+          "evidence_mcp_call_count": 1
+        },
+        "vpa_evidence": {
+          "total_tokens": 52377,
+          "backend_wall_ms": 53437,
+          "initial_context_bytes": 2975,
+          "mcp_payload_bytes": 91792,
+          "evidence_mcp_call_count": 1
+        },
+        "stage2": {
+          "total_tokens": 175120,
+          "backend_wall_ms": 56266,
+          "initial_context_bytes": 4767,
+          "mcp_payload_bytes": 418579,
+          "evidence_mcp_call_count": 1
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "source": "binance_usdm",
+      "timeframe": "1h",
+      "source_close_ms": 1795622400000,
+      "task_id": "6ae0c93c335a040d68e39d07dfb664a06f013f6fd6fed88762024d4019064993",
+      "run_id": "aed3ac49d7ab405f904dbff99f87ed67",
+      "snapshot_hash": "5416a61e2338eeda23799bd40b931ffa9de6e4b8f9b24b94e1ba243c9d3700dc",
+      "cohort_id": "28e1955962d5537ef8e2e5f1210efb19f82382173d894c2463f920edb03cdef9",
+      "analysis_status": "completed_with_warnings",
+      "decision": "wait",
+      "snapshot_attempts": 1,
+      "known_reported_tokens": {
+        "prompt_tokens": 328426,
+        "cached_prompt_tokens": 60800,
+        "completion_tokens": 8695,
+        "total_tokens": 337121
+      },
+      "warnings": [
+        {
+          "stage": "vpa_evidence",
+          "code": "professional_prose_warning",
+          "message": "vpa_report.observations[0].interpretation unverified comparator claim: evidence subject unavailable; vpa_report.observations[0].interpretation unverified comparator claim: multiple evidence selectors cannot be bound uniquely; vpa_report.observations[1].interpretation unverified comparator claim: multiple evidence selectors cannot be bound uniquely; ... (1 more)"
+        }
+      ],
+      "record_sha256": "5ddacb39158ead4e5c5b1e7506583a1278ce5673a30a8b52222fa919a34a63b0",
+      "terminal_node": "9.0P",
+      "queue_latency_ms": 194344,
+      "execution_latency_ms": 202172,
+      "roles": {
+        "stage1": {
+          "total_tokens": 110152,
+          "backend_wall_ms": 90656,
+          "initial_context_bytes": 4169,
+          "mcp_payload_bytes": 207172,
+          "evidence_mcp_call_count": 1
+        },
+        "vpa_evidence": {
+          "total_tokens": 51952,
+          "backend_wall_ms": 45703,
+          "initial_context_bytes": 2975,
+          "mcp_payload_bytes": 90561,
+          "evidence_mcp_call_count": 1
+        },
+        "stage2": {
+          "total_tokens": 175017,
+          "backend_wall_ms": 65640,
+          "initial_context_bytes": 4767,
+          "mcp_payload_bytes": 418511,
+          "evidence_mcp_call_count": 1
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "source": "binance_usdm",
+      "timeframe": "1h",
+      "source_close_ms": 1795622400000,
+      "task_id": "66433cedbfb2826a109c66f3a242e6386930b77397719d8adf2a8d39fa1820d7",
+      "run_id": "e6db8b94ab7049648d9a6da6b600d989",
+      "snapshot_hash": "937aa380f88c46023d8f1fc00f3e14fc391883b9eda74e2bc64b8f1983f31a45",
+      "cohort_id": "28e1955962d5537ef8e2e5f1210efb19f82382173d894c2463f920edb03cdef9",
+      "analysis_status": "completed_with_warnings",
+      "decision": "wait",
+      "snapshot_attempts": 1,
+      "known_reported_tokens": {
+        "prompt_tokens": 325394,
+        "cached_prompt_tokens": 60800,
+        "completion_tokens": 9054,
+        "total_tokens": 334448
+      },
+      "warnings": [
+        {
+          "stage": "vpa_evidence",
+          "code": "professional_prose_warning",
+          "message": "vpa_report.observations[0].interpretation unverified comparator claim: evidence subject unavailable"
+        }
+      ],
+      "record_sha256": "3415180b9356cdc1804dd7a5b8efea68cc63c101e178868c442e70ed55746c9b",
+      "terminal_node": "9.0P",
+      "queue_latency_ms": 392125,
+      "execution_latency_ms": 209391,
+      "roles": {
+        "stage1": {
+          "total_tokens": 110661,
+          "backend_wall_ms": 84750,
+          "initial_context_bytes": 4169,
+          "mcp_payload_bytes": 206389,
+          "evidence_mcp_call_count": 1
+        },
+        "vpa_evidence": {
+          "total_tokens": 51579,
+          "backend_wall_ms": 65796,
+          "initial_context_bytes": 2926,
+          "mcp_payload_bytes": 85299,
+          "evidence_mcp_call_count": 1
+        },
+        "stage2": {
+          "total_tokens": 172208,
+          "backend_wall_ms": 58688,
+          "initial_context_bytes": 4734,
+          "mcp_payload_bytes": 409669,
+          "evidence_mcp_call_count": 1
+        }
+      }
+    }
+  ],
+  "independent_codex_threads": 9,
+  "confirmed_htf_bars": {
+    "4h": 60,
+    "1d": 60
+  },
+  "pipeline": "analysis_pipeline_v1:pa_vpa_joint"
+}
