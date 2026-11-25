@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-25：联合 Stage 2 `high` 候选通过双平台工程验收
+
+`7d671c4`保留超时前已成功组装的基线回执，并提供显式`high`候选，新Profile和cohort与原候选独立。Fast关闭，完整知识、VPA交接和背景保留。Windows与目标Ubuntu分别通过2984项非实盘和313份安装文件核验。VPS应用读回仍为`cf4071a`。`high`真实分析、Demo订单及前向窗口继续待验。[Windows回执](../quality/evidence/pa_vpa_v1_v02_high_windows.json) [目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v02_high_linux.json)
+
 ## 2026-11-25：`cf4071a` 三品种暂停分析验收
 
 恢复Host读取已验证的Conda公开CA证书后，线上三品种的1h、4h和日线公开探针通过。联合分析XAU与BTC完整结束为等待，ETH联合Stage 2超时，正式判断为空。这些手工样本保留性能与质量警告，V02自然运行仍未开展。现场第82代分析暂停，Demo禁入、完整对账、空仓空单。 [现场分析核对](../quality/pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对)

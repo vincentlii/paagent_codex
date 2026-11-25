@@ -43,8 +43,8 @@
 | R5 变化价格在知识前 | I05/E11。F2b完整基线的传输顺序知识优先，原canonical身份逐字段复原。[Codex链回归][codex] | V02真实缓存命中。 |
 | R6 首Prompt动态摘要 | I05/E11。F2b稳定角色说明在动态任务身份前，首轮实际字节、取证响应与供应方usage分别保存。[Codex链回归][codex] | V02真实首轮/全程用量。 |
 | R7 每任务cwd | E11/B06。沿用每任务隔离，F2a检查会话模式暨身份。[Codex链回归][codex] | V02观察成本，D08跨任务缓存归因。 |
-| R8 多轮上下文和token | I05/E12。F2b角色内无损去重，重复MCP回执、审计失败重发及I09b正式观察报表有回归。[Codex链回归][codex] [阶段台账][phases] | B05完整必读内容。V02实测。 |
-| R9 Stage1推理迟延 | I05/E03。候选Stage1 high、独立会话；已安装版本首次XAU Stage1校验通过，耗时91.8秒。同次Stage 2触及300秒预算。[Codex链回归][codex] [现场回执](evidence/pa_vpa_v1_v01_xau_paused_task.json) | V02整体墙钟、自然覆盖及V03三品种专业复核。 |
+| R8 多轮上下文和token | I05/E12。F2b角色内无损去重，重复MCP回执、审计失败重发及I09b正式观察报表有回归。V02a修复超时后成功基线回执丢失并保留未知边界。[Codex链回归][codex] [阶段台账][phases] | B05完整必读内容。V02自然运行实测。 |
+| R9 Stage1推理迟延 | I05/E03。候选Stage1 high、独立会话。已安装`cf4071a`的XAU/BTC完成，Stage 2分别占59.7%和65.3%墙钟，ETH同角色超时。V02a用新的任务身份选联合Stage 2 `high`。[现场分析核对](pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对) [候选复验](evidence/pa_vpa_v1_v02_high_windows.json) | V02新档位整体墙钟、自然覆盖及V03三品种专业复核。 |
 | R10 Fast成本 | E01。前向Profile冻结Fast关，设置不接受与该Profile矛盾的Fast配置。[候选回归][candidate] [Codex链回归][codex] | V02真实requested/effective用量。 |
 | R11 无告警 | I07。低覆盖、长时熔断/认证阻断走Host WARN和Dashboard横幅。[运行回归][runtime] [界面回归][dashboard] | 当前渠道为日志/看板。V02真实触发。 |
 | R12 耗尽与短时限流混类 | I07。保留安全诊断子类和既有熔断策略，网络/认证/预算另列。[失败回归][failure] | D01配额策略。V02实际类别分布。 |
@@ -142,7 +142,7 @@
 | P3.7 决策姿态 | E04直接选择balanced，Profile冻结。[候选回归][candidate] | D08姿态对照，V03原输出。 |
 | P4.1 缓存排序 | E11稳定文本靠前、资源canonical身份不变；保留任务cwd隔离。[Codex链回归][codex] | V02测实际缓存及完整使用。 |
 | P4.2 续接与fresh | E02选fresh全基线；用旧协议回归保护原续接。[Codex链回归][codex] [完整记录][golden] | D08配对；V02/V03实际效果。 |
-| P4.3 模型与Fast | E01/E03选择high/high/xhigh、Fast关、角色同档位修复。[Codex链回归][codex] | D08多臂，V02实际支持与用量。 |
+| P4.3 模型与Fast | E01/E03基线选high/high/xhigh，Fast关，角色同档位修复。V02a显式生成high/high/high的新候选供单版本实测。[Codex链回归][codex] [候选复验](evidence/pa_vpa_v1_v02_high_windows.json) | D08多臂，V02实际档位、用量与耗时，V03专业判断。 |
 | P4.4 额度调度 | E13单并发、无额外错峰、动态停用关；三处预算和stale_before_retry。[运行回归][runtime] [覆盖回归][coverage] | D01额外配额/回退，V02运行。 |
 | P4.5 VPA降级 | I07报告可用性失败，不吞成市场wait；有效无增量保留。[完整记录][golden] | D02无VPA执行。V02归因。 |
 | P4.6 品种/量能 | I04单venue、八周因果时段缓存与独立record身份。[量能回归][volume] | D07其他市场证据，V01真实分页及产品。 |
