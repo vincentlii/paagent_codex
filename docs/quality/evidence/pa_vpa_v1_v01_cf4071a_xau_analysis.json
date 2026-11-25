@@ -1,0 +1,33 @@
+{
+  "candidate": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "observed_date": "2026-11-25",
+  "source": "Binance USD-M",
+  "symbol": "XAUUSDT",
+  "timeframe": "1h",
+  "pipeline": "pa_vpa_joint",
+  "sample_kind": "paused_single_run_acceptance",
+  "run_once_generation": 7,
+  "run_id": "329961a4b4514486af92d7aae7b10e03",
+  "record_sha256": "6bc35a1f0c45bb2891c50c6a168b7662f87adace222cc434a93208c245dc2ba6",
+  "completed_status": "completed_with_warnings",
+  "terminal_outcome": "wait",
+  "decision_kind": "no_trade",
+  "total_latency_ms": 356597.933,
+  "total_tokens": 453708,
+  "cached_prompt_tokens": 174464,
+  "successful_evidence_events": 32,
+  "mcp_calls": 4,
+  "roles": [
+    {"role": "stage1", "status": "validated", "effort": "high", "latency_ms": 100385.361, "tokens": 108040, "cached_prompt_tokens": 19712, "successful_evidence_events": 1, "mcp_calls": 1, "mcp_payload_bytes": 206837},
+    {"role": "vpa_evidence", "status": "validated", "effort": "high", "latency_ms": 43284.958, "tokens": 48702, "cached_prompt_tokens": 14080, "successful_evidence_events": 9, "mcp_calls": 1, "mcp_payload_bytes": 90982},
+    {"role": "stage2", "status": "validated", "effort": "xhigh", "latency_ms": 212927.614, "tokens": 296966, "cached_prompt_tokens": 140672, "successful_evidence_events": 22, "mcp_calls": 2, "mcp_payload_bytes": 369531}
+  ],
+  "review": {
+    "price_action": "Bearish broad channel. The first large downside expansion bar had no confirmed follow-through or pullback structure, and the nearby low had already been tested. The decision retained a separate structural reassessment point and left all order prices empty.",
+    "volume_price": "Single-perpetual venue volume supported effort and displacement but did not establish acceptance. Joint analysis incorporated this distinction and kept price structure and target room material to waiting.",
+    "validation_warning": "Stage 1 close-location wording conflicted with the program's normalized close position of 0.253 and middle_half classification in two narrative fields. The original evidence and warning persist.",
+    "runtime": "All three roles used separate ephemeral sessions. Stage 2 read its assembled baseline and made one follow-up evidence call. Its 22 internal evidence events include 13 knowledge module reads. Runtime accepted all three role results.",
+    "performance_boundary": "This single manual case exceeded the v1 token and latency p95 reference levels. It is excluded from the minimum natural-run count."
+  },
+  "after_sample": {"host_paused": true, "demo_entry_enabled": false, "active_plans": 0, "outside_orders": 0, "positions": 0, "queue": [0, 0, 0]}
+}
