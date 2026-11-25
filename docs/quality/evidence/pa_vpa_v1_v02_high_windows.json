@@ -1,0 +1,33 @@
+{
+  "candidate_commit": "7d671c44392cca829bc216c565d744a8f4feb9f0",
+  "target_role_efforts": {"stage1": "high", "vpa_evidence": "high", "stage2": "high"},
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "default_profile_fingerprint": "402423995b9d21b02480fa2e3f7b2667f4257df0c1688f91d90a033da5a53a10",
+  "fast": false,
+  "demo_entry_enabled": false,
+  "source_zip_sha256": "61db1b7e94fbc91ff9622ecc109f34e3a6f0276876fb56d36dc961d48fdce987",
+  "wheel_sha256": "69efbb908e5390f3d7969f9afb6806db7713810adebe3a35e2bc8d3e0b24eea1",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "windows": {
+    "python": "3.11.15",
+    "applicable_locked_requirements_matched": 59,
+    "not_live_passed": 2984,
+    "live_deselected": 7,
+    "junit_sha256": "92036706f8c1d8b30369bf9b2cb483bf4f7739ac94db9436fd62cc12013bf3c4",
+    "critical_lint_passed": true,
+    "wheel_installed_files_equal": 313,
+    "knowledge_and_runtime_files_equal": 51,
+    "console_entry_points": 9,
+    "headless_imports_qt_or_ict": false
+  },
+  "isolated_local_preflight": {
+    "headless_configuration_valid": true,
+    "public_binance_probe_passed": ["XAUUSDT", "BTCUSDT", "ETHUSDT"],
+    "dedicated_codex_login": "not_logged_in",
+    "model_called": false
+  },
+  "linux_verdict": "pending",
+  "live_performance_verdict": "pending",
+  "production_mutation": false,
+  "orders_submitted": false
+}
