@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-25：`cf4071a` 暂停安装
+
+目标VPS已安装固定 `cf4071a`，Host停在第79代暂停，Demo保持禁入。四应用和两出站服务运行，备份定时器恢复。七项新鲜对账完整，零活动计划、空仓空单，Fast关、并发1。生产双备份独立复核五库，包括前向观察库。首启权限问题修复后Runtime审计通过。新组合委托现场验收、真实完整分析和前向观察仍待执行。[维护安装回执](../quality/evidence/pa_vpa_v1_i12_cf4071a_paused_install.json)
+
 ## 2026-11-21：混合退出独立组合许可
 
 新混合入场同时匹配品种、入场方式与冻结保护绑定，旧品种名单不再为新混合订单提供许可。旧请求按原协议续管。固定 `cf4071a` 的Windows和目标Ubuntu各2983项非实盘，均通过独立安装。现场只读复核 `536c5a9` 暂停79、队列零，Demo禁入、空仓空单。候选切换待授权，V01实际组合与其余前向门槛仍开放。[Windows回执](../quality/evidence/pa_vpa_v1_exact_capability_candidate.json) [目标Ubuntu回执](../quality/evidence/pa_vpa_v1_exact_capability_linux.json)

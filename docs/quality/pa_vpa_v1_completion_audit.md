@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前固定候选 `cf4071a` 的Windows和目标Ubuntu各通过2983项非实盘回归，核对相同的904份源码和313份安装文件。生产仍为已授权安装的 `536c5a9`，Host暂停且Demo禁入。`cf4071a` 的现场更新、I11剩余认证与凭据处理、V01–V05按各自证据继续验收。[当前Windows回执][exact-windows] [当前Ubuntu回执][exact-linux]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前固定版本 `cf4071a` 的Windows和目标Ubuntu各通过2983项非实盘回归，核对相同的904份源码和313份安装文件。生产已按授权安装 `cf4071a`，Host暂停且Demo禁入。I11剩余认证与凭据处理、V01–V05继续验收。[当前Windows回执][exact-windows] [当前Ubuntu回执][exact-linux] [现场安装回执][exact-deployment]
 
 ## 审查报告73个子项
 
@@ -29,7 +29,7 @@
 | A5 吞吐和可用性 | I05/I07/E13。候选单并发；提交、启动、重试时效和耗尽/短限流/未知分类经I07各阶段测试。[运行回归][runtime] [覆盖回归][coverage] | D01额度/后端，D02降级。V02验证性能，失败继续排查。 |
 | A6 主周期写死 | I04/B04。1h主周期，4h和日线原始事实、指标、冻结身份与记录往返。[多HTF回归][htf] | D07周线/任意主周期。V01现场交付。 |
 | A7 跨所执行 | I04/I08。F3b–F3d冻结双报价、提交前报价、分位和单边触价；Demo真实、公共路径和反事实分别查询。[跨所回归][basis] [复盘集成][review] | V01/V04真实两边路径。D07切源，D09实盘配对；仍有客观路径差。 |
-| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]及当前候选I10目标Ubuntu工程回归已核验。[当前Ubuntu回执][exact-linux] | B06兼容，D10活跃历史路径与独立ICT迁包。I12当前候选现场安装。 |
+| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]及当前候选I10目标Ubuntu工程回归、I12暂停安装已核验。[当前Ubuntu回执][exact-linux] [现场安装回执][exact-deployment] | B06兼容，D10活跃历史路径与独立ICT迁包。 |
 | A9 知识与实现漂移 | I06/I09。F1e同步规范入口、ADR编号与当前/历史状态；本表从当前候选复核。[治理回执][governance] | 按后续事实维护状态；真实运行保持V01–V05。 |
 
 ### Codex、Runtime Skills与MCP
@@ -162,7 +162,7 @@ I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校
 
 隔离恢复验证了六库、三品种冻结任务、三代Demo计划回执及持锁拒绝备份。生产排空后另完成两套真实备份及四个现有库的独立恢复，逐行逻辑摘要与源库相同。[双备份演练](evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json) [生产备份回执](evidence/pa_vpa_v1_i12_production_backup.json)
 
-`cf4071a` 更新使用相同的发布脚本、环境锁和Runtime资产。出站隔离沿用现有配置，安装后核对部署字节和权限。16项安装器定向回归覆盖活动或无法查询的服务阻断、wheel校验和安装路径。新预检发现线上已有前向观察库，更新时应按停写后的实际库状态比较备份和独立恢复。当前隔离演练已验证4种前向库组合和5种破损场景，实际停写和一致备份须在本次更新授权后执行。[I12g阶段核对](pa_vpa_v1_implementation.md#i12g-cf4071a-维护预检与前向账本恢复复核)
+`cf4071a` 更新使用相同的发布脚本、环境锁和Runtime资产。16项安装器定向回归覆盖活动或无法查询的服务阻断、wheel校验和安装路径。生产实际停写后完成两套备份，五库逐一与独立恢复逻辑比较，包括前向观察库。暂停安装后核验源码、wheel、Runtime权限和原出站配置。首次启动的权限故障、纠正和复验均有记录。[I12h阶段核对](pa_vpa_v1_implementation.md#i12h-cf4071a-授权维护和暂停安装) [现场安装回执][exact-deployment]
 
 V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、真实分页和八周量能缓存。每个OKX公开映射取得99个共同闭盘及一份时间可比的盘口。已安装版本再次核对三品种近期闭盘、tick及来源身份，覆盖K4/A6/A7与P2.7/P4.6/P4.7的对应数据路径。[公开市场回执][public-market] [暂停安装回执](evidence/pa_vpa_v1_i12_paused_install.json)
 
@@ -182,6 +182,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [junit]: evidence/pa_vpa_v1_i12_windows.xml
 [exact-windows]: evidence/pa_vpa_v1_exact_capability_candidate.json
 [exact-linux]: evidence/pa_vpa_v1_exact_capability_linux.json
+[exact-deployment]: evidence/pa_vpa_v1_i12_cf4071a_paused_install.json
 [public-market]: evidence/pa_vpa_v1_local_public_market_probe.json
 [linux-handoff]: ../linux_headless_deployment.md#7-更新与回滚
 [handoff-artifact]: evidence/pa_vpa_v1_linux_handoff_artifact.json
