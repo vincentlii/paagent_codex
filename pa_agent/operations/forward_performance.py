@@ -103,6 +103,8 @@ def _scoped_attempts(rows, scope):
         if row["completed_at_ms"] < task["task_created_at_ms"]:
             continue
         attempt = dict(row)
+        origin = attempt.get("admission_origin")
+        attempt["admission_origin"] = origin if origin in ("scheduled", "manual") else "unknown"
         roles = json.loads(attempt.pop("role_metrics_json") or "null")
         if roles is not None and (not isinstance(roles, list) or any(
             not isinstance(role, dict) or not isinstance(role.get("values"), dict)
@@ -182,6 +184,8 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
         if attempt["analysis_success"] != 1:
             failed.append(attempt)
             continue
+        if attempt["admission_origin"] != "scheduled":
+            continue
         started = {role["stage"] for role in attempt["roles"] or [] if role["model_call_started"] is True}
         if _ROLES <= started and attempt["task_id"] in first_ids:
             successful.setdefault(attempt["task_id"], attempt)
@@ -216,6 +220,7 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
         "truncated": truncated, "coverage": coverage,
         "successful_full_chains": _full_chains(list(successful.values()), journal_complete=journal_complete),
         "all_attempts": _attempt_summary(attempts, journal_complete=journal_complete),
+        "attempt_origins": dict(Counter(a["admission_origin"] for a in attempts)),
         "failed_attempts": _attempt_summary(failed, journal_complete=journal_complete),
         "failed_reasons": dict(Counter(a["runtime_failure_reason"]
                                       if a["runtime_failure_reason"] in RUNTIME_COVERAGE_REASONS

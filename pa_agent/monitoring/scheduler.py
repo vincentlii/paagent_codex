@@ -27,6 +27,7 @@ SubmissionStatus = Literal[
     "scheduler_closed",
 ]
 CompletionStatus = Literal["completed", "failed", "cancelled"]
+AdmissionOrigin = Literal["scheduled", "manual"]
 
 
 def _sha256(value: dict[str, Any]) -> str:
@@ -62,8 +63,11 @@ class AnalysisTask:
     cohort_id: str
     payload: Any = field(compare=False, repr=False)
     created_at_ms: int = field(compare=False)
+    admission_origin: AdmissionOrigin | None = field(default=None, compare=False)
 
     def __post_init__(self) -> None:
+        if self.admission_origin not in (None, "scheduled", "manual"):
+            raise ValueError("unknown analysis admission origin")
         source = str(self.source or "").strip().lower()
         venue = str(self.venue or "").strip().upper() or None
         symbol = str(self.symbol or "").strip().upper()

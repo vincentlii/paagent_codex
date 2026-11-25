@@ -70,14 +70,16 @@ class SchedulerAuditStore:
                             return False
                     connection.execute(
                         "INSERT INTO monitoring_frozen_tasks "
-                        "(task_id, payload_json, payload_digest, active) "
-                        "VALUES (?, ?, ?, 1) "
+                        "(task_id, payload_json, payload_digest, active, admission_origin) "
+                        "VALUES (?, ?, ?, 1, ?) "
                         "ON CONFLICT(task_id) DO UPDATE SET "
                         "payload_json = excluded.payload_json, "
                         "payload_digest = excluded.payload_digest, "
                         "active = 1, "
-                        "started_at_ms = NULL",
-                        (task.task_id, payload_json, payload_digest),
+                        "started_at_ms = NULL, "
+                        "admission_origin = CASE WHEN ? THEN monitoring_frozen_tasks.admission_origin "
+                        "ELSE excluded.admission_origin END",
+                        (task.task_id, payload_json, payload_digest, task.admission_origin, resume_unstarted),
                     )
                 connection.execute(
                     """
@@ -278,6 +280,8 @@ class SchedulerAuditStore:
                 "completed_at_ms INTEGER NOT NULL, runtime_failure_reason TEXT, queue_latency_ms REAL, "
                 "execution_latency_ms REAL, role_metrics_json TEXT, UNIQUE(task_id, submission_count))"
             )
+            self._ensure_column(connection, "admission_origin", "TEXT", table="monitoring_frozen_tasks")
+            self._ensure_column(connection, "admission_origin", "TEXT", table="monitoring_attempt_completions")
             connection.execute(
                 "CREATE INDEX IF NOT EXISTS idx_monitoring_jobs_success "
                 "ON monitoring_jobs(task_id, analysis_success)"
@@ -388,8 +392,9 @@ class SchedulerAuditStore:
                   "completed_at_ms, runtime_failure_reason, queue_latency_ms, execution_latency_ms")
         metrics = forward_role_measurements(record)
         connection.execute(
-            f"INSERT INTO monitoring_attempt_completions ({fields}, role_metrics_json) "
-            f"SELECT {fields}, ? FROM monitoring_jobs WHERE task_id = ? "
+            f"INSERT INTO monitoring_attempt_completions ({fields}, role_metrics_json, admission_origin) "
+            f"SELECT {fields}, ?, (SELECT admission_origin FROM monitoring_frozen_tasks "
+            "WHERE task_id = monitoring_jobs.task_id) FROM monitoring_jobs WHERE task_id = ? "
             "ON CONFLICT(task_id, submission_count) DO NOTHING",
             (json.dumps(metrics, separators=(",", ":")) if metrics is not None else None, task_id),
         )
@@ -519,12 +524,14 @@ class SchedulerAuditStore:
         connection: sqlite3.Connection,
         name: str,
         declaration: str,
+        *,
+        table: str = "monitoring_jobs",
     ) -> None:
         columns = {
             str(row[1])
-            for row in connection.execute("PRAGMA table_info(monitoring_jobs)").fetchall()
+            for row in connection.execute(f"PRAGMA table_info({table})").fetchall()
         }
         if name not in columns:
             connection.execute(
-                f"ALTER TABLE monitoring_jobs ADD COLUMN {name} {declaration}"
+                f"ALTER TABLE {table} ADD COLUMN {name} {declaration}"
             )

@@ -980,14 +980,11 @@ def test_zero_new_bars_never_reuses_incremental_context(tmp_path, monkeypatch) -
     assert new_count is None
 
 
-def test_paused_runtime_publishes_status_without_polling_market(tmp_path) -> None:
-    monitor, source, _audit, _service, _clock = _monitor(tmp_path)
+@pytest.mark.parametrize("desired_state", ["paused", "running"])
+def test_runtime_polls_only_when_running_and_marks_natural_tasks(tmp_path, desired_state) -> None:
+    monitor, source, _audit, service, _clock = _monitor(tmp_path)
     published = []
-
-    class _Control:
-        @staticmethod
-        def read():
-            return SimpleNamespace(desired_state="paused", error=None)
+    control = monitor._control_store.set_desired_state(desired_state, actor="test")
 
     class _Status:
         @staticmethod
@@ -1006,7 +1003,6 @@ def test_paused_runtime_publishes_status_without_polling_market(tmp_path) -> Non
             return True
 
     original_stop = monitor._stop
-    monitor._control_store = _Control()
     monitor._status_store = _Status()
     monitor._stop = _OneIteration()
     try:
@@ -1016,10 +1012,11 @@ def test_paused_runtime_publishes_status_without_polling_market(tmp_path) -> Non
         monitor.shutdown()
 
     assert len(published) >= 1
-    assert published[0]["service_state"] == "paused"
-    assert published[0]["applied_control_generation"] == 0
+    assert published[0]["service_state"] == desired_state
+    assert published[0]["applied_control_generation"] == control.generation
     assert published[0]["scheduler"]["unfinished"] == 0
-    assert source.connected == 0
+    assert source.connected == int(desired_state == "running")
+    assert [task.admission_origin for task in service.submitted] == (["scheduled"] if desired_state == "running" else [])
 
 
 def test_pause_during_snapshot_preparation_blocks_submission(tmp_path) -> None:
@@ -1074,6 +1071,7 @@ def test_once_cli_respects_current_frozen_candidate_control(tmp_path, monkeypatc
         else:
             assert {task.symbol for task in service.submitted} == {"XAUUSDT", "BTCUSDT", "ETHUSDT"}
             for task in service.submitted:
+                assert task.admission_origin == "manual"
                 payload = task.payload
                 assert payload.analysis_backend_mode == "codex_only"
                 assert payload.analysis_profile_fingerprint == control["profile_fingerprint"]
@@ -1271,6 +1269,7 @@ def test_run_once_submits_once_while_paused_and_projects_consumed_generation(
     assert paused is True
     assert error is None
     assert len(service.submitted) == 1
+    assert service.submitted[0].admission_origin == "manual"
     assert monitor.runtime_snapshot(paused=True)["run_once_consumed_generation"] == 1
 
     paused, error = monitor._apply_control(control)

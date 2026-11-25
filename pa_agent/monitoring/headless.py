@@ -28,7 +28,7 @@ from pa_agent.data.higher_timeframe import (
 from pa_agent.data.snapshot import INDICATOR_WARMUP_BARS, build_display_frame
 from pa_agent.data.snapshot_bundle import build_snapshot_bundle
 from pa_agent.data.volume_context import merge_bar_history, snapshot_fetch_count
-from pa_agent.monitoring.scheduler import AnalysisTask, JobCompletion
+from pa_agent.monitoring.scheduler import AdmissionOrigin, AnalysisTask, JobCompletion
 from pa_agent.monitoring.task_factory import create_frozen_analysis_task, frame_snapshot_hash
 from pa_agent.operations.analysis_profile import (
     AnalysisProfile,
@@ -229,7 +229,7 @@ class HeadlessMonitor:
         if paused:
             logger.warning("One-shot analysis blocked by runtime control: %s", error or "paused")
             return None
-        return self.poll_once(submission_allowed=self._submission_matches_applied_control)
+        return self.poll_once(submission_allowed=self._submission_matches_applied_control, admission_origin="manual")
 
     def poll_once(
         self,
@@ -237,6 +237,7 @@ class HeadlessMonitor:
         submission_allowed: Callable[[], bool] | None = None,
         max_submissions: int | None = None,
         allow_startup_snapshot: bool = False,
+        admission_origin: AdmissionOrigin | None = None,
     ) -> PollCycleResult:
         """Fetch every eligible asset once and enqueue accepted snapshots."""
         with self._lock:
@@ -279,6 +280,8 @@ class HeadlessMonitor:
                 if submission_allowed is not None and not submission_allowed():
                     skipped += 1
                     continue
+                if admission_origin is not None:
+                    task = replace(task, admission_origin=admission_origin)
                 outcome = self._submit_prepared(
                     state,
                     task,
@@ -315,7 +318,8 @@ class HeadlessMonitor:
                 self.poll_once(
                     submission_allowed=lambda: (
                         self._submission_matches_applied_control()
-                    )
+                    ),
+                    admission_origin="scheduled",
                 )
                 next_poll_at = self._monotonic() + interval
                 control = self._control_store.read()
@@ -463,6 +467,7 @@ class HeadlessMonitor:
                     submission_allowed=lambda: True,
                     max_submissions=1,
                     allow_startup_snapshot=True,
+                    admission_origin="manual",
                 )
             except Exception:
                 logger.exception("Run-once analysis opportunity failed")

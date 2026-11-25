@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ from pa_agent.ai.analysis_metrics import metric
 from pa_agent.monitoring import audit
 from pa_agent.monitoring.analysis_runner import AnalysisRunResult
 from pa_agent.monitoring.forward_slots import ForwardSlotStore
+from pa_agent.monitoring.frozen_task_codec import encode_task
 from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
 from pa_agent.operations import forward_freeze
 from pa_agent.operations.forward_candidate import candidate_definition
@@ -89,7 +91,12 @@ def test_attempt_audit_does_not_backfill_legacy_or_duplicate_a_callback(tmp_path
         ).fetchall() == [(2, None, None)]
 
 
-def test_formal_performance_uses_frozen_scope_and_includes_failed_retry(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("first_origin", "retry_origin"), [
+    ("scheduled", "scheduled"), ("manual", "manual"), (None, None), ("scheduled", "manual"),
+])
+def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
+    tmp_path, monkeypatch, first_origin, retry_origin,
+):
     profile = candidate_definition()["runtime_control"]["analysis_profile"]
     profile["symbols"] = [profile["symbol"]]
     task = freeze_fixtures.task(p=profile)
@@ -108,19 +115,26 @@ def test_formal_performance_uses_frozen_scope_and_includes_failed_retry(tmp_path
     clock = [close + 10]
     monkeypatch.setattr(audit.time, "time", lambda: (clock[0] + 0.125) / 1000)
     for success in (False, True):
-        assert store.record_submission(task, accepted)
+        submitted = replace(task, admission_origin=retry_origin if success else first_origin)
+        assert store.record_submission(submitted, accepted)
+        if not success:
+            restored = store.load_task(task.task_id)
+            assert encode_task(restored) == encode_task(submitted)
+            assert store.record_submission(restored, accepted, resume_unstarted=True)
         assert store.mark_started(task.task_id)
         clock[0] += 100
         record = _build_empty_record(task.payload.frame, None, monitoring_task_id=task.task_id)
-        stages = ("stage1", "vpa_evidence", "stage2") if success else ("stage1",)
+        stages = ("stage1", "vpa_evidence", "stage2")
         record.call_attempts = [{
             "stage": stage,
             "model_call_started": True,
             "metrics": {"protocol_version": "analysis_metrics_v1",
                 "prior_attempt_usage_known": success,
                 "values": {
-                    "total_tokens": metric(1000 if success else 300, "tokens", "provider_usage"),
+                    "total_tokens": metric(1000 if success else None if stage == "stage2" else 150,
+                                           "tokens", "provider_usage"),
                     "backend_wall_ms": metric(50, "milliseconds", "host_monotonic"),
+                    "mcp_baseline_receipts": metric(1 if stage == "stage2" else None, "count", "host_mcp_audit"),
                 }},
         } for stage in stages]
         result = AnalysisRunResult(record, "completed" if success else "unavailable_provider",
@@ -149,9 +163,20 @@ def test_formal_performance_uses_frozen_scope_and_includes_failed_retry(tmp_path
     assert report["all_attempts"]["provider_tokens"]["total_tokens"]["total"] is None
     assert report["failed_attempts"]["count"] == 1
     assert report["roles"]["stage1"]["model_started_count"] == 2
-    assert report["roles"]["vpa_evidence"]["model_started_count"] == 1
-    assert report["successful_full_chains"]["total_tokens"]["p95"] == 3000
-    assert report["successful_full_chains"]["execution_latency_ms"]["p95"] == 95
+    assert report["roles"]["vpa_evidence"]["model_started_count"] == 2
+    natural_success = retry_origin == "scheduled"
+    assert report["successful_full_chains"]["count"] == int(natural_success)
+    assert report["successful_full_chains"]["total_tokens"]["p95"] == (3000 if natural_success else None)
+    assert report["successful_full_chains"]["execution_latency_ms"]["p95"] == (95 if natural_success else None)
+    assert report["attempt_origins"] == (
+        {(first_origin or "unknown"): 2} if first_origin == retry_origin else {"manual": 1, "scheduled": 1}
+    )
+    assert [attempt["admission_origin"] for attempt in report["attempts"]] == [
+        retry_origin or "unknown", first_origin or "unknown",
+    ]
+    failed, = [attempt for attempt in report["attempts"] if not attempt["analysis_success"]]
+    assert failed["roles"][-1]["values"]["mcp_baseline_receipts"] == 1
+    assert failed["roles"][-1]["values"]["total_tokens"] is None
     assert report["successful_full_chains"]["status"] == "insufficient_samples"
     assert report["journal_complete"] is True
     assert report["coverage"]["coverage_window"]["start_exclusive_ms"] == start
