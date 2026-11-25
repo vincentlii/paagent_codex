@@ -1,0 +1,43 @@
+{
+  "candidate_commit": "6f47a4f9505ac7b508e18e9993ea74359f1c1c9b",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "python": "3.11.15",
+  "not_live_passed": 2991,
+  "live_deselected": 7,
+  "pytest_wall_seconds": 193.52,
+  "applicable_locked_requirements_matched": 57,
+  "source_files_equal_after_tests": 914,
+  "independent_wheel_files_equal": 313,
+  "console_entry_points": 9,
+  "critical_lint_passed": true,
+  "headless_imports_qt_or_ict": false,
+  "intake_sha256": "dd1b97c27604a2334cb1db7ce263b97a44c1fdbaf827dcf4624e5fd20b37ac29",
+  "wheel_sha256": "8e53bca83f886de497b2f550e79e44e75436001ad2cba84baf26c0f232341b39",
+  "junit_sha256": "5ab6699d4e2f5db28528b506ee1d4ec89f13350d9603a4620c63a215e508b92f",
+  "remote_evidence_path": "/home/ubuntu/pa-vpa-6f47a4f-linux-evidence.zip",
+  "remote_evidence_sha256": "24736c1f7c426d62cb98d809bf6102b32bfab523ca5e7d4ebbf6d34826c68721",
+  "evidence_retrieval": "terminal_readback_with_remote_original_retained",
+  "old_ledger_rehearsal": {
+    "baseline": "cf4071a",
+    "historical_rows_unchanged_on_open": true,
+    "restored_frozen_bytes_and_digest_equal": true,
+    "origins": [null, null, "scheduled", "manual"]
+  },
+  "installed_smoke": {
+    "three_asset_check_exit": 0,
+    "paused_once_exit": 1,
+    "ledger_writes": 0,
+    "dispatch_writes": 0
+  },
+  "production_control_readback": {
+    "head": "cf4071a",
+    "generation": 82,
+    "state": "paused",
+    "fast": false,
+    "demo_entry_enabled": false
+  },
+  "isolation_temporary_directories_removed": true,
+  "production_mutation": false,
+  "model_requests": 0,
+  "orders_submitted": 0
+}

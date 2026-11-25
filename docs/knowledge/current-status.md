@@ -18,6 +18,10 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-25：合并候选 `6f47a4f` 双平台验收通过
+
+Windows和目标Ubuntu各通过2991项非实盘回归。独立安装核对313份文件，`cf4071a`旧账本的隔离升级和按原摘要恢复通过，手动与自然运行分开记账。VPS读回仍为`cf4071a`、暂停82、Fast关、Demo禁入。`high`真实分析、Demo组合委托及固定前向仍待验。[目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v02_natural_samples_linux.json)
+
 ## 2026-11-25：联合 Stage 2 `high` 候选通过双平台工程验收
 
 `7d671c4`保留超时前已成功组装的基线回执，并提供显式`high`候选，新Profile和cohort与原候选独立。Fast关闭，完整知识、VPA交接和背景保留。Windows与目标Ubuntu分别通过2984项非实盘和313份安装文件核验。VPS应用读回仍为`cf4071a`。`high`真实分析、Demo订单及前向窗口继续待验。[Windows回执](../quality/evidence/pa_vpa_v1_v02_high_windows.json) [目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v02_high_linux.json)
