@@ -1,0 +1,35 @@
+{
+  "candidate_commit": "6f47a4f9505ac7b508e18e9993ea74359f1c1c9b",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "joint_stage2_effort": "high",
+  "fast": false,
+  "source_zip_sha256": "7b80376192fa916fc61e856fe6c9854c6b6475496411891ed14e07c6255230e8",
+  "wheel_sha256": "8e53bca83f886de497b2f550e79e44e75436001ad2cba84baf26c0f232341b39",
+  "intake_sha256": "dd1b97c27604a2334cb1db7ce263b97a44c1fdbaf827dcf4624e5fd20b37ac29",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "windows": {
+    "python": "3.11.15",
+    "not_live_passed": 2991,
+    "live_deselected": 7,
+    "junit_sha256": "88a0a1e9873210b4837dc21565ac76157ba9969c2880d914d7ed9c16c49e445e",
+    "applicable_locked_requirements_matched": 59,
+    "critical_lint_passed": true,
+    "independent_wheel_files_equal": 313,
+    "knowledge_and_runtime_files_equal": 51,
+    "console_entry_points": 9,
+    "headless_imports_qt_or_ict": false
+  },
+  "isolated_legacy_rehearsal": {
+    "predecessor_commit": "26f4904eb2262940776222c1255386bede92800c",
+    "historical_rows_unchanged": true,
+    "restored_frozen_bytes_and_digest_equal": true,
+    "attempt_origins": {"manual": 1, "scheduled": 1, "unknown": 2},
+    "eligible_natural_successes": 1,
+    "synthetic_all_attempt_tokens": 12000,
+    "local_rehearsal_sha256": "47795af58dbe1b01c66b79e3036365e43dd2551841e15441ae2ae58656b78800"
+  },
+  "target_ubuntu_verdict": "pending",
+  "production_mutation": false,
+  "model_requests": 0,
+  "orders_submitted": 0
+}
