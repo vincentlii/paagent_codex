@@ -1,0 +1,31 @@
+{
+  "candidate": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "observed_date": "2026-11-25",
+  "source": "Binance USD-M",
+  "symbol": "BTCUSDT",
+  "timeframe": "1h",
+  "pipeline": "pa_vpa_joint",
+  "sample_kind": "paused_single_run_acceptance",
+  "run_once_generation": 8,
+  "run_id": "10846d0f420c4a2d8635c74aba842b5d",
+  "record_sha256": "8227f1f8e0fcde19f06d154dcd147da3ecd4ffd1d019546918dfd5e7d589b270",
+  "completed_status": "completed_with_warnings",
+  "terminal_outcome": "wait",
+  "total_latency_ms": 352587.263,
+  "total_tokens": 499432,
+  "cached_prompt_tokens": 189568,
+  "successful_evidence_events": 35,
+  "mcp_calls": 4,
+  "roles": [
+    {"role": "stage1", "status": "validated", "effort": "high", "latency_ms": 70032.089, "tokens": 105828, "cached_prompt_tokens": 19712, "successful_evidence_events": 1, "mcp_calls": 1, "mcp_payload_bytes": 207154},
+    {"role": "vpa_evidence", "status": "validated", "effort": "high", "latency_ms": 52307.332, "tokens": 48075, "cached_prompt_tokens": 5888, "successful_evidence_events": 8, "mcp_calls": 1, "mcp_payload_bytes": 86216},
+    {"role": "stage2", "status": "validated", "effort": "xhigh", "latency_ms": 230247.842, "tokens": 345529, "cached_prompt_tokens": 163968, "successful_evidence_events": 26, "mcp_calls": 2, "mcp_payload_bytes": 444788}
+  ],
+  "review": {
+    "price_action": "Bearish broad channel with a meaningful recent countertrend response. The model distinguished limited room to the nearby low from a hypothetical better pullback location without a current signal.",
+    "volume_price": "Joint analysis used VPA to describe effort and the unresolved follow-through near the low. The VPA stage reported unverified comparison prose, including an unavailable evidence subject and a multiple-selector reference.",
+    "runtime": "All roles validated with separate ephemeral sessions. The VPA and Joint Stage 2 baseline assemblies were observed. No denied evidence events.",
+    "performance_boundary": "This single manual case exceeded the v1 token and latency p95 reference levels. It is excluded from the minimum natural-run count."
+  },
+  "after_sample": {"host_paused": true, "demo_entry_enabled": false, "active_plans": 0, "outside_orders": 0, "positions": 0, "queue": [0, 0, 0]}
+}

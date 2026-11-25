@@ -168,6 +168,8 @@ V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、�
 
 V01的私有预验收入口保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。固定536c5a9使用目标Demo账户完成23次GET。三品种规格与费率、时钟、全覆盖和空仓空单已取证，真实新组合订单回报继续按V01验收。[私有只读预检](evidence/pa_vpa_v1_v01_candidate_private_preflight.json)
 
+当前 `cf4071a` 在实际Host服务环境复验通过三品种公开行情和全部配置周期。禁入状态单次分析中，XAU与BTC完成联合分析并等待，ETH联合Stage 2在墙钟预算处停止，两个已完成样本的耗时和用量也高于V02的p95参考线。单次验收结果不计入自然分母，ETH用量未知及三个样本的质量警告均保留。V01仍待ETH完整分析、真实认证刷新和按品种及组合的Demo委托回执。[行情恢复](evidence/pa_vpa_v1_v01_cf4071a_public_probe.json) [现场分析核对](pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对)
+
 I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 
 - **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。

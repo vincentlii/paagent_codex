@@ -1,0 +1,47 @@
+{
+  "candidate": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "observed_date": "2026-11-25",
+  "source": "Binance USD-M",
+  "symbol": "ETHUSDT",
+  "timeframe": "1h",
+  "pipeline": "pa_vpa_joint",
+  "sample_kind": "paused_single_run_acceptance",
+  "run_once_generation": 9,
+  "run_id": "4b69f7032e434084aa16e0175d0cecce",
+  "record_sha256": "f003117626f527480c96948fda6af4ce595f1c4517dcd0c1505cf04eb9860892",
+  "completed_status": "incomplete",
+  "terminal_outcome": null,
+  "failure_stage": "stage2",
+  "failure_reason": "wall-clock budget exceeded",
+  "total_latency_ms": 399860.708,
+  "total_tokens": null,
+  "known_role_tokens": 153101,
+  "roles": [
+    {"role": "stage1", "status": "validated", "effort": "high", "latency_ms": 64774.871, "tokens": 106265, "cached_prompt_tokens": 19712, "mcp_calls": 1, "mcp_payload_bytes": 206377},
+    {"role": "vpa_evidence", "status": "validated", "effort": "high", "latency_ms": 34877.168, "tokens": 46836, "cached_prompt_tokens": 8064, "mcp_calls": 1, "mcp_payload_bytes": 85546},
+    {"role": "stage2", "status": "role_stopped", "effort": "xhigh", "latency_ms": 300208.669, "tokens": null, "cached_prompt_tokens": null, "mcp_calls": 2, "mcp_payload_bytes": 425359, "evidence_events": 24, "provider_usage_coverage_complete": false, "evidence_assembly_confirmed": false}
+  ],
+  "review": {
+    "price_action": "Stage 1 validated with a warning about an unbounded new-high/new-low negation. No Stage 2 decision exists for professional review.",
+    "volume_price": "The standalone report validated with unverified comparator prose warnings. There is no final joint explanation of its effect.",
+    "runtime": "Stage 2 started with two observed MCP calls. The accepted assembled-baseline marker was absent from the partial audit. Provider usage fields were missing and the persisted aggregate remains unknown. No second request was issued for the failed snapshot."
+  },
+  "after_sample": {
+    "observed_at_ms": 1795609752540,
+    "host_paused": true,
+    "control_generation": 82,
+    "consumed_run_once_generation": 9,
+    "demo_entry_enabled": false,
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0,
+    "queue": [0, 0, 0],
+    "recovery_blocked_assets": 0,
+    "analysis_inbox": 0,
+    "pending_demo_intents": 0,
+    "demo_coverage_true": 7,
+    "codex_auth_projection": "healthy",
+    "codex_refresh_observed": false,
+    "forward_window_started": false
+  }
+}
