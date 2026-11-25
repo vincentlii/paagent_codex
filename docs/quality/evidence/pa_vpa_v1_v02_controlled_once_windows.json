@@ -1,0 +1,27 @@
+{
+  "candidate_commit": "26f4904eb2262940776222c1255386bede92800c",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "joint_stage2_effort": "high",
+  "fast": false,
+  "source_zip_sha256": "01ad8d34f478072910fe9227f12cf7d3164de739dd36d3a6b609ce7f6ae44a1b",
+  "wheel_sha256": "3922996e3247c8d5cd65c68c853b1168d27328d142cb5ea6ca9b92bfdbe070b8",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "linux_intake_sha256": "8edb501d8ad61fbf65450800f0c9e98ed22d00ad37521127e2f0adcb62b476b2",
+  "windows": {
+    "python": "3.11.15",
+    "not_live_passed": 2987,
+    "live_deselected": 7,
+    "applicable_locked_requirements_matched": 59,
+    "junit_sha256": "245db0128c788fc8d903d103b5e620ee795fc735f833a27588655a0e12e872a2",
+    "critical_lint_passed": true,
+    "wheel_installed_files_equal": 313,
+    "knowledge_and_runtime_files_equal": 51,
+    "console_entry_points": 9,
+    "headless_imports_qt_or_ict": false,
+    "paused_once_blocks_before_ledger_or_dispatch_write": true
+  },
+  "linux_verdict": "pending",
+  "real_model_performance_verdict": "pending",
+  "production_mutation": false,
+  "orders_submitted": false
+}
