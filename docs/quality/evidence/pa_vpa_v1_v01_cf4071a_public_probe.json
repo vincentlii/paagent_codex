@@ -1,0 +1,39 @@
+{
+  "candidate": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "observed_date": "2026-11-25",
+  "target": "Tencent Cloud Lighthouse Ubuntu",
+  "paused_run_once": {
+    "control_generation": 80,
+    "run_once_generation": 7,
+    "requested_at_ms": 1795608130454,
+    "initial_observation": "run_once_not_submitted",
+    "initial_reason": "curl 77 on public Binance access because Host could not read the Conda CA bundle",
+    "observed_later": "original request consumed and XAUUSDT active",
+    "later_observed_at_ms": 1795608435885,
+    "service_state": "paused",
+    "demo_entry_enabled": false,
+    "demo_active_plans": 0,
+    "demo_outside_orders": 0,
+    "demo_positions": 0,
+    "demo_coverage_true": 7
+  },
+  "ca_bundle": {
+    "public_package": "conda-forge ca-certificates 2026.11.20",
+    "sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+    "matches_conda_package_metadata": true,
+    "file_mode_after_install": "0600",
+    "mode_restored_from_rollback_metadata": "0644",
+    "bundle_content_changed_by_repair": false,
+    "binance_time_get_verified_as_service_user": 1795608303168
+  },
+  "public_probe": {
+    "command": "pa-agent-headless --probe-data",
+    "identity": "pa-agent with production Host service environment and groups",
+    "exit": 0,
+    "source": "binance_usdm",
+    "symbols": ["XAUUSDT", "BTCUSDT", "ETHUSDT"],
+    "passed_periods_for_each_symbol": ["1h", "4h", "1d"],
+    "codex_model_calls_by_probe": 0,
+    "order_requests_by_probe": 0
+  }
+}

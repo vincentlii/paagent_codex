@@ -449,7 +449,7 @@ cd /opt/pa-agent
 sudo bash deploy/install_vps.sh --wheel "$verified_wheel_path" "$verified_wheel_sha256"
 ```
 
-`verified_wheel_path` 与 `verified_wheel_sha256` 取自上述已核验的交付目录和清单。维护单元执行Git快进和程序安装时使用 `umask 0022`，保留服务用户对程序文件的只读访问。备份及私有维护归档仍用 `umask 0077` 并保存在权限为`0700`的目录。安装器用冻结依赖并重装该wheel，随后核对已安装Runtime与源码资源。启动前以实际服务用户核验安装包可导入，并运行Runtime权限审计。V01正式验收前同步完成[Linux出站控制与实测](quality/codex_egress_acceptance.md)、安装后 `--check`、公开 `--probe-data` 及私有Demo `--probe-json`。实际Codex认证刷新与完整冻结知识交付须单独取证。
+`verified_wheel_path` 与 `verified_wheel_sha256` 取自上述已核验的交付目录和清单。维护单元执行Git快进和程序安装时使用 `umask 0022`，保留服务用户对程序文件的只读访问。备份及私有维护归档仍用 `umask 0077` 并保存在权限为`0700`的目录。安装器用冻结依赖并重装该wheel，随后核对已安装Runtime与源码资源。启动前以实际服务用户核验安装包可导入并运行Runtime权限审计。同一服务身份及环境下运行 `--probe-data`，确认实际TLS信任链和全部配置周期可读。仅验证服务启动和Demo对账无法发现Host的CA文件不可读。V01同步完成[Linux出站控制与实测](quality/codex_egress_acceptance.md)、安装后 `--check` 和私有Demo `--probe-json`。实际Codex认证刷新与完整冻结知识交付须单独取证。
 
 4. 以暂停且 `entry_enabled=false` 状态启动目标服务，依第9节核对目标账户、Host/Worker状态并准备目标配置。按XAU、BTC、ETH与普通限价、mixed-exit、trigger、原生附带保护的实际组合分别保留现场验收记录。当前保护故障闭环、目标验收名单及新切换证书明确后，在禁入状态短时运行目标分析配置，取得三个品种真实已受理任务，再暂停分析并排空队列。禁入期间收到的候选可能仍在等待提交。保持Worker运行，等这些候选按原新鲜度期限到达终态，再用完整对账确认无待提交、活动计划、交易所单或仓位。按[前向观察](quality/forward_observation_usage.md)用调度备份副本登记锚点，按授权显式开始窗口、开启入场及恢复自然分析，记录各操作实际时间、各服务desired/applied配置和版本一致性。分品种的能力许可使用各自回执。
 5. 回滚沿同一暂停、排空、备份、核验顺序。新Intent仍在管理时保留兼容Worker、库和凭据。确认新计划结束后才换回已核验原包和配置。旧数据恢复需独立验明读回，保留认证、失败回执和旧Frozen Job。
