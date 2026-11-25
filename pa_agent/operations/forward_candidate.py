@@ -1,4 +1,6 @@
 """Credential-free candidate definition; constructing it never activates trading."""
+from typing import Literal
+
 from pa_agent.config.settings import Settings
 from pa_agent.operations.analysis_profile import AnalysisProfile
 from pa_agent.operations.demo_settings import DemoExecutionPolicy
@@ -6,7 +8,11 @@ from pa_agent.operations.runtime_state import RuntimeControlState, control_state
 from pa_agent.ai.stop_entry_policy import StopLimitEntryPolicy
 
 
-def candidate_definition(existing_control: RuntimeControlState | None = None):
+def candidate_definition(
+    existing_control: RuntimeControlState | None = None,
+    *,
+    joint_stage2_effort: Literal["high", "xhigh"] = "xhigh",
+):
     settings = Settings.model_validate(dict(
         analysis_pipeline=dict(protocol_version="analysis_pipeline_v1", pipeline="pa_vpa_joint"),
         general=dict(analysis_bar_count=100, higher_timeframe_enabled=True,
@@ -20,10 +26,10 @@ def candidate_definition(existing_control: RuntimeControlState | None = None):
                          timeframe="1h") for symbol in ("XAUUSDT", "BTCUSDT", "ETHUSDT")]),
         paper_trading=dict(enabled=False)))
     profile = AnalysisProfile(symbols=("XAUUSDT", "BTCUSDT", "ETHUSDT"),
-        codex_model="gpt-6-luna", codex_reasoning_effort="xhigh", take_profit_mode="pa",
+        codex_model="gpt-6-luna", codex_reasoning_effort=joint_stage2_effort, take_profit_mode="pa",
         stage2_session_mode="fresh",
         evidence_transport_policy="stable_forward_evidence_v1",
-        role_reasoning_effort={"stage1": "high", "vpa_evidence": "high", "stage2": "xhigh"})
+        role_reasoning_effort={"stage1": "high", "vpa_evidence": "high", "stage2": joint_stage2_effort})
     base = existing_control.demo_execution_policy if existing_control else DemoExecutionPolicy()
     execution = DemoExecutionPolicy.model_validate({**base.model_dump(mode='json'),
         'stop_exit_mode':'market', 'min_net_rr':'1',
@@ -48,6 +54,8 @@ def main():
     from pa_agent.operations.runtime_state import RuntimeControlStore
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control-state', type=Path, help='Read an existing control file to preserve notional/TTL; never writes it.')
+    parser.add_argument('--joint-stage2-effort', choices=('high', 'xhigh'), default='xhigh',
+        help='Select the joint Stage 2 effort for the generated candidate. The v1 baseline is xhigh.')
     args = parser.parse_args()
     control = None
     if args.control_state:
@@ -56,7 +64,8 @@ def main():
         control = RuntimeControlStore(args.control_state).read()
         if control.error:
             parser.error('control state is invalid')
-    print(json.dumps(candidate_definition(control), ensure_ascii=False, indent=2, allow_nan=False))
+    result = candidate_definition(control, joint_stage2_effort=args.joint_stage2_effort)
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
 
 
 if __name__ == '__main__':

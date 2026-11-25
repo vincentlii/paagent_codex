@@ -22,7 +22,7 @@ from pa_agent.config.settings import Settings
 from pa_agent.monitoring.frozen_task_codec import decode_task, encode_task
 from pa_agent.monitoring.production import ProductionOrchestratorFactory
 from pa_agent.monitoring.task_factory import create_frozen_analysis_task
-from pa_agent.operations.analysis_profile import AnalysisProfile
+from pa_agent.operations.analysis_profile import AnalysisProfile, profile_fingerprint
 from pa_agent.operations.forward_candidate import candidate_definition
 from pa_agent.util.threading import CancelToken
 from tests.unit.test_joint_pipeline_runtime import joint_draft
@@ -46,13 +46,14 @@ def test_transport_choice_cannot_disappear_or_change_at_the_frozen_job_boundary(
                 runtime={"backend_runtime_identity": identity}))
 
 
-@pytest.mark.parametrize("repair,fail_role,audit_retry", [
-    (False, None, False), (True, None, False), (False, "stage2", False),
-    (False, "stage2_host", False), (False, "stage2_timeout", False),
-    (False, "stage2_timeout_bad_clock", False), (False, None, True),
+@pytest.mark.parametrize("repair,fail_role,audit_retry,joint_effort", [
+    (False, None, False, "xhigh"), (True, None, False, "xhigh"), (False, "stage2", False, "xhigh"),
+    (False, "stage2_host", False, "xhigh"), (False, "stage2_timeout", False, "xhigh"),
+    (False, "stage2_timeout_bad_clock", False, "xhigh"), (False, None, True, "xhigh"),
+    (False, None, False, "high"),
 ])
 def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines(
-    tmp_path, monkeypatch, repair, fail_role, audit_retry,
+    tmp_path, monkeypatch, repair, fail_role, audit_retry, joint_effort,
 ):
     if fail_role == "stage2_host":
         from pa_agent.ai import codex_analysis_backend
@@ -72,15 +73,33 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
     config = CodexProductionConfig.from_environment(state_dir=tmp_path, environment=env)
     runtime = config.public_runtime_identity()
     candidate = candidate_definition()
+    baseline_profile = AnalysisProfile.model_validate(candidate["runtime_control"]["analysis_profile"])
+    if joint_effort == "high":
+        revised = candidate_definition(joint_stage2_effort="high")
+        assert revised["settings"] == candidate["settings"]
+        revised_control = revised["runtime_control"]
+        assert revised_control["desired_state"] == "paused" and revised_control["codex_fast_mode"] is False
+        assert revised_control["demo_execution_policy"] == candidate["runtime_control"]["demo_execution_policy"]
+        assert profile_fingerprint(revised_control["analysis_profile"]) != profile_fingerprint(
+            candidate["runtime_control"]["analysis_profile"])
+        candidate = revised
     profile = AnalysisProfile.model_validate(candidate["runtime_control"]["analysis_profile"])
     settings = Settings.model_validate(candidate["settings"])
     frame, htf = contexts()
-    task = create_frozen_analysis_task(
-        frame, htf, settings, source="binance_usdm", venue="BINANCE", analysis_fingerprint="a" * 64,
-        analysis_backend_mode="codex_only", analysis_backend_identity={
-            **runtime, "model": profile.codex_model, "reasoning_effort": profile.codex_reasoning_effort,
-        }, analysis_profile=profile,
-    )
+
+    def freeze(selected):
+        return create_frozen_analysis_task(
+            frame, htf, settings, source="binance_usdm", venue="BINANCE", analysis_fingerprint="a" * 64,
+            analysis_backend_mode="codex_only", analysis_backend_identity={
+                **runtime, "model": selected.codex_model, "reasoning_effort": selected.codex_reasoning_effort,
+            }, analysis_profile=selected,
+        )
+
+    task = freeze(profile)
+    if joint_effort == "high":
+        baseline_task = freeze(baseline_profile)
+        assert task.snapshot_hash == baseline_task.snapshot_hash
+        assert task.cohort_id != baseline_task.cohort_id
     restored = decode_task(*encode_task(task))
     writer = MagicMock()
     writer.save_full.return_value.ok = True
@@ -247,7 +266,7 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
         assert pending.done()
         record = pending.result()
 
-    expected = [("stage1", "high")] * (2 if repair else 1) + [("vpa_evidence", "high"), ("stage2", "xhigh")]
+    expected = [("stage1", "high")] * (2 if repair else 1) + [("vpa_evidence", "high"), ("stage2", joint_effort)]
     assert actual_calls == expected, json.dumps(record.exception)
     if fail_role:
         assert record.exception["failure_kind"] == {
@@ -265,6 +284,8 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
         metrics = call["metrics"]["values"]
         assert metrics["initial_context_bytes"]["value"] == initial_bytes
         assert metrics["evidence_mcp_call_count"]["value"] == mcp_calls
+        expected_receipts = None if call["stage"] == "stage1" else 1
+        assert metrics["mcp_baseline_receipts"]["value"] == expected_receipts
         if audit_retry and call["stage"] == "stage2":
             assert metrics["mcp_payload_bytes"]["status"] == "unknown"
             assert metrics["mcp_payload_tokens"]["status"] == "unknown"
@@ -281,6 +302,9 @@ def test_recovered_forward_task_uses_role_efforts_and_full_independent_baselines
 
         assert record.role_stop.status == "incomplete"
         metrics = record.call_attempts[-1]["metrics"]["values"]
+        receipt = metrics["mcp_baseline_receipts"]
+        assert (receipt["status"], receipt["value"]) == ("actual", 1)
+        assert forward_role_measurements(record)[-1]["values"]["mcp_baseline_receipts"] == 1
         observed = metrics["last_evidence_to_process_end_ms"]
         if fail_role == "stage2_timeout":
             assert observed["status"] == "actual"

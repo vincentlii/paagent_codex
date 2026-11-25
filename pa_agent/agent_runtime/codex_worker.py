@@ -1831,7 +1831,7 @@ def safe_worker_diagnostic(value: Any) -> dict[str, Any]:
 
 
 def safe_worker_observation(value: Any) -> dict[str, Any]:
-    """Retain only bounded counters from failed local execution and evidence audit."""
+    """Retain bounded counters and positive receipt markers from failed execution."""
     if not isinstance(value, dict):
         return {}
     def numeric_fields(source, fields):
@@ -1849,10 +1849,16 @@ def safe_worker_observation(value: Any) -> dict[str, Any]:
     events = value.get("evidence_events")
     if isinstance(events, (list, tuple)) and len(events) <= 10000:
         if all(isinstance(event, dict) and event.get("status") in ("ok", "denied") for event in events):
-            result["evidence_events"] = [{"status": event["status"], **numeric_fields(event, (
-                "mcp_call_index", "response_bytes", "response_tokens", "latency_ms",
-                "mcp_payload_bytes", "mcp_payload_tokens",
-            ))} for event in events]
+            projected = []
+            for event in events:
+                summary = {"status": event["status"], **numeric_fields(event, (
+                    "mcp_call_index", "response_bytes", "response_tokens", "latency_ms",
+                    "mcp_payload_bytes", "mcp_payload_tokens",
+                ))}
+                if event["status"] == "ok" and event.get("baseline_assembled") is True:
+                    summary["baseline_assembled"] = True
+                projected.append(summary)
+            result["evidence_events"] = projected
     return result
 
 

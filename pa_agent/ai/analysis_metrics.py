@@ -10,7 +10,7 @@ PROVIDER_TOKEN_FIELDS = ("prompt_tokens", "cached_prompt_tokens", "completion_to
 _FORWARD_METRIC_FIELDS = (
     *PROVIDER_TOKEN_FIELDS, "backend_wall_ms", "initial_context_bytes", "evidence_response_bytes",
     "mcp_payload_bytes", "evidence_mcp_call_count", "evidence_latency_ms", "transport_attempt_count", "cost_usd",
-    "process_ms", "last_evidence_to_process_end_ms",
+    "process_ms", "last_evidence_to_process_end_ms", "mcp_baseline_receipts",
 )
 
 
@@ -106,6 +106,12 @@ def call_metrics(usage, runtime, *, wall_ms=None):
         mcp_calls = 0
     values["evidence_mcp_call_count"] = metric(mcp_calls, "count", "host_mcp_audit")
     if runtime.get("evidence_transport_policy") is not None:
+        baseline_receipts = sum(
+            event.get("status") == "ok" and event.get("baseline_assembled") is True
+            and type(event.get("mcp_payload_bytes")) is int and event["mcp_payload_bytes"] > 0
+            for event in events or ()
+        )
+        values["mcp_baseline_receipts"] = metric(baseline_receipts or None, "count", "host_mcp_audit")
         for name, unit, estimated in (("mcp_payload_bytes", "bytes", False), ("mcp_payload_tokens", "tokens", True)):
             observed = [(event.get("mcp_call_index"), event[name]) for event in events or ()
                         if type(event.get(name)) is int and event[name] >= 0]
