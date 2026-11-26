@@ -28,7 +28,7 @@ verification_scope:
 | 候选工程 | `6f24530`含V02用量口径和VPA比较引用修订。Windows与目标Ubuntu各通过2993项非实盘及独立安装核对。目标VPS已安装版本的公开行情探针通过三个品种的1h、4h和日线，含产品身份及Binance tick。[Windows回执](../quality/evidence/pa_vpa_v1_v03a_windows_candidate.json) [目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v03a_linux_candidate.json) [已安装行情回执](../quality/evidence/pa_vpa_v1_v01_6f24530_installed_market_probe.json) |
 | 本地修订候选 | `54c86e2`校订PA棒内收盘位置、VPA比较主体及双量能基线披露。Windows全量2993项和独立安装通过，目标Ubuntu与真实输出复验待办。VPS现版仍为`6f24530`。[本地回执](../quality/evidence/pa_vpa_v1_v03c_54c86e2_windows_candidate.json) |
 | 真实分析 | `6f47a4f`在Windows对XAU/BTC/ETH各完成一次手动分析。目标Ubuntu的`6f24530`现已完成XAU与BTC三角色手动试跑，各约204秒和157秒，均为带告警的等待。已核对原始闭盘、量价引用、费率与tick，VPA双基线披露及部分比较措辞仍需修正。[目标Ubuntu实测](../quality/evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json) |
-| VPS最后读回 | 已安装`6f24530`，双备份独立恢复及暂停启动通过。暂停第88代，三角色`high`，Fast关及Demo禁入，最近完整对账为空仓空单。小时换线后又完成XAU，随后实际受理BTC，末次终态待重连核查，ETH尚未完成。首笔额度失败保持原状。尚未启动正式V04窗口。[安装回执](../quality/evidence/pa_vpa_v1_i12_6f24530_paused_install.json) [试跑台账](../quality/pa_vpa_v1_implementation.md#v03b-6f24530-的-xaubtc-暂停分析) |
+| VPS最后读回 | 已安装`6f24530`，双备份独立恢复及暂停启动通过。暂停第89代，三角色`high`，Fast关及Demo禁入，七项完整对账、空仓空单、队列为空。XAU与BTC各两笔完整手动样本。ETH单次在Stage 1额度耗尽，既有XAU额度失败留存。尚未开始V02自然窗口及V04正式窗口。[安装回执](../quality/evidence/pa_vpa_v1_i12_6f24530_paused_install.json) [ETH与最终状态](../quality/evidence/pa_vpa_v1_v01_6f24530_eth_quota.json) |
 | 待验工作 | V01新Demo订单组合及I12切换仍待验。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付；V03继续复核可交易候选及等待。用户确认已撤销旧DeepSeek密钥并暂不使用，退役文件已移除；I11真实Codex认证刷新仍待验。V04连续28天Demo与依赖它的V05结论按用户指示后续启动。 |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。

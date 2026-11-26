@@ -1,0 +1,47 @@
+{
+  "installed": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "environment": "target_ubuntu",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "task": {
+    "symbol": "ETHUSDT",
+    "run_id": "e988bd9297d0423d9186ebacc38a7820",
+    "task_id": "9e7878ad17298e6c32f9f9a8fb54f1f4d3b4d68f623b95318d545d82539cb744",
+    "admission_origin": "manual",
+    "request_generation": 15,
+    "submitted_at_utc": "2026-11-26T17:30:01.669Z",
+    "completed_at_utc": "2026-11-26T17:30:06.267Z",
+    "failure_phase": "stage1",
+    "analysis_status": "incomplete",
+    "runtime_failure_reason": "quota_exhausted",
+    "execution_latency_ms": 4580.072,
+    "provider_usage": null
+  },
+  "rollover_samples": [
+    {"symbol": "XAUUSDT", "run_id": "9ee7391411b24a67abf97a14aeade5c3", "admission_origin": "manual", "analysis_status": "completed_with_warnings", "execution_latency_ms": 184337.389},
+    {"symbol": "BTCUSDT", "run_id": "75da20bca95c494780d2802d77c62ccc", "admission_origin": "manual", "analysis_status": "completed_with_warnings", "execution_latency_ms": 168289.843}
+  ],
+  "xau_cohort_comparison": {
+    "same_analysis_profile_backend_and_contract": true,
+    "previous_tick": "0.1",
+    "rollover_tick": null,
+    "previous_fee_schedule_present": true,
+    "rollover_fee_schedule_present": false
+  },
+  "after_attempt": {
+    "control_generation": 89,
+    "paused": true,
+    "run_once_consumed_generation": 15,
+    "queued": 0,
+    "running": 0,
+    "unfinished": 0,
+    "demo_ready": true,
+    "demo_entry_enabled": false,
+    "complete_reconciliation": true,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "codex_auth_state": "healthy",
+    "auth_refresh_observed": false,
+    "formal_registry_present": false
+  }
+}

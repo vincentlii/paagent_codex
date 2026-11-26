@@ -209,6 +209,45 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
     assert incomplete["all_attempts"]["provider_tokens"]["total_tokens"]["total"] is None
 
 
+def test_performance_exposes_eligibility_moved_to_another_cohort(tmp_path):
+    profile = candidate_definition()["runtime_control"]["analysis_profile"]
+    profile["symbols"] = [profile["symbol"]]
+    task = freeze_fixtures.task(p=profile)
+    definition = freeze_fixtures.definition(forward_freeze, [task], profile=profile)
+    registry = ForwardFreezeStore(tmp_path / "freeze.sqlite3")
+    registry.register(definition)
+    start = definition["recorded_at_ms"]
+    registry.start(definition["freeze_id"], at_ms=start)
+    close = (start // 3_600_000 + 1) * 3_600_000
+
+    path = tmp_path / "monitoring.sqlite3"
+    audit.SchedulerAuditStore(path)
+    slots = ForwardSlotStore(path)
+    identity = dict(asset_key=task.asset_key, source=task.source, venue=task.venue,
+                    symbol=task.symbol, timeframe=task.timeframe)
+    slots.set_active(**identity, cohort_id=task.cohort_id, at_ms=start)
+    alternate = "b" * 64
+    slots.set_active(**identity, cohort_id=alternate, at_ms=close + 1)
+    slots.set_active(**identity, cohort_id=task.cohort_id, at_ms=close + 7_200_000)
+    # A different asset cannot count against this one-symbol registration.
+    slots.set_active(asset_key="binance_usdm|BINANCE|ETHUSDT|1h", cohort_id=alternate,
+                     source=task.source, venue=task.venue, symbol="ETHUSDT", timeframe=task.timeframe,
+                     at_ms=start)
+    end = close + 7_200_000
+    result = read_forward_report(
+        tmp_path / "no-execution.sqlite3", tmp_path / "no-analysis.sqlite3", path,
+        now_ms=end, freeze_db=registry.path, performance_freeze_id=definition["freeze_id"],
+    )["performance"]
+
+    selected, = result["coverage"]["groups"]
+    assert (selected["cohort_id"], selected["expected_source_closes"]) == (task.cohort_id, 1)
+    other, = result["coverage"]["other_cohort_groups"]
+    assert other["asset_key"] == selected["asset_key"]
+    assert other["cohort_id"] == alternate
+    assert other["expected_source_closes"] == 2
+    assert result["successful_full_chains"]["count"] == result["all_attempts"]["count"] == 0
+
+
 @pytest.mark.parametrize(("latency", "tokens", "status"), [
     (210_000, 170_000, "thresholds_met_in_observed_window"),
     (210_000, 338_370, "thresholds_met_in_observed_window"),

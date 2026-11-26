@@ -207,9 +207,21 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
     coverage = read_forward_coverage(
         monitoring_db, now_ms=end, start_exclusive_ms=start, ledger_observed_at_ms=now_ms, limit=limit,
     )
-    coverage_scopes = {(asset["asset_key"], asset["cohort_id"]) for asset in assets}
-    coverage["groups"] = [item for item in coverage["groups"]
-                          if (item["asset_key"], item["cohort_id"]) in coverage_scopes]
+    selected_cohorts = {asset["asset_key"]: asset["cohort_id"] for asset in assets}
+    selected_groups = []
+    other_cohort_groups = []
+    for group in coverage["groups"]:
+        selected = selected_cohorts.get(group["asset_key"])
+        if selected is None:
+            continue
+        if group["cohort_id"] == selected:
+            selected_groups.append(group)
+        elif any(window["effective_start_exclusive_ms"] is not None
+                 for window in group["eligibility_windows"] or ()):
+            # A stale fee or tick can change cohort while the same asset remains enabled.
+            other_cohort_groups.append(group)
+    coverage["groups"] = selected_groups
+    coverage["other_cohort_groups"] = other_cohort_groups
     return report | {
         "status": "available", "source_commit": window["definition"]["source_commit"],
         "start_exclusive_ms": start, "end_inclusive_ms": end, "journal_complete": journal_complete,
