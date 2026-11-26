@@ -1,0 +1,42 @@
+{
+  "installed": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "environment": "target_ubuntu",
+  "readback_scope": "sanitized runtime control, durable monitoring audit, Codex Worker status, and Demo reconciliation",
+  "task": {
+    "run_id": "4f3db620054e4d8ab31f8c25b0176e3f",
+    "asset": "XAU",
+    "timeframe": "1h",
+    "source": "manual",
+    "request_generation": 10,
+    "requested_at_utc": "2026-11-26T12:39:08.018Z",
+    "completed_at_utc": "2026-11-26T12:39:53.689Z",
+    "scheduler_status": "completed",
+    "analysis_status": "incomplete",
+    "analysis_execution_ms_approx": 7491,
+    "failure_phase": "stage1",
+    "runtime_failure_reason": "quota_exhausted",
+    "provider_usage": null,
+    "quota_reset_at_utc": null,
+    "vpa_evidence_started": false,
+    "joint_stage2_started": false,
+    "eligible_for_successful_natural_sample": false
+  },
+  "operations_after_attempt": {
+    "control_generation": 84,
+    "paused": true,
+    "run_once_consumed_generation": 10,
+    "queued": 0,
+    "running": 0,
+    "unfinished": 0,
+    "demo_entry_enabled": false,
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0
+  },
+  "codex_worker": {
+    "auth_state": "healthy",
+    "auth_refresh_observed": false,
+    "auth_file_mtime_utc": "2026-11-18T04:43:08.000Z"
+  },
+  "formal_forward_window_started": false
+}

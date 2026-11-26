@@ -48,7 +48,7 @@
 | R10 Fast成本 | E01。前向Profile冻结Fast关，设置不接受与该Profile矛盾的Fast配置。[候选回归][candidate] [Codex链回归][codex] | V02真实requested/effective用量。 |
 | R11 无告警 | I07。低覆盖、长时熔断/认证阻断走Host WARN和Dashboard横幅。[运行回归][runtime] [界面回归][dashboard] | 当前渠道为日志/看板。V02真实触发。 |
 | R12 耗尽与短时限流混类 | I07。保留安全诊断子类和既有熔断策略，网络/认证/预算另列。[失败回归][failure] | D01配额策略。V02实际类别分布。 |
-| R13 耗尽落unknown | I07。支持已知错误形式，陌生形式保留unknown，安全原因经Host公开投影。[失败回归][failure] | V02核对实际新错误。D01解决额度。 |
+| R13 耗尽落unknown | I07。支持已知错误形式，陌生形式保留unknown，安全原因经Host公开投影。`6f24530`首次VPS手动尝试在Stage 1被正确记录为`quota_exhausted`，保留分析`incomplete`。[失败回归][failure] [现场回执](evidence/pa_vpa_v1_v01_6f24530_xau_quota.json) | V02核对自然样本中的实际错误分布。D01解决额度。 |
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
 | R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile。用户确认撤销旧DeepSeek密钥并暂不使用；收紧权限后移除退役文件。[脱敏回执][acl] [阶段台账][phases] | X02其他平台描述。 |
