@@ -1,0 +1,76 @@
+{
+  "installed": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "environment": "target_ubuntu",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "reasoning_effort": "high",
+  "fast": false,
+  "admission_origin": "manual",
+  "counts_as_natural_sample": false,
+  "sample_close_utc": "2026-11-26T16:00:00Z",
+  "bars_each": {"1h": 100, "4h": 60, "1d": 60},
+  "samples": [
+    {
+      "symbol": "XAUUSDT",
+      "run_id": "7606a8ded1994a35be9f2aebb2d838c4",
+      "record_sha256": "486772d4e8fa2e64212fdf57d8c86f29421f8e2404dd5cee4e3abea4947f7b2e",
+      "completed_at_utc": "2026-11-26T16:52:55.243Z",
+      "analysis_status": "completed_with_warnings",
+      "decision": "wait",
+      "execution_disposition": "not_applicable",
+      "scheduler_execution_seconds": 203.559,
+      "provider_total_tokens": 325959,
+      "provider_cached_prompt_tokens": 53504,
+      "role_wall_seconds": {"stage1": 78.740, "vpa_evidence": 54.211, "stage2": 67.910},
+      "role_evidence_denials": 0,
+      "review": {
+        "k1_open": 3588.07,
+        "k1_high": 3588.16,
+        "k1_low": 3575.63,
+        "k1_close": 3579.98,
+        "k1_close_position": 0.347167,
+        "k2_high": 3593.39,
+        "k2_low": 3575.16,
+        "vpa_w020_windows": ["K20-K1", "K40-K21"],
+        "vpa_w020_net_progress_atr": [-0.058, -0.111],
+        "open_quality_findings": ["stage1_close_zone_wording_conflicts_with_fact", "vpa_compound_comparator_not_bound_uniquely"]
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "run_id": "c0bd1ca601ad4e16af7f1fb08686b5c5",
+      "record_sha256": "8e17d847b287e6d5b91118cfd1cf2cee7cfd78408cf508b868a8b188ddc56631",
+      "completed_at_utc": "2026-11-26T16:55:55.628Z",
+      "analysis_status": "completed_with_warnings",
+      "decision": "wait",
+      "execution_disposition": "not_applicable",
+      "scheduler_execution_seconds": 157.467,
+      "provider_total_tokens": 300792,
+      "provider_cached_prompt_tokens": 50688,
+      "role_wall_seconds": {"stage1": 77.622, "vpa_evidence": 38.524, "stage2": 40.620},
+      "role_evidence_denials": 0,
+      "review": {
+        "k1_high": 60706.1,
+        "k1_low": 59877.6,
+        "k1_close": 60600.0,
+        "k1_close_position": 0.871937,
+        "k2_low": 60674.1,
+        "k1_rolling_relative_volume": 3.123,
+        "k1_seasonal_relative_volume": 0.959,
+        "open_quality_findings": ["vpa_rolling_seasonality_divergence_disclosure_missing", "vpa_compound_comparator_not_bound_uniquely"]
+      }
+    }
+  ],
+  "okx_demo_readback": {
+    "reconciliation_utc": "2026-11-26T16:52:11.345Z",
+    "coverage_checks_complete": 7,
+    "ntp_synchronized": true,
+    "price_rules": {"BTC-USDT-SWAP": "0.01", "ETH-USDT-SWAP": "0.01", "XAU-USDT-SWAP": "0.1"},
+    "fees_each_exchange_format": {"maker": "-0.0002", "taker": "-0.0005"},
+    "fee_observed_utc": {"BTC-USDT-SWAP": "2026-11-26T16:49:43.933Z", "ETH-USDT-SWAP": "2026-11-26T16:49:44.077Z", "XAU-USDT-SWAP": "2026-11-26T16:49:44.222Z"},
+    "transient_account_config_unknown_followed_by_ready": true,
+    "public_time_response_host_delta_ms": 23
+  },
+  "demo_entry_enabled": false,
+  "demo_orders_from_samples": 0,
+  "formal_forward_started": false
+}
