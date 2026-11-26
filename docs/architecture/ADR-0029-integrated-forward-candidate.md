@@ -1,6 +1,6 @@
 # ADR-0029 集成前向候选版
 
-状态为方案已接受，2026-11-10按用户要求收口为[简化方案v1](../../实施指南简化.md)，新增要求尚待实现和验收。旧候选`d0fe197`的Windows本地证据保留，[二次原文复核](../quality/forward_scope_recheck_20261106.md)、[C1–C6账本](../superpowers/plans/2026-11-06-pa-vpa-completion.md)及[旧候选验收](../quality/forward_candidate_acceptance_20261109.md)分别记录发现、修复和旧交付，不能证明v1全部完成。用户指定先本地、最后VPS。Linux、现场与真实前向为v1必经阶段，顺序另行安排。
+状态为方案已接受，2026-11-10按用户要求收口为[简化方案v1](../../实施指南简化.md)。[当前状态](../knowledge/current-status.md)和[阶段台账](../quality/pa_vpa_v1_implementation.md)跟踪实现与验收。旧候选`d0fe197`的Windows本地证据保留，[二次原文复核](../quality/forward_scope_recheck_20261106.md)、[C1–C6账本](../superpowers/plans/2026-11-06-pa-vpa-completion.md)及[旧候选验收](../quality/forward_candidate_acceptance_20261109.md)分别记录发现、修复和旧交付。用户指定先本地、最后VPS。Linux、现场与真实前向为v1必经阶段。
 
 ## 依据与范围
 
@@ -15,6 +15,8 @@ v1将“省去对照实验”落实为显式选择并实现变量。新联合任
 v1还要求逐角色交付冲突核查、代码级概率门槛守卫、安全失败子类及Worker域名感知出站控制。所有未完成问题必须挂本轮I包、明确D项、保留B边界、历史X事实或本轮V验收。Linux/现场/运行效果不因旧Windows测试通过而关闭。指标未过不得自动豁免，收益和VPA独立贡献不作无证据承诺。
 
 F2b新增显式Profile选择`evidence_transport_policy=stable_forward_evidence_v1`，与任务/cohort、恢复和Job共同冻结。它在MCP传输中先交付完整mandatory知识，将共同snapshot身份在相等核对后置于顶层，保留canonical资源。角色内重复完整交付以回执引用，未完成交付可按原响应恢复。F2a及未选该字段的旧任务保持原协议。实际CLI用户Prompt与MCP响应量及失败观测分项记录，真实缓存和成本效果待V02。
+
+2026-11-26：V02e在独立的`6f47a4f`候选上显式测试联合Stage 2 `high`，前两角色仍为`high`，Fast关。该选择绑定新Profile及cohort，沿用完整知识交付。Windows三次手动试跑均结束，正式自然样本和专业验收仍开放。VPS最后读回为原候选`cf4071a`及其冻结配置。详见[候选选择和实测](../quality/pa_vpa_v1_implementation.md#v02e-三品种-high-真实模型试跑)。
 
 ## 冻结执行政策
 

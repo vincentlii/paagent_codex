@@ -4,9 +4,11 @@ capability: demo-execution-limited
 verification_scope:
   - local
   - VPS-controlled-live
-最后核验: 2026-10-29（同周期准入及等待歧义已发布VPS）
-核验提交: VPS运行代码49ce987c32702329a5c27081dfe2954c6d754dc3
+最后核验: 2026-11-26（Windows隔离模型试跑；VPS状态见正文最后读回）
+核验提交: 6f47a4f
 权威来源:
+  - docs/quality/pa_vpa_v1_implementation.md
+  - docs/quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json
   - CONTEXT.md
   - docs/quality/runtime_reliability_vpa_remediation_20261021.md
   - docs/quality/desktop_retirement_20261021.md
@@ -18,9 +20,20 @@ verification_scope:
 
 # 当前状态
 
+## 2026-11-26：PA/VPA 当前交接
+
+| 核对项 | 已有证据与待办 |
+| --- | --- |
+| 候选工程 | 固定`6f47a4f`的Windows与目标Ubuntu各通过2991项非实盘回归。独立安装、旧账本与暂停入口已复核。 |
+| 真实分析 | `6f47a4f`在Windows用三个`high`角色、Fast关，对XAU/BTC/ETH各完成一次手动联合分析，均为带告警的等待。全链199–209秒（排队另计），用量33.4–33.8万tokens，高于25万tokens参考值。目标Linux同档位真实分析仍待验。 |
+| VPS最后读回 | 已安装`cf4071a`，暂停第82代，Fast关、Demo禁入。隔离试跑未访问或更改VPS；下次运维须重新读取现场状态。 |
+| 前向工作 | V01新Demo订单组合待验；V02仍需至少20次完整自然运行并核对用量与覆盖，本轮手动样本不入该分母；V03需继续核对可交易候选及等待判断；V04连续28天Demo尚未开始，V05效果结论保持开放。I11生产认证刷新及用户凭据轮换仍待验。 |
+
+逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
+
 ## 2026-11-25：合并候选 `6f47a4f` 双平台验收通过
 
-Windows和目标Ubuntu各通过2991项非实盘回归。独立安装核对313份文件，`cf4071a`旧账本的隔离升级和按原摘要恢复通过，手动与自然运行分开记账。VPS读回仍为`cf4071a`、暂停82、Fast关、Demo禁入。`high`真实分析、Demo组合委托及固定前向仍待验。[目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v02_natural_samples_linux.json)
+Windows和目标Ubuntu各通过2991项非实盘回归。独立安装核对313份文件，`cf4071a`旧账本的隔离升级和按原摘要恢复通过，手动与自然运行分开记账。VPS读回为`cf4071a`、暂停82、Fast关、Demo禁入。隔离工程验收期间未调用真实模型。[目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v02_natural_samples_linux.json)
 
 ## 2026-11-25：联合 Stage 2 `high` 候选通过双平台工程验收
 

@@ -3,8 +3,8 @@
 本目录是 PA Agent 的项目大脑与长期记忆入口。仓库根目录可直接在 Obsidian 中作为 Vault 打开；笔记使用 Obsidian Properties 和标准 Markdown 相对链接，因此也能在 GitHub、Codex 与普通编辑器中使用。
 
 PA/VPA当前实施与维护先读[简化方案v1](../../实施指南简化.md)。2026-11-10用户要求逐问题明确实现、后置和实验变量选择，v1以I/E/D/B/V/X台账定义完成条件，末尾保留完整历史原文。
-[v1实施与阶段验收](../quality/pa_vpa_v1_implementation.md)记录当前实际进度、三份来源核对及每阶段验证，不能把计划或旧候选回执当作v1完成。
-[旧范围与阶段基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)及[旧候选Windows验收](../quality/forward_candidate_acceptance_20261109.md)仅证明`d0fe197`已有工作。v1的F1a知识交付、F1b编排分离、I07诊断和F2新会话/角色档位/完整传输已有本地阶段证据；其他工程、安全及真实运行要求继续按上方v1台账验收。运行接口见[前向事实观察与冻结登记](../quality/forward_observation_usage.md)。
+先从[当前状态](current-status.md)确认固定候选、VPS最后读回和本轮待验事项。[v1实施与阶段验收](../quality/pa_vpa_v1_implementation.md)记录三份来源核对、阶段结果和回执，[完成核对表](../quality/pa_vpa_v1_completion_audit.md)按指南和审查报告原编号追踪。其他维护者从[协作与跨会话交接](maintenance.md#协作与跨会话交接)接手。
+[旧范围与阶段基线](../superpowers/plans/2026-11-06-pa-vpa-forward-release.md)及[旧候选Windows验收](../quality/forward_candidate_acceptance_20261109.md)仅证明`d0fe197`的历史工作。运行接口见[前向事实观察与冻结登记](../quality/forward_observation_usage.md)。
 
 2026-11-06[三份原文二次复核](../quality/forward_scope_recheck_20261106.md)撤回了当时“本地整版完成”的结论，记录多HTF/新版量能record往返及覆盖、统计、复盘、冻结缺口。随后修复与验证见上方2026-11-09最终验收，现场能力及发布仍有各自未验证边界。
 
