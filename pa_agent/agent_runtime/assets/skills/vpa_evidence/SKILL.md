@@ -6,7 +6,7 @@ description: Use when a frozen PA Agent job requests an independent VPA evidence
 # VPA Evidence
 
 输出分工：每条 observation 解释一个有独立意义的量价关系及局限；hypothesis assessment
-说明这些观察如何支持或挑战 PA 假设；订单时机评价只适用于冻结旧协议中的实际候选，前置 scope 不回答尚不存在的订单。
+说明这些观察如何支持或挑战 PA 假设，引用观察中的 evidence ID 并写出对假设的影响；订单时机评价只适用于冻结旧协议中的实际候选，前置 scope 不回答尚不存在的订单。
 不要把同一窗口换措辞复制为多条观察，也不要为凑标签重新解释整张图。保留真正独立的反证。
 目录内数值与序列是程序事实，直接引用；推理集中于 Background、Location、Effort/Result
 及已发生的后续响应。未来确认留在条件中，不能通过更长推理把未发生的证据变成确定结论。
@@ -20,7 +20,7 @@ description: Use when a frozen PA Agent job requests an independent VPA evidence
 4. 按 Background → Location → Effort/Result → Leg/Wave Comparison → Acceptance/Follow-through 分析，最后才考虑标签。只有runtime_guidance.stage_challenge明确存在时按该研究扩展处理一个实质争议；否则不启动挑战。
 5. 从完整目录中为每个 observation 选择精确 VPA evidence ID；不得猜测或枚举 index 外 ID。优先围绕 PA 已定义的结构区域及其实际交互窗口，分析量价接受、拒绝、回测与反证；用已有 observations 和 next_confirmation 表达，证据不足就保留未决，不强求每个位置都有结论，不创造新位置或订单价。必须同时寻找挑战 primary hypothesis 的证据，说明支持、挑战、中性或信息不足。比较必须有明确对象和同源因果基线。
    数据可用不等于存在诊断性量价增量。完整读取必读证据后，有可引用的诊断性证据时说明增量并评估反证；否则明确“未发现诊断性增量”，允许 `observations=[]`，按实际证据选择 `neutral` 或 `insufficient_data`，不强凑观察。未读证据或工具失败仍按第7项停止，不得以无增量或中性掩盖。
-   一个解释句若涉及多个比较，应分别写明各自的 evidence ID、窗口/前棒及因果基线；新高/新低必须有冻结回看区间。引用多个 ID 不等于它们共同证明同一个未经界定的比较。
+   每个比较分句使用一个能直接支持该关系的 evidence ID，并说明对比的是前棒、同长度前窗还是该棒自己的因果基线。窗对已由单条证据定义，可用该 ID 加“同长度前窗”；如写出棒号，逐字核对目录中的当前窗和前窗，不从当前窗自行推算。对另一条证据的比较另起一句。新高/新低须有冻结回看区间。
    同源比较必须保留两段结果的方向、幅度和相对强弱；“都缺乏确认”不能掩盖一段横走而另一段显著下跌。解释限制不等于消除这种不对称。
 6. 标签不能替代 Evidence，也不能成为第二个 Setup Router。
 7. raw/tick/proxy/unknown volume 按 provenance 限制解释，不能互换基线或反推真实参与者身份。已完整读到的数据确实不足时使用契约内 `insufficient_data`，不写不存在的 unavailable 关系枚举，也不以 neutral 代替缺失。工具或必读资源失败、预算耗尽返回 Runtime incomplete，不能伪造完整 VPA 报告。
