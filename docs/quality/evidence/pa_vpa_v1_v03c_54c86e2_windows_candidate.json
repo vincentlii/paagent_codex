@@ -1,0 +1,29 @@
+{
+  "candidate_commit": "54c86e205e444f84d40a482d6aee0dc121303b72",
+  "prior_installed_candidate": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "windows_python": "3.11.15",
+  "windows_not_live": {"tests_passed": 2993, "failures": 0, "errors": 0, "skipped": 0, "wall_seconds": 229.307},
+  "windows_junit_sha256": "c7d82600d4e4dc2d7fbb6643851adfff1610eaf4dda228f93195bf194540ec1e",
+  "source_zip_sha256": "25d981ceb5ba5252f78afd78014f8c61d51c608e7d01cdcc5937c769c28c9be0",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "wheel_sha256": "eb1cdd318b167af962f7cbe84f9b7af84596eddd24b928e036f806a375c2e40b",
+  "linux_handoff_sha256": "7575bb9e4d669a35e8ddaa962cc54374f620041e73346a9bb24b04051c0ab710",
+  "archive_files_equal": 923,
+  "installation_files_equal": 313,
+  "applicable_dependencies_equal": 59,
+  "combined_runtime_knowledge_files": 51,
+  "runtime_assets_digest": "91e4a74c46b6e07818b54afcd3684fd427f671f69132a1ae3f8462123833580e",
+  "changed_package_members": [
+    "pa_agent/agent_runtime/assets/skills/stage1/SKILL.md",
+    "pa_agent/agent_runtime/assets/skills/vpa_evidence/SKILL.md"
+  ],
+  "console_entries_present": 9,
+  "cli_help_passed": 5,
+  "critical_lint_passed": true,
+  "headless_no_qt_ict": true,
+  "target_linux_verified": false,
+  "production_installation_performed": false,
+  "model_calls": 0,
+  "orders_submitted": 0
+}
