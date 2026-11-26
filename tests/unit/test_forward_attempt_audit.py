@@ -14,7 +14,7 @@ from pa_agent.monitoring.scheduler import JobCompletion, SubmissionResult
 from pa_agent.operations import forward_freeze
 from pa_agent.operations.forward_candidate import candidate_definition
 from pa_agent.operations.forward_freeze import ForwardFreezeStore
-from pa_agent.operations.forward_performance import LATENCY_LIMITS_MS, TOKEN_LIMITS, _full_chains
+from pa_agent.operations.forward_performance import LATENCY_LIMITS_MS, _full_chains
 from pa_agent.operations.forward_report import read_forward_report
 from pa_agent.orchestrator.two_stage import _build_empty_record
 from tests.unit import test_forward_freeze as freeze_fixtures
@@ -209,21 +209,26 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
     assert incomplete["all_attempts"]["provider_tokens"]["total_tokens"]["total"] is None
 
 
-@pytest.mark.parametrize(("health", "status"), [
-    ("complete", "thresholds_met_in_observed_window"),
-    ("missing", "incomplete_measurements"),
-    ("expensive", "thresholds_exceeded"),
+@pytest.mark.parametrize(("latency", "tokens", "status"), [
+    (210_000, 170_000, "thresholds_met_in_observed_window"),
+    (210_000, 338_370, "thresholds_met_in_observed_window"),
+    (210_000, None, "thresholds_met_in_observed_window"),
+    (None, 170_000, "incomplete_measurements"),
+    (310_000, 170_000, "thresholds_exceeded"),
 ])
-def test_performance_thresholds_use_a_complete_sample(health, status):
+def test_performance_thresholds_measure_latency_and_report_token_usage(latency, tokens, status):
     from pa_agent.quality.contract import load_quality_contract
 
     contract = load_quality_contract(Path(__file__).resolve().parents[2] / "config" / "quality_contract.toml")
     assert LATENCY_LIMITS_MS == (contract.performance["max_run_p50_latency_ms"],
                                 contract.performance["max_run_p95_latency_ms"])
-    assert TOKEN_LIMITS == (contract.performance["max_run_p50_tokens"], contract.performance["max_run_p95_tokens"])
-    attempts = [{"execution_latency_ms": 210_000, "roles": [{
+    attempts = [{"execution_latency_ms": latency, "roles": [{
         "model_call_started": True,
         "prior_attempt_usage_known": True,
-        "values": {"total_tokens": {"complete": 170_000, "missing": None, "expensive": 260_000}[health]},
+        "values": {"total_tokens": tokens},
     }]} for _ in range(20)]
-    assert _full_chains(attempts, journal_complete=True)["status"] == status
+    report = _full_chains(attempts, journal_complete=True)
+    assert report["status"] == status
+    assert report["total_tokens"]["p95"] == tokens
+    assert report["total_tokens"]["unknown_count"] == (20 if tokens is None else 0)
+    assert _full_chains(attempts, journal_complete=False)["status"] == "incomplete_measurements"

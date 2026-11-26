@@ -18,6 +18,8 @@ F2b新增显式Profile选择`evidence_transport_policy=stable_forward_evidence_v
 
 2026-11-26：V02e在独立的`6f47a4f`候选上显式测试联合Stage 2 `high`，前两角色仍为`high`，Fast关。该选择绑定新Profile及cohort，沿用完整知识交付。Windows三次手动试跑均结束，正式自然样本和专业验收仍开放。VPS最后读回为原候选`cf4071a`及其冻结配置。详见[候选选择和实测](../quality/pa_vpa_v1_implementation.md#v02e-三品种-high-真实模型试跑)。
 
+2026-11-26用户续接调整：V02按实际输入、输出和证据完整性复核分析质量，用量和缓存用于观测。自然样本、耗时和覆盖继续验收。V01–V03及正式前向的启动准备继续执行；V04窗口与依赖该窗口的V05结论等待后续显式启动。旧研究质量门槛和原冻结任务身份沿各自协议。[当前验收条款](../../实施指南简化.md#6-本轮运行验证与阶段通过条件)
+
 ## 冻结执行政策
 
 2026-11-15 I11出站控制工程采用外置域名代理与分析UID防火墙，见[专项验收](../quality/codex_egress_acceptance.md)。Worker的模型和认证出站纳入该控制，stdio MCP沿原冻结材料边界。候选还限制本地解析委托路径，配置最终代理环境及安装失败回滚。Linux实际生效和本人凭据操作均待完成，具体三角色复核与本地证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md#f4b-i11域名控制工程及windows元数据)。

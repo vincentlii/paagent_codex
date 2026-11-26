@@ -83,6 +83,7 @@ tick变更拒绝新请求，原Entry/SL不改。旧Intent/默认PA身份保持�
   或交易 API。wheel smoke 必须从安装位置读取 Prompt，并证明 Headless import 不加载 Qt。
 - Codex 初始静态 Context p95 不高于匹配 Direct Prompt 的 40%，包含 Evidence retrieval 的总输入
   p95 不高于 Direct 的 75%；完整运行仍受现有 300 秒 p95、250k token p95 和 1.35 倍研究成本上限约束。
+- 上述匹配对照与成本门槛沿旧质量协议。PA/VPA简化v1的单候选V02按[本轮验收](../../实施指南简化.md#6-本轮运行验证与阶段通过条件)判定用时与覆盖，token单独观测，同时核对实际输入和输出的正确性、完整性与重复度。
 - `initial_context_bytes/tokens` 只计算身份、角色和 Evidence 索引；完整 `core_context.json` 的实际
   读取计入 retrieval context。总输入 token 必须使用 Provider usage，Evidence retrieval 另报调用数
   与响应字节，三者不得互相替代。

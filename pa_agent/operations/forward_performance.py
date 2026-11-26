@@ -14,7 +14,6 @@ from pa_agent.operations.forward_selection import first_accepted
 
 MIN_FULL_CHAINS = 20
 LATENCY_LIMITS_MS = (220_000, 300_000)
-TOKEN_LIMITS = (180_000, 250_000)
 _ROLES = frozenset(("stage1", "vpa_evidence", "stage2"))
 _IDENTITY = ("asset_key", "cohort_id", "source", "venue", "symbol", "timeframe")
 
@@ -67,12 +66,11 @@ def _full_chains(attempts, *, journal_complete):
     tokens = _distribution(totals, len(attempts))
     status = "insufficient_samples"
     if len(attempts) >= MIN_FULL_CHAINS:
-        if not journal_complete or len(times) != len(attempts) or len(totals) != len(attempts):
+        if not journal_complete or len(times) != len(attempts):
             status = "incomplete_measurements"
         else:
-            passed = all(item[key] <= bound for item, limits in (
-                (elapsed, LATENCY_LIMITS_MS), (tokens, TOKEN_LIMITS),
-            ) for key, bound in zip(("p50", "p95"), limits, strict=True))
+            passed = all(elapsed[key] <= bound
+                         for key, bound in zip(("p50", "p95"), LATENCY_LIMITS_MS, strict=True))
             status = "thresholds_met_in_observed_window" if passed else "thresholds_exceeded"
     return {"count": len(attempts), "status": status, "execution_latency_ms": elapsed, "total_tokens": tokens}
 

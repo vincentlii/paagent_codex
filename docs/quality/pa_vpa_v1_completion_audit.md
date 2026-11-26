@@ -43,7 +43,7 @@
 | R5 变化价格在知识前 | I05/E11。F2b完整基线的传输顺序知识优先，原canonical身份逐字段复原。[Codex链回归][codex] | V02真实缓存命中。 |
 | R6 首Prompt动态摘要 | I05/E11。F2b稳定角色说明在动态任务身份前，首轮实际字节、取证响应与供应方usage分别保存。[Codex链回归][codex] | V02真实首轮/全程用量。 |
 | R7 每任务cwd | E11/B06。沿用每任务隔离，F2a检查会话模式暨身份。[Codex链回归][codex] | V02观察成本，D08跨任务缓存归因。 |
-| R8 多轮上下文和token | I05/E12。F2b角色内无损去重，重复MCP回执、审计失败重发及I09b正式观察报表有回归。V02a修复超时后成功基线回执丢失并保留未知边界。[Codex链回归][codex] [阶段台账][phases] | B05完整必读内容。V02自然运行实测。 |
+| R8 多轮上下文和token | I05/E12。F2b角色内无损去重，重复MCP回执、审计失败重发及I09b正式观察报表有回归。V02a修复超时后成功基线回执丢失，V02f令单候选报表的用量独立观测并保留未知边界。[Codex链回归][codex] [阶段台账][phases] | B05完整必读内容。V02自然运行及实际交付重复度，V03专业输出。 |
 | R9 Stage1推理迟延 | I05/E03。已安装`cf4071a`的XAU/BTC完成，Stage 2分别占59.7%和65.3%墙钟，ETH在该角色超时。`6f47a4f`的Windows手动三品种均完成，联合Stage 2选`high`、各次56–66秒，Stage 1各次85–91秒，全链199–209秒。宿主、快照及候选配置有变化。[现场分析核对](pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对) [三品种试跑](evidence/pa_vpa_v1_v02_high_isolated_trial.json) | V02自然覆盖和正式百分位、目标Linux档位表现及V03三品种专业复核。 |
 | R10 Fast成本 | E01。前向Profile冻结Fast关，设置不接受与该Profile矛盾的Fast配置。[候选回归][candidate] [Codex链回归][codex] | V02真实requested/effective用量。 |
 | R11 无告警 | I07。低覆盖、长时熔断/认证阻断走Host WARN和Dashboard横幅。[运行回归][runtime] [界面回归][dashboard] | 当前渠道为日志/看板。V02真实触发。 |
