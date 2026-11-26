@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前固定版本 `cf4071a` 的Windows和目标Ubuntu各通过2983项非实盘回归，核对相同的904份源码和313份安装文件。生产已按授权安装 `cf4071a`，Host暂停且Demo禁入。I11剩余认证与凭据处理、V01–V05继续验收。[当前Windows回执][exact-windows] [当前Ubuntu回执][exact-linux] [现场安装回执][exact-deployment]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。`cf4071a`双平台资料和VPS暂停安装属于该版本的现场证据。后续候选、认证、V01–V03及待显式启动的V04/V05见[当前状态](../knowledge/current-status.md)。[Windows回执][exact-windows] [Ubuntu回执][exact-linux] [现场安装回执][exact-deployment]
 
 ## 审查报告73个子项
 
@@ -51,7 +51,7 @@
 | R13 耗尽落unknown | I07。支持已知错误形式，陌生形式保留unknown，安全原因经Host公开投影。[失败回归][failure] | V02核对实际新错误。D01解决额度。 |
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
-| R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile；证据只含元数据。[脱敏回执][acl] | X02其他平台描述。本人尚未轮换和使旧值失效。 |
+| R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile。用户确认撤销旧DeepSeek密钥并暂不使用；收紧权限后移除退役文件。[脱敏回执][acl] [阶段台账][phases] | X02其他平台描述。 |
 | R17 无出站白名单 | I11。systemd、nft与Squid组合的隔离回归覆盖域名策略、DNS更新、拒绝直连和代理恢复。536c5a9已安装，生产代理下真实Skill检查通过。XAU任务取得独立PA/VPA结果及联合Stage 2完整基线回执。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [生产任务](evidence/pa_vpa_v1_v01_xau_paused_task.json) | 真实认证刷新及完整联合结论。该任务在Stage 2预算终态。 |
 
 ### 开发治理
@@ -104,7 +104,7 @@
 | S16 遗留复杂度 | I06。编排职责和legacy隔离、完整记录、optional与去孤儿。I10在目标Ubuntu通过工程验收。[完整记录][golden] [Linux回执](evidence/pa_vpa_v1_linux_acceptance.json) | D10历史退役及ICT迁包。 |
 | S17 固定2R冲突 | I01/I03。结构目标与净RR分别由模型、程序负责。[角色回归][trader] [资格回归][qualify] | B06旧协议，V04实际结果。 |
 | S18 治理漂移 | I06/I09。入口、编号、当前源码及所用证据同步。[治理回执][governance] | 持续按版本核对真实部署状态。 |
-| S19 凭据安全 | I11。Windows事实已脱敏，交易权限与分析权限分离有本地证据。[ACL回执][acl] [出站验收条目][egress-check] | X02历史平台描述，本人轮换及Linux认证/网络验收。 |
+| S19 凭据安全 | I11。Windows权限风险已按R16处置；交易与分析权限分离见目标Linux出站及本地回归。[阶段台账][phases] [出站验收条目][egress-check] | X02历史平台描述，真实Codex认证刷新待验。 |
 | S20 子Agent产出低 | I05。v1选定Profile不带策略challenge。[候选回归][candidate] | B06旧研究隔离，D08重新研究。 |
 
 ## 完整指南42项
@@ -113,7 +113,7 @@
 
 | 原指南 | v1采用与候选证据 | 边界或下一项必验 |
 | --- | --- | --- |
-| P0.1 密钥卫生 | I11核验Windows ACL、本地Git历史和标准profile。[ACL回执][acl] | X02平台差异。本人轮换、旧值失效及迁出待证。 |
+| P0.1 密钥卫生 | I11核验Windows ACL、本地Git历史和标准profile；用户确认旧值已撤销，退役文件已移除，暂不配置替代密钥。[ACL回执][acl] [阶段台账][phases] | X02平台差异。 |
 | P0.2 触发市价止损 | E09选择市价SL＋限价TP，确认回报、保护数量与partial。[执行回归][demo] | V01新能力回执、当前故障查证及处置。X01历史错误码。 |
 | P0.3 账户熔断与上限 | I02维持计划内既有保护与配置名义。[候选回归][candidate] [执行回归][demo] | D03亏损熔断及账户风险主体。 |
 | P0.4 告警和Fast | E01关Fast，I07增加安全分类、WARN和横幅。[候选回归][candidate] [运行回归][runtime] | D01配额。V02真实覆盖；告警渠道为日志及看板。 |
@@ -174,7 +174,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 
 - **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。
 - **VPA** 核对单venue范围、确认时钟、VPA独立证据及联合解释权限。V03仍须查实际候选能否指出支持、削弱或无关的事实。独立增益与所有等待的机会成本按D08。
-- **架构** 固定候选双平台工程和目标VPS暂停安装已验收，现场三资产数据、Demo只读对账与真实Codex Skill已取证。V01仍待完整冻结任务、各产品订单能力与现场切换；I11待本人轮换和认证刷新。V02至少20次完整自然运行、V04连续28天和周报及V05结论继续开放。
+- **架构** `cf4071a`双平台工程和目标VPS暂停安装已验收，现场三资产数据、Demo只读对账与真实Codex Skill已取证。V01仍待最终候选的完整冻结任务、各产品订单能力与现场切换；I11待真实Codex认证刷新。V02至少20次完整自然运行。V04连续28天和周报及依赖它的V05结论等待显式启动。
 
 [audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
 [guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
