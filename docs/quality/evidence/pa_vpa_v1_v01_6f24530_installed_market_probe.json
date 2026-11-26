@@ -1,0 +1,28 @@
+{
+  "installed": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "observed_date_utc": "2026-11-26",
+  "environment": "target_ubuntu",
+  "entrypoint": "pa-agent-headless --probe-data",
+  "service_identity": "pa-agent",
+  "readback_scope": "installed wheel, deployed monitoring settings, read-only live control, transient writable state",
+  "exit_code": 0,
+  "resolved_source": "binance_usdm",
+  "venue": "BINANCE",
+  "volume_kind": "real",
+  "volume_quality": "exchange",
+  "timezone_basis": "UTC",
+  "assets": [
+    {"symbol": "XAUUSDT", "instrument_type": "tradifi_perpetual", "tick_size": "0.01"},
+    {"symbol": "BTCUSDT", "instrument_type": "perpetual", "tick_size": "0.1"},
+    {"symbol": "ETHUSDT", "instrument_type": "perpetual", "tick_size": "0.01"}
+  ],
+  "per_asset_closed_candle_results": [
+    {"timeframe": "1h", "closed_bars": 2, "newest_closed_bar_open_utc": "2026-11-26T15:00:00Z"},
+    {"timeframe": "4h", "closed_bars": 2, "newest_closed_bar_open_utc": "2026-11-26T12:00:00Z"},
+    {"timeframe": "1d", "closed_bars": 2, "newest_closed_bar_open_utc": "2026-11-25T00:00:00Z"}
+  ],
+  "success": true,
+  "transient_state_removed": true,
+  "provider_calls": 0,
+  "demo_orders_submitted": 0
+}
