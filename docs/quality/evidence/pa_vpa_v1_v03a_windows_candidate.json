@@ -1,0 +1,28 @@
+{
+  "candidate_commit": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "source_zip_sha256": "e1bab350e8fe9c6bf431fb5c0b24ccccb465bf4c319e06b087e373edcb287b96",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "wheel_sha256": "609684a6a95869da30c42bf8f2ffbbb1906ee8df0d5630ccfcac7d2ed0f18225",
+  "windows_not_live": {
+    "tests": "2993",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "220.421"
+  },
+  "live_deselected": 7,
+  "archive_files_equal": 917,
+  "installation_files_equal": 313,
+  "runtime_knowledge_files_equal": 51,
+  "applicable_dependencies_equal": 59,
+  "changed_package_members_from_6f47a4f": [
+    "pa_agent/agent_runtime/assets/skills/vpa_evidence/SKILL.md",
+    "pa_agent/operations/forward_performance.py"
+  ],
+  "independent_cli_count": 9,
+  "static_critical_clean": true,
+  "headless_no_qt_ict": true,
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "previous_candidate_provenance": "6f47a4f9505ac7b508e18e9993ea74359f1c1c9b",
+  "windows_junit_sha256": "0ac3ac53b2eae06b1bff3b386456be94ab6b6df58439959141879705b4bed27c"
+}
