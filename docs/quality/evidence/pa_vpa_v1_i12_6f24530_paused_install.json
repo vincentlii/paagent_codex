@@ -1,0 +1,13 @@
+{
+  "baseline": "cf4071a7465a07e08401d2840178e3386eb5b765",
+  "installed": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "maintenance_package_sha256": "023bb32d5aed8180059091e88a6061eee1b5b17917d17d2bc28214440db2e6d6",
+  "preflight": {"generation": 82, "paused": true, "queued": 0, "running": 0, "unfinished": 0, "recovery_blocked_assets": 0, "demo_entry_enabled": false, "complete_reconciliation": true, "positions": 0, "outside_orders": 0, "active_plans": 0},
+  "backup": {"passed": true, "units_stopped": true, "logical_restore_equal": true, "databases_compared": 5, "forward_ledgers_present": ["forward-observations.sqlite3"], "host_manifest_members": 5904, "demo_manifest_members": 926},
+  "install": {"passed": true, "source_files_equal": 917, "installed_files_equal": 313, "runtime_permission_audit_passed": true},
+  "paused_startup": {"passed": true, "generation": 82, "fast": false, "concurrency": 1, "notional_usdt": "500", "limit_validity_hours": 5, "demo_entry_enabled": false, "active_plans": 0, "positions": 0, "outside_orders": 0},
+  "performance_profile": {"generation": 83, "paused": true, "role_reasoning_effort": {"stage1": "high", "vpa_evidence": "high", "stage2": "high"}, "fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b"},
+  "readback_scope": "sanitized remote preflight, backup, install, and startup receipts",
+  "orders_submitted_during_maintenance": 0,
+  "formal_forward_window_started": false
+}
