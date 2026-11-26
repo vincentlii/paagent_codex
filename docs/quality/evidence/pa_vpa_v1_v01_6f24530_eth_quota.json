@@ -27,6 +27,15 @@
     "previous_fee_schedule_present": true,
     "rollover_fee_schedule_present": false
   },
+  "freeze_cli_preflight": {
+    "exit_code": 0,
+    "status": "prepared",
+    "runtime_assets_digest": "d31a82b55c9946a6ba4a2e9d35609c53dfbc45b5fada38aa1300159e85bc5057",
+    "asset_symbols": ["BTCUSDT", "ETHUSDT", "XAUUSDT"],
+    "eth_fee_schedule_present": false,
+    "eth_tick_present": false,
+    "window_registered_or_started": false
+  },
   "after_attempt": {
     "control_generation": 89,
     "paused": true,

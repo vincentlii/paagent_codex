@@ -1,0 +1,45 @@
+{
+  "candidate_commit": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "prior_installed_candidate": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "source_zip_sha256": "034fb0e9385307107a138927697f5b716dd72cddea26748b91c2b0dec39faf1d",
+  "wheel_sha256": "0e940d13aac341456fb51f538aac7c5a533d69b0c3281f9f5b5e76b2f1dabac0",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "linux_handoff_sha256": "639cd6096d509b387d966dfea41d181b3aaf6bf9353a5980517f83ae422c011f",
+  "history_bundle_sha256": "534ec95638f019a0f06a4f2aec7079184ecc8b71fd10cfbc093c22b4cd95f3e0",
+  "runtime_assets_digest": "91e4a74c46b6e07818b54afcd3684fd427f671f69132a1ae3f8462123833580e",
+  "archive_files_equal": 925,
+  "installed_files_equal_on_each_platform": 313,
+  "installed_knowledge_and_runtime_files": 51,
+  "windows": {
+    "python": "3.11.15",
+    "locked_dependencies_equal": 59,
+    "not_live_passed": 2994,
+    "wall_seconds": 224.757,
+    "junit_sha256": "9dbcbe6884a0bfbd47dd46432993569a606746db444631a71a32da48c132e43e",
+    "critical_lint_passed": true
+  },
+  "target_ubuntu_isolated": {
+    "python": "3.11.15",
+    "locked_dependencies_equal": 57,
+    "not_live_passed": 2994,
+    "live_deselected": 7,
+    "wall_seconds": 179.34,
+    "junit_sha256": "9d9c8be35c26a434a03012cb98e264ecd74bb3fdcf7b86202ad754ac04661263",
+    "critical_lint_passed": true,
+    "headless_no_qt_ict": true
+  },
+  "earlier_ubuntu_54c86e2": {
+    "not_live_passed": 2992,
+    "failed": 1,
+    "failed_case": "test_stage2_prompt_assembly_overhead",
+    "junit_sha256": "a5447cacd8a53afb559d27442bc855b81ce5779ae0f5c255a3c8eb0e0b75a519",
+    "candidate_and_installed_baseline_prompt_assembler_and_test_files_match": true,
+    "same_host_targeted_recheck_passed_on_both": true
+  },
+  "candidate_installed_on_production": false,
+  "local_and_remote_test_scratch_removed": true,
+  "candidate_model_calls": 0,
+  "orders_submitted": 0,
+  "formal_forward_started": false
+}
