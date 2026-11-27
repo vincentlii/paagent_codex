@@ -1,0 +1,93 @@
+{
+  "scope": "offline remaining V01 preflight and HTTP shapes",
+  "wheel_sha256": "0e940d13aac341456fb51f538aac7c5a533d69b0c3281f9f5b5e76b2f1dabac0",
+  "contract_shape_source": "docs/quality/evidence/pa_vpa_v1_v01_candidate_private_preflight.json",
+  "price_and_clock_source": "synthetic",
+  "passed": [
+    {
+      "case": "v01-8fd6136-btcusdt-limit-entry-attached",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "limit",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "6.029989"
+    },
+    {
+      "case": "v01-8fd6136-btcusdt-trigger-independent",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "trigger",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "6.033004"
+    },
+    {
+      "case": "v01-8fd6136-btcusdt-trigger-entry-attached",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "trigger",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "6.033004"
+    },
+    {
+      "case": "v01-8fd6136-ethusdt-limit-independent",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "limit",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "1.67000"
+    },
+    {
+      "case": "v01-8fd6136-ethusdt-limit-entry-attached",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "limit",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "1.67000"
+    },
+    {
+      "case": "v01-8fd6136-ethusdt-trigger-independent",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "trigger",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "1.67084"
+    },
+    {
+      "case": "v01-8fd6136-ethusdt-trigger-entry-attached",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "trigger",
+      "quantity_contracts": "0.01",
+      "maximum_notional_usdt": "1.67084"
+    },
+    {
+      "case": "v01-8fd6136-xauusdt-limit-independent",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "limit",
+      "quantity_contracts": "1",
+      "maximum_notional_usdt": "4.0611"
+    },
+    {
+      "case": "v01-8fd6136-xauusdt-limit-entry-attached",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "limit",
+      "quantity_contracts": "1",
+      "maximum_notional_usdt": "4.0611"
+    },
+    {
+      "case": "v01-8fd6136-xauusdt-trigger-independent",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "trigger",
+      "quantity_contracts": "1",
+      "maximum_notional_usdt": "4.0632"
+    },
+    {
+      "case": "v01-8fd6136-xauusdt-trigger-entry-attached",
+      "environment": "httpx_mock_transport",
+      "entry_intent": "trigger",
+      "quantity_contracts": "1",
+      "maximum_notional_usdt": "4.0632"
+    }
+  ],
+  "guard_refusals": [
+    "case_outside_remaining_matrix",
+    "minimum_contract_notional_over_cap",
+    "account_preflight_incomplete",
+    "account_not_flat",
+    "missing_or_ambiguous_product_fact"
+  ],
+  "actual_orders_sent": 0
+}
