@@ -1,0 +1,89 @@
+{
+  "baseline": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "installed": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "environment": "target_ubuntu_vps",
+  "maintenance_package_sha256": "75ece029848946a7e5b29cee1c2d40f2a5e2abcb476823f520f8f5cc73aa4d7c",
+  "maintenance_manifest_sha256": "948e80632d5574a53ff2af6564d882c53832d70cb189c98a0dd9bf61b6544a43",
+  "preflight": {
+    "generation": 89,
+    "paused": true,
+    "fast": false,
+    "queued": 0,
+    "running": 0,
+    "unfinished": 0,
+    "recovery_blocked_assets": 0,
+    "demo_entry_enabled": false,
+    "complete_reconciliation": true,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "filesystem_available_mib": 5521,
+    "expected_codex_egress_config_verified": true
+  },
+  "backup": {
+    "passed": true,
+    "units_stopped": true,
+    "logical_restore_equal": true,
+    "databases_compared": 5,
+    "forward_ledgers_present": ["forward-observations.sqlite3"],
+    "host_manifest_members": 6076,
+    "demo_manifest_members": 930
+  },
+  "install": {
+    "passed": true,
+    "source_files_equal": 925,
+    "installed_files_equal": 313,
+    "runtime_permission_audit_passed": true,
+    "headless_startup_check_exit_code": 0
+  },
+  "paused_startup": {
+    "passed": true,
+    "generation": 89,
+    "fast": false,
+    "concurrency": 1,
+    "role_reasoning_effort": {"stage1": "high", "vpa_evidence": "high", "stage2": "high"},
+    "notional_usdt": "500",
+    "limit_validity_hours": 5,
+    "stop_exit_mode": "market",
+    "min_net_rr": "1",
+    "demo_entry_enabled": false,
+    "demo_state": "ready",
+    "complete_reconciliation": true,
+    "active_plans": 0,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_services": [
+      "pa-agent-codex-egress.service",
+      "pa-agent-codex-proxy.service",
+      "pa-agent-demo-worker.service",
+      "pa-agent-codex-worker.service",
+      "pa-agent.service",
+      "pa-agent-dashboard.service",
+      "pa-agent-backup.timer"
+    ]
+  },
+  "public_market_probe": {
+    "entrypoint": "pa-agent-headless --probe-data",
+    "service_identity": "pa-agent",
+    "configuration": "deployed settings and read-only control, temporary writable runtime and Codex spool",
+    "first_probe_exit_code": 2,
+    "first_probe_cause": "temporary unit omitted deployed operation directory",
+    "exit_code": 0,
+    "source": "binance_usdm",
+    "venue": "BINANCE",
+    "tick_by_symbol": {"XAUUSDT": "0.01", "BTCUSDT": "0.1", "ETHUSDT": "0.01"},
+    "common_candle_readback": [
+      {"timeframe": "1h", "closed_bars": 2, "newest_open_ms": 1795791600000},
+      {"timeframe": "4h", "closed_bars": 2, "newest_open_ms": 1795780800000},
+      {"timeframe": "1d", "closed_bars": 2, "newest_open_ms": 1795651200000}
+    ]
+  },
+  "final_readback_utc": "2026-11-27T16:16:15.548664Z",
+  "final_demo_reconciliation_age_ms": 8498,
+  "temporary_upload_and_probe_directories_removed": true,
+  "private_maintenance_archive_retained": true,
+  "model_calls_during_maintenance": 0,
+  "orders_submitted_during_maintenance": 0,
+  "v02_natural_window_started": false,
+  "formal_forward_window_started": false
+}

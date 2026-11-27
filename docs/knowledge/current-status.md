@@ -4,10 +4,11 @@ capability: demo-execution-limited
 verification_scope:
   - local
   - VPS-controlled-live
-最后核验: 2026-11-27（VPS暂停试跑和新候选双平台验收）
-核验提交: 6f24530
+最后核验: 2026-11-28（VPS暂停安装、公开行情与Demo对账）
+核验提交: 8fd6136
 权威来源:
   - docs/quality/pa_vpa_v1_implementation.md
+  - docs/quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_v01_6f24530_xau_quota.json
   - docs/quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json
   - CONTEXT.md
@@ -21,15 +22,14 @@ verification_scope:
 
 # 当前状态
 
-## 2026-11-27：PA/VPA 当前交接
+## 2026-11-28：PA/VPA 当前交接
 
 | 核对项 | 已有证据与待办 |
 | --- | --- |
-| 候选工程 | `6f24530`含V02用量口径和VPA比较引用修订。Windows与目标Ubuntu各通过2993项非实盘及独立安装核对。目标VPS已安装版本的公开行情探针通过三个品种的1h、4h和日线，含产品身份及Binance tick。[Windows回执](../quality/evidence/pa_vpa_v1_v03a_windows_candidate.json) [目标Ubuntu回执](../quality/evidence/pa_vpa_v1_v03a_linux_candidate.json) [已安装行情回执](../quality/evidence/pa_vpa_v1_v01_6f24530_installed_market_probe.json) |
-| 待安装候选 | `8fd6136`合并PA棒内收盘位置、VPA比较主体和双基线披露、V02报表分组变化。Windows及目标Ubuntu均通过2994项非实盘和独立安装。固定维护包已完成隔离快进、恢复守卫及V01的12组合离线请求核对。新候选待授权维护安装及真实输出复验，VPS现版仍为`6f24530`。[合并候选回执](../quality/evidence/pa_vpa_v1_v02g_8fd6136_candidate.json) [维护包回执](../quality/evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json) |
-| 真实分析 | `6f47a4f`在Windows对XAU/BTC/ETH各完成一次手动分析。目标Ubuntu的`6f24530`现已完成XAU与BTC三角色手动试跑，各约204秒和157秒，均为带告警的等待。已核对原始闭盘、量价引用、费率与tick，VPA双基线披露及部分比较措辞仍需修正。[目标Ubuntu实测](../quality/evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json) |
-| VPS最后读回 | 已安装`6f24530`，双备份独立恢复及暂停启动通过。暂停第89代，三角色`high`，Fast关及Demo禁入，七项完整对账、空仓空单、队列为空。XAU与BTC各两笔完整手动样本。ETH单次在Stage 1额度耗尽，既有XAU额度失败留存。尚未开始V02自然窗口及V04正式窗口。[安装回执](../quality/evidence/pa_vpa_v1_i12_6f24530_paused_install.json) [ETH与最终状态](../quality/evidence/pa_vpa_v1_v01_6f24530_eth_quota.json) |
-| 待验工作 | V01新Demo订单组合及I12切换仍待验。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付；V03继续复核可交易候选及等待。用户确认已撤销旧DeepSeek密钥并暂不使用，退役文件已移除；I11真实Codex认证刷新仍待验。V04连续28天Demo与依赖它的V05结论按用户指示后续启动。 |
+| 当前版本 | `8fd6136`合并PA棒内收盘位置、VPA比较主体和双基线披露、V02报表分组变化。Windows及目标Ubuntu均通过2994项非实盘和独立安装。固定维护包已完成隔离快进、恢复守卫及V01的12组合离线请求核对。[双平台回执](../quality/evidence/pa_vpa_v1_v02g_8fd6136_candidate.json) [维护演练](../quality/evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json) |
+| VPS最后读回 | 北京时间2026-11-28 00:16已安装`8fd6136`，双备份五库独立恢复、Runtime权限、暂停启动和三品种1h/4h/日线行情通过。四应用、两出站组件和备份定时器运行。暂停第89代、三角色`high`、Fast关、并发1和Demo禁入，七项完整对账、空仓空单、队列为空。[现场回执](../quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json) |
+| 真实分析 | `6f47a4f`在Windows对XAU/BTC/ETH各完成一次手动分析。VPS历史`6f24530`的XAU、BTC各两次完整手动分析，均带告警；ETH在Stage 1额度耗尽。告警修订已随`8fd6136`安装，真实输出待复验。V02自然窗口及V04正式窗口均未开启。[历史分析](../quality/evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json) [ETH及第二轮](../quality/evidence/pa_vpa_v1_v01_6f24530_eth_quota.json) |
+| 待验工作 | V01新Demo订单组合的现场回报及对应切换证书待验。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付；V03继续核对三品种真实候选与等待。旧DeepSeek密钥已撤销，退役文件已移除。I11真实Codex认证刷新仍待验。V04连续28天Demo与依赖它的V05结论按用户指示后续启动。 |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 

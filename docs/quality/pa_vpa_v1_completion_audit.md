@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前最后核验的VPS安装版为 `6f24530`，最新工程候选 `8fd6136` 已通过双平台验收，待授权安装。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[暂停安装][installed] [双平台候选][latest-candidate] [维护演练][latest-drill]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前最后核验的VPS安装版为 `8fd6136`，通过双平台及现场暂停安装验收。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[暂停安装][latest-installed] [双平台候选][latest-candidate] [维护演练][latest-drill]
 
 ## 审查报告73个子项
 
@@ -29,7 +29,7 @@
 | A5 吞吐和可用性 | I05/I07/E13。候选单并发；提交、启动、重试时效和耗尽/短限流/未知分类经I07各阶段测试。[运行回归][runtime] [覆盖回归][coverage] | D01额度/后端，D02降级。V02验证性能，失败继续排查。 |
 | A6 主周期写死 | I04/B04。1h主周期，4h和日线原始事实、指标、冻结身份与记录往返。[多HTF回归][htf] | D07周线/任意主周期。V01现场交付。 |
 | A7 跨所执行 | I04/I08。F3b–F3d冻结双报价、提交前报价、分位和单边触价；Demo真实、公共路径和反事实分别查询。[跨所回归][basis] [复盘集成][review] | V01/V04真实两边路径。D07切源，D09实盘配对；仍有客观路径差。 |
-| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]、`6f24530`暂停安装、`8fd6136`双平台工程和跨版本报表读取均有回执。[暂停安装][installed] [双平台候选][latest-candidate] [维护演练][latest-drill] | B06兼容，D10活跃历史路径与独立ICT迁包。`8fd6136` 现场安装待授权。 |
+| A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]、`8fd6136`双平台工程、跨版本报表读取及同版暂停安装均有回执。[暂停安装][latest-installed] [双平台候选][latest-candidate] [维护演练][latest-drill] | B06兼容，D10活跃历史路径与独立ICT迁包。 |
 | A9 知识与实现漂移 | I06/I09。F1e同步规范入口、ADR编号与当前/历史状态；本表从当前候选复核。[治理回执][governance] | 按后续事实维护状态；真实运行保持V01–V05。 |
 
 ### Codex、Runtime Skills与MCP
@@ -52,7 +52,7 @@
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
 | R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile。用户确认撤销旧DeepSeek密钥并暂不使用；收紧权限后移除退役文件。[脱敏回执][acl] [阶段台账][phases] | X02其他平台描述。 |
-| R17 无出站白名单 | I11。systemd、nft与Squid组合的隔离回归覆盖域名策略、DNS更新、拒绝直连和代理恢复。历史 `536c5a9` 在生产代理下通过真实Skill检查，其XAU任务止于Stage 2预算。`6f24530` 生产出站组件启用后，XAU与BTC完成完整三角色链，均带告警。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [现装版联合分析][installed-analysis] | I11真实认证刷新未观察到，最终候选及ETH完整交付待V01。模型输出质量待V03。 |
+| R17 无出站白名单 | I11。systemd、nft与Squid组合的隔离回归覆盖域名策略、DNS更新、拒绝直连和代理恢复。`6f24530` 生产出站组件启用后，XAU与BTC完成完整三角色链，均带告警。`8fd6136` 部署前后同一出站策略摘要一致，出站组件运行。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [旧版联合分析][installed-analysis] [暂停安装][latest-installed] | I11真实认证刷新未观察到，最终候选及ETH完整交付待V01。模型输出质量待V03。 |
 
 ### 开发治理
 
@@ -147,7 +147,7 @@
 | P4.5 VPA降级 | I07报告可用性失败，不吞成市场wait；有效无增量保留。[完整记录][golden] | D02无VPA执行。V02归因。 |
 | P4.6 品种/量能 | I04单venue、八周因果时段缓存与独立record身份。[量能回归][volume] | D07其他市场证据，V01真实分页及产品。 |
 | P4.7 日线背景 | E10固定1h、全量4h＋日线，冻结和record均验证。[多HTF回归][htf] | D07新周期、D08配对。V01/V03实际。 |
-| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10的 `8fd6136` 在Windows及目标Ubuntu各通过2994项非实盘、关键静态和wheel检查。[完整记录][golden] [双平台候选][latest-candidate] | D10活动路径，浏览器按用户要求跳过。`8fd6136` 现场安装待授权。 |
+| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10的 `8fd6136` 在Windows及目标Ubuntu各通过2994项非实盘、关键静态和wheel检查，同版已在目标VPS暂停安装。[完整记录][golden] [双平台候选][latest-candidate] [暂停安装][latest-installed] | D10活动路径，浏览器按用户要求跳过。 |
 | P5.1 逐笔与错失复盘 | I08实际、反事实分路，原Setup、MAE/MFE和已知时间。[复盘集成][review] [最终复核回归][final] | D08强制错失复盘，V04自然周报。 |
 | P5.2 经验池 | I08事实复盘和既有关闭状态。[候选回归][candidate] [复盘集成][review] | D06经验写入、启用及非劣研究。 |
 | P5.3 概率校准 | I08原p及已知标签分开记录，guard禁止在新资格中使用。[资格回归][qualify] [统计回归][stat] | D06映射/拟合，V04已决样本。 |
@@ -168,13 +168,13 @@ V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、�
 
 V01的私有预验收入口保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。固定536c5a9使用目标Demo账户完成23次GET。三品种规格与费率、时钟、全覆盖和空仓空单已取证，真实新组合订单回报继续按V01验收。[私有只读预检](evidence/pa_vpa_v1_v01_candidate_private_preflight.json)
 
-历史 `cf4071a` 在实际Host服务环境复验通过三品种公开行情和全部配置周期。禁入试跑中XAU与BTC完成联合分析并等待，ETH联合Stage 2达到墙钟预算。当前已安装 `6f24530` 的三品种公开行情通过，XAU与BTC用三个`high`角色完整分析。量价双基线和PA棒内收盘说法的告警保留，旧额度失败与后来的完整样本各自留存。手动分析不计入V02的完整自然样本。V01仍待ETH完整分析、真实认证刷新和按品种及组合的Demo委托回执。[历史现场](pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对) [已安装行情](evidence/pa_vpa_v1_v01_6f24530_installed_market_probe.json) [当前试跑](evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json)
+历史 `cf4071a` 禁入试跑中XAU与BTC完成联合分析并等待，ETH联合Stage 2达到墙钟预算。随后 `6f24530` 的XAU与BTC用三个`high`角色各完成两次手动分析，ETH在Stage 1额度耗尽。量价双基线和PA棒内收盘说法的告警原样保留，手动分析不计入V02自然样本。现装 `8fd6136` 的三品种1h、4h、日线和公共产品规格均通过，真实完整分析、认证刷新及按品种组合的Demo委托回执仍待V01。[历史现场](pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对) [历史试跑][installed-analysis] [现装版行情][latest-installed]
 
 I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 
 - **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。
 - **VPA** 核对单venue范围、确认时钟、VPA独立证据及联合解释权限。V03仍须查实际候选能否指出支持、削弱或无关的事实。独立增益与所有等待的机会成本按D08。
-- **架构** `6f24530`双平台工程和目标VPS暂停安装已验收，现场三资产数据、Demo只读对账与两品种完整Codex联合链已取证。`8fd6136` 工程回归及12种离线订单组合已验，现场安装及逐组合Demo回报待授权。ETH现场真实链在Stage 1耗尽额度，I11待真实Codex认证刷新，V02待至少20次完整自然运行。V04连续28天和周报及依赖它的V05结论等待显式启动。[暂停安装][installed] [维护演练][latest-drill] [ETH现场回执][latest-trial]
+- **架构** `8fd6136` 双平台及现场暂停安装均已验收，现场三资产公共数据和新鲜Demo对账已取证。12种订单组合通过离线请求验证，逐组合Demo回报与相应执行许可仍待验。I11待真实Codex认证刷新，V02待至少20次完整自然运行。V04连续28天和周报及依赖它的V05结论等待显式启动。[暂停安装][latest-installed] [维护演练][latest-drill] [历史ETH额度终态][latest-trial]
 
 [audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
 [guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
@@ -185,11 +185,11 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [exact-windows]: evidence/pa_vpa_v1_exact_capability_candidate.json
 [exact-linux]: evidence/pa_vpa_v1_exact_capability_linux.json
 [exact-deployment]: evidence/pa_vpa_v1_i12_cf4071a_paused_install.json
-[installed]: evidence/pa_vpa_v1_i12_6f24530_paused_install.json
 [installed-analysis]: evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json
 [latest-trial]: evidence/pa_vpa_v1_v01_6f24530_eth_quota.json
 [latest-candidate]: evidence/pa_vpa_v1_v02g_8fd6136_candidate.json
 [latest-drill]: evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json
+[latest-installed]: evidence/pa_vpa_v1_i12_8fd6136_paused_install.json
 [public-market]: evidence/pa_vpa_v1_local_public_market_probe.json
 [linux-handoff]: ../linux_headless_deployment.md#7-更新与回滚
 [handoff-artifact]: evidence/pa_vpa_v1_linux_handoff_artifact.json
