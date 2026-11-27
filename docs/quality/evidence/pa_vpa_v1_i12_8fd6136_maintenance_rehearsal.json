@@ -23,6 +23,19 @@
     "price_and_clock_source": "synthetic",
     "live_combinations_accepted": 0
   },
+  "cross_version_forward_report": {
+    "receipt_sha256": "c6285503665b558107cc2dd92f54cce485439c2c20ed684c002b2c68fc6f72c8",
+    "fixture_written_by_baseline_wheel": true,
+    "cli_reads_in_order": ["6f24530", "8fd6136", "6f24530"],
+    "fixture_instruments": 3,
+    "registered_full_chains": 3,
+    "registered_provider_tokens": 9000,
+    "candidate_other_cohort_expected_closes": 2,
+    "readbacks_equal_except_new_coverage_projection": true,
+    "monitoring_and_freeze_database_bytes_unchanged": true,
+    "sqlite_quick_check_passed": true,
+    "production_accessed": false
+  },
   "production_mutation": false,
   "model_calls": 0,
   "orders_submitted": 0,
