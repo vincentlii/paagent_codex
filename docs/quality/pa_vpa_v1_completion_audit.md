@@ -9,7 +9,7 @@
 | 子项 | 本轮可核对的结果 | 剩余范围 |
 | --- | --- | --- |
 | K1 硬禁令压缩机会 | I01/I02。F1a交付对比覆盖趋势限价、合法突破及neutral区间单侧边界。用[政策/角色回归][trader]与[突破回归][stop]核对机会和订单同权。 | B01/B02保留角色分工与高潮限制。D04逆势等新权限，D05管理。V03抽查实际模型是否误拒。 |
-| K2 教材入场方式不能执行 | I02/E07。连同[stop-limit入场及恢复][stop]和F3h最坏价资格，检查待触发计划、越限、成交和剩余保护。`cf4071a` 开始在执行入口按品种、入场方式和保护绑定精确核对mixed-exit许可。`8fd6136` 的12种组合通过离线请求验证。[精确绑定初验][exact-windows] [维护演练][latest-drill] | D04立即市价。V01逐品种逐组合取得真实Demo回报后填写对应许可。 |
+| K2 教材入场方式不能执行 | I02/E07。连同[stop-limit入场及恢复][stop]和F3h最坏价资格，检查待触发计划、越限、成交和剩余保护。`8fd6136` 的12种组合通过离线请求验证。BTC普通限价＋独立保护有现场成交及独立建保护回报。[精确绑定初验][exact-windows] [维护演练][latest-drill] [首笔现场回执][btc-demo-first] | D04立即市价。V01其他11个组合、自然保护成交及对应许可待验。 |
 | K3 PA与VPA目标张力 | I01/B01。F1a、F2a实际交付中，普通PA看价格，联合读取已验收VPA并可解释对同一候选的支持或挑战。[交付回归][delivery] | V03实际采用方式。D08独立归因。 |
 | K4 XAU量能代表性 | I04。单交易所永续范围、时段、星期×小时、历史覆盖和未知值进入VPA与record。[量能数据回归][volume] | V01真实产品与分页。D07全球黄金、现货及GC。 |
 | K5 信息过载 | I01/I05。F1a清理职责冲突，F2b静态优先、重复取证回执和完整资源逐字段校验。[正常链使用回归][codex] | B05保留完整知识。V02用量、V03专业效果，D08省读对照。 |
@@ -23,7 +23,7 @@
 | 子项 | 本轮可核对的结果 | 剩余范围 |
 | --- | --- | --- |
 | A1 固定名义及组合风控 | I02。[候选模板][candidate]保留已配置名义与TTL，[执行状态机][demo]验证计划保护。 | D03账户/组合风险。V01现场记录实际值。 |
-| A2 限价SL与OCO拒绝 | I02/E09。新协议市价SL、限价TP，拒绝码及计划归属已实现。当前XAU原生附带TP已授权恢复，原Worker自行结案并新鲜对账ready。PH-30已查封存备份、journal及精确GET。[现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [PH-30取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) | PH-30原错误码仍未知，外盘卷当前未挂载。V01新组合能力待验。 |
+| A2 限价SL与OCO拒绝 | I02/E09。新协议市价SL、限价TP，拒绝码和计划归属已实现。BTC首笔普通限价全成后实际建同量混合OCO，受控排空。旧XAU原生附带TP已由原Worker自行结案。[BTC首笔][btc-demo-first] [XAU现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [PH-30取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) | PH-30原错误码仍未知，外盘卷未挂载。首笔自然SL/TP触发成交及其他组合待验。 |
 | A3 未校准p闸门 | I03/E06。F3a拒绝把任意p/编号引入新费用门槛；收益与净RR独立计算。[门槛回归][qualify] | B01毛Trader Equation，D06拟合及概率参与执行。 |
 | A4 VPA单点 | I01/I07。联合失败、有效无增量与市场等待走不同记录路径。[完整记录][golden] [运行失败回归][runtime] | D02无VPA降级执行。V02统计真实影响。 |
 | A5 吞吐和可用性 | I05/I07/E13。候选单并发；提交、启动、重试时效和耗尽/短限流/未知分类经I07各阶段测试。[运行回归][runtime] [覆盖回归][coverage] | D01额度/后端，D02降级。V02验证性能，失败继续排查。 |
@@ -190,6 +190,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [latest-candidate]: evidence/pa_vpa_v1_v02g_8fd6136_candidate.json
 [latest-drill]: evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json
 [latest-installed]: evidence/pa_vpa_v1_i12_8fd6136_paused_install.json
+[btc-demo-first]: evidence/pa_vpa_v1_v01_8fd6136_btc_limit_independent.json
 [public-market]: evidence/pa_vpa_v1_local_public_market_probe.json
 [linux-handoff]: ../linux_headless_deployment.md#7-更新与回滚
 [handoff-artifact]: evidence/pa_vpa_v1_linux_handoff_artifact.json

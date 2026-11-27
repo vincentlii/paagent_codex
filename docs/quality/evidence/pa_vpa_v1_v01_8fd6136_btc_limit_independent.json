@@ -1,0 +1,63 @@
+{
+  "candidate": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "environment": "okx_demo",
+  "scope": "authorized_isolated_synthetic_execution_check",
+  "instrument": "BTC-USDT-SWAP",
+  "disposition": "limit",
+  "protection_binding": "independent",
+  "exit_order_type": "stop_market_tp_limit",
+  "entry_attempts": 1,
+  "first_preflight_attempt_entry_requests": 0,
+  "entry": {
+    "status": "filled",
+    "submitted_limit_price": "60299.89",
+    "filled_quantity_contracts": "0.01",
+    "average_fill_price": "60288.05",
+    "maximum_notional_usdt": "6.029989"
+  },
+  "protection": {
+    "observed_live": true,
+    "quantity_contracts": "0.01",
+    "sl_order_price": "-1",
+    "sl_trigger_price": "59696.89",
+    "sl_trigger_type": "last",
+    "tp_order_price": "61505.89",
+    "tp_trigger_price": "61505.89",
+    "tp_trigger_type": "last",
+    "final_status": "canceled_during_canary_cleanup"
+  },
+  "cleanup": {
+    "type": "owned_reduce_only_market_exit",
+    "status": "filled",
+    "filled_quantity_contracts": "0.01",
+    "average_fill_price": "60266.3",
+    "complete_reconciliation": true,
+    "orders": 0,
+    "algos": 0,
+    "positions": 0
+  },
+  "production_readback": {
+    "observed_utc": "2026-11-27T16:43:23.424970Z",
+    "execution_worker_active": true,
+    "host_paused": true,
+    "generation": 89,
+    "entry_enabled": false,
+    "mixed_exit_acceptance_count": 0,
+    "complete_reconciliation": true,
+    "demo_reconciliation_age_ms": 2143,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0
+  },
+  "separate_isolated_ledger": true,
+  "production_execution_lock_held": true,
+  "remote_receipt_sha256": "011ece2ad8020e9d7e0f4373b4ba69445a536fa3d05cf4ec7e92e5733ae304db",
+  "completed_utc": "2026-11-27T16:42:54.584Z",
+  "runner_archive_sha256": "e813da5fdf448f1db2af65e4b75305768e0f132c2fe2b33178f05c53041d7448",
+  "uploaded_copies_removed": true,
+  "partial_fill_observed": false,
+  "natural_sl_trigger_or_fill_observed": false,
+  "natural_tp_trigger_or_fill_observed": false,
+  "model_calls": 0,
+  "formal_forward_started": false
+}

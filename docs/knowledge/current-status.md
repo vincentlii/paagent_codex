@@ -4,11 +4,12 @@ capability: demo-execution-limited
 verification_scope:
   - local
   - VPS-controlled-live
-最后核验: 2026-11-28（VPS暂停安装、公开行情与Demo对账）
+最后核验: 2026-11-28（VPS暂停安装、公开行情与首笔隔离Demo）
 核验提交: 8fd6136
 权威来源:
   - docs/quality/pa_vpa_v1_implementation.md
   - docs/quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json
+  - docs/quality/evidence/pa_vpa_v1_v01_8fd6136_btc_limit_independent.json
   - docs/quality/evidence/pa_vpa_v1_v01_6f24530_xau_quota.json
   - docs/quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json
   - CONTEXT.md
@@ -27,9 +28,9 @@ verification_scope:
 | 核对项 | 已有证据与待办 |
 | --- | --- |
 | 当前版本 | `8fd6136`合并PA棒内收盘位置、VPA比较主体和双基线披露、V02报表分组变化。Windows及目标Ubuntu均通过2994项非实盘和独立安装。固定维护包已完成隔离快进、恢复守卫及V01的12组合离线请求核对。[双平台回执](../quality/evidence/pa_vpa_v1_v02g_8fd6136_candidate.json) [维护演练](../quality/evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json) |
-| VPS最后读回 | 北京时间2026-11-28 00:16已安装`8fd6136`，双备份五库独立恢复、Runtime权限、暂停启动和三品种1h/4h/日线行情通过。四应用、两出站组件和备份定时器运行。暂停第89代、三角色`high`、Fast关、并发1和Demo禁入，七项完整对账、空仓空单、队列为空。[现场回执](../quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json) |
+| VPS最后读回 | `8fd6136`双备份五库独立恢复、Runtime权限、暂停启动和三个品种行情通过。北京时间2026-11-28 00:43首笔隔离测试排空后，原执行Worker运行，Host仍暂停89，正式Demo禁入，七项新鲜对账、空仓空单、无活动计划，分析队列为空。[安装回执](../quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json) [首笔现场回执](../quality/evidence/pa_vpa_v1_v01_8fd6136_btc_limit_independent.json) |
 | 真实分析 | `6f47a4f`在Windows对XAU/BTC/ETH各完成一次手动分析。VPS历史`6f24530`的XAU、BTC各两次完整手动分析，均带告警；ETH在Stage 1额度耗尽。告警修订已随`8fd6136`安装，真实输出待复验。V02自然窗口及V04正式窗口均未开启。[历史分析](../quality/evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json) [ETH及第二轮](../quality/evidence/pa_vpa_v1_v01_6f24530_eth_quota.json) |
-| 待验工作 | V01新Demo订单组合的现场回报及对应切换证书待验。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付；V03继续核对三品种真实候选与等待。旧DeepSeek密钥已撤销，退役文件已移除。I11真实Codex认证刷新仍待验。V04连续28天Demo与依赖它的V05结论按用户指示后续启动。 |
+| 待验工作 | V01已有BTC普通限价＋独立混合保护的成交、建保护及排空回报。自然SL/TP触发成交、partial、其他11个组合及执行许可仍待验。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付；V03继续核对三品种真实候选与等待。旧DeepSeek密钥已撤销，退役文件已移除。I11真实Codex认证刷新仍待验。V04连续28天Demo与依赖它的V05结论后置。 |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 
