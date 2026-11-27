@@ -1,0 +1,30 @@
+{
+  "baseline": "6f245309fd80b2cf63fb23233142a0ee8728e0a8",
+  "candidate": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "package": "pa-vpa-maintenance-guarded-8fd6136.zip",
+  "package_sha256": "75ece029848946a7e5b29cee1c2d40f2a5e2abcb476823f520f8f5cc73aa4d7c",
+  "manifest_sha256": "948e80632d5574a53ff2af6564d882c53832d70cb189c98a0dd9bf61b6544a43",
+  "package_members": 9,
+  "artifact_only_check_passed": true,
+  "candidate_absent_before_bundle_import": true,
+  "isolated_fast_forward_verified": true,
+  "archive_files_equal": 925,
+  "wheel_payload_files_equal": 313,
+  "clean_tracked_tree_after_fast_forward": true,
+  "baseline_recovery_guard_cases_passed": 8,
+  "installer_assets_tests_passed": 16,
+  "targeted_tests_passed_in_restricted_environment": 239,
+  "first_pass_bash_process_start_failures": 9,
+  "first_pass_bash_failures_passed_on_local_retest": 9,
+  "v01_offline_combinations": {
+    "request_bindings_and_mock_http_passed": 12,
+    "receipt_sha256": "698960afd93de7e85f4134eecc1f7aa7b3cd16d8b67cb634edad64d728de54e0",
+    "catalog_source": "previous read-only contract specification receipt",
+    "price_and_clock_source": "synthetic",
+    "live_combinations_accepted": 0
+  },
+  "production_mutation": false,
+  "model_calls": 0,
+  "orders_submitted": 0,
+  "formal_forward_started": false
+}
