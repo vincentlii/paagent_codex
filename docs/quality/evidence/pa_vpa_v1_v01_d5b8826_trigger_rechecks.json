@@ -1,0 +1,27 @@
+{
+  "candidate": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "environment": "okx_demo",
+  "scope": "authorized_synthetic_rechecks",
+  "runner_sha256": "380c5ea48a149b06b81bd4e7c72a38822997ea334cadfa42bc7aba00fdbd7b95",
+  "case_order": ["BTC independent", "BTC attached", "XAU independent", "XAU attached"],
+  "authorized_max_rechecks_per_case": 2,
+  "authorized_max_simulated_notional_usdt": 50,
+  "rechecks_submitted": 6,
+  "fully_filled_and_drained": 4,
+  "confirmed_untriggered_canceled": 2,
+  "all_attempts_single_entry_and_flat_afterward": true,
+  "all_filled_children_bound_by_exchange_order_id_with_distinct_client_id": true,
+  "attached_protection_id_matched_both_filled_attached_cases": true,
+  "cases": [
+    {"instrument": "BTC-USDT-SWAP", "binding": "independent", "attempt": 1, "filled_contracts": "0.01", "protected_contracts": "0.01", "flat_at_ms": 1795886379222, "receipt_sha256": "791827ddd9f7455233b34a4ba6d1efb4653d459fa38f9fe45e905eb9bfdd7be0"},
+    {"instrument": "BTC-USDT-SWAP", "binding": "entry_attached", "attempt": 1, "filled_contracts": "0.01", "protected_contracts": "0.01", "flat_at_ms": 1795886410048, "receipt_sha256": "efbcce30198040670092d2c20272046971e4034b28d52926ffb67cf581447ad3"},
+    {"instrument": "XAU-USDT-SWAP", "binding": "independent", "attempt": 1, "filled_contracts": "0", "protected_contracts": "0", "flat_at_ms": 1795886615311, "receipt_sha256": "35fdb1440ebbf2b9ed6cb7cb4d7b2fcf37b19c096471c54304f388667eca12c2"},
+    {"instrument": "XAU-USDT-SWAP", "binding": "independent", "attempt": 2, "filled_contracts": "1", "protected_contracts": "1", "flat_at_ms": 1795886747695, "receipt_sha256": "f6c0dc006573ccc154077388fc3f025320d491db96332cd6fd8dd9752792d882"},
+    {"instrument": "XAU-USDT-SWAP", "binding": "entry_attached", "attempt": 1, "filled_contracts": "0", "protected_contracts": "0", "flat_at_ms": 1795886949745, "receipt_sha256": "995064fd5f317848016397700c483fe15fe8faa8f134215199b5f24cdd64d618"},
+    {"instrument": "XAU-USDT-SWAP", "binding": "entry_attached", "attempt": 2, "filled_contracts": "1", "protected_contracts": "1", "flat_at_ms": 1795887017920, "receipt_sha256": "4926ecabf8efd9ff33c3acf62d85f39bfc85f2ad7ec00c105e735f638b43a071"}
+  ],
+  "cumulative_venue_and_protection_combinations_proven": 12,
+  "natural_sl_or_tp_fill_observed": false,
+  "partial_fill_observed": false,
+  "formal_forward_started": false
+}
