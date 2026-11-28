@@ -1,0 +1,63 @@
+{
+  "baseline": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "installed": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "environment": "target_ubuntu_vps",
+  "maintenance_package_sha256": "796a75002b4ff69d2ae67b0e0d6ecb6d4c77d35ba406d2e1fd2c2e92ce08f2e0",
+  "preflight": {"all_authorized_rechecks_drained": true, "paused_generation": 89, "entry_enabled": false, "fresh_full_reconciliation": true, "account_flat": true},
+  "backup": {
+    "passed": true,
+    "databases_compared": 5,
+    "logical_restore_equal": true,
+    "receipt_sha256": "85cd2a579bcf772f8557fc1260870d4ddcc484b0d24319349248d3d868917ca2",
+    "source_backups_and_rollback_archives_retained": true,
+    "temporary_verified_restore_copy_removed": true
+  },
+  "installation": {
+    "passed": true,
+    "source_files_equal": 931,
+    "installed_files_equal": 313,
+    "runtime_permission_audit_passed": true,
+    "egress_assets_verified": true,
+    "tracked_tree_clean": true,
+    "receipt_sha256": "67a4a488ed65d02450f9bfd43873249280536d413186691d6eae84853afd063f"
+  },
+  "startup": {
+    "passed": true,
+    "receipt_sha256": "e19e794b7c3167c0ed7634c9966ac3eea6cae684dbacafdf2f72e4e954a29bec",
+    "host_state": "paused",
+    "paused_generation": 89,
+    "fast": false,
+    "concurrency": 1,
+    "notional_usdt": "500",
+    "limit_validity_hours": 5,
+    "entry_enabled": false,
+    "mixed_exit_acceptances": 0,
+    "reconciliation_dimensions": 7,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "unfinished_analysis": 0,
+    "active_application_services": 4,
+    "active_egress_services": 2,
+    "backup_timer_active": true,
+    "observed_ms": 1795887428619,
+    "reconciled_through_ms": 1795887425292,
+    "filesystem_available_mib_after_cleanup": 2196
+  },
+  "public_market_probe": {
+    "service_user": "pa-agent",
+    "result": "passed",
+    "provider": "binance_usdm",
+    "venue": "BINANCE",
+    "timeframes": ["1h", "4h", "1d"],
+    "tick_by_symbol": {"XAUUSDT": "0.01", "BTCUSDT": "0.1", "ETHUSDT": "0.01"},
+    "receipt_sha256": "1e1c07cbd0a78e2427c80996995cdb50a90f7da0f70e52ef576e7366293573af",
+    "first_probe_refused_read_only_runtime": true,
+    "isolated_writable_runtime_used": true
+  },
+  "codex_worker_health": {"service_state": "running", "auth_state": "healthy", "actual_refresh_observed": false, "model_quota_verified": false},
+  "model_calls_during_maintenance": 0,
+  "orders_submitted_during_maintenance": 0,
+  "v02_natural_window_started": false,
+  "formal_forward_window_started": false
+}

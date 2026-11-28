@@ -4,13 +4,15 @@ capability: demo-execution-limited
 verification_scope:
   - local
   - VPS-controlled-live
-最后核验: 2026-11-29（普通限价矩阵、BTC突破隔离恢复与生产暂停复核）
-核验提交: 8fd6136
+最后核验: 2026-11-29（12组OKX Demo执行验收、VPS暂停安装）
+核验提交: d5b8826
 权威来源:
   - docs/quality/pa_vpa_v1_implementation.md
   - docs/quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_v01_8fd6136_btc_limit_independent.json
   - docs/quality/evidence/pa_vpa_v1_v01_8fd6136_limit_matrix_and_btc_trigger_recovery.json
+  - docs/quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json
+  - docs/quality/evidence/pa_vpa_v1_i12_d5b8826_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_v01_6f24530_xau_quota.json
   - docs/quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json
   - CONTEXT.md
@@ -28,10 +30,10 @@ verification_scope:
 
 | 核对项 | 已有证据与待办 |
 | --- | --- |
-| 当前版本 | `8fd6136`合并PA棒内收盘位置、VPA比较主体和双基线披露、V02报表分组变化。Windows及目标Ubuntu均通过2994项非实盘和独立安装。固定维护包已完成隔离快进、恢复守卫及V01的12组合离线请求核对。[双平台回执](../quality/evidence/pa_vpa_v1_v02g_8fd6136_candidate.json) [维护演练](../quality/evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json) |
-| VPS最后读回 | `8fd6136`双备份五库独立恢复、Runtime权限、暂停启动和三个品种行情通过。北京时间2026-11-29 00:50，原执行Worker已在隔离测试排空后恢复，Host暂停89，正式Demo禁入，七项新鲜对账、空仓空单、无活动计划，分析队列为空。[安装回执](../quality/evidence/pa_vpa_v1_i12_8fd6136_paused_install.json) [现场矩阵与恢复](../quality/evidence/pa_vpa_v1_v01_8fd6136_limit_matrix_and_btc_trigger_recovery.json) |
+| 当前版本 | `d5b8826`通过已验证的突破母单回报绑定交易所子单，支持OKX为子单分配独立客户端编号。Windows及目标Ubuntu各2999项非实盘及wheel验收通过。上一版的PA/VPA教材、分析和报表改动仍随同一候选交付。[双平台回执](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_candidate.json) |
+| VPS最后读回 | `d5b8826`通过两套备份、五库独立恢复、源码及wheel核对和暂停启动。Host暂停89，正式Demo禁入、能力清单空，七项新鲜对账、空仓空单，分析队列及活动计划为空。Fast关、并发1，500 USDT和5小时为冻结配置。[安装回执](../quality/evidence/pa_vpa_v1_i12_d5b8826_paused_install.json) |
 | 真实分析 | `6f47a4f`在Windows对XAU/BTC/ETH各完成一次手动分析。VPS历史`6f24530`的XAU、BTC各两次完整手动分析，均带告警；ETH在Stage 1额度耗尽。告警修订已随`8fd6136`安装，真实输出待复验。V02自然窗口及V04正式窗口均未开启。[历史分析](../quality/evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json) [ETH及第二轮](../quality/evidence/pa_vpa_v1_v01_6f24530_eth_quota.json) |
-| 待验工作 | V01普通限价六组已完成入场成交、同量混合保护及排空。BTC突破＋独立保护已实际成交、保护并经授权恢复后排空，自动终态修复须在新候选验收。其余五个突破组合、自然SL/TP触发成交、partial及执行许可仍待验。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付；V03继续核对三品种真实候选与等待。旧DeepSeek密钥已撤销，退役文件已移除。I11真实Codex认证刷新仍待验。V04连续28天Demo与依赖它的V05结论后置。 |
+| 下一阶段 | V01的12个订单组合均有真实成交、同量保护与完整排空证据。自然SL/TP成交及部分成交现场未观察，执行许可仍关闭。V02需至少20次完整自然运行并核对耗时、覆盖与实际交付，V03待最终候选的三品种真实专业样本。I11待实际Codex认证刷新证据。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测回执](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 
