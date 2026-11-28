@@ -16,6 +16,7 @@ MIN_FULL_CHAINS = 20
 LATENCY_LIMITS_MS = (220_000, 300_000)
 _ROLES = frozenset(("stage1", "vpa_evidence", "stage2"))
 _IDENTITY = ("asset_key", "cohort_id", "source", "venue", "symbol", "timeframe")
+_ASSET_IDENTITY = ("asset_key", "source", "venue", "symbol", "timeframe")
 
 
 def _distribution(values, population):
@@ -75,13 +76,14 @@ def _full_chains(attempts, *, journal_complete):
     return {"count": len(attempts), "status": status, "execution_latency_ms": elapsed, "total_tokens": tokens}
 
 
-def _task_scope(tasks, identities, *, start, end):
+def _task_scope(tasks, identities, *, start, end, identity_fields):
     in_scope, missing_source = {}, 0
     for task in tasks:
-        if tuple(task[key] for key in _IDENTITY) in identities and task["task_created_at_ms"] <= end:
+        if tuple(task[key] for key in identity_fields) in identities and task["task_created_at_ms"] <= end:
             source_open = _source_open(task)
             if source_open is None:
-                missing_source += 1
+                if task["task_created_at_ms"] > start:
+                    missing_source += 1
             elif start < source_open + HOUR_MS <= end:
                 close = source_open + HOUR_MS
                 if task["task_created_at_ms"] < close:
@@ -136,6 +138,13 @@ def _receipt_gaps(scope, attempts, first, *, end):
     return len(missing), len(pending)
 
 
+def _failed_reasons(attempts):
+    return dict(Counter(
+        attempt["runtime_failure_reason"] if attempt["runtime_failure_reason"] in RUNTIME_COVERAGE_REASONS else "unknown"
+        for attempt in attempts if attempt["analysis_success"] != 1
+    ))
+
+
 def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, limit, reader):
     """Return successful chains, failed attempts, role metrics, and coverage separately."""
     report = {"protocol": "forward_performance_v1", "freeze_id": freeze_id, "status": "unavailable"}
@@ -152,9 +161,15 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
             return report | {"reason": "observation_window_not_elapsed"}
         assets = window["definition"]["assets"]
         identities = {tuple(asset[key] for key in _IDENTITY) for asset in assets}
+        asset_identities = {tuple(asset[key] for key in _ASSET_IDENTITY) for asset in assets}
         with reader(monitoring_db) as db:
             tasks = read_tasks(db, limit=limit + 1)
-            scope, missing_source = _task_scope(tasks[:limit], identities, start=start, end=end)
+            scope, missing_source = _task_scope(
+                tasks[:limit], identities, start=start, end=end, identity_fields=_IDENTITY,
+            )
+            window_scope, window_missing_source = _task_scope(
+                tasks[:limit], asset_identities, start=start, end=end, identity_fields=_ASSET_IDENTITY,
+            )
             rows = db.execute(
                 "SELECT * FROM monitoring_attempt_completions WHERE completed_at_ms>? AND completed_at_ms<=? "
                 "ORDER BY attempt_id DESC LIMIT ?", (start, end, limit + 1),
@@ -164,14 +179,17 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
                 "WHERE completed_at_ms>? AND completed_at_ms<=? ORDER BY completed_at_ms DESC LIMIT ?",
                 (start, end, limit + 1),
             ).fetchall()
-        attempts = _scoped_attempts(rows[:limit], scope)
+        window_attempts = _scoped_attempts(rows[:limit], window_scope)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError):
         return report | {"reason": "performance_ledger_unavailable"}
 
     first = {row["task_id"]: (row["completed_at_ms"], row["run_id"]) for row in first_rows[:limit]}
+    attempts = [attempt for attempt in window_attempts if attempt["task_id"] in scope]
     missing_completions, pending = _receipt_gaps(scope, attempts, first, end=end)
+    window_missing_completions, window_pending = _receipt_gaps(window_scope, window_attempts, first, end=end)
     truncated = max(len(rows), len(tasks), len(first_rows)) > limit
     journal_complete = not (truncated or missing_source or missing_completions or pending)
+    window_complete = not (truncated or window_missing_source or window_missing_completions or window_pending)
     versions = defaultdict(list)
     for task, close in scope.values():
         versions[(task["asset_key"], task["cohort_id"], close)].append(task)
@@ -232,8 +250,15 @@ def read_forward_performance(monitoring_db, freeze_db, freeze_id, *, now_ms, lim
         "all_attempts": _attempt_summary(attempts, journal_complete=journal_complete),
         "attempt_origins": dict(Counter(a["admission_origin"] for a in attempts)),
         "failed_attempts": _attempt_summary(failed, journal_complete=journal_complete),
-        "failed_reasons": dict(Counter(a["runtime_failure_reason"]
-                                      if a["runtime_failure_reason"] in RUNTIME_COVERAGE_REASONS
-                                      else "unknown" for a in failed)),
+        "failed_reasons": _failed_reasons(failed),
+        "window_attempts": {
+            "summary": _attempt_summary(window_attempts, journal_complete=window_complete),
+            "journal_complete": window_complete,
+            "missing_source_task_count": window_missing_source,
+            "missing_terminal_receipt_count": window_missing_completions,
+            "pending_task_count": window_pending,
+            "failed_reasons": _failed_reasons(window_attempts),
+        },
+        "other_cohort_attempts": [attempt for attempt in window_attempts if attempt["task_id"] not in scope],
         "roles": by_role, "attempts": attempts,
     }

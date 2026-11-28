@@ -143,9 +143,19 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
                                                       queue_latency_ms=7, execution_latency_ms=95))
     legacy = freeze_fixtures.task(created_at_ms=close + 10)
     assert legacy.cohort_id != task.cohort_id
+    assert legacy.asset_key == task.asset_key
     assert store.record_submission(legacy, SubmissionResult("accepted", legacy.task_id, legacy.asset_key))
     assert store.mark_started(legacy.task_id)
-    assert store.record_completion(JobCompletion(task=legacy, status="failed"))
+    record = _build_empty_record(legacy.payload.frame, None, monitoring_task_id=legacy.task_id)
+    record.exception = {"type": "provider_error", "failure_kind": "quota", "stage": "stage2"}
+    record.call_attempts = [{
+        "stage": "stage1", "model_call_started": True,
+        "metrics": {"protocol_version": "analysis_metrics_v1", "prior_attempt_usage_known": True,
+                    "values": {"total_tokens": metric(700, "tokens", "provider_usage")}},
+    }]
+    result = AnalysisRunResult(record, "incomplete", False, False, True, True)
+    assert store.record_completion(JobCompletion(task=legacy, status="completed", result=result,
+                                                  queue_latency_ms=19, execution_latency_ms=130))
 
     def performance(now_ms):
         report = read_forward_report(
@@ -156,6 +166,8 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
 
     early = performance(close + 110)
     assert early["all_attempts"]["count"] == 1
+    assert early["window_attempts"]["summary"]["count"] == 1
+    assert early["other_cohort_attempts"] == []
     assert early["successful_full_chains"]["count"] == 0
     report = performance(clock[0])
     assert report["all_attempts"]["count"] == 2
@@ -179,6 +191,17 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
     assert failed["roles"][-1]["values"]["total_tokens"] is None
     assert report["successful_full_chains"]["status"] == "insufficient_samples"
     assert report["journal_complete"] is True
+    window = report["window_attempts"]
+    assert window["summary"]["count"] == 3
+    assert window["summary"]["provider_tokens"]["total_tokens"]["known_sum"] == 4000
+    assert window["summary"]["provider_tokens"]["total_tokens"]["total"] is None
+    assert window["failed_reasons"]["quota_exhausted"] == 1
+    assert window["journal_complete"] is True
+    alternate, = report["other_cohort_attempts"]
+    assert alternate["cohort_id"] == legacy.cohort_id
+    assert alternate["runtime_failure_reason"] == "quota_exhausted"
+    assert alternate["execution_latency_ms"] == 130
+    assert "quota_exhausted" not in report["failed_reasons"]
     assert report["coverage"]["coverage_window"]["start_exclusive_ms"] == start
 
     end = clock[0]
@@ -200,6 +223,14 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
     assert group["scheduled_success_coverage"] == 1.0
     group, = performance(clock[0])["coverage"]["groups"]
     assert group["scheduled_coverage_status"] == "clock_regressed"
+
+    with sqlite3.connect(path) as connection:
+        connection.execute("DELETE FROM monitoring_attempt_completions WHERE task_id=?", (legacy.task_id,))
+    missing_alternate = performance(clock[0])
+    assert missing_alternate["journal_complete"] is True
+    assert missing_alternate["successful_full_chains"]["count"] == int(natural_success)
+    assert missing_alternate["window_attempts"]["journal_complete"] is False
+    assert missing_alternate["window_attempts"]["missing_terminal_receipt_count"] == 1
 
     with sqlite3.connect(path) as connection:
         connection.execute("DELETE FROM monitoring_attempt_completions WHERE analysis_success=0")
