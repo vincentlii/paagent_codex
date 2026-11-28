@@ -1,0 +1,60 @@
+{
+  "candidate": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "production_baseline": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "wheel_sha256": "514c457204873ff1ee0c0b46f125903edf452fd14dd699f2f01625ecf9274336",
+  "source_zip_sha256": "da0e848b0298be4d9b89e64bb3edf810e12a68a88e89e3fb76178a30e8f82707",
+  "uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "windows": {
+    "python": "3.11.15",
+    "not_live_passed": 2999,
+    "live_deselected": 7,
+    "junit_sha256": "f013106d0d187f25b766d497e6ab0e23be871e74132b6d3fafc69cc005e3e2b7",
+    "locked_requirements_matched": 59,
+    "loopback_enabled_for_mcp_and_dashboard_tests": true,
+    "critical_lint_passed": true,
+    "archive_files_equal": 931,
+    "package_files_equal": 313,
+    "headless_no_qt_ict": true
+  },
+  "ubuntu": {
+    "python": "3.11.16",
+    "not_live_passed": 2999,
+    "live_deselected": 7,
+    "junit_sha256": "6ab91b8210b3f35fcf12ec5ea13db85d45e2a30b79c8e254fd25dbf8b727cb6a",
+    "dependency_extras": ["vps", "tradingview", "cursor", "dev"],
+    "dependency_sync_frozen": true,
+    "dependency_check_passed": true,
+    "dependency_packages_checked": 65,
+    "critical_lint_passed": true,
+    "archive_files_equal": 931,
+    "package_files_equal": 313,
+    "headless_no_qt_ict": true
+  },
+  "isolated_okx_demo": {
+    "runner_sha256": "a95579c52f839a6ad41a2ec7323e8b2b81698d2e4c12a48b24813df1a88cb018",
+    "continuation_runner_sha256": "6b2c2146db7e1ec914a6c2342f7c78ce4ec71a4a70284bd791555e1d987e4c4f",
+    "each_case_entry_attempts": 1,
+    "each_case_flat_afterward": true,
+    "cases": [
+      {"instrument": "BTC-USDT-SWAP", "binding": "entry_attached", "terminal": "canceled_untriggered", "filled_contracts": "0", "flat_at_ms": 1795885747714, "receipt_sha256": "4c9e84351e3a793912291417e63a150b5b5e8dbe64031206016355027d611f48"},
+      {"instrument": "ETH-USDT-SWAP", "binding": "independent", "terminal": "filled_protected_and_drained", "filled_contracts": "0.01", "protection_contracts": "0.01", "exchange_child_identity_verified": true, "distinct_child_client_id": true, "flat_at_ms": 1795885824252, "receipt_sha256": "4a613f03cc81bcf875733bb373b6c57e61d2cffa9b03a132f1bd70ebdca68b56"},
+      {"instrument": "ETH-USDT-SWAP", "binding": "entry_attached", "terminal": "filled_protected_and_drained", "filled_contracts": "0.01", "protection_contracts": "0.01", "exchange_child_identity_verified": true, "distinct_child_client_id": true, "native_protection_id_verified": true, "flat_at_ms": 1795885857023, "receipt_sha256": "a6eaef4d0ee30a0fd4c6d7e671e020855672f3e351ebb4b259951cecbb9bc0ef"},
+      {"instrument": "XAU-USDT-SWAP", "binding": "independent", "terminal": "canceled_untriggered", "filled_contracts": "0", "flat_at_ms": 1795885970206, "receipt_sha256": "16eb5595e97b704ecd69c42374a01309ee5ccc26759e47570ca398424e55f1dc"},
+      {"instrument": "XAU-USDT-SWAP", "binding": "entry_attached", "terminal": "canceled_untriggered", "filled_contracts": "0", "flat_at_ms": 1795886085306, "receipt_sha256": "88b4ee59c0116967785219122b27bb47add24ea34ff9d397e53e56894b24e4fc"}
+    ]
+  },
+  "baseline_production_readback": {
+    "observed_utc": "2026-11-28T17:15:44Z",
+    "worker_active": true,
+    "generation": 89,
+    "host_paused": true,
+    "entry_enabled": false,
+    "reconciled_dimensions": 7,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0
+  },
+  "natural_sl_or_tp_fill_observed": false,
+  "partial_fill_observed": false,
+  "formal_forward_started": false
+}
