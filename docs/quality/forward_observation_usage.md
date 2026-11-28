@@ -1,6 +1,6 @@
 # 前向事实观察与冻结登记
 
-这是本地已实现接口的使用说明，不是已发布、已开始观察或盈利的声明。首版范围仍以三份原文及[补齐计划](../superpowers/plans/2026-11-06-pa-vpa-completion.md)为准。
+本页说明已实现的观察与登记接口。首版范围以[简化方案v1](../../实施指南简化.md)为准，安装状态、实际运行和证据见[当前交接](../knowledge/current-status.md)。
 
 Host在新net_rr_v1任务中登记真实cohort的运行资格。应有时段是配置允许运行的UTC小时网格，不是伪造的行情；首次cohort确定前不倒填，暂停/关闭/禁用品种关闭窗口，未关闭窗口跨重启保留停机缺口。近24小时应有覆盖与已登记任务成功率分列；任务/来源失败、限流、熔断、预算和排队延迟分别展示。低覆盖和真实已持续一小时的熔断产生Host WARN。冷启动无成功耗时样本时采用显式300秒运行预算，已有样本则用同资产/cohort最近20次成功耗时的nearest-rank p90；它是调度预算，不是市场交易Gate。
 
@@ -94,6 +94,6 @@ ORDER BY j.task_created_at_ms DESC
 LIMIT 30;
 ```
 
-本轮未运行任何上述真实状态登记/开始命令。Linux、目标市场API现场、mixed-exit/trigger独立验收及四周真实观察仍按用户安排后续进行；账户风控、持仓复核、拟合、额外市场源和实盘仍保持后置。
+截至2026-11-29，目标Ubuntu的公开行情、账户只读预检与12个mixed-exit/trigger组合已有现场回执；已安装候选保持暂停和Demo禁入。V02独立自然采样和V04正式窗口均未开始。登记锚点从现装版本实际受理任务取得，旧样本保留原身份。账户风控、持仓复核、拟合、额外市场源和实盘仍依v1后置。[现装版读回](evidence/pa_vpa_v1_i12_d5b8826_paused_install.json) [订单矩阵](evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json)
 
 公共数据协议核对来源：[Binance USD-M Market Data](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data)、[OKX API文档](https://www.okx.com/docs-v5/en/#rest-api-market-data)。这些文档只支持接口实现，不能证明本机或VPS已获得真实可用数据。
