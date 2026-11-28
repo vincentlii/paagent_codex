@@ -34,6 +34,8 @@ F2b新增显式Profile选择`evidence_transport_policy=stable_forward_evidence_v
 
 突破使用stop-limit，last触发，最差入场距离不超过触发价5bps且不超过原结构风险0.1R，向严格侧按真实tick取整。父algo与入场child明确区分于退出child，TTL同时管理待触发母单和未成交入场余量。跳空超限不追市价，OHLC无法证明顺序或排队成交时保留不确定。
 
+OKX Demo可为突破触发生成的普通订单分配独立客户端编号。执行器先验证母单身份和冻结参数，将母单明确返回的唯一交易所子单编号写入后再读取子单。只有该绑定可以证明不同客户端编号的归属，且仍须验证子单编号、品种、方向、价格和数量。重启后沿已证实的绑定继续观察。仅由成交补读找到的编号不产生新绑定，子单客户端编号发生冲突时继续阻断。[V01现场回执](../quality/evidence/pa_vpa_v1_v01_8fd6136_limit_matrix_and_btc_trigger_recovery.json)
+
 新任务冻结`commission_entry_basis=worst_stop_limit_v1`，将Host突破净RR资格的核算价与Worker最坏允许入场价统一。该标记进入任务/cohort和执行上下文，原触发及结构价格另存。旧缺标记任务保留原Host核算，Worker继续其原有最坏价检查。阶段证据见[v1台账](../quality/pa_vpa_v1_implementation.md)。
 
 ## 分析与数据

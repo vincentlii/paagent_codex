@@ -13,8 +13,12 @@ def observe_trigger_entry(worker, intent, leg, request):
         if not previous.get("ordId"):
             return {}
         parent = {}  # The already bound ordinary order is independently observable.
-    metadata = {k: previous[k] for k in ("algoId", "ordId", "actualOrdId", "_entry_parent_state", "_entry_triggered")
-                if previous.get(k)}
+    metadata = {
+        key: previous[key]
+        for key in ("algoId", "ordId", "actualOrdId", "_entry_parent_state", "_entry_triggered",
+                    "_entry_verified_child_id", "_entry_child_client_id")
+        if previous.get(key)
+    }
     child_id = previous.get("ordId")
     if parent:
         try:
@@ -36,12 +40,12 @@ def observe_trigger_entry(worker, intent, leg, request):
         ids.update(parent[k] for k in ("actualOrdId", "ordId") if parent.get(k))
         if len(ids) > 1 or (child_id and ids and ids != {child_id}):
             raise DemoUnavailable("trigger_child_identity_mismatch")
-        child_id = next(iter(ids), child_id)
+        if ids:
+            child_id = next(iter(ids))
+            metadata.update(ordId=child_id, actualOrdId=child_id, _entry_verified_child_id=child_id)
         metadata.update(algoId=parent["algoId"], _entry_parent_state=parent.get("state", "unknown"))
         if parent.get("state") == "effective" or child_id:
             metadata["_entry_triggered"] = True
-        if child_id:
-            metadata.update(ordId=child_id, actualOrdId=child_id)
         # Durable binding precedes the child GET, including an unknown child response.
         worker.store.update_leg(leg["client_id"], "observation_unknown", metadata)
     if not child_id:
@@ -58,6 +62,11 @@ def observe_trigger_entry(worker, intent, leg, request):
     child = worker.client.get_order(intent.inst_id, order_id=child_id)
     if not child:
         return {}
+    # OKX can assign its own client ID to the ordinary order. A different client ID
+    # requires an exact exchange order ID named by the validated parent, not a fill lookup.
+    child_client_id = child.get("clOrdId")
+    known_client_id = metadata.get("_entry_child_client_id")
+    parent_bound = metadata.get("_entry_verified_child_id") == child_id
     try:
         quantity, filled = Decimal(child["sz"]), Decimal(child["accFillSz"])
         valid = (child.get("ordId") == child_id and child.get("instId") == intent.inst_id
@@ -66,11 +75,14 @@ def observe_trigger_entry(worker, intent, leg, request):
             and child.get("reduceOnly") in (None, "", "false")
             and Decimal(child["px"]) == request.px
             and 0 <= filled <= quantity <= request.sz and quantity > 0
-            and child.get("clOrdId") in (None, "", request.client_id))
+            and (parent_bound or child_client_id in (None, "", request.client_id))
+            and (not known_client_id or child_client_id in (None, "", known_client_id)))
     except (KeyError, ValueError, ArithmeticError):
         valid = False
     if not valid:
         raise DemoUnavailable("trigger_child_parameters_mismatch")
+    if child_client_id:
+        metadata["_entry_child_client_id"] = child_client_id
     return child | metadata
 
 

@@ -1,0 +1,60 @@
+{
+  "candidate": "8fd61362f751ff9c29d767907ad909a6a6d6733d",
+  "scope": "isolated_synthetic_okx_demo_execution",
+  "runner_archive_sha256": "948d3fd016289a305de15a024762a8b40a035c69e1c2d2e643ac5628f888fdab",
+  "ordinary_limits": {
+    "disposition": "limit",
+    "one_entry_attempt_per_case": true,
+    "real_entry_and_cleanup_fills_observed": true,
+    "mixed_protection_observed_live_in_each_case": true,
+    "complete_flat_reconciliation_after_each_case": true,
+    "cases": [
+      {"instrument": "BTC-USDT-SWAP", "binding": "independent", "quantity_contracts": "0.01", "flat_at_ms": 1795797774584},
+      {"instrument": "BTC-USDT-SWAP", "binding": "entry_attached", "quantity_contracts": "0.01", "flat_at_ms": 1795883696964},
+      {"instrument": "ETH-USDT-SWAP", "binding": "independent", "quantity_contracts": "0.01", "flat_at_ms": 1795883756480},
+      {"instrument": "ETH-USDT-SWAP", "binding": "entry_attached", "quantity_contracts": "0.01", "flat_at_ms": 1795883780086},
+      {"instrument": "XAU-USDT-SWAP", "binding": "independent", "quantity_contracts": "1", "flat_at_ms": 1795883803821},
+      {"instrument": "XAU-USDT-SWAP", "binding": "entry_attached", "quantity_contracts": "1", "flat_at_ms": 1795883827149}
+    ]
+  },
+  "btc_trigger_independent": {
+    "result": "filled_protected_and_drained_after_authorized_recovery",
+    "entry_attempts": 1,
+    "quantity_contracts": "0.01",
+    "entry_average_fill_price": "59390.8",
+    "cleanup_average_fill_price": "59718.12",
+    "parent_state": "effective",
+    "parent_named_exact_ordinary_child": true,
+    "child_had_distinct_client_id": true,
+    "automatic_terminal_observation_before_recovery": false,
+    "reason": "entry_observation_unknown",
+    "protection_live_before_recovery": true,
+    "terminal_recovery_changes": {"isolated_intent_rows": 1, "isolated_entry_leg_rows": 1},
+    "recovery_observed_ms": 1795884517182,
+    "recovery_script_sha256": "ac68315fdbacd018a1ca9ee8c95ea0d03b1807db87a49be561150b3ac14c58e0",
+    "isolated_ledger_backup_sha256": "cb6691c1c94602c873fa6c4e4fa5457cae8a8e51594819c5319339f125ad56f5",
+    "remote_final_receipt_sha256": "d9ff375f257439c5ea5ec9dadb8697ed5bf0e55c5ea12bc5251ae26ee0c05013",
+    "cleanup": "original_canary_worker_owned_reduce_only_exit",
+    "flat_at_ms": 1795884527838,
+    "final_orders": 0,
+    "final_algos": 0,
+    "final_positions": 0
+  },
+  "production_restore": {
+    "start_limit_hit_cleared_after_canary_flat_and_exit": true,
+    "worker_active": true,
+    "observed_ms": 1795884604512,
+    "reconciled_through_ms": 1795884593999,
+    "reconciled_dimensions": 7,
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0,
+    "paused_generation": 89,
+    "entry_enabled": false
+  },
+  "other_trigger_cases_started": 0,
+  "natural_sl_or_tp_fill_observed": false,
+  "partial_fill_observed": false,
+  "model_calls": 0,
+  "formal_forward_started": false
+}

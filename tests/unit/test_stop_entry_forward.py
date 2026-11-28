@@ -323,6 +323,69 @@ def test_wrong_child_keeps_known_fill_and_never_replaces_entry(runtime):
     assert store.plan_exposure(p.content_digest).entered == 0
 
 
+def test_trigger_accepts_exchange_child_client_id_after_durable_parent_binding(runtime):
+    import json
+
+    from pa_agent.execution.demo_worker import DemoWorker
+
+    w, ex, store, spool = setup_trigger(runtime)
+    p = trigger_plan()
+    spool.publish(p)
+    w.tick()
+    child = trigger_child(ex, store, p)
+    child['clOrdId'] = '01234567890123456789'
+    ex.orders.pop('entry-child')
+    assert w.tick()['reason'] == 'entry_observation_unknown'
+    ex.orders['entry-child'] = child
+    ex.algos.clear()
+    child.update(accFillSz='.99', state='filled')
+    ex.position = '.99'
+    w.close()
+    restarted = DemoWorker(w.config, w.paths, ex, store, spool, now_ms=lambda: ex.now)
+    try:
+        restarted.tick()
+        entry = next(l for l in store.legs(p.content_digest) if l['leg'] == 'entry')
+        assert entry['status'] == 'filled'
+        assert json.loads(entry['response'])['ordId'] == 'entry-child'
+        row = store.row(p.content_digest)
+        assert row['entry_state'] == 'filled' and D(row['terminal_filled']) == D('.99')
+        exposure = store.plan_exposure(p.content_digest)
+        assert exposure.entered == exposure.protected == D('.99') and exposure.exited == 0
+        assert sum(c[0] == 'trigger' for c in ex.calls) == 1
+    finally:
+        restarted.close()
+
+
+@pytest.mark.parametrize('mismatch', ['unverified', 'ordId', 'px', 'clOrdId'])
+def test_trigger_rejects_conflicting_generated_child_identity(runtime, mismatch):
+    import json
+
+    w, ex, store, spool = setup_trigger(runtime)
+    p = trigger_plan()
+    spool.publish(p)
+    w.tick()
+    child = trigger_child(ex, store, p)
+    child['clOrdId'] = 'generated'
+    entry = next(l for l in store.legs(p.content_digest) if l['leg'] == 'entry')
+    if mismatch == 'unverified':
+        # The fill fallback can learn an order ID without a parent naming that ID.
+        ex.algos[entry['client_id']].pop('child_order_ids')
+        store.update_leg(entry['client_id'], 'observation_unknown', {'ordId': 'entry-child'})
+    elif mismatch == 'clOrdId':
+        w.tick()
+        entry = next(l for l in store.legs(p.content_digest) if l['leg'] == 'entry')
+        assert json.loads(entry['response'])['clOrdId'] == 'generated'
+        child['clOrdId'] = 'conflicting-generated-id'
+    else:
+        child[mismatch] = '60000' if mismatch == 'px' else 'wrong-order'
+    child.update(accFillSz='.99', state='filled')
+    ex.position = '.99'
+
+    assert w.tick()['reason'] == 'entry_observation_unknown'
+    assert store.plan_exposure(p.content_digest).entered == 0
+    assert sum(c[0] == 'trigger' for c in ex.calls) == 1
+
+
 def test_ttl_cancels_pending_parent_but_waits_for_fresh_empty_reconciliation(runtime):
     w, ex, store, spool = setup_trigger(runtime)
     p = trigger_plan()
@@ -403,7 +466,8 @@ def test_native_protection_is_bound_to_trigger_child_fills_not_parent_ack(runtim
     request = next(c[1] for c in ex.calls if c[0] == 'trigger')
     assert request.attached_algo_client_id
     assert store.plan_exposure(p.content_digest).reserved_exit == 0
-    trigger_child(ex, store, p, quantity='.99', state='filled')
+    child = trigger_child(ex, store, p, quantity='.99', state='filled')
+    child['clOrdId'] = 'exchange-generated-native-child'
     ex.algos[request.attached_algo_client_id] = dict(instId=p.inst_id, algoId='protection',
         algoClOrdId=request.attached_algo_client_id, state='live', ordType='oco',
         side='sell', posSide='net', sz=str(request.sz), reduceOnly='true',
