@@ -27,6 +27,18 @@
       "junit_path_on_target": "/home/ubuntu/pa-vpa-v03-fact-1bbdf3d-check/linux-not-live.xml"
     }
   },
+  "maintenance_source_rehearsal": {
+    "baseline": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+    "incremental_bundle_sha256": "66be5d7641bddf88d8cb78f8164f8af1042fbed14a3b0d2e58952617c12f6e56",
+    "target_receipt_sha256": "18ae1ad1a8a1363ad99acd674803c85b5217d18755ba1f44d29234fbcfff98da",
+    "target_receipt_path": "/home/ubuntu/pa-vpa-v03-fact-1bbdf3d-check/maintenance-source-rehearsal.json",
+    "clean_fast_forward_from_real_baseline_on_windows_and_ubuntu": true,
+    "source_files_identical": 936,
+    "package_files_identical": 313,
+    "lock_and_install_entry_unchanged": true,
+    "production_source_modified": false,
+    "service_actions": 0
+  },
   "samples": [
     {
       "symbol": "ETHUSDT",
