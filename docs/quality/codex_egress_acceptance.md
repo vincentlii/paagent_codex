@@ -1,6 +1,6 @@
 # Codex域名出站控制与验收
 
-本项对应简化v1 I11和审查报告R17。目标Ubuntu已完成隔离Squid九项安全断言、单进程DNS TTL刷新、IPv4/IPv6切换与私网拒绝、隔离nft、安装回滚、代理恢复、Worker依赖及systemd系统调用验证。候选536c5a9修复了旧配置终止真实CLI的问题，Windows与目标Ubuntu非live各通过2967项。真实CLI已在同一个隔离场景中通过systemd、nft和Squid完成两次TLS Responses及样例stdio MCP。正式代理下的完整任务、实际解析和认证刷新、生产配置合并及维护顺序仍待验。真实浏览器验收已由用户在2026-11-15明确跳过。[阶段证据](pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件)
+本项对应简化v1 I11和审查报告R17。目标Ubuntu已完成隔离Squid九项安全断言、单进程DNS TTL刷新、IPv4/IPv6切换与私网拒绝、隔离nft、安装回滚、代理恢复、Worker依赖及systemd系统调用验证。候选536c5a9修复了旧配置终止真实CLI的问题，Windows与目标Ubuntu非live各通过2967项。真实CLI在隔离场景通过systemd、nft和Squid完成两次TLS Responses及样例stdio MCP。现装`d5b8826`已按维护顺序完成配置合并和暂停安装，随后经正式代理完成XAU、BTC、ETH三角色真实任务。真实浏览器验收已由用户在2026-11-15明确跳过。[隔离证据](pa_vpa_v1_implementation.md#i11a-目标linux代理nft与systemd组件) [现装版](evidence/pa_vpa_v1_i12_d5b8826_paused_install.json) [三品种回执](evidence/pa_vpa_v1_d5b8826_live_analysis_open.json)
 
 ## 访问链与控制位置
 
@@ -8,7 +8,9 @@
 
 Codex内置的命令网络代理不覆盖客户端模型/认证连接，也不覆盖独立MCP连接。因此本实现使用服务外层的专用Squid和nftables，覆盖分析用户进程及子进程的IPv4/IPv6出站。代理按域名解析DNS/CDN，TLS由客户端到目标端到端校验。[Codex网络控制范围](https://learn.chatgpt.com/docs/agent-approvals-security)
 
-默认精确主机清单为chatgpt.com及auth.openai.com，作为现有ChatGPT认证路径的初始配置。当前VPS实际CLI版本及完整目标清单尚未现场取证，这两个主机的充分性仍须以该版本正常模型调用、刷新及安全拒绝测试核实。额外Provider或认证目标经明确核对后，由管理员在独立清单逐个加入。禁止通配、父域放行、IP和URL。验证器只输出主机数量。
+2026-11-30北京时间现场确认，正式Worker的精确主机清单为`chatgpt.com`及`auth.openai.com`。冻结任务所用Codex CLI为`0.162.0`，二进制SHA-256为`61b0194f3bb6534439c8d26a3ed57d0805f84b884588b761795323eeb92fcf70`，与成功自然任务的冻结值相等。代理及专用UID防火墙处于活动状态，Worker禁止提权，地址族仅`AF_INET`、`AF_INET6`，使用私有临时目录和严格系统保护。额外Provider或认证目标经明确核对后，由管理员在独立清单逐个加入。禁止通配、父域放行、IP和URL。验证器只输出主机数量。
+
+首次同版手动任务期间，现有认证文件的修改时钟从`1794976988523750815`更新至`1795960810606880014`纳秒，权限为`0600`且归专用Worker账户，认证投影保持健康。6条已收自然任务也取得完整结果。该范围现场验证了二进制、出站和已有认证的实跑。代理设置`access_log none`，OAuth事务的具体请求和响应没有现场日志证据，凭据内容也未读取。继续按原配置运行。[三品种回执](evidence/pa_vpa_v1_d5b8826_live_analysis_open.json) [自然样本](evidence/pa_vpa_v1_v02_first_two_closes.json)
 
 生产部署使用以下独立资源。
 
