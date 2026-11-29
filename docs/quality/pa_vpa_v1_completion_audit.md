@@ -168,13 +168,13 @@ V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、�
 
 V01的私有预验收入口保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。固定536c5a9使用目标Demo账户完成23次GET。三品种规格与费率、时钟、全覆盖和空仓空单已取证。此后12个订单组合完成实际成交、保护生效和排空验收。[私有只读预检](evidence/pa_vpa_v1_v01_candidate_private_preflight.json) [普通限价][limit-matrix] [突破补测][trigger-rechecks]
 
-历史 `cf4071a` 禁入试跑中XAU与BTC完成联合分析并等待，ETH联合Stage 2达到墙钟预算。随后 `6f24530` 的XAU与BTC用三个`high`角色各完成两次手动分析，ETH在Stage 1额度耗尽。量价双基线和PA棒内收盘说法的告警原样保留，手动分析不计入V02自然样本。现装 `d5b8826` 三品种1h、4h、日线和公开产品规格已通过，现有认证投影健康。真实完整分析及实际认证刷新仍待V01。[历史现场](pa_vpa_v1_implementation.md#v01c-同版本-btceth-分析及终态核对) [历史试跑][installed-analysis] [现装版行情][latest-installed]
+现装 `d5b8826` 同版三资产1h、4h、日线和公开产品规格均有现场回执，随后三资产均完成真实联合分析，基线交付和联合VPA交接已复算。首次调用期间认证文件更新且投影保持健康，未观察HTTP级刷新响应。三个终态均为带警告等待，保留同版复核，手动样本不计入V02自然样本。较早 `cf4071a` 的ETH超时和 `6f24530` 的ETH额度耗尽保留各自原终态。[同版三资产回执][live-analysis-open] [历史试跑][installed-analysis] [现装版行情][latest-installed]
 
 I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 
-- **PA** 核对F1a和F2a同场景的完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03仍须基于三资产的完整真实快照、实际交付和原始模型输出复核候选与等待。
-- **VPA** 核对单venue范围、确认时钟、VPA独立证据及联合解释权限。V03仍须查实际候选能否指出支持、削弱或无关的事实。独立增益与所有等待的机会成本按D08。
-- **架构** `d5b8826` 已通过双平台回归及现场暂停安装。12个订单组合均经真实Demo入场成交、同量保护及排空验证，执行许可保持关闭。I11待实际Codex认证刷新，V02待至少20次完整自然运行，V03待最终版专业样本复核。V04连续28天和周报及依赖它的V05结论等待显式启动。[暂停安装][latest-installed] [普通限价][limit-matrix] [突破补测][trigger-rechecks] [历史ETH额度终态][latest-trial]
+- **PA** 核对F1a和F2a同场景完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03已核对三资产真实等待原稿，交易样本的挂价可达性、止损及TP1权衡继续观察。[同版复核][live-analysis-open]
+- **VPA** 三资产原稿保留单venue范围、独立VPA及联合解释权限，区分当前支持和竞争解释。实际候选的量价影响继续观察。独立增益与所有等待的机会成本按D08。[同版复核][live-analysis-open]
+- **架构** `d5b8826` 已通过双平台回归及现场暂停安装。12个订单组合均经真实Demo入场成交、同量保护及排空验证，执行许可保持关闭。V02已按当前三真实冻结锚点开启禁入自然窗口，等待至少20个完整自然样本及实际收窗。V04连续28天和周报及依赖它的V05结论等待显式启动。[暂停安装][latest-installed] [突破补测][trigger-rechecks] [V02启窗][live-analysis-open]
 
 [audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
 [guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
@@ -188,6 +188,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [installed-analysis]: evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json
 [latest-trial]: evidence/pa_vpa_v1_v01_6f24530_eth_quota.json
 [latest-candidate]: evidence/pa_vpa_v1_v01_d5b8826_trigger_candidate.json
+[live-analysis-open]: evidence/pa_vpa_v1_d5b8826_live_analysis_open.json
 [latest-drill]: evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json
 [latest-installed]: evidence/pa_vpa_v1_i12_d5b8826_paused_install.json
 [btc-demo-first]: evidence/pa_vpa_v1_v01_8fd6136_btc_limit_independent.json

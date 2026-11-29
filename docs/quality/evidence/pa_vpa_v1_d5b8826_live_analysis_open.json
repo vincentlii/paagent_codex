@@ -1,0 +1,82 @@
+{
+  "installed_commit": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "environment": "target_ubuntu",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "runtime_assets_digest": "91e4a74c46b6e07818b54afcd3684fd427f671f69132a1ae3f8462123833580e",
+  "backend": "codex_only",
+  "fast": false,
+  "manual_sample_policy": "三次正常Run Once。手动样本早于V02窗口，不计入自然成功链和窗口成本。",
+  "auth_observation": {
+    "initial_file_mtime_ns": 1794976988523750815,
+    "mtime_during_first_run_ns": 1795960810606880014,
+    "projection": "healthy",
+    "evidence_limit": "只读取原有文件元数据和健康投影。首次任务期间认证文件更新，三个真实角色返回。未读取认证文件内容，未单独观察OAuth端点或HTTP结果。"
+  },
+  "samples": [
+    {
+      "symbol": "XAUUSDT",
+      "run_id": "4da3f618fb1340088247aca012478d47",
+      "record_sha256": "212effb9315b11220ce1c7a5ab2c2f7d66522a92162fb5fc8a4ed436c78ffd9b",
+      "terminal": "wait",
+      "analysis_status": "completed_with_warnings",
+      "execution_seconds": 175.245,
+      "role_total_tokens": [107083, 47239, 171957],
+      "role_cached_prompt_tokens": [19712, 13952, 8704],
+      "baseline_payload_bytes": [206653, 84726, 420833],
+      "stage2_total_mcp_payload_bytes": 420833,
+      "stage2_mandatory_modules": 15,
+      "review": "PA为偏多宽通道，K1上破尝试但未逾越较长窗的高点，附近重叠及接受不足。VPA确认当期努力与结果，较长窗推进效率仍低。联合判断保留突破失败或后续接受两种结构变化条件，当前无入场锚点。Stage 1有范围引用警告，VPA有比较对象绑定警告。"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "run_id": "037ecad5cfd74c438ac665b09570aedb",
+      "record_sha256": "598410c04bad059edfee9966678e3ba476c98cc190d0ee7e03b2e9b69dc9b335",
+      "terminal": "wait",
+      "analysis_status": "completed_with_warnings",
+      "execution_seconds": 231.866,
+      "role_total_tokens": [106447, 47408, 20622, 171267],
+      "role_cached_prompt_tokens": [9472, 13952, 11264, 30464],
+      "call_order": ["stage1", "vpa_evidence", "vpa_evidence_repair", "stage2"],
+      "baseline_payload_bytes": [207192, 83117, 331644],
+      "stage2_total_mcp_payload_bytes": 383620,
+      "stage2_mandatory_modules": 10,
+      "review": "PA判为中性区间，K1突破尝试及高活动构成对区间的反证，收盘未在前窗边界上方建立接受。联合判断等待已成立的边界交易；未见可用信号或失败突破依据。Stage 1有范围引用警告。VPA首次报告将证据顺序写反，按既有校验做一次修订后继续，文字引用警告仍保留。"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "run_id": "50008b5ba3d940dcbae3bcc4a3e58611",
+      "record_sha256": "e1c33fff0b43caabef0705bafd567a0516232afdade74ac7ed588c68a58982e6",
+      "terminal": "wait",
+      "analysis_status": "completed_with_warnings",
+      "execution_seconds": 203.412,
+      "role_total_tokens": [107284, 48609, 318889],
+      "role_cached_prompt_tokens": [19712, 14080, 166272],
+      "baseline_payload_bytes": [206430, 90571, 413360],
+      "stage2_total_mcp_payload_bytes": 416989,
+      "stage2_mandatory_modules": 14,
+      "review": "PA判为偏空宽通道，最新多头反应使顺势入场仍缺信号。VPA认为近期下行推进较前窗减弱，削弱立即做空的把握，既未否定偏空背景，也未建立反向Setup。联合判断保留结构变化条件，未生成挂价或止损。两种角色的质量警告均保留。"
+    }
+  ],
+  "delivery_readback": {
+    "baseline_order": ["stage1", "vpa_evidence", "stage2"],
+    "stage1_packet_and_role_baseline_payloads_matched": 9,
+    "stage2_read_plan_complete_with_accepted_vpa": 3,
+    "inputs": "同一任务的冻结Job及MCP原始接收字节回执。使用已安装版离线重建，没有额外模型请求。字节匹配证明Host交付，不代表已核实模型逐字阅读。"
+  },
+  "v02_open": {
+    "freeze_id": "461656a12ecf9be85ba0117c6eacc05cea6967a2add0bbe7f256835e50086326",
+    "started_at_ms": 1795961581763,
+    "registry_scope": "独立V02禁入分析",
+    "guard_sha256": "7e2a1242683d0459cca1bbe75a3717238384860817f223a06939a6d54831d458",
+    "host_running_generation": 93,
+    "natural_full_chains_at_start": 0,
+    "success_target": 20,
+    "operator_max_window_hours": 12,
+    "demo_entry_enabled": false,
+    "account_positions": 0,
+    "outside_orders": 0,
+    "active_trade_plans": 0,
+    "demo_reconciliation_coverage": 7
+  },
+  "formal_forward_started": false
+}
