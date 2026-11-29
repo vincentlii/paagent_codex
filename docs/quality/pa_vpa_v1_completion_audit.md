@@ -52,7 +52,7 @@
 | R14 codex_only无回退 | E13。有意选择codex_only，候选控制设置及失败记录有回归。[候选回归][candidate] [失败回归][failure] | D01自动后端切换。 |
 | R15 策略子Agent低产出 | I05/E03。新Profile禁用challenge；旧研究按原协议可查。[候选回归][candidate] [Codex链回归][codex] | D08策略子Agent和多臂研究。 |
 | R16 明文凭据 | I11。Windows核验实际ACL、可达Git历史和PowerShell标准profile。用户确认撤销旧DeepSeek密钥并暂不使用；收紧权限后移除退役文件。[脱敏回执][acl] [阶段台账][phases] | X02其他平台描述。 |
-| R17 无出站白名单 | I11。systemd、nft与Squid组合的隔离回归覆盖域名策略、DNS更新、拒绝直连和代理恢复。`6f24530` 生产出站组件启用后，XAU与BTC完成完整三角色链，均带告警。`8fd6136` 部署前后同一出站策略摘要一致，出站组件运行。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [旧版联合分析][installed-analysis] [暂停安装][latest-installed] | I11真实认证刷新未观察到，最终候选及ETH完整交付待V01。模型输出质量待V03。 |
+| R17 无出站白名单 | I11。systemd、nft与Squid组合的隔离回归覆盖域名策略、DNS更新、拒绝直连和代理恢复。现装`d5b8826`正式Worker固定两个域名实跑完成三品种，CLI二进制摘要与自然任务相符，首次现场任务期间认证文件更新时间变化且健康投影正常。[组合验收](evidence/pa_vpa_v1_i11_cli_egress_composition.json) [出站现场][egress-check] [三品种回执][live-analysis-open] | OAuth请求和HTTP响应未单独采集，专业输出复核见V03。 |
 
 ### 开发治理
 
@@ -104,7 +104,7 @@
 | S16 遗留复杂度 | I06。编排职责和legacy隔离、完整记录、optional与去孤儿。I10在目标Ubuntu通过工程验收。[完整记录][golden] [Linux回执](evidence/pa_vpa_v1_linux_acceptance.json) | D10历史退役及ICT迁包。 |
 | S17 固定2R冲突 | I01/I03。结构目标与净RR分别由模型、程序负责。[角色回归][trader] [资格回归][qualify] | B06旧协议，V04实际结果。 |
 | S18 治理漂移 | I06/I09。入口、编号、当前源码及所用证据同步。[治理回执][governance] | 持续按版本核对真实部署状态。 |
-| S19 凭据安全 | I11。Windows权限风险已按R16处置；交易与分析权限分离见目标Linux出站及本地回归。[阶段台账][phases] [出站验收条目][egress-check] | X02历史平台描述，真实Codex认证刷新待验。 |
+| S19 凭据安全 | I11。Windows权限风险已按R16处置；交易与分析权限分离见目标Linux出站及本地回归。正式VPS认证文件为专用Worker所有、权限0600，实跑期间有更新证据。[阶段台账][phases] [出站验收条目][egress-check] | X02历史平台描述。认证文件更新与健康有现场证据，OAuth请求未单独采集。 |
 | S20 子Agent产出低 | I05。v1选定Profile不带策略challenge。[候选回归][candidate] | B06旧研究隔离，D08重新研究。 |
 
 ## 完整指南42项

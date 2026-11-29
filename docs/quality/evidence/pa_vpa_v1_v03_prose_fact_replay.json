@@ -1,0 +1,62 @@
+{
+  "original_analysis_commit": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "validation_candidate_commit": "1bbdf3d6867bc78563a921bf0e07d14c00ea9d02",
+  "wheel_sha256": "b875659eb48f7c76418c90caf5679b2ca73dfc7771dd65367d11089eb84ce2f2",
+  "source_sha256": "6ca20958b3c2c0729f1c349d02fe7d6b7556c6b2fa1e8b460bf76a594243583b",
+  "replay_script_sha256": "4392b62505686f0bccd9849a58bf8ba84731155064dbbc0d26a0a45c888ae0e5",
+  "original_replay_sha256": "f135ef020d6f0a54878f3c459088736732d86cbb34d6a7d760af8edbaae73343",
+  "candidate_replay_sha256": "b43ec1d9c9911e93a59d9536aae403ed07eca43f03229c815e470f9809622ffd",
+  "frozen_snapshot_read_only": true,
+  "new_model_calls": 0,
+  "added_sample_count": 0,
+  "deployed_to_analysis": false,
+  "focused_suite_passed": 256,
+  "platform_tests": {
+    "windows": {"passed_not_live": 3006, "live_deselected": 7, "junit_sha256": "3e7c2daf00bf78991ef09aa5497dca8a75258e4eb05de12225f658c0806c19d6"},
+    "target_ubuntu": {
+      "passed_not_live": 3006,
+      "live_deselected": 7,
+      "known_dependency_warnings": 2,
+      "junit_sha256": "1baab6468acc639dbee94b5707fbd554c09bef4f244a666ec78d934e7ff87765",
+      "dependencies_verified": 65,
+      "unchanged_source_files": 936,
+      "matching_installed_files": 313,
+      "critical_static_passed": true,
+      "headless_no_qt_or_ict": true,
+      "test_temporary_files_cleared": true,
+      "junit_path_on_target": "/home/ubuntu/pa-vpa-v03-fact-1bbdf3d-check/linux-not-live.xml"
+    }
+  },
+  "samples": [
+    {
+      "symbol": "ETHUSDT",
+      "run_id": "0f37052184bd459880d2568554c7d5f4",
+      "record_sha256": "55b22f0200ac9f8b5ef1b9ccba64fdcea4aa1367b4961ebbcdf45cfa7a568aa8",
+      "role": "stage1",
+      "observed_source_fact": {"bar": "K5", "close_position_displayed": 0.686, "close_zone": "middle_half"},
+      "original_disputed_warning_count": 1,
+      "candidate_disputed_warning_count": 0,
+      "original_terminal": "wait"
+    },
+    {
+      "symbol": "XAUUSDT",
+      "run_id": "9893543b67434ac3945bed9063434280",
+      "record_sha256": "d29d25b5d83876f2bc553911209a180358d11f275044401c563c9080dc0bd837",
+      "role": "vpa_evidence",
+      "observed_source_fact": {"evidence_id": "vpa-e001", "rolling": "above", "seasonal": "below", "previous": "below"},
+      "original_disputed_warning_count": 1,
+      "candidate_disputed_warning_count": 0,
+      "original_terminal": "wait"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "run_id": "b252fdd786814ab3aced78c0221184b1",
+      "record_sha256": "c1113b8119c35f7ef8b3abe1ff36d5d624b4ee1596609d27d6658afac32bbf69",
+      "role": "vpa_evidence",
+      "observed_source_fact": {"evidence_id": "vpa-e001", "rolling": "above", "seasonal": "below", "previous": "below"},
+      "original_disputed_warning_count": 1,
+      "candidate_disputed_warning_count": 0,
+      "original_terminal": "wait"
+    }
+  ]
+}
