@@ -1,0 +1,49 @@
+{
+  "analysis_commit": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "reader_commit": "96d918fede3b6af0ce4e1cac799649ee3e8dff53",
+  "reader_wheel_sha256": "5673fdff675e1f49c589092083b9dd874f2049adc11e8b2c07b56a57fb7fa69d",
+  "freeze_id": "461656a12ecf9be85ba0117c6eacc05cea6967a2add0bbe7f256835e50086326",
+  "observed_at_utc": "2026-11-29T16:11:01Z",
+  "window_state": "active",
+  "source_closes_utc": ["2026-11-29T15:00:00Z", "2026-11-29T16:00:00Z"],
+  "natural_full_chains": 6,
+  "natural_full_chain_latency_seconds": {"p50": 198.342, "p95": 208.047},
+  "natural_full_chain_total_tokens": {"p50": 341317, "p95": 416318.75},
+  "completion_journal_complete": true,
+  "scoped_attempt_count": 6,
+  "failure_reasons": {},
+  "pending_at_readback": 0,
+  "coverage": {
+    "BTCUSDT": {"expected": 2, "successful": 2},
+    "ETHUSDT": {"expected": 2, "successful": 2},
+    "XAUUSDT": {"expected": 2, "successful": 2}
+  },
+  "professional_review": {
+    "waits": 6,
+    "all_have_prose_warnings": true,
+    "notes": "XAU两次均为偏多宽通道，主要顾虑前方阻力、当前位置和回踩接受。BTC判断为中性区间，两次均无已成立的边界Setup。ETH判断为偏空趋势性交易区间，VPA未给即时做空足以改变时机的新证据，缺少信号或独立结构失效位。原文仍有范围及比较警告。"
+  },
+  "windows_candidate": {
+    "not_live_passed": 3004,
+    "live_deselected": 7,
+    "junit_sha256": "e3521869eec6a785006bd957c9634eeedadc3e3eb66e2d722278b1958c36e5de"
+  },
+  "ubuntu_candidate": {
+    "python": "3.11.16",
+    "not_live_passed": 3004,
+    "live_deselected": 7,
+    "known_dependency_warnings": 2,
+    "junit_sha256": "25ee08357c3f7f63842a7d9cd8105864193a6a5de21ccf7e8fd1c641fb4ce24b",
+    "source_archive_sha256": "8fc5da53fd7f396637f4adfabd972c5180bbf49b9a0c56e9fb67582b1d483022",
+    "source_files_equal_after_test": 935,
+    "packaged_files_equal": 313,
+    "locked_packages_checked": 65,
+    "critical_static_passed": true,
+    "headless_import_scope_passed": true,
+    "test_temporary_files_cleared": true,
+    "junit_path_on_target": "/home/ubuntu/pa-vpa-v02-reader-96d918f-check/linux-not-live.xml"
+  },
+  "production_analysis_replaced": false,
+  "demo_entry_enabled": false,
+  "formal_forward_started": false
+}

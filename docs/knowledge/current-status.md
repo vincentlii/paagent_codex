@@ -4,7 +4,7 @@ capability: demo-execution-limited
 verification_scope:
   - local
   - VPS-controlled-live
-最后核验: 2026-11-29（三资产完整手动分析、独立V02开始）
+最后核验: 2026-11-30（独立V02前两轮自然样本、现场报表修复）
 核验提交: d5b8826
 权威来源:
   - docs/quality/pa_vpa_v1_implementation.md
@@ -14,6 +14,7 @@ verification_scope:
   - docs/quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json
   - docs/quality/evidence/pa_vpa_v1_i12_d5b8826_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_d5b8826_live_analysis_open.json
+  - docs/quality/evidence/pa_vpa_v1_v02_first_two_closes.json
   - docs/quality/evidence/pa_vpa_v1_v01_6f24530_xau_quota.json
   - docs/quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json
   - CONTEXT.md
@@ -34,7 +35,8 @@ verification_scope:
 | 当前版本 | `d5b8826`通过已验证的突破母单回报绑定交易所子单，支持OKX为子单分配独立客户端编号。Windows及目标Ubuntu各2999项非实盘及wheel验收通过。上一版的PA/VPA教材、分析和报表改动仍随同一候选交付。[双平台回执](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_candidate.json) |
 | VPS最后读回 | `d5b8826`通过两套备份、五库独立恢复、源码及wheel核对和暂停启动。三资产手动分析完成后，独立V02以第93代临时恢复分析调度。启动读回Demo禁入、七项新鲜对账、空仓空单、活动计划为零。Fast关、并发1，500 USDT和5小时为冻结配置。[安装](../quality/evidence/pa_vpa_v1_i12_d5b8826_paused_install.json) [V02启窗](../quality/evidence/pa_vpa_v1_d5b8826_live_analysis_open.json) |
 | 真实分析 | 现装版XAU、BTC、ETH均通过正常暂停单次入口完成三角色联合分析，三个结果均为带专业警告的等待。复算九份基线的实测交付字节，三份联合交接含已验收VPA报告。首次真实调用期间原Codex认证文件发生更新，健康投影正常。文件元数据和实跑证明现场可用性，OAuth端点响应未单独观测。[同版现场回执](../quality/evidence/pa_vpa_v1_d5b8826_live_analysis_open.json) |
-| 下一阶段 | V01的12个订单组合均有真实成交、同量保护与完整排空证据，现场自然SL/TP成交和部分成交未观察。V02等待至少20次完整自然运行，收窗后复核性能、覆盖、实际用量和暂停排空。V03已有三品种真实等待及警告复核，交易候选的实际定价和结构失效仍待观察。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) |
+| V02自然采样 | 首轮已完成却被旧报表漏计，根因是冻结棒开时点为整数值浮点。`96d918f`修正共享读取，Windows和目标Ubuntu各通过3004项非实盘，并由独立wheel复算同窗。前两轮完整自然链6/20，覆盖6/6。常驻分析仍是`d5b8826`。已在原窗口接入修正后的20条收窗判定，达标后由原进程暂停并排空。[复算回执](../quality/evidence/pa_vpa_v1_v02_first_two_closes.json) |
+| 下一阶段 | V01的12个订单组合均有真实成交、同量保护与完整排空证据，现场自然SL/TP成交和部分成交未观察。V02收窗后复核用时、覆盖和实际用量。V03已有三品种真实等待及警告复核，交易候选的实际定价和结构失效仍待观察。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 
