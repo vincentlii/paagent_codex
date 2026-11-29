@@ -74,6 +74,7 @@ def task(
     created_at_ms=NOW,
     close=101,
     symbol=None,
+    bar_open=None,
 ):
     p = p if p is not None else profile()
     ep = ep if ep is not None else policy()
@@ -82,7 +83,8 @@ def task(
         timeframe="1h",
         bars=(
             KlineBar(
-                seq=1, ts_open=NOW - 3_600_000, open=100, high=103, low=99, close=close, volume=1000
+                seq=1, ts_open=NOW - 3_600_000 if bar_open is None else bar_open,
+                open=100, high=103, low=99, close=close, volume=1000,
             ),
         ),
         indicators=IndicatorBundle(ema20=(100.5,), atr14=(2.0,)),

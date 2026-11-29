@@ -13,7 +13,7 @@ def test_registered_close_denominator_deduplicates_revisions_and_separates_cohor
                    'symbol TEXT, timeframe TEXT, cohort_id TEXT, snapshot_hash TEXT, submission_status TEXT, '
                    'completion_status TEXT, analysis_status TEXT, analysis_success INT, task_created_at_ms INT)')
         db.execute('CREATE TABLE monitoring_frozen_tasks (task_id TEXT, payload_json TEXT)')
-        for i, cohort, ts, status, success in [(1,'a',1800000000000,'completed',1),
+        for i, cohort, ts, status, success in [(1,'a',1800000000000.0,'completed',1),
             (2,'a',1800000000000,'failed',0), (3,'a',1800007200000,'decision_expired',0),
             (4,'b',1800000000000,None,0)]:
             db.execute('INSERT INTO monitoring_jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -33,6 +33,26 @@ def test_registered_close_denominator_deduplicates_revisions_and_separates_cohor
 
 def test_missing_or_legacy_frozen_payload_does_not_invent_hourly_coverage(tmp_path):
     assert read_forward_coverage(tmp_path/'missing')['status'] == 'unavailable'
+
+
+def test_invalid_frozen_bar_clocks_do_not_become_source_closes(tmp_path):
+    from pa_agent.operations.forward_ledger import read_tasks
+
+    path = tmp_path / 'monitor.sqlite3'
+    with sqlite3.connect(path) as db:
+        db.execute('CREATE TABLE monitoring_jobs (task_id TEXT, asset_key TEXT, source TEXT, venue TEXT, '
+                   'symbol TEXT, timeframe TEXT, cohort_id TEXT, task_created_at_ms INT)')
+        db.execute('CREATE TABLE monitoring_frozen_tasks (task_id TEXT, payload_json TEXT)')
+        clocks = [1800000000000.5, '1800000000000', True, float(2**53), -1.0, None]
+        payloads = [json.dumps({'payload': {'frame': {'bars': [{'ts_open': ts}]}}}) for ts in clocks] + ['{']
+        for i, payload in enumerate(payloads):
+            db.execute('INSERT INTO monitoring_jobs VALUES (?,?,?,?,?,?,?,?)',
+                       (str(i), 'BTC', 'binance', 'BINANCE', 'BTC', '1h', 'a', i))
+            db.execute('INSERT INTO monitoring_frozen_tasks VALUES (?,?)', (str(i), payload))
+        assert all(row['source_open'] is None for row in read_tasks(db, limit=20))
+    group, = read_forward_coverage(path)['groups']
+    assert group['task_count'] == len(payloads)
+    assert group['observed_source_closes'] == 0
 
 
 @pytest.mark.parametrize('success', [0, 1])

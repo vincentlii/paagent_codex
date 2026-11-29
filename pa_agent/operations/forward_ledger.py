@@ -4,6 +4,7 @@ import sqlite3
 from collections import defaultdict
 from decimal import Decimal
 
+from pa_agent.operations.forward_coverage import _FROZEN_SOURCE_OPEN_SQL, _exact_frozen_bar_open
 from pa_agent.operations.forward_statistics import episode_summary, probability_summary
 from pa_agent.operations.forward_selection import first_accepted
 
@@ -11,10 +12,13 @@ from pa_agent.operations.forward_selection import first_accepted
 def read_tasks(db, *, limit):
     db.row_factory = sqlite3.Row
     frozen = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='monitoring_frozen_tasks'").fetchone()
-    source = "json_extract(f.payload_json,'$.payload.frame.bars[0].ts_open')" if frozen else 'NULL'
-    return [dict(row) for row in db.execute(f'SELECT j.*,{source} AS source_open FROM monitoring_jobs j '
+    source = _FROZEN_SOURCE_OPEN_SQL if frozen else 'NULL'
+    tasks = [dict(row) for row in db.execute(f'SELECT j.*,{source} AS source_open FROM monitoring_jobs j '
         + ('LEFT JOIN monitoring_frozen_tasks f ON f.task_id=j.task_id ' if frozen else '')
         + 'ORDER BY j.task_created_at_ms DESC,j.rowid DESC LIMIT ?', (limit,))]
+    for task in tasks:
+        task['source_open'] = _exact_frozen_bar_open(task['source_open'])
+    return tasks
 
 
 def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=None,

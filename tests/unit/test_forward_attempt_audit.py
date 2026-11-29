@@ -94,8 +94,9 @@ def test_attempt_audit_does_not_backfill_legacy_or_duplicate_a_callback(tmp_path
 @pytest.mark.parametrize(("first_origin", "retry_origin"), [
     ("scheduled", "scheduled"), ("manual", "manual"), (None, None), ("scheduled", "manual"),
 ])
+@pytest.mark.parametrize("bar_open_type", [int, float], ids=["integer-open", "exchange-float-open"])
 def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
-    tmp_path, monkeypatch, first_origin, retry_origin,
+    tmp_path, monkeypatch, first_origin, retry_origin, bar_open_type,
 ):
     profile = candidate_definition()["runtime_control"]["analysis_profile"]
     profile["symbols"] = [profile["symbol"]]
@@ -107,7 +108,8 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
     freeze.start(definition["freeze_id"], at_ms=start)
     close = (start // 3_600_000 + 1) * 3_600_000
     monkeypatch.setattr(freeze_fixtures, "NOW", close)
-    task = freeze_fixtures.task(p=profile, created_at_ms=close + 10)
+    bar_open = bar_open_type(close - 3_600_000)
+    task = freeze_fixtures.task(p=profile, created_at_ms=close + 10, bar_open=bar_open)
     assert task.cohort_id == definition["assets"][0]["cohort_id"]
     path = tmp_path / "monitoring.sqlite3"
     store = audit.SchedulerAuditStore(path, require_frozen_payload=True)
@@ -141,7 +143,7 @@ def test_formal_performance_uses_natural_samples_and_includes_all_retry_costs(
                                    success, not success, True, True)
         assert store.record_completion(JobCompletion(task=task, status="completed", result=result,
                                                       queue_latency_ms=7, execution_latency_ms=95))
-    legacy = freeze_fixtures.task(created_at_ms=close + 10)
+    legacy = freeze_fixtures.task(created_at_ms=close + 10, bar_open=bar_open)
     assert legacy.cohort_id != task.cohort_id
     assert legacy.asset_key == task.asset_key
     assert store.record_submission(legacy, SubmissionResult("accepted", legacy.task_id, legacy.asset_key))

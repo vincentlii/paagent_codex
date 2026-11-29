@@ -23,6 +23,11 @@ from pa_agent.operations.forward_selection import first_accepted
 HOUR_MS = 3_600_000
 _IDENTITY = ("source", "venue", "symbol", "timeframe")
 _FAILURES = ("rate_limited", "circuit_open", "budget", "other")
+_FROZEN_SOURCE_OPEN_SQL = (
+    "CASE WHEN json_valid(f.payload_json) THEN CASE WHEN "
+    "json_type(f.payload_json,'$.payload.frame.bars[0].ts_open') IN ('integer','real') "
+    "THEN json_extract(f.payload_json,'$.payload.frame.bars[0].ts_open') END END"
+)
 _COMPLETION_FIELDS = (
     "completion_status", "analysis_status", "analysis_success", "completed_at_ms",
     "error_type", "error_message", "worker_diagnostic_json", "runtime_failure_reason",
@@ -30,9 +35,16 @@ _COMPLETION_FIELDS = (
 )
 
 
+def _exact_frozen_bar_open(value):
+    # Exchange adapters store KlineBar.ts_open as a JSON number, often a float.
+    # Only convert whole floats within the exact consecutive integer range.
+    if type(value) is float and 0 <= value < 2**53 and value.is_integer():
+        value = int(value)
+    return value if type(value) is int and 0 <= value < 2**63 else None
+
+
 def _epoch(value, *, milliseconds=False):
     # Frozen frame.ts_open historically accepts seconds or milliseconds.
-    # Reject lossy casts, bool, unknown and invalid epochs instead of guessing.
     if type(value) is not int or not 0 <= value < 2**63:
         return None
     return value if milliseconds or value >= 10**12 else value * 1000
@@ -42,7 +54,7 @@ def _source_open(job):
     for name in ("source_open_ms", "source_open"):
         if job.get(name) is not None:
             return _epoch(job[name], milliseconds=name.endswith("_ms"))
-    return _epoch(job.get("frozen_source_open"))
+    return _epoch(_exact_frozen_bar_open(job.get("frozen_source_open")))
 
 
 def _outcome(job):
@@ -128,16 +140,8 @@ def _load_jobs(db, tables, limit, *, now_ms):
     )
     selection = [f"j.{name}" if name in columns else f"NULL AS {name}" for name in names]
     frozen = "monitoring_frozen_tasks" in tables
-    # Extract only one scalar in SQLite: full frozen windows can be very large.
-    # Guard malformed JSON and reject JSON bool/float/string times per task.
-    selection.append(
-        "CASE WHEN json_valid(f.payload_json) THEN CASE WHEN "
-        "json_type(f.payload_json,'$.payload.frame.bars[0].ts_open')='integer' "
-        "THEN json_extract(f.payload_json,'$.payload.frame.bars[0].ts_open') END END "
-        "AS frozen_source_open"
-        if frozen
-        else "NULL AS frozen_source_open"
-    )
+    # Extract just the opening clock from the potentially large frozen payload.
+    selection.append(f"{_FROZEN_SOURCE_OPEN_SQL if frozen else 'NULL'} AS frozen_source_open")
     has_clock = "completed_at_ms" in columns
     has_first = "monitoring_first_completions" in tables
     if has_first:
