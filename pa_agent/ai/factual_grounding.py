@@ -146,6 +146,16 @@ _LOCAL_CLOSE_POSITION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         ),
     ),
 }
+_LOCAL_CLOSE_NEGATED_PREDICATE_RE = re.compile(
+    r"(?:并非|并不|不是|没有|未|不)\s*(?:很|十分)?\s*"
+    r"(?:接近|靠近|贴近|邻近|位于|处于|在|于)|"
+    r"\b(?:not|never)\s+(?:very\s+)?(?:near|close\s+to|at|toward(?:s)?)\b",
+    re.IGNORECASE,
+)
+_LOCAL_CLOSE_NEGATED_VERB_PREFIX_RE = re.compile(
+    r"(?:并非|并不|不是|没有|未|\b(?:did\s+not|does\s+not|didn't|doesn't|never))\s*$",
+    re.IGNORECASE,
+)
 _NEGATED_WINDOW_EXTREME_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
     "high": (
         re.compile(
@@ -278,13 +288,16 @@ _VPA_CAPABILITY_NEGATION_AFTER_RE = re.compile(
     re.IGNORECASE,
 )
 _VPA_CLAUSE_SPLIT_RE = re.compile(r"[\u3002\uFF01\uFF1F!?;\uFF1B\n]+|\.\s+")
+_SEASONAL_QUALIFIER_EN = r"(?:seasonal(?:ity)?|same[-\s]+(?:time[-\s]+)?slot)"
+_SEASONAL_QUALIFIER_ZH = r"(?:同(?:一)?时间槽|同槽|同季节|季节性)"
 
 
 def _comparator_pattern(pattern: str) -> re.Pattern[str]:
-    # A relation cannot cross punctuation, another comparator or a negation.
+    # Leave baseline qualifiers to the comparator target, even next to bare "baseline".
     gap = (
         r"(?:(?!(?:above|below|higher|lower|高于|低于|强于|弱于|多于|少于|"
-        r"更高|更低|偏高|偏低|并非|不是))[^,，;；。!?！？\n]){0,40}?"
+        rf"更高|更低|偏高|偏低|并非|不是|\b(?:and|but|whereas)\b|但|且|"
+        rf"{_SEASONAL_QUALIFIER_EN}|{_SEASONAL_QUALIFIER_ZH}))[^,，、;；。!?！？\n]){{0,40}}?"
     )
     return re.compile(pattern.replace(".*?", gap), re.IGNORECASE)
 
@@ -320,6 +333,24 @@ _RELATION_CLAIMS: tuple[tuple[str, str, str, re.Pattern[str]], ...] = (
             r"(?:below|lower\s+than).*?(?:causal|rolling)?\s*baseline|"
             r"(?:causal|rolling)?\s*baseline.*?(?:below|lower)|"
             r"(?:低于|弱于|少于).*?(?:因果|滚动)?基线|(?:因果|滚动)?基线.*?(?:更低|偏低)",
+        ),
+    ),
+    (
+        "seasonal baseline",
+        "volume_vs_seasonality_relation",
+        "below",
+        _comparator_pattern(
+            rf"(?:below|lower\s+than).*?{_SEASONAL_QUALIFIER_EN}(?:\s+baseline)?\b|"
+            rf"(?:低于|弱于|少于).*?{_SEASONAL_QUALIFIER_ZH}(?:季节性)?基线",
+        ),
+    ),
+    (
+        "seasonal baseline",
+        "volume_vs_seasonality_relation",
+        "above",
+        _comparator_pattern(
+            rf"(?:above|higher\s+than).*?{_SEASONAL_QUALIFIER_EN}(?:\s+baseline)?\b|"
+            rf"(?:高于|强于|多于).*?{_SEASONAL_QUALIFIER_ZH}(?:季节性)?基线",
         ),
     ),
     (
@@ -616,18 +647,23 @@ def validate_htf_inference_only_narrative(text: object, *, path: str) -> list[st
 
 
 def local_close_position_claim_kinds(text: object) -> set[str]:
-    """Return bar-internal close-location claims, not cross-window extrema."""
+    """Return affirmative and explicitly negated claims about the bar's close zone."""
     value = str(text or "")
     clauses = [
         clause
         for clause in re.split(r"[,\uFF0C;\uFF1B\u3002!?\uFF01\uFF1F\n]+", value)
         if clause.strip()
     ] or [value]
-    return {
-        kind
-        for kind, patterns in _LOCAL_CLOSE_POSITION_PATTERNS.items()
-        if any(pattern.search(clause) for clause in clauses for pattern in patterns)
-    }
+    claims = set()
+    for clause in clauses:
+        for kind, patterns in _LOCAL_CLOSE_POSITION_PATTERNS.items():
+            for pattern in patterns:
+                for match in pattern.finditer(clause):
+                    negated = _LOCAL_CLOSE_NEGATED_PREDICATE_RE.search(match.group()) or (
+                        _LOCAL_CLOSE_NEGATED_VERB_PREFIX_RE.search(clause[:match.start()])
+                    )
+                    claims.add(f"not_{kind}" if negated else kind)
+    return claims
 
 
 def negated_window_extreme_claim_kinds(text: object) -> set[str]:

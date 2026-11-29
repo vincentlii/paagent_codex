@@ -1114,9 +1114,10 @@ def _validate_local_close_position_claims(
     if not close_zone:
         close_zone = classify_close_position_zone(position)
     if (
-        len(claims) > 1
-        or ("low" in claims and close_zone != "lower_quartile")
+        ("low" in claims and close_zone != "lower_quartile")
         or ("high" in claims and close_zone != "upper_quartile")
+        or ("not_low" in claims and close_zone == "lower_quartile")
+        or ("not_high" in claims and close_zone == "upper_quartile")
     ):
         return [
             f"{path} local close position conflicts with program PA.BAR.K{target_seq} "

@@ -486,6 +486,23 @@ def test_local_close_position_parser_does_not_cross_clause_boundary() -> None:
     assert not any("local close position" in item for item in warnings)
 
 
+def test_negated_bar_close_location_is_checked_as_a_negation() -> None:
+    frame = make_mixed_frame()
+    k5 = replace(frame.bars[4], open=4073.0, high=4080.0, low=4070.0, close=4076.86)
+    stage1 = copy.deepcopy(VALID_STAGE1)
+    stage1["bar_by_bar_summary"][4]["reason"] = "K5收盘并非靠近本棒低点，显示下探有承接。"
+
+    def warnings(close):
+        changed = replace(frame, bars=(*frame.bars[:4], replace(k5, close=close), *frame.bars[5:]))
+        return collect_stage1_quality_warnings(stage1, kline_frame=changed)
+
+    assert not any("local close position" in item for item in warnings(4076.86))
+    assert any("local close position" in item for item in warnings(4071.0))
+    stage1["bar_by_bar_summary"][4]["reason"] = "K5 did not close near its low."
+    assert not any("local close position" in item for item in warnings(4076.86))
+    assert any("local close position" in item for item in warnings(4071.0))
+
+
 def test_explicit_bar_price_claim_must_match_the_frozen_bar() -> None:
     stage1 = copy.deepcopy(VALID_STAGE1)
     stage1["gate_trace"][0]["reason"] = "K6低点为2020.00，随后价格重心上移。"

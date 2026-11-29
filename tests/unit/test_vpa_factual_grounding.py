@@ -165,6 +165,30 @@ def test_comparator_binds_each_clause_to_its_bar() -> None:
         ) == []
 
 
+def test_bar_volume_comparisons_keep_rolling_seasonal_and_previous_separate() -> None:
+    evidence = [{"evidence_id": "vpa-e001", "bar_range": "K1", "facts": {
+        "volume_vs_baseline_relation": "above",
+        "volume_vs_seasonality_relation": "below",
+        "volume_vs_previous_relation": "below",
+    }}]
+
+    def findings(text):
+        return validate_vpa_comparator_narrative(text, evidence_items=evidence, path="interpretation")
+
+    for text in (
+        "K1则高于因果基线、低于季节性基线且低于前一棒成交量。",
+        "K1则收跌且收于本棒中部：其成交量仍高于滚动因果基线，但低于前一棒，也略低于可用的同槽季节性基线。",
+        "K1 volume was above its rolling baseline but below its seasonal baseline and below the previous bar.",
+    ):
+        assert findings(text) == []
+
+    assert findings("K1低于因果基线、高于季节性基线且高于前一棒成交量。") == [
+        "interpretation causal baseline claim for K1 conflicts with program relation",
+        "interpretation seasonal baseline claim for K1 conflicts with program relation",
+        "interpretation previous bar claim for K1 conflicts with program relation",
+    ]
+
+
 def test_comparator_binds_an_explicit_evidence_id() -> None:
     errors = validate_vpa_comparator_narrative(
         "vpa-e001 below causal baseline.",
