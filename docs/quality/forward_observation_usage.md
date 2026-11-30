@@ -100,4 +100,6 @@ LIMIT 30;
 
 2026-11-30，原窗口因额度耗尽关闭并由 `96d918f` 的隔离读取器归档。9次自然尝试中7次完成，另有1次Stage 1超时和1次额度耗尽。7/20和77.8%覆盖低于验证口径。未来采样单独登记固定候选，同一统计继续携带失败、缺失用量和未通过边界。收窗后的分析已暂停、Demo禁入及空仓空单，正式V04仍无活动窗口。[关闭回执及统计](evidence/pa_vpa_v1_v02_d5b8826_closed.json)
 
+合并候选 `dab0e3e` 的安装包本地演练验证了20条样本时仍在途，以及额度不足提前结束两条路径。达到样本目标后先暂停并核对全窗在途数，排空后使用实际结束时钟。额度提前结束时仍导出并保留样本不足与未知用量。演练数据为合成回执。[合并候选演练结果](evidence/pa_vpa_v1_v02_dab0e3e_closed_loop_rehearsal.json)
+
 公共数据协议核对来源：[Binance USD-M Market Data](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data)、[OKX API文档](https://www.okx.com/docs-v5/en/#rest-api-market-data)。这些文档只支持接口实现，不能证明本机或VPS已获得真实可用数据。

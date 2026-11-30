@@ -1,0 +1,33 @@
+{
+  "candidate": "dab0e3e5315fc953138f7d245e2e4993da56dc1f",
+  "fixed_wheel_sha256": "611f4bb4310187936afcb39116c208cf2b0eccd70132e6e022d6f20a2d34eb42",
+  "rehearsal_script": "dist/pa-vpa-i07-spool-response/v02-rehearsal.py",
+  "rehearsal_script_sha256": "3aba3c7cf43b9bd5a993785967eff474e6857d8d2b915a18e5a4780a72544066",
+  "scope": "local_synthetic_real_freeze_cli_scheduler_audit_and_report",
+  "manual_anchors_excluded": 3,
+  "preflight_and_registration_left_monitoring_source_unchanged": true,
+  "closed_windows_reject_reopen": true,
+  "post_window_attempts_excluded": true,
+  "formal_registry_created": false,
+  "model_calls": 0,
+  "orders": 0,
+  "scenarios": {
+    "completed_and_drained": {
+      "sample_target_before_drain": 20,
+      "pending_at_sample_target": 1,
+      "status_at_sample_target": "incomplete_measurements",
+      "successful_full_chains_after_drain": 21,
+      "coverage_successful": 21,
+      "coverage_expected": 21,
+      "status_after_drain": "thresholds_met_in_observed_window"
+    },
+    "quota_closed_early": {
+      "successful_full_chains": 7,
+      "coverage_successful": 7,
+      "coverage_expected": 9,
+      "failures": {"quota_exhausted": 1, "timeout": 1},
+      "all_attempts_total_tokens": null,
+      "status": "insufficient_samples"
+    }
+  }
+}
