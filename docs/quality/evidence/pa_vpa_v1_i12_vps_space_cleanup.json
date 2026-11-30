@@ -1,0 +1,25 @@
+{
+  "scope": "target Ubuntu PA/VPA test scratch and historical Host restore storage",
+  "root_filesystem_available_mib_before": 1786,
+  "root_filesystem_available_mib_after_test_cleanup": 2352,
+  "root_filesystem_available_mib_after_archives_verified": 5624,
+  "root_filesystem_used_percent_after_cleanup": 91,
+  "net_free_space_gain_mib": 3838,
+  "disposable_test_items_removed": 9571,
+  "test_audit_directories_retained": 5,
+  "test_evidence_files_sha256_unchanged": 63,
+  "archived_host_members": 23597,
+  "archive_root": "/var/backups/pa-agent/releases",
+  "archive_filename_per_release": "restore-host.tar.gz",
+  "archives": [
+    {"release": "pa-vpa-v1-20261118", "manifest_members": 5790, "size_mib": 230, "sha256": "8159ed86e24b2ed841caa72565adc0a8dc84434188287fad6f5a22246d4a2c32"},
+    {"release": "pa-vpa-upgrade-cf4071a", "manifest_members": 5827, "size_mib": 233, "sha256": "78881c274c17f5767892f70e8b2f46b499f925d1f9934d7ac7426f95fc525e38"},
+    {"release": "pa-vpa-upgrade-6f24530", "manifest_members": 5904, "size_mib": 234, "sha256": "e6a8d6ee8778ba7e9a7d1a08bcb3474663483e9747a24a0cdb409f736b871b8a"},
+    {"release": "pa-vpa-upgrade-8fd6136", "manifest_members": 6076, "size_mib": 237, "sha256": "1d16c5671224f39664e575c0a166dced7346f362b9bbb2f804b50cf278eee2c5"}
+  ],
+  "archive_member_checksums_and_metadata_compared_before_reclaim": true,
+  "archive_sha256_and_extracted_manifests_verified_after_reclaim": true,
+  "demo_restore_directories_preserved": 4,
+  "backup_retention_policy_modified": false,
+  "application_services_restarted_during_cleanup": false
+}
