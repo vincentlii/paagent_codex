@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS安装 `dab0e3e`，通过双平台、暂停安装及公开行情验收。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[暂停安装][latest-installed] [双平台候选][latest-candidate] [订单矩阵][trigger-rechecks]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS安装 `55b9e25`，通过双平台、暂停安装及公开行情验收。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[暂停安装][latest-installed] [双平台候选][latest-candidate] [订单矩阵][trigger-rechecks]
 
 ## 审查报告73个子项
 
@@ -147,7 +147,7 @@
 | P4.5 VPA降级 | I07报告可用性失败，不吞成市场wait；有效无增量保留。[完整记录][golden] | D02无VPA执行。V02归因。 |
 | P4.6 品种/量能 | I04单venue、八周因果时段缓存与独立record身份。[量能回归][volume] | D07其他市场证据，V01真实分页及产品。 |
 | P4.7 日线背景 | E10固定1h、全量4h＋日线，冻结和record均验证。[多HTF回归][htf] | D07新周期、D08配对。V01/V03实际。 |
-| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10的 `dab0e3e` 在Windows及目标Ubuntu各通过3007项非实盘、关键静态和wheel检查，同版已在目标VPS暂停安装。[完整记录][golden] [双平台候选][latest-candidate] [暂停安装][latest-installed] | D10活动路径，浏览器按用户要求跳过。 |
+| P4.8 拆编排与legacy | I06职责拆分、optional、旧路径、5个孤儿和六类Golden；I10的 `55b9e25` 在Windows及目标Ubuntu各通过3012项非实盘、关键静态和wheel检查，同版已在目标VPS暂停安装。[完整记录][golden] [双平台候选][latest-candidate] [暂停安装][latest-installed] | D10活动路径，浏览器按用户要求跳过。 |
 | P5.1 逐笔与错失复盘 | I08实际、反事实分路，原Setup、MAE/MFE和已知时间。[复盘集成][review] [最终复核回归][final] | D08强制错失复盘，V04自然周报。 |
 | P5.2 经验池 | I08事实复盘和既有关闭状态。[候选回归][candidate] [复盘集成][review] | D06经验写入、启用及非劣研究。 |
 | P5.3 概率校准 | I08原p及已知标签分开记录，guard禁止在新资格中使用。[资格回归][qualify] [统计回归][stat] | D06映射/拟合，V04已决样本。 |
@@ -158,7 +158,7 @@
 
 ## 工程缺口与三角色复核
 
-I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校验。清理VPS空间后，`dab0e3e` 按用户授权先排空，再完成Host及Demo双备份与五库独立恢复。939份源码、313份安装包文件及出站策略核对通过，Host暂停且Demo禁入启动。12种订单组合有产品级现场回执。执行许可保持关闭，V04正式前向后置。[暂停安装][latest-installed] [空间清理](evidence/pa_vpa_v1_i12_vps_space_cleanup.json) [普通限价][limit-matrix] [突破补测][trigger-rechecks]
+I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校验。`55b9e25` 按用户授权先排空，再完成Host及Demo双备份与五库独立恢复。945份源码、313份安装包文件及出站策略核对通过，Host暂停且Demo禁入启动。12种订单组合有产品级现场回执，隔离CLI精确许可准备已复核。执行许可保持关闭，V04正式前向后置。[暂停安装][latest-installed] [空间清理](evidence/pa_vpa_v1_i12_vps_space_cleanup.json) [普通限价][limit-matrix] [突破补测][trigger-rechecks]
 
 隔离恢复验证了六库、三品种冻结任务、三代Demo计划回执及持锁拒绝备份。生产排空后另完成两套真实备份及四个现有库的独立恢复，逐行逻辑摘要与源库相同。[双备份演练](evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json) [生产备份回执](evidence/pa_vpa_v1_i12_production_backup.json)
 
@@ -174,7 +174,7 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 
 - **PA** 核对F1a和F2a同场景完整交付、D/B权限、待触发与待确认、结构SL/TP以及唯一Router。V03已核对三资产真实等待原稿，交易样本的挂价可达性、止损及TP1权衡继续观察。[同版复核][live-analysis-open]
 - **VPA** 三资产原稿保留单venue范围、独立VPA及联合解释权限，区分当前支持和竞争解释。实际候选的量价影响继续观察。独立增益与所有等待的机会成本按D08。[同版复核][live-analysis-open]
-- **架构** `dab0e3e` 已通过双平台回归及现场暂停安装。12个订单组合均经真实Demo入场成交、同量保护及排空验证，执行许可关闭。`d5b8826` 的V02因额度耗尽收窗，7条完整链与7/9覆盖真实留存。V04连续28天和周报及依赖它的V05结论等待显式启动。[暂停安装][latest-installed] [突破补测][trigger-rechecks] [收窗][v02-closed]
+- **架构** `55b9e25` 已通过双平台回归及现场暂停安装。12个订单组合均经真实Demo入场成交、同量保护及排空验证，执行许可关闭。`d5b8826` 的V02因额度耗尽收窗，7条完整链与7/9覆盖真实留存。V04连续28天和周报及依赖它的V05结论等待显式启动。[暂停安装][latest-installed] [突破补测][trigger-rechecks] [收窗][v02-closed]
 
 [audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
 [guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
@@ -188,10 +188,10 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 [exact-deployment]: evidence/pa_vpa_v1_i12_cf4071a_paused_install.json
 [installed-analysis]: evidence/pa_vpa_v1_v03_6f24530_paused_xau_btc.json
 [latest-trial]: evidence/pa_vpa_v1_v01_6f24530_eth_quota.json
-[latest-candidate]: evidence/pa_vpa_v1_i07_spool_response_linux.json
+[latest-candidate]: evidence/pa_vpa_v1_v03_55b9e25_candidate.json
 [live-analysis-open]: evidence/pa_vpa_v1_d5b8826_live_analysis_open.json
 [latest-drill]: evidence/pa_vpa_v1_i12_8fd6136_maintenance_rehearsal.json
-[latest-installed]: evidence/pa_vpa_v1_i12_dab0e3e_paused_install.json
+[latest-installed]: evidence/pa_vpa_v1_i12_55b9e25_paused_install.json
 [btc-demo-first]: evidence/pa_vpa_v1_v01_8fd6136_btc_limit_independent.json
 [limit-matrix]: evidence/pa_vpa_v1_v01_8fd6136_limit_matrix_and_btc_trigger_recovery.json
 [trigger-rechecks]: evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json
