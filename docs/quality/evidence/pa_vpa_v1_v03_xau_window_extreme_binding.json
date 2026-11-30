@@ -1,0 +1,44 @@
+{
+  "original_candidate": "dab0e3e5315fc953138f7d245e2e4993da56dc1f",
+  "environment": "target_ubuntu_vps",
+  "observed_utc": "2026-11-30T11:51:26Z",
+  "symbol": "XAUUSDT",
+  "admission_origin": "manual",
+  "run_id": "fbae8cc6a68543f9906f1efa19881bb0",
+  "record_sha256": "bfc32f0e6bb253dc324a9c88033149074eb6359e50d66e1ad53f450a482fbcc5",
+  "source_cutoff_bar_open_ms": 1796032800000,
+  "original_first_draft": {
+    "path": "decision.key_factors[0]",
+    "claim": "冻结主假设为neutral交易区间；K40-K1高点3720.02在K12，低点3653.02在K6，K1收盘仍在区间内。",
+    "validation_finding": "K1.high states 3720.02, but frozen bar value is 3669.38",
+    "stage2_repair_calls": 1,
+    "stage2_repair_tokens": 25713,
+    "final_outcome": "wait",
+    "execution_seconds": 237.645
+  },
+  "frozen_facts": {
+    "k1_high": "3669.38",
+    "k1_close": "3668.68",
+    "k40_to_k1_high": {"bar": "K12", "value": "3720.02"},
+    "k40_to_k1_low": {"bar": "K6", "value": "3653.02"}
+  },
+  "primary_role_delivery": {
+    "stage1_packet_bytes": 206659,
+    "vpa_baseline_bytes": 87509,
+    "joint_stage2_baseline_bytes": 338810,
+    "joint_stage2_additional_evidence_bytes": 3373,
+    "authoritative_joint_handoff_plan_complete": true
+  },
+  "local_targeted_verification": {
+    "original_line_reproduced": true,
+    "after_fix_original_line_passed": true,
+    "incorrect_extreme_value_rejected": true,
+    "incorrect_high_or_low_location_rejected": true,
+    "adjacent_independent_k1_mismatch_rejected": true,
+    "related_tests_passed": 208
+  },
+  "production_record_modified": false,
+  "demo_entry_enabled": false,
+  "fix_deployed_on_this_receipt": false,
+  "counted_as_natural_sample": false
+}

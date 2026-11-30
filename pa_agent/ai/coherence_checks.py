@@ -234,6 +234,13 @@ _PRICE_REGION_RE = re.compile(
     r"(?:\u533a\u57df|\u533a\u95f4|\u8303\u56f4|range)",
     re.I,
 )
+_LOCATED_WINDOW_EXTREME_RE = re.compile(
+    r"\s*(?:的\s*)?(?P<field>high|low|最高(?:价|点)?|最低(?:价|点)?|高点|低点)"
+    r"\s*(?:为|是|was|is|=|:|：)?\s*(?P<price>[-+]?(?:\d+(?:\.\d+)?|\.\d+))"
+    r"\s*(?:在|位于|at)\s*(?P<anchor>K\s*(?P<seq>\d+))(?![A-Za-z0-9_.])",
+    re.IGNORECASE,
+)
+_NEXT_WINDOW_EXTREME_RE = re.compile(r"\s*[,，]")
 
 
 def validate_stage1_coherence(
@@ -403,7 +410,7 @@ def _validate_stage2_bar_references(stage2: dict[str, Any], frame: Any) -> list[
 
 
 def _validate_explicit_bar_price_claims(value: Any, frame: Any) -> list[str]:
-    """Check only explicit K#/OHLC/value claims against the frozen bars."""
+    """Check explicitly bound candle, group and located-window price claims."""
     if frame is None:
         return []
     bars = {
@@ -414,10 +421,24 @@ def _validate_explicit_bar_price_claims(value: Any, frame: Any) -> list[str]:
     errors: list[str] = []
     seen: set[tuple[str, int, str, str]] = set()
     for path, text in _narrative_strings(value):
-        grouped_reference_spans = [
-            match.span() for match in _GROUPED_K_REFERENCE_RE.finditer(text)
-        ]
-        for match in _GROUPED_BAR_PRICE_RANGE_RE.finditer(text):
+        window_matches = list(K_RANGE_RE.finditer(text))
+        group_text = list(text)
+        for window in window_matches:
+            claims = _located_window_extreme_claims(text, window.end())
+            if claims:
+                left, right = map(int, window.groups())
+                errors.extend(_validate_located_window_extremes(path, bars, left, right, claims))
+                # A bound location such as “在K12” cannot start a grouped list
+                # with a new K-reference in the following comma-delimited clause.
+                for claim in claims:
+                    start, end = claim.span("anchor")
+                    group_text[start:end] = " " * (end - start)
+        grouped_prose = "".join(group_text)
+        multi_bar_reference_spans = [match.span() for match in window_matches]
+        multi_bar_reference_spans.extend(
+            match.span() for match in _GROUPED_K_REFERENCE_RE.finditer(grouped_prose)
+        )
+        for match in _GROUPED_BAR_PRICE_RANGE_RE.finditer(grouped_prose):
             field = _BAR_PRICE_FIELD_NAMES.get(match.group("field").lower())
             seqs = [
                 int(item)
@@ -442,7 +463,7 @@ def _validate_explicit_bar_price_claims(value: Any, frame: Any) -> list[str]:
                 )
         for pattern in _EXPLICIT_BAR_PRICE_PATTERNS:
             for match in pattern.finditer(text):
-                if any(start <= match.start() < end for start, end in grouped_reference_spans):
+                if any(start <= match.start() < end for start, end in multi_bar_reference_spans):
                     continue
                 seq = int(match.group("seq"))
                 field = _BAR_PRICE_FIELD_NAMES.get(match.group("field").lower())
@@ -565,6 +586,51 @@ def _validate_explicit_window_price_range_claims(value: Any, frame: Any) -> list
                     f"{claimed_low:.12g}-{claimed_high:.12g}, but frozen window is "
                     f"{actual_low:.12g}-{actual_high:.12g}"
                 )
+    return errors
+
+
+def _located_window_extreme_claims(text: str, start: int) -> list[re.Match[str]]:
+    first = _LOCATED_WINDOW_EXTREME_RE.match(text, start)
+    if first is None:
+        return []
+    claims = [first]
+    separator = _NEXT_WINDOW_EXTREME_RE.match(text, first.end())
+    if separator is not None:
+        second = _LOCATED_WINDOW_EXTREME_RE.match(text, separator.end())
+        if second is not None and (
+            _BAR_PRICE_FIELD_NAMES[second["field"].lower()]
+            != _BAR_PRICE_FIELD_NAMES[first["field"].lower()]
+        ):
+            claims.append(second)
+    return claims
+
+
+def _validate_located_window_extremes(
+    path: str, bars: dict[int, Any], left: int, right: int, claims: list[re.Match[str]],
+) -> list[str]:
+    first_seq, last_seq = sorted((left, right))
+    if last_seq - first_seq + 1 > len(bars):
+        return []
+    window_seqs = range(first_seq, last_seq + 1)
+    if not all(seq in bars for seq in window_seqs):
+        return []
+    errors = []
+    for claim in claims:
+        field = _BAR_PRICE_FIELD_NAMES[claim["field"].lower()]
+        extreme = max if field == "high" else min
+        actual = extreme(float(getattr(bars[seq], field)) for seq in window_seqs)
+        stated = claim["price"]
+        tolerance = 0.5 * (10 ** (-len(stated.partition(".")[2]))) + 1e-12
+        if abs(float(stated) - actual) > tolerance:
+            errors.append(
+                f"{path} K{left}-K{right} {field} states {stated}, "
+                f"but frozen window {field} is {actual:.12g}"
+            )
+        anchor = int(claim["seq"])
+        if anchor not in window_seqs or float(getattr(bars[anchor], field)) != actual:
+            errors.append(
+                f"{path} K{anchor} is not a window {field} of K{left}-K{right}"
+            )
     return errors
 
 

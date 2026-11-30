@@ -3,6 +3,8 @@ from __future__ import annotations
 import copy
 from dataclasses import replace
 
+import pytest
+
 from pa_agent.ai.coherence_checks import (
     collect_stage1_quality_warnings,
     collect_stage2_quality_warnings,
@@ -585,6 +587,43 @@ def test_stage2_explicit_bar_price_claim_uses_the_same_fact_guard() -> None:
     )
 
     assert any("K6.low" in error and "2020" in error for error in errors)
+
+
+@pytest.mark.parametrize(
+    ("prose", "expected"),
+    [
+        ("冻结主假设为neutral交易区间；K40-K1高点3720.02在K12，低点3653.02在K6，"
+         "K1收盘仍在区间内。", None),
+        ("K40-K1高点3721.02在K12，低点3653.02在K6。", "frozen window high"),
+        ("K40-K1高点3720.02在K1，低点3653.02在K6。", "K1 is not a window high"),
+        ("K40-K1高点3720.02在K12，低点3653.02在K1。", "K1 is not a window low"),
+        ("K40-K1高点3720.02在K12，K1高点3720.02。", "K1.high"),
+    ],
+)
+def test_window_extremum_does_not_bind_to_its_range_endpoint(
+    prose: str, expected: str | None,
+) -> None:
+    frame = make_frame()
+    bars = [
+        replace(frame.bars[-1], seq=seq, open=3665, high=3670, low=3655, close=3668)
+        for seq in range(1, 41)
+    ]
+    bars[0] = replace(bars[0], high=3669.38, close=3668.68)
+    bars[5] = replace(bars[5], low=3653.02)
+    bars[11] = replace(bars[11], high=3720.02)
+    frame = replace(frame, bars=tuple(bars))
+    stage2 = copy.deepcopy(VALID_STAGE2)
+    stage2["decision"]["key_factors"] = [prose]
+
+    findings = [
+        item for item in _validate_stage2_hard(stage2, VALID_STAGE1, kline_frame=frame)
+        if item.startswith("decision.key_factors[0]")
+    ]
+    if expected is None:
+        assert findings == []
+    else:
+        assert len(findings) == 1
+        assert expected in findings[0]
 
 
 def test_grouped_bar_high_range_is_not_misread_as_one_bar_price() -> None:
