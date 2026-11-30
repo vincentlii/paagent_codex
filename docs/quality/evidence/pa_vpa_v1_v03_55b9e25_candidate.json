@@ -1,0 +1,37 @@
+{
+  "baseline": "dab0e3e5315fc953138f7d245e2e4993da56dc1f",
+  "candidate": "55b9e25d57f41c92de55950bc3f65d13692f5dce",
+  "source_sha256": "e2643a73d523ec973d3d7e7222b42840233252fb04c06568c625b85f978c66cf",
+  "wheel_sha256": "f015b3e62e2766fdf6441fee68af2fdd846e86337e7123c561efb77ffd75b52d",
+  "lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "lock_unchanged": true,
+  "windows": {
+    "not_live_passed": 3012,
+    "live_deselected": 7,
+    "junit_sha256": "dc58fb19b0bed4b7e61d941ff4ab0afc01dad2fa01005f3ce9e5656787124d39",
+    "critical_static_passed": true,
+    "installed_members_equal": 313,
+    "cli_entry_points": 9,
+    "headless_no_qt_ict": true,
+    "installed_vpa_prompt_read": true
+  },
+  "runtime_content_delta_normalized_to_lf": ["pa_agent/ai/coherence_checks.py"],
+  "target_original_record_replay": {
+    "run_id": "fbae8cc6a68543f9906f1efa19881bb0",
+    "old_hard_errors": 1,
+    "new_hard_errors": 0,
+    "other_findings_equal": true,
+    "record_unchanged": true,
+    "new_model_calls": 0,
+    "candidate_module_sha256": "b773f51d5139d1cdf747b872bbd717a69b888f3d63ee875203cd473f030f683b"
+  },
+  "target_full_suite": {"status": "final_receipt_pending", "last_observed_attempt_pid": 934868},
+  "maintenance_preparation": {
+    "fixed_bundle_verified": true,
+    "delta_bundle_sha256": "da83e063da9faf801d1165eb0204d5fd7690668e62e68284e643addc12e77315",
+    "fixed_package_sha256": "65b4dbdc277418e47f0d8aab984b33f440d593cc87aa565d02a968d7d5885f75",
+    "local_maintenance_cases_passed": 14,
+    "historical_source_members_in_candidate": 945,
+    "production_installed": false
+  }
+}

@@ -42,7 +42,7 @@ verification_scope:
 | 真实分析 | `d5b8826`的XAU、BTC、ETH均通过正常暂停单次入口完成三角色联合分析，三个结果均为带专业警告的等待。复算九份基线的实测交付字节，三份联合交接含已验收VPA报告。首次真实调用期间原Codex认证文件发生更新，健康投影正常。OAuth端点响应未单独观测，`dab0e3e`的模型现场样本仍待验证。[该版现场回执](../quality/evidence/pa_vpa_v1_d5b8826_live_analysis_open.json) |
 | V02自然采样 | `d5b8826`的独立窗因Codex额度耗尽关闭。9次自然尝试有7条完整链，XAU 3/3、BTC和ETH各2/3。全链用时p50/p95为197.176/207.480秒，样本7/20和覆盖77.8%未达验收条件。BTC Stage 1超时独立于ETH额度耗尽，两次均缺供应方用量。`96d918f`修正整数值浮点收盘时点的读取，原窗由对应wheel复算。[时钟修复](../quality/evidence/pa_vpa_v1_v02_first_two_closes.json) [收窗统计](../quality/evidence/pa_vpa_v1_v02_d5b8826_closed.json) |
 | I07超时诊断 | `dab0e3e`在主进程等待Worker回执到期时记录独立阶段，Worker进程预算超时沿原分类。修补已安装，新的现场失败样本尚未观察。BTC原超时原因仍未知。[阶段核对](../quality/pa_vpa_v1_implementation.md#i07-等待-worker-回执超时的诊断) |
-| V03文字校验 | 自然原稿发现棒内位置否定及不同成交量基准的三条误报。`1bbdf3d`只读复放消除三条误报，反向真实矛盾仍告警。修复已随 `dab0e3e` 安装，仍待该版原稿现场复核。[样本与复放](../quality/evidence/pa_vpa_v1_v03_prose_fact_replay.json) |
+| V03文字校验 | `dab0e3e` 的两条XAU与一条BTC手动分析完成并排空，第97代保持暂停、Demo禁入。首条XAU的区间极值被误绑到K1，`55b9e25` 只读复放原稿由1条硬错误降到0，错误极值价格和位置仍拒绝。固定候选通过Windows 3012项非实盘及313份安装内容，Ubuntu全量回执待取回。该候选尚未安装，ETH及固定版自然样本尚待收集。[固定候选回执](../quality/evidence/pa_vpa_v1_v03_55b9e25_candidate.json) |
 | 下一阶段 | V01的12个订单组合均有真实成交、同量保护与完整排空证据，现场自然SL/TP成交和部分成交未观察。V03已有三品种真实等待及警告复核，仍缺真实放行候选和修复版现场原稿。按用户指示，额度耗尽后暂停新增模型调用。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。

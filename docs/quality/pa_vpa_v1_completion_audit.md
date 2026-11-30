@@ -168,7 +168,7 @@ V01公开数据在Windows和目标Ubuntu取得Binance 1h/4h/日线、源tick、�
 
 V01的私有预验收入口保留实际GET的产品规格、费率、服务端时钟、接收和对账范围。固定536c5a9使用目标Demo账户完成23次GET。三品种规格与费率、时钟、全覆盖和空仓空单已取证。此后12个订单组合完成实际成交、保护生效和排空验收。[私有只读预检](evidence/pa_vpa_v1_v01_candidate_private_preflight.json) [普通限价][limit-matrix] [突破补测][trigger-rechecks]
 
-`d5b8826` 三资产均完成真实联合分析，基线交付和联合VPA交接已复算。首次调用期间认证文件更新且投影保持健康，未观察HTTP级刷新响应。三个终态均为带警告等待，保留同版复核，手动样本不计入V02自然样本。较早 `cf4071a` 的ETH超时和 `6f24530` 的ETH额度耗尽保留各自原终态。现装 `dab0e3e` 的三资产1h、4h、日线与tick探针通过，模型实测仍待新样本。[三资产模型回执][live-analysis-open] [历史试跑][installed-analysis] [现装版行情][latest-installed]
+`d5b8826` 三资产均完成真实联合分析，基线交付和联合VPA交接已复算。首次调用期间认证文件更新且投影保持健康，未观察HTTP级刷新响应。三个终态均为带警告等待，保留同版复核，手动样本不计入V02自然样本。较早 `cf4071a` 的ETH超时和 `6f24530` 的ETH额度耗尽保留各自原终态。现装 `dab0e3e` 的三资产1h、4h、日线与tick探针通过，XAU两条、BTC一条手动联合分析真实完成。首条XAU发现区间极值误绑，`55b9e25` 已只读复放修正，仍待完整目标回执及新固定版自然窗。[三资产模型回执][live-analysis-open] [历史试跑][installed-analysis] [现装版行情][latest-installed] [极值复放](evidence/pa_vpa_v1_v03_55b9e25_candidate.json)
 
 I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正式前向读取][forward-source]以监控当前`run_id`关联分析，同任务后续完成会替换当前`run_id`。I09a补[每次完成的监控写入][monitor-source]，I09b从正式导出入口按冻结窗口读取该账本，分别报告完整成功链百分位和全部尝试成本。缺失或未知仍单列。实际V02边界见[阶段台账][phases]。
 
