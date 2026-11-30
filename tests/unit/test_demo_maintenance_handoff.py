@@ -6,6 +6,7 @@ from pa_agent.execution.demo_spool import DemoSpool, atomic_json
 from pa_agent.execution.demo_store import DemoStore
 from pa_agent.execution.demo_worker import DemoWorker
 from tests.unit.test_demo_execution_flow import config
+from tests.unit.test_demo_plans import intent
 from tests.unit.test_demo_worker import NOW
 from tests.unit.test_independent_demo import NetExchange, plan
 
@@ -160,6 +161,33 @@ def test_explicit_entry_disable_still_cancels_at_handoff(tmp_path):
         worker.request_shutdown()
         worker.tick()
         assert any(c[0]=='cancel' for c in exchange.calls)
+    finally:
+        worker.close()
+
+
+@pytest.mark.parametrize("candidate_factory", [intent, plan])
+def test_explicit_entry_disable_closes_unsubmitted_candidate(tmp_path, candidate_factory):
+    candidate = candidate_factory()
+    cfg = config().model_copy(update={
+        "cutover_id": candidate.cutover_id,
+        "entry_enabled": False,
+        "independent_accepted_symbols": (candidate.inst_id,) if candidate.independent else (),
+    })
+    paths = DemoPaths(tmp_path)
+    spool, store, exchange = DemoSpool(paths), DemoStore(paths.state_db), NetExchange()
+    atomic_json(paths.control, dict(cutover_id=cfg.cutover_id, generated_at_ms=NOW, running=True))
+    spool.publish(candidate)
+    worker = DemoWorker(cfg, paths, exchange, store, spool, now_ms=lambda: NOW)
+    try:
+        projection = worker.tick()
+        assert projection["state"] == "ready"
+        assert projection["total_active_trades"] == 0
+        assert store.row(candidate.content_digest)["reason"] == "entry_disabled"
+        assert not store.row(candidate.content_digest)["request"]
+        assert not store.legs(candidate.content_digest)
+        worker.config = cfg.model_copy(update={"entry_enabled": True})
+        worker.tick()
+        assert not exchange.calls
     finally:
         worker.close()
 

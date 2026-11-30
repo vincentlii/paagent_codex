@@ -780,6 +780,13 @@ class DemoWorker:
             for intent in self.store.pending_intents():
                 if self._stopping:
                     break
+                # Explicit Demo admission disable is terminal for an unsubmitted
+                # candidate. A temporary Host pause can still resume within TTL.
+                if (not self.config.entry_enabled and intent.executable
+                        and not self.store.row(intent.content_digest)["request"]):
+                    reason = "decision_expired" if self.now_ms() >= intent.fresh_until_ms else "entry_disabled"
+                    self._finish(intent, reason)
+                    continue
                 if intent.independent:
                     self.independent.start(intent, snapshot)
                 else:

@@ -1,0 +1,49 @@
+{
+  "candidate": "55b9e25d57f41c92de55950bc3f65d13692f5dce",
+  "environment": "target_ubuntu_vps",
+  "scope": "authorized_analysis_only_anchors_before_v02_registration",
+  "anchor_start_not_before_utc": "2026-11-30T17:01:15Z",
+  "quota_preflight_used_percent": {"five_hour": 24, "weekly": 51},
+  "completed_anchors": [
+    {
+      "symbol": "XAUUSDT",
+      "generation": 98,
+      "run_id": "4fe1893abc0a4e94a39e37b21d7a994d",
+      "record_sha256": "664265932b9f8f9c659bebbe6783000c52f3acf378901f5127fb5943a1bcbad9",
+      "terminal": "trade",
+      "execution_disposition": "eligible",
+      "execution_seconds_rounded": 263.21,
+      "matched_mcp_bytes": [215997, 92407, 421064],
+      "stage2_mandatory_modules": 14,
+      "stage2_vpa_handoff_complete": true
+    },
+    {
+      "symbol": "BTCUSDT",
+      "generation": 99,
+      "record_sha256": "4c903ea20d3fda9397fcf31185d4d3911090e9ee05521117f21b05d1c747b203",
+      "terminal": "wait",
+      "execution_disposition": "not_applicable",
+      "execution_seconds_rounded": 198.01,
+      "matched_mcp_bytes": [216287, 87434, 426917],
+      "stage2_mandatory_modules": 15,
+      "stage2_vpa_handoff_complete": true
+    }
+  ],
+  "eth_anchor_submitted": false,
+  "guard_failed_reason": "demo_reconciliation_not_ready",
+  "demo_projection_reason": "entry_paused",
+  "demo_entry_enabled": false,
+  "same_window_active_local_plans": 1,
+  "same_window_candidate_state": "awaiting_submission",
+  "same_window_candidate_exchange_quantity": null,
+  "same_window_candidate_known_fill_quantity": "0",
+  "same_window_candidate_decision_expires_at_ms": 1796061600000,
+  "exchange_positions": 0,
+  "outside_orders": 0,
+  "demo_reconciliation_dimensions": 7,
+  "host_paused_generation": 99,
+  "host_unfinished_analyses_at_last_readback": 0,
+  "v02_registry_created": false,
+  "v02_natural_samples_added": 0,
+  "formal_forward_started": false
+}
