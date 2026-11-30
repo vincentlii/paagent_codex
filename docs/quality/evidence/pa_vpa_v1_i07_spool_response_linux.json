@@ -1,0 +1,33 @@
+{
+  "candidate_code": "dab0e3e5315fc953138f7d245e2e4993da56dc1f",
+  "source_archive_base": "1bbdf3d6867bc78563a921bf0e07d14c00ea9d02",
+  "applied_code_and_test_blobs_verified": 4,
+  "source_non_document_lf_changed_sha256": "2dd393c3e5a9b02749f290c2c9b676c4946b9521fa134b785c4c84e4a3ddf864",
+  "uv_lock_unchanged": true,
+  "platform": "target Ubuntu / Python 3.11.15",
+  "not_live_passed": 3007,
+  "live_deselected": 7,
+  "junit_sha256": "42b52db2d219e4f5c1682b7c8ccf11e292a6080bb995ba69b33433b96e918d3f",
+  "wheel_sha256": "19ab905859271f75a34257210c5ef8c84e332d03f2e2eeeb97d0b3b12101aeb5",
+  "package_files_equal": 313,
+  "package_normalized_sha256": "2c1fb3122e049c49c06e07039ec230d8c52d81b048938959937e0a93fb8647a3",
+  "critical_static": true,
+  "headless_import_no_qt_or_ict": true,
+  "installed_vpa_prompt_read": true,
+  "target_test_scratch_cleaned": true,
+  "target_receipt": "/home/ubuntu/pa-vpa-i07-dab0e3e-scope/receipt.json",
+  "production_mutated": false,
+  "live_calls": 0,
+  "production_readback": {
+    "installed_commit": "d5b8826",
+    "host_state": "paused",
+    "applied_generation": 94,
+    "queues_empty": true,
+    "demo_entry_enabled": false,
+    "reconciliation_dimensions": 7,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_trades": 0,
+    "available_mib": 1765
+  }
+}
