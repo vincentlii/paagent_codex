@@ -98,4 +98,6 @@ LIMIT 30;
 
 2026-11-29，目标Ubuntu的公开行情、账户只读预检与12个mixed-exit/trigger组合已有现场回执。独立V02使用现装版三条真实受理任务作为锚点，按授权恢复分析调度，Demo持续禁入，正式V04依然待显式启动。开始时20个合格自然样本的计数为零，三个手动锚点保留原身份。账户风控、持仓复核、拟合、额外市场源和实盘仍依v1后置。[现装版安装](evidence/pa_vpa_v1_i12_d5b8826_paused_install.json) [订单矩阵](evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) [启窗回执](evidence/pa_vpa_v1_d5b8826_live_analysis_open.json)
 
+2026-11-30，原窗口因额度耗尽关闭并由 `96d918f` 的隔离读取器归档。9次自然尝试中7次完成，另有1次Stage 1超时和1次额度耗尽。7/20和77.8%覆盖低于验证口径。未来采样单独登记固定候选，同一统计继续携带失败、缺失用量和未通过边界。收窗后的分析已暂停、Demo禁入及空仓空单，正式V04仍无活动窗口。[关闭回执及统计](evidence/pa_vpa_v1_v02_d5b8826_closed.json)
+
 公共数据协议核对来源：[Binance USD-M Market Data](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data)、[OKX API文档](https://www.okx.com/docs-v5/en/#rest-api-market-data)。这些文档只支持接口实现，不能证明本机或VPS已获得真实可用数据。

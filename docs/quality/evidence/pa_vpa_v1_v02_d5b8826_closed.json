@@ -1,0 +1,96 @@
+{
+  "analysis_commit": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "reader_commit": "96d918fede3b6af0ce4e1cac799649ee3e8dff53",
+  "freeze_id": "461656a12ecf9be85ba0117c6eacc05cea6967a2add0bbe7f256835e50086326",
+  "window": {
+    "started_at_ms": 1795961581763,
+    "ended_at_ms": 1795972134077,
+    "state": "closed",
+    "close_reason": "codex_quota_exhausted",
+    "target_stop_receipt_present": false
+  },
+  "archive": {
+    "target_report_path": "/var/lib/pa-agent-v02-observation-d5b8826/closed-window-36p6muj3/performance.json",
+    "report_sha256": "8b834d67b137281ddee24388e8b720d3236658512b7ff563ff7b33bd07ca56d3",
+    "completion_journal_complete": true,
+    "pending_task_count": 0,
+    "attempts": 9
+  },
+  "natural_full_chains": {
+    "count": 7,
+    "minimum": 20,
+    "status": "insufficient_samples",
+    "waits": 7,
+    "execution_seconds": {"p50": 197.176, "p95": 207.48},
+    "total_tokens": {"p50": 341638, "p95": 412186.5}
+  },
+  "scheduled_coverage": {
+    "expected": 9,
+    "successful": 7,
+    "reference_ratio": 0.95,
+    "by_symbol": {
+      "XAUUSDT": {"expected": 3, "successful": 3},
+      "BTCUSDT": {"expected": 3, "successful": 2},
+      "ETHUSDT": {"expected": 3, "successful": 2}
+    }
+  },
+  "all_attempts": {
+    "execution_seconds": {"p50": 197.176, "p95": 273.525},
+    "queue_seconds": {"p50": 193.911, "p95": 467.944},
+    "provider_usage_complete_attempts": 7,
+    "provider_usage_incomplete_attempts": 2,
+    "known_prompt_tokens": 2417208,
+    "known_cached_prompt_tokens": 540032,
+    "known_completion_tokens": 66158,
+    "known_total_tokens": 2483366,
+    "total_tokens": null,
+    "provider_reported_cost_usd": null,
+    "actual_execution_cost_r": null,
+    "roles": {
+      "stage1": {"calls": 9, "wall_seconds_p50": 81.797, "wall_seconds_p95": 227.528, "known_total_tokens": 790822},
+      "vpa_evidence": {"calls": 7, "wall_seconds_p50": 49.381, "wall_seconds_p95": 54.205, "known_total_tokens": 349847},
+      "stage2": {"calls": 7, "wall_seconds_p50": 68.285, "wall_seconds_p95": 74.183, "known_total_tokens": 1342697}
+    }
+  },
+  "failed_attempts": [
+    {
+      "symbol": "BTCUSDT",
+      "stage": "stage1",
+      "reason": "timeout",
+      "run_id_prefix": "8e214cb241",
+      "execution_seconds": 315.288,
+      "queue_seconds": 193.911,
+      "worker_diagnostic_available": false,
+      "evidence_delivery_confirmed": null,
+      "provider_total_tokens": null,
+      "terminal_outcome": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "stage": "stage1",
+      "reason": "quota_exhausted",
+      "run_id_prefix": "f9e2bc9661",
+      "execution_seconds": 4.687,
+      "queue_seconds": 508.551,
+      "provider_total_tokens": null,
+      "terminal_outcome": null
+    }
+  ],
+  "post_close_readback": {
+    "observed_at_utc": "2026-11-30T05:50:11Z",
+    "installed_commit": "d5b8826",
+    "host_state": "paused",
+    "applied_generation": 94,
+    "queued": 0,
+    "running": 0,
+    "unfinished": 0,
+    "recovery_blocked_assets": 0,
+    "demo_entry_enabled": false,
+    "reconciliation_coverage_components": 7,
+    "reconciliation_age_ms": 7888,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_trades": 0,
+    "active_formal_windows": 0
+  }
+}
