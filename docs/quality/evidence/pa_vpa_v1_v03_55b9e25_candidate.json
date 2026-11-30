@@ -25,7 +25,18 @@
     "new_model_calls": 0,
     "candidate_module_sha256": "b773f51d5139d1cdf747b872bbd717a69b888f3d63ee875203cd473f030f683b"
   },
-  "target_full_suite": {"status": "final_receipt_pending", "last_observed_attempt_pid": 934868},
+  "target_full_suite": {
+    "status": "final_receipt_pending",
+    "last_observed_attempt_pid": 934868,
+    "offline_dependency_archive": {
+      "local_path": "dist/pa-vpa-v03-extrema-55b9e25/ubuntu-locked-test-dependencies.zip",
+      "sha256": "485b96d52f58848f6fb901616809611a307fa42ea8828e71e01bbe0ff26a7a6f",
+      "package_versions": {"cursor-sdk": "1.0.27", "requests": "2.34.2", "websocket-client": "1.9.0"},
+      "wheel_size_and_sha256_match_uv_lock": true,
+      "wheel_internal_record_hashes_verified": true,
+      "target_transferred": false
+    }
+  },
   "maintenance_preparation": {
     "fixed_bundle_verified": true,
     "delta_bundle_sha256": "da83e063da9faf801d1165eb0204d5fd7690668e62e68284e643addc12e77315",
