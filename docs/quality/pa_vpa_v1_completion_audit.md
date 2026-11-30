@@ -44,7 +44,7 @@
 | R6 首Prompt动态摘要 | I05/E11。F2b稳定角色说明在动态任务身份前，首轮实际字节、取证响应与供应方usage分别保存。[Codex链回归][codex] | V02真实首轮/全程用量。 |
 | R7 每任务cwd | E11/B06。沿用每任务隔离，F2a检查会话模式暨身份。[Codex链回归][codex] | V02观察成本，D08跨任务缓存归因。 |
 | R8 多轮上下文和token | I05/E12。F2b角色内无损去重、审计失败重发及I09b观察报表有回归。自然全链7条，token p50/p95为341638/412186.5。全量尝试费用及两次失败用量保留未知。[Codex链回归][codex] [收窗][v02-closed] | B05完整必读内容。V02样本未达20，实际重复度及V03专业输出继续核对。 |
-| R9 Stage1推理迟延 | I05/E03。现装`d5b8826`三角色均选`high`。目标Ubuntu的9次自然尝试有7条完整链，执行p50/p95为197.176/207.480秒，另有一次BTC Stage 1超时。[历史试跑](evidence/pa_vpa_v1_v02_high_isolated_trial.json) [收窗][v02-closed] | V02样本和覆盖未达。超时的Worker阶段细节未知，仍须现场核验。 |
+| R9 Stage1推理迟延 | I05/E03。现装`d5b8826`三角色均选`high`。目标Ubuntu的9次自然尝试有7条完整链，执行p50/p95为197.176/207.480秒，另有一次BTC Stage 1超时。I07新增未来缺Worker回执的独立诊断。[收窗][v02-closed] [超时复核](pa_vpa_v1_implementation.md#i07-等待-worker-回执超时的诊断) | V02样本和覆盖未达。原超时的Worker阶段细节未知，新诊断待目标机现场核验。 |
 | R10 Fast成本 | E01。前向Profile冻结Fast关，设置不接受与该Profile矛盾的Fast配置。[候选回归][candidate] [Codex链回归][codex] | V02真实requested/effective用量。 |
 | R11 无告警 | I07。低覆盖、长时熔断/认证阻断走Host WARN和Dashboard横幅。[运行回归][runtime] [界面回归][dashboard] | 当前渠道为日志/看板。V02真实触发。 |
 | R12 耗尽与短时限流混类 | I07。保留安全诊断子类和既有熔断策略。自然窗记录各一次额度耗尽与超时，短限流为零。[失败回归][failure] [收窗][v02-closed] | D01配额策略。BTC超时根因未知。 |

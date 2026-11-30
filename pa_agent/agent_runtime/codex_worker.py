@@ -1799,7 +1799,10 @@ def safe_worker_diagnostic(value: Any) -> dict[str, Any]:
     """Project fixed Host diagnostic fields; never copy provider text or IDs."""
     if not isinstance(value, dict) or value.get("schema_version") != 1:
         return {}
-    if value.get("phase") not in {"process_start", "process_budget", "worker_validation", "process_exit", "thread.started", "turn.started", "turn.completed", "turn.failed", "error"}:
+    if value.get("phase") not in {
+        "process_start", "process_budget", "spool_response", "worker_validation", "process_exit",
+        "thread.started", "turn.started", "turn.completed", "turn.failed", "error",
+    }:
         return {}
     if value.get("category") not in {"unknown_execution", "output_or_request", "authentication", "rate_limited", "timeout", "unavailable"}:
         return {}

@@ -90,6 +90,7 @@ def _spooled_failure(
     stderr="PRIVATE https://secret.example/?token=SECRET authentication",
     cycle_wall_seconds=3,
     process_timeout=False,
+    worker_reply=True,
 ):
     runtime = {"model": "gpt-5.6-terra", "reasoning_effort": "high"}
     published = FrozenAgentJobStore(tmp_path / "jobs").publish(_job(runtime_identity=runtime))
@@ -147,9 +148,10 @@ def _spooled_failure(
             dispatches = list(spool.inbox_root.glob("*.json"))
             time.sleep(0.01)
         assert len(dispatches) == 1
-        claimed = dispatches[0].with_suffix(".running")
-        dispatches[0].replace(claimed)
-        service._execute(claimed)
+        if worker_reply:
+            claimed = dispatches[0].with_suffix(".running")
+            dispatches[0].replace(claimed)
+            service._execute(claimed)
         with pytest.raises(ModelCallFailure) as caught:
             pending.result(timeout=5)
     assert len(callbacks) == 1
@@ -203,14 +205,15 @@ def test_spool_preserves_which_budget_limited_the_process(tmp_path, cycle_second
             "unavailable",
             "unavailable",
         ),
+        (None, None, "timeout", "timeout"),
     ],
 )
 def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
     tmp_path, error, reason, kind, category
 ):
-    failure = _spooled_failure(tmp_path, error)
+    failure = _spooled_failure(tmp_path, error, worker_reply=kind != "timeout")
     assert failure.failure.kind == kind
-    assert failure.failure.retryable is (kind in {"rate_limited", "unavailable"})
+    assert failure.failure.retryable is (kind in {"rate_limited", "timeout", "unavailable"})
     diagnostic = failure.attempts[0]["worker_diagnostic"]
     assert diagnostic["category"] == category
     assert (diagnostic.get("rate_limit_reason") or diagnostic.get("unavailable_reason")) == reason
@@ -228,6 +231,10 @@ def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
     assert (projected.get("rate_limit_reason") or projected.get("unavailable_reason")) == reason
     if reason == "network_connection":
         assert projected["failure_label"] == "连接故障"
+    if kind == "timeout":
+        assert diagnostic == {"schema_version": 1, "phase": "spool_response", "category": "timeout"}
+        assert projected["failure_label"] == "等待 Worker 回执超时"
+        assert "usage" not in failure.attempts[0]
 
     monitor = tmp_path / "monitoring.sqlite3"
     scheduler = SchedulerAuditStore(monitor, require_frozen_payload=True)
@@ -251,7 +258,7 @@ def test_cli_spool_host_ledgers_coverage_and_public_roundtrip(
         "rate_limited": int(kind == "rate_limited"),
         "circuit_open": 0,
         "budget": 0,
-        "other": int(kind in {"internal", "unavailable"}),
+        "other": int(kind in {"internal", "timeout", "unavailable"}),
     }
     assert group["failure_reasons"] == {reason or category: 1}
     report = read_forward_report(

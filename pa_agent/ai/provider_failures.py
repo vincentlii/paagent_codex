@@ -69,6 +69,8 @@ def runtime_failure_summary(failure: dict) -> dict:
         label = "CLI 进程启动失败"
     elif diagnostic.get("phase") == "process_budget":
         label = "VPA 预算停止" if failure.get("stage") == "vpa_evidence" else "分析预算停止"
+    elif diagnostic.get("phase") == "spool_response":
+        label = "等待 Worker 回执超时"
     elif diagnostic.get("unavailable_reason") == "network_connection":
         label = labels["connection"]
     elif kind == "unavailable" and last.get("model_call_started") is False:

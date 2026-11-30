@@ -148,7 +148,9 @@ class CodexSpoolClient:
                     return replace(decoded, timings={**decoded.timings,
                         "spool_wall_ms": (time.monotonic() - dispatch_started) * 1000})
                 time.sleep(self._config.poll_seconds)
-            raise CodexWorkerTimeout("isolated Codex worker response timed out")
+            failure = CodexWorkerTimeout("isolated Codex worker response timed out")
+            failure.diagnostic = {"schema_version": 1, "phase": "spool_response", "category": "timeout"}
+            raise failure
         except CodexWorkerError:
             raise
         except JobIntegrityError as exc:

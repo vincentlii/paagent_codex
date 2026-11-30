@@ -1,0 +1,29 @@
+{
+  "clean_baseline": "f9423196f2c5ed310721a0f81d53b6fba30b60b4",
+  "analysis_window_reference": "pa_vpa_v1_v02_d5b8826_closed.json",
+  "new_diagnostic": {
+    "schema_version": 1,
+    "phase": "spool_response",
+    "category": "timeout"
+  },
+  "historical_timeout_cause_known": false,
+  "red_test": "missing worker_diagnostic on the Host response deadline",
+  "tested_sources_sha256": {
+    "pa_agent/agent_runtime/codex_worker.py": "43a3d36a3670298cd3acd053faedf84f7e837d267895118a85ce807dc15305b8",
+    "pa_agent/agent_runtime/spool_worker.py": "1f8b222f99a9226535dfa0fd9ed9f54166a37ad9431ae9a16d3a2103c5103415",
+    "pa_agent/ai/provider_failures.py": "4f79f86342ee0a74fe62a92a5cbe697e72f1a467cc249739e6c4c3e77295aade",
+    "tests/unit/test_codex_failure_diagnostics.py": "12de64ba0ba3b89877a27ffb3c9e367ba7bbbab2395c86d93bb6fd500f3fde9d"
+  },
+  "windows": {
+    "not_live_passed": 3007,
+    "live_deselected": 7,
+    "junit_sha256": "192ba403dac2fc6452bb763f8ad1bfa3f090c2b9ded20868439938435ed58255",
+    "critical_static_passed": true,
+    "wheel_sha256": "54f5a21deb50f0079a81bdabcb686696f81252e7fb9ad255273247d2cd2efadb",
+    "wheel_files_byte_verified": 313,
+    "headless_import_no_qt_or_ict": true
+  },
+  "target_ubuntu": "pending",
+  "production_maintenance_executed": false,
+  "new_model_calls": 0
+}
