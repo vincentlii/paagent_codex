@@ -26,23 +26,61 @@
     "candidate_module_sha256": "b773f51d5139d1cdf747b872bbd717a69b888f3d63ee875203cd473f030f683b"
   },
   "target_full_suite": {
-    "status": "final_receipt_pending",
-    "last_observed_attempt_pid": 934868,
+    "status": "passed",
+    "python": "3.11.16",
+    "not_live_passed": 3012,
+    "live_deselected": 7,
+    "known_dependency_warnings": 2,
+    "junit_sha256": "f2ff746de95fb46a1606bbe52d398dafcc1a3fab50ead8c6802ec7d12b536a78",
+    "target_receipt_sha256": "bd961e665d7b9d712f319978fc50e151a3be6d004db60eca70154abe84eaf52c",
+    "target_receipt_path": "/home/ubuntu/pa-vpa-v03-extrema-55b9e25-check/linux-receipt.json",
+    "dependencies_checked": 65,
+    "critical_static_passed": true,
+    "source_files_equal": 945,
+    "installed_members_equal": 313,
+    "headless_no_qt_ict": true,
+    "prior_missing_optional_test_failures": 10,
+    "tvdatafeed_locked_git_verified_module_files": 5,
+    "test_scratch_removed": true,
     "offline_dependency_archive": {
       "local_path": "dist/pa-vpa-v03-extrema-55b9e25/ubuntu-locked-test-dependencies.zip",
       "sha256": "485b96d52f58848f6fb901616809611a307fa42ea8828e71e01bbe0ff26a7a6f",
       "package_versions": {"cursor-sdk": "1.0.27", "requests": "2.34.2", "websocket-client": "1.9.0"},
       "wheel_size_and_sha256_match_uv_lock": true,
       "wheel_internal_record_hashes_verified": true,
-      "target_transferred": false
+      "target_transferred": true
     }
   },
   "maintenance_preparation": {
     "fixed_bundle_verified": true,
     "delta_bundle_sha256": "da83e063da9faf801d1165eb0204d5fd7690668e62e68284e643addc12e77315",
-    "fixed_package_sha256": "65b4dbdc277418e47f0d8aab984b33f440d593cc87aa565d02a968d7d5885f75",
+    "initial_package_sha256": "65b4dbdc277418e47f0d8aab984b33f440d593cc87aa565d02a968d7d5885f75",
+    "initial_package_rejected_stale_inner_backup_script_digest": true,
+    "fixed_package_sha256": "e47efe78f94b019357e17fdd72beecc80bf1765831ba10eee3f5e99e59c1adca",
+    "sealed_filename": "pa-vpa-maintenance-55b9e25-r2.zip",
+    "target_artifacts_only_passed": true,
+    "local_rejects_tampered_payloads": 4,
     "local_maintenance_cases_passed": 14,
     "historical_source_members_in_candidate": 945,
-    "production_installed": false
+    "production_installed": false,
+    "production_readback": {
+      "installed_commit": "dab0e3e",
+      "paused_generation": 97,
+      "analysis_queues_empty": true,
+      "entry_enabled": false,
+      "reconciliation_dimensions": 7,
+      "positions": 0,
+      "outside_orders": 0,
+      "active_plans": 0,
+      "available_mib": 3991
+    }
+  },
+  "offline_cutover_preparation": {
+    "verified_exact_combinations": 12,
+    "isolated_cli_certificate_generated": true,
+    "certificate_rejected_after_each_capability_removal": 12,
+    "negative_cases": ["other_account", "outstanding_order", "stale_projection", "partial_coverage"],
+    "live_certificate_generated": false,
+    "orders_submitted": 0
   }
 }
