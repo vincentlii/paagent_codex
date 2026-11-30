@@ -1,0 +1,44 @@
+{
+  "candidate": "55b9e25d57f41c92de55950bc3f65d13692f5dce",
+  "fixed_wheel_sha256": "f015b3e62e2766fdf6441fee68af2fdd846e86337e7123c561efb77ffd75b52d",
+  "scope": "local_synthetic_freeze_registration_scheduler_operator_and_final_report",
+  "operator_archive_sha256": "5917c9cfc9a61eef0f36575a8f0d322801e2e3e2088763d978f29a274201c8a1",
+  "sampling_guard_sha256": "272b6989510ef9d3dbd4b30f562f8233f11c5f1917adb21245e47b78067ac219",
+  "window_report_sha256": "455ef97b3b75b5530d3d884f36828deb4605a2b53230aed6d872104bee90058a",
+  "manual_anchors_excluded": 3,
+  "live_model_calls": 0,
+  "orders": 0,
+  "formal_registry_created": false,
+  "source_monitoring_and_registry_unchanged_during_final_report": true,
+  "closed_window_reopen_rejected": true,
+  "post_window_attempt_excluded": true,
+  "operator_guard_checks_passed": [
+    "sample_target_paused_and_closed",
+    "quota_exhaustion_paused_and_closed",
+    "startup_exception_paused_and_closed",
+    "operator_pause_respected",
+    "alternate_cohort_quota_uses_registered_asset_and_time_scope"
+  ],
+  "scenarios": {
+    "completed_and_drained": {
+      "count_at_stop_threshold": 20,
+      "pending_at_stop_threshold": 1,
+      "status_at_stop_threshold": "incomplete_measurements",
+      "complete_chains_after_drain": 21,
+      "expected_source_closes": 21,
+      "successful_source_closes": 21,
+      "status_after_drain": "thresholds_met_in_observed_window",
+      "final_reader_matches": true
+    },
+    "quota_closed_early": {
+      "complete_chains": 7,
+      "expected_source_closes": 9,
+      "successful_source_closes": 7,
+      "failure_counts": {"quota_exhausted": 1, "timeout": 1},
+      "aggregate_token_count": null,
+      "status": "insufficient_samples",
+      "final_reader_matches": true
+    }
+  },
+  "live_v02_started": false
+}
