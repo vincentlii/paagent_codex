@@ -1,0 +1,60 @@
+{
+  "baseline": "55b9e25d57f41c92de55950bc3f65d13692f5dce",
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "source_sha256": "dff07edfaf8f14b7ed242a3dcca88bcd8d9b45286d7abb098b5bfbac7e5616b8",
+  "wheel_sha256": "37366c2f3bcccff7da9c5d71406eafff671d8c65d539bdbd62940e8dc4caa3f3",
+  "lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "runtime_wheel_delta": ["pa_agent/execution/demo_worker.py"],
+  "reproduced_cases": ["legacy_unsubmitted", "independent_unsubmitted"],
+  "focused_regression_count": 97,
+  "windows": {
+    "not_live_passed": 3014,
+    "junit_sha256": "d2f135925a19209a0c77f8adef98ec201d3e13b1a70e8bcea1758963caf3275c",
+    "source_wheel_installed_members_equal": 313,
+    "cli_entry_functions": 9,
+    "critical_static_passed": true
+  },
+  "target_ubuntu": {
+    "python": "3.11.16",
+    "pinned_dependencies_checked": 65,
+    "not_live_passed": 3014,
+    "live_deselected": 7,
+    "junit_sha256": "030338c506d285d7df9036c4e575b0b2e72bcbe6b54007d89fbec6e4813a37c9",
+    "receipt_sha256": "863415b03732ca8a99790afd6b1856a860def53fcc4d3b2bb4250f73c37c1412",
+    "initial_missing_cursor_sdk_failures": 2,
+    "critical_static_passed": true,
+    "source_members_equal": 949,
+    "source_wheel_installed_members_equal": 313,
+    "headless_no_qt_ict": true,
+    "test_scratch_removed": true,
+    "production_mutation": false,
+    "orders_submitted": false
+  },
+  "maintenance": {
+    "package_sha256": "0d3da61b3fd3d89a7832f2add0a298ba55474ce34c15287f9550712975327180",
+    "delta_bundle_sha256": "517709f42dde6afa93a90f1ec05657fda6d5d8b179becd75fe9317920dc5bb33",
+    "artifact_gate_passed": true,
+    "rehearsal_cases_passed": 14,
+    "installed": false,
+    "last_preflight_utc": "2026-11-30T17:30:04Z",
+    "last_preflight_maintenance_bytes_available": 2865451008,
+    "last_preflight_maintenance_bytes_required": 2778718651,
+    "installed_baseline_paused_generation": 99,
+    "installed_baseline_entry_enabled": false,
+    "installed_baseline_local_unsubmitted_candidates_pending": 1,
+    "old_isolated_cache_recovery_archive": {
+      "basename": "cache-recoverable-20261201.tar.gz",
+      "sha256": "77928e4113808683415cf24e7b45ec6e0537ba0e3b95589639e34d58ca3baada",
+      "archive_bytes": 136781544,
+      "free_bytes_before": 2624843776,
+      "free_bytes_after": 2865573888,
+      "tar_compare_passed": true
+    }
+  },
+  "v02_operator_rehearsal": {
+    "operator_archive_sha256": "88ce9fe2d1ba73fab376857cbe52027030b1915c226f078ea85414c0201ee6db",
+    "synthetic_full_sample_count_after_drain": 21,
+    "synthetic_quota_window_successful_and_expected": [7, 9],
+    "live_v02_started": false
+  }
+}
