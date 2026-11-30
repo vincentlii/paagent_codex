@@ -158,7 +158,7 @@
 
 ## 工程缺口与三角色复核
 
-I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校验。现装 `d5b8826` 按用户授权先排空并完成五库独立恢复，再以Host暂停、Demo禁入启动。931份归档源码和313份安装文件逐字节复核，12种订单组合有产品级现场回执。执行许可等待单独授权，V04正式前向后置。[暂停安装][latest-installed] [普通限价][limit-matrix] [突破补测][trigger-rechecks]
+I12安装入口已验证过渡状态拒绝、备份停机边界和固定wheel校验。现装 `d5b8826` 按用户授权先排空并完成五库独立恢复，再以Host暂停、Demo禁入启动。931份归档源码和313份安装文件逐字节复核，12种订单组合有产品级现场回执。合并候选 `dab0e3e` 已本地核对维护包和暂停代次漂移拒绝，待现场空间与授权。执行许可等待单独授权，V04正式前向后置。[暂停安装][latest-installed] [普通限价][limit-matrix] [突破补测][trigger-rechecks] [合并候选维护演练](evidence/pa_vpa_v1_i12_dab0e3e_maintenance_rehearsal.json)
 
 隔离恢复验证了六库、三品种冻结任务、三代Demo计划回执及持锁拒绝备份。生产排空后另完成两套真实备份及四个现有库的独立恢复，逐行逻辑摘要与源库相同。[双备份演练](evidence/pa_vpa_v1_i12_backup_restore_rehearsal.json) [生产备份回执](evidence/pa_vpa_v1_i12_production_backup.json)
 

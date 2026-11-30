@@ -1,0 +1,26 @@
+{
+  "candidate": "dab0e3e5315fc953138f7d245e2e4993da56dc1f",
+  "baseline": "d5b8826b95a32b5056d6c468933507aaf1fd1a2c",
+  "verification_scope": "local_fixed_release_and_synthetic_maintenance_state",
+  "source_files_verified_after_fast_forward": 939,
+  "source_git_clean_after_fast_forward": true,
+  "wheel_package_files_verified": 313,
+  "maintenance_release": "dist/pa-vpa-i07-spool-response/pa-vpa-maintenance-dab0e3e.zip",
+  "maintenance_release_sha256": "2ec4fad25b77dd254b6ddcec5f375cf4e36f1b06eb4cc7ef9efb78603cee1cc6",
+  "source_sha256": "1ebc37e34de927edd4c3fd8dead6d04d68538e38ad0fa032e77955f9166932ab",
+  "wheel_sha256": "611f4bb4310187936afcb39116c208cf2b0eccd70132e6e022d6f20a2d34eb42",
+  "incremental_bundle_sha256": "e94970c3483103003556c005522e37689cb12dbb0c91effe146c367257295f5e",
+  "verified_archive_payloads": 8,
+  "guard_rehearsal_cases_passed": 14,
+  "modified_artifacts_rejected": 3,
+  "reproduced_gap": "Previously accepted pause generation 95 with a backup proof bound to 94.",
+  "scenarios": [
+    "Insufficient space issues no service stop.",
+    "After the backup timer stops, changed pause generation, configuration or stale reconciliation prevents stopping application services.",
+    "Install verifies original release, fresh backup binding and stopped service states.",
+    "Backup failure resumes originally active units only when the baseline and configuration still match.",
+    "Startup refuses a changed configuration before issuing service commands."
+  ],
+  "service_calls_are_test_doubles": true,
+  "production_cleanup_or_install_performed": false
+}
