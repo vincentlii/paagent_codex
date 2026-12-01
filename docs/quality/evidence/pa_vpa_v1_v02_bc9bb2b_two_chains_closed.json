@@ -1,0 +1,35 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "freeze_id": "764a1c28cc2a958f1f4418e526f2f550fa2bcc6273d41ba1c8726e3640990aac",
+  "started_at_ms": 1796124576543,
+  "ended_at_ms": 1796127024565,
+  "source_close_ms": 1796126400000,
+  "stop_reason": "complete_sample_target",
+  "round_full_chain_target": 2,
+  "completed_during_drain": 1,
+  "natural_complete_chains": 3,
+  "failed_attempts": 0,
+  "other_cohort_attempts": 0,
+  "journal_complete": true,
+  "pending_tasks": 0,
+  "report_status": "insufficient_samples",
+  "standard_report_minimum": 20,
+  "execution_latency_ms": {"p50": 199809.98735316098, "p95": 215040.03717768937},
+  "provider_tokens": {"prompt": 1022154, "cached_prompt": 177280, "completion": 29201, "total": 1051355},
+  "attempts": [
+    {"symbol": "XAUUSDT", "execution_seconds": 199.810, "run_id": "4a1b5a0402ea4c7f8ff0cd96ecd1aed0"},
+    {"symbol": "BTCUSDT", "execution_seconds": 187.098, "run_id": "fd4044f68da74e4bbb05b19f3b97b496"},
+    {"symbol": "ETHUSDT", "execution_seconds": 216.732, "run_id": "7ec6e559d7434eb8b74a15d9d4c69d5d"}
+  ],
+  "coverage": {
+    "XAUUSDT": {"expected": 1, "successful": 1},
+    "BTCUSDT": {"expected": 0, "successful": 0, "eligible_start_ms": 1796126414704, "admitted_and_completed_full_chain": true},
+    "ETHUSDT": {"expected": 1, "successful": 1}
+  },
+  "paused_generation": 106,
+  "demo_entry_enabled": false,
+  "account_flat_at_close": true,
+  "formal_forward_registry_present": false,
+  "archive": "closed-window-ebvuhefn",
+  "performance_sha256": "0de9c29b096d314c90d10f663eced45de18ccac56ddef8dc490d95dcd06f0de6"
+}
