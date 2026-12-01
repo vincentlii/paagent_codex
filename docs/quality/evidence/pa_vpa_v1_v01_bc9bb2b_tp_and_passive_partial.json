@@ -1,0 +1,53 @@
+{
+  "local_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "environment": "okx_demo",
+  "instrument": "BTC-USDT-SWAP",
+  "take_profit_harness_sha256": "e2c62321fba5c05ce7c762c5146c0afb422108d842bdcfc18b53ba04dad57c24",
+  "passive_partial_harness_sha256": "da11464c379b90c7644f0d4f2fcd6985f0d97cf6a4e1ffe673bcccc589fa47e3",
+  "take_profit": {
+    "case": "v01-bc9bb2b-manual-tp-1-tp-retry",
+    "entry_requests": 1,
+    "entry_price": "60734.22",
+    "side": "sell",
+    "stop_trigger": "60858.30",
+    "take_profit_limit": "60488.71",
+    "notional_usdt": "6.073422",
+    "requested": "0.01",
+    "filled": "0.01",
+    "protected": "0.01",
+    "algo_parent_id": "4148665977561006080",
+    "algo_parent_state": "effective",
+    "algo_actual_side": "tp",
+    "exit_order_id": "4148685897305522177",
+    "exit_type": "limit",
+    "exit_reduce_only": true,
+    "exit_state": "filled",
+    "exit_filled": "0.01",
+    "exit_average_price": "60488.71",
+    "flat": true,
+    "receipt_sha256": "5adbce9125e9e1a44ddab0232547e9c80e7c0ade3251061b43be6db983610dcc"
+  },
+  "passive_partial": [
+    {
+      "case": "v01-bc9bb2b-manual-partial-7-depth",
+      "prepared_quantity": "0.08",
+      "entry_requests": 0,
+      "refusal": "demo_limit_no_longer_passive",
+      "flat": true,
+      "receipt_sha256": "62b5c0abde03b31825894be6262997a0ff785bf3a884def3128bce6573926d36"
+    },
+    {
+      "case": "v01-bc9bb2b-manual-partial-8-depth",
+      "prepared_quantity": "0.08",
+      "entry_requests": 0,
+      "refusal": "demo_limit_no_longer_passive",
+      "flat": true,
+      "receipt_sha256": "85342b03f2eb12638b960e404fa16061f61672c8708ecb6e054dea2e52208fc0"
+    }
+  ],
+  "unused_entry_requests": {"tp": 1, "partial": 2},
+  "partial_protection_observed": false,
+  "production_demo_worker_restored": true
+}
