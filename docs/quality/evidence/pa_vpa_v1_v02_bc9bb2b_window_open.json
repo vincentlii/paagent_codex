@@ -1,0 +1,60 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "environment": "target_ubuntu_vps",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "runtime_assets_digest": "91e4a74c46b6e07818b54afcd3684fd427f671f69132a1ae3f8462123833580e",
+  "freeze_id": "f44ddf396c16822234e1347954b798c56baf90034a722fadd98e0b7696889166",
+  "registry_scope": "isolated_v02_analysis_only",
+  "operator_unit": "pa-agent-v02-bc9bb2b-resumed.service",
+  "started_at_ms": 1796102007681,
+  "running_generation": 103,
+  "max_hours": 12,
+  "stop_after_complete_chains": 20,
+  "natural_attempt_count_at_opening": 0,
+  "natural_complete_chain_count_at_opening": 0,
+  "initial_report_status": "available",
+  "initial_performance_gate_status": "insufficient_samples",
+  "demo_entry_enabled": false,
+  "demo_reconciliation_dimensions": 7,
+  "positions": 0,
+  "outside_orders": 0,
+  "active_plans": 0,
+  "fast": false,
+  "concurrency": 1,
+  "manual_anchors_excluded_from_natural_window": [
+    {
+      "symbol": "XAUUSDT",
+      "run_id": "04531418795d44ea8dd3ac55b623d360",
+      "record_sha256": "ae81c74c386e44124df33e9cc5e5fe8eec24abc722e635f87889409c9509fded",
+      "terminal": "wait",
+      "execution_seconds": 196.04,
+      "higher_timeframes": ["4h", "1d"],
+      "role_baseline_bytes_matched": [206731, 88906, 421203],
+      "joint_handoff_modules": 15,
+      "joint_accepted_vpa_handoff": true
+    },
+    {
+      "symbol": "BTCUSDT",
+      "run_id": "9de6a5e4086b488dac61225a549d0d69",
+      "terminal": "incomplete",
+      "stage1_validated": true,
+      "vpa_stop_observation": "model_reported_evidence_budget_exhaustion",
+      "denied_mcp_call_indices": [5, 6],
+      "baseline_assembly_seen_at_call": 2,
+      "individual_denial_reason_persisted": false,
+      "official_joint_stage2_created": false,
+      "codex_quota_exhaustion_confirmed": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "record_sha256": "ee730968166d39f3712eea865dc6ada051918d96e2a37431dde222cd5b097188",
+      "terminal": "wait",
+      "execution_seconds": 200.74,
+      "higher_timeframes": ["4h", "1d"],
+      "role_baseline_bytes_matched": [206500, 86591, 418280],
+      "joint_handoff_modules": 15,
+      "joint_accepted_vpa_handoff": true
+    }
+  ],
+  "formal_forward_registry_present": false
+}

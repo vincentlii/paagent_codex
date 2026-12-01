@@ -47,5 +47,14 @@
     "operator_archive_sha256": "88ce9fe2d1ba73fab376857cbe52027030b1915c226f078ea85414c0201ee6db",
     "window_max_hours": 12
   },
+  "original_xau_intent_offline_replay": {
+    "original_record_unchanged": true,
+    "baseline_local_active_plans": 1,
+    "baseline_projection": "blocked",
+    "installed_local_active_plans": 0,
+    "installed_projection": "ready",
+    "installed_disposition": "entry_disabled",
+    "exchange_mutations": 0
+  },
   "formal_forward_started": false
 }
