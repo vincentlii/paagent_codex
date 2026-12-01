@@ -46,7 +46,7 @@ verification_scope:
 | I07超时诊断 | `dab0e3e`在主进程等待Worker回执到期时记录独立阶段，Worker进程预算超时沿原分类。修补已安装，新的现场失败样本尚未观察。BTC原超时原因仍未知。[阶段核对](../quality/pa_vpa_v1_implementation.md#i07-等待-worker-回执超时的诊断) |
 | V03三品种复核 | `bc9bb2b`复核19:00收盘的三个品种常驻调度结果。XAU、BTC等待，ETH为结构回调限价候选，三角色MCP交付逐份复算一致。XAU K4收盘位置误报由`73d8bc7`修复并已安装，原现场样本绑定`bc9bb2b`。[三品种回执](../quality/evidence/pa_vpa_v1_v03_bc9bb2b_three_symbols.json) [专业复核](../quality/pa_vpa_v1_implementation.md#v03-bc9bb2b-三品种专业复核) |
 | V02本轮收窗 | `bc9bb2b`新窗达两条自动暂停放行，第三条完成后第106代排空收窗。3条完整自然链，失败0，标准性能报表仍样本不足。XAU和ETH覆盖各1/1，BTC已完成但资格启用较晚，覆盖分母为0。[收窗回执](../quality/evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json) |
-| 本轮收口 | V01保留12组既有现场回执，BTC市价止损及限价止盈均已取到实际成交。BTC两笔各全成0.08张，XAU两笔各单次成交13张，均同量保护并逐笔排空。XAU两笔名额已用完，实际部分成交后同量保护仍缺。后续若授权，优先用Demo专用公共推送筛选ETH或BTC时段，发送前仍须执行原账户和盘口复核。I12已安装 `73d8bc7`。最新现场回执确认第106代暂停、Demo禁入、七项对账、空仓空单及正式前向登记未创建。V04及V05后置。[止盈现场](../quality/evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [XAU逐笔及终态](../quality/evidence/pa_vpa_v1_v01_73d8bc7_xau_partial.json) [Demo公共推送采样](../quality/evidence/pa_vpa_v1_v01_demo_public_ws_depth.json) [维护安装回执](../quality/evidence/pa_vpa_v1_i12_73d8bc7_paused_install.json) |
+| 本轮收口 | V01保留12组既有产品级能力回执，市价止损、限价止盈及部分成交同量保护均取得实际Demo回报。现装 `73d8bc7` 的BTC限价单委托0.08张、实际成交和保护0.04张，余单撤销并受控排空。V02按本轮口径取得3条自然完整链，V03三品种完成复核。最新现场第106代暂停、正式Demo禁入，空仓空单、七项对账有效，正式前向登记未创建。V04及V05按约定后置。[部分成交保护](../quality/evidence/pa_vpa_v1_v01_73d8bc7_btc_partial_protection.json) [维护安装回执](../quality/evidence/pa_vpa_v1_i12_73d8bc7_paused_install.json) [完成核对表](../quality/pa_vpa_v1_completion_audit.md) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 

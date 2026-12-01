@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS已安装 `73d8bc7`，通过双平台验收、两套备份及五个库的独立恢复，启动后暂停且正式Demo禁入。V02和V03按本轮条件完成，V01还缺实际部分成交同量保护。V04/V05按约定后置。[新版暂停安装](evidence/pa_vpa_v1_i12_73d8bc7_paused_install.json) [上一版公开行情][latest-installed] [订单矩阵][trigger-rechecks]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS已安装 `73d8bc7`，通过双平台验收、两套备份及五个库的独立恢复，启动后暂停且正式Demo禁入。V01–V03按本轮条件完成，V04/V05按约定后置。[新版暂停安装](evidence/pa_vpa_v1_i12_73d8bc7_paused_install.json) [上一版公开行情][latest-installed] [订单矩阵][trigger-rechecks]
 
 2026-12-01后续验收采用两条自然完整链的本轮收窗目标，标准性能门槛及先前窗口按原口径。V01可从隔离Demo手动发起同版执行计划，取证实际止损、止盈和部分成交保护。下表中的20条标准和原现场未观察事实均为既有口径及证据。[本轮调整](../../实施指南简化.md#2026-12-01-本轮现场验收调整)
 
@@ -8,7 +8,7 @@ V03已在`bc9bb2b`复核三品种同批常驻调度记录。XAU与BTC等待、ET
 
 V02按两条自然完整链的本轮条件完成，已有三条实际完整链。标准性能统计仍待足量，BTC本窗资格分母0与实际完成一条分别记载。[收窗回执](evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json)
 
-V01手动补测已取得市价止损和限价止盈实际成交。BTC两笔部分成交场景各全成及保护0.08张；XAU两笔价差内限价各只有一笔13张入场成交，均获同量保护并受控排空。部分成交后同量保护仍缺真实回执，XAU本轮两笔名额已用完。[止损回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [止盈回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [BTC补测回执](evidence/pa_vpa_v1_v01_73d8bc7_partial_offset.json) [XAU补测回执](evidence/pa_vpa_v1_v01_73d8bc7_xau_partial.json)
+V01手动补测取得实际市价止损、限价止盈和部分成交后同量保护。现装 `73d8bc7` 的BTC限价委托0.08张、成交0.04张，保护母单按0.04张创建，先于未成交部分的撤销终态。同计划清理0.04张，正式执行器恢复并完成新鲜七项对账。较早BTC和XAU全成回执仍按各自版本与场景留存。[止损回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [止盈回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [实际部分成交保护][partial-field] [XAU全成补测](evidence/pa_vpa_v1_v01_73d8bc7_xau_partial.json)
 
 ## 审查报告73个子项
 
@@ -31,7 +31,7 @@ V01手动补测已取得市价止损和限价止盈实际成交。BTC两笔部�
 | 子项 | 本轮可核对的结果 | 剩余范围 |
 | --- | --- | --- |
 | A1 固定名义及组合风控 | I02。[候选模板][candidate]保留已配置名义与TTL，[执行状态机][demo]验证计划保护。 | D03账户/组合风险。V01现场记录实际值。 |
-| A2 限价SL与OCO拒绝 | I02/E09。新协议市价SL、限价TP，拒绝码及计划归属已实现。12组实际确认保护单及同量排空，旧XAU经原Worker结案。[普通限价][limit-matrix] [突破补测][trigger-rechecks] [XAU现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [PH-30取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) | PH-30原错误码仍未知，外盘卷未挂载。自然SL/TP触发成交现场未观察。 |
+| A2 限价SL与OCO拒绝 | I02/E09。新协议市价SL、限价TP，拒绝码及计划归属已实现。12组实际确认保护及排空，旧XAU经原Worker结案。独立场景取得实际SL、TP及部分成交后同量保护。[普通限价][limit-matrix] [突破补测][trigger-rechecks] [部分成交][partial-field] [XAU现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) | PH-30原错误码仍未知，外盘卷未挂载，归X01。[历史取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) |
 | A3 未校准p闸门 | I03/E06。F3a拒绝把任意p/编号引入新费用门槛；收益与净RR独立计算。[门槛回归][qualify] | B01毛Trader Equation，D06拟合及概率参与执行。 |
 | A4 VPA单点 | I01/I07。联合失败、有效无增量与市场等待走不同记录路径。[完整记录][golden] [运行失败回归][runtime] | D02无VPA降级执行。V02统计真实影响。 |
 | A5 吞吐和可用性 | I05/I07/E13。提交、启动、重试时效和耗尽/短限流/未知分类经测试。`d5b8826`自然覆盖7/9，分别记录BTC超时和ETH额度耗尽。`bc9bb2b`自然覆盖0/3，三条均为供应方额度耗尽，另有手动BTC重复取证已复放。[覆盖回归][coverage] [旧窗][v02-closed] [新版收窗][v02-current-closed] [手动取证][v02-current-open] | 20条及95%覆盖参考未达。旧BTC超时根因未知，D01只解释有回执的配额，D02降级后置。 |
@@ -98,7 +98,7 @@ V01手动补测已取得市价止损和限价止盈实际成交。BTC两笔部�
 | S2 出手频率塌缩 | I01/I07。纠正不对称交易指令，并识别非市场漏时段。[角色回归][trader] [覆盖回归][coverage] | V03/V04实测。D01额度，D04新权限，D08强制候选。 |
 | S3 机会集过窄 | I01/I02。趋势合法stop-limit、neutral单侧与候选对称。[角色回归][trader] [突破回归][stop] | B02高潮边界，D04其他新入场，D05管理，V03真实专业复核。 |
 | S4 缺组合风控 | I02。[执行回归][demo]验证既有保护，固定名义继续。 | 风险层主体D03。 |
-| S5 限价SL/OCO未知 | I02/E09。mixed-exit、拒绝归属与重启回归可查。当前XAU实际退出已恢复结案，12组现场已核对保护及排空。PH-30原码缺失有单独取证。突破父单ACK后触发失败的数字码单独归入入场腿。[现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [历史取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) [普通限价][limit-matrix] [突破补测][trigger-rechecks] | X01原始拒绝码及未挂载外盘。自然SL/TP成交现场未观察。 |
+| S5 限价SL/OCO未知 | I02/E09。mixed-exit、拒绝归属与重启回归可查。当前XAU实际退出已恢复结案，12组现场已核对保护及排空，另有实际市价止损、限价止盈及部分成交保护。突破父单ACK后触发失败的数字码归入入场腿。[现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [普通限价][limit-matrix] [突破补测][trigger-rechecks] [部分成交][partial-field] | X01原始拒绝码及未挂载外盘。[历史取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) |
 | S6 费用侵蚀优势 | I03。结构目标、分腿费用与新资格，估计与实际分列。[门槛回归][qualify] [报表回归][report] | V04/V05真实经济性，D07替换源/周期。 |
 | S7 额度/可用性 | I05/I07。Fast关、角色档位、原因、时效和告警可查。[Codex链回归][codex] [运行回归][runtime] | V02实测，D01配额与D02降级。 |
 | S8 未校准p闸门 | I03/E06。新净费用门槛守卫拒绝未登记概率用途。[资格回归][qualify] | B01毛方程、D06拟合与校准用法。 |
@@ -122,7 +122,7 @@ V01手动补测已取得市价止损和限价止盈实际成交。BTC两笔部�
 | 原指南 | v1采用与候选证据 | 边界或下一项必验 |
 | --- | --- | --- |
 | P0.1 密钥卫生 | I11核验Windows ACL、本地Git历史和标准profile；用户确认旧值已撤销，退役文件已移除，暂不配置替代密钥。[ACL回执][acl] [阶段台账][phases] | X02平台差异。 |
-| P0.2 触发市价止损 | E09选择市价SL＋限价TP。V01真实核对保护类型、全成后的同量保护、实际市价止损和限价止盈成交及受控排空。部分成交由本地执行回归覆盖。[执行回归][demo] [市价止损现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_depth.json) [限价止盈现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) | 部分成交后同量保护待现场验证。X01历史错误码。 |
+| P0.2 触发市价止损 | E09选择市价SL＋限价TP。V01真实核对保护类型、全成及部分成交后的同量保护、实际市价止损及限价止盈成交和受控排空。[执行回归][demo] [市价止损现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_depth.json) [限价止盈现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [部分成交现场回执][partial-field] | X01历史错误码。 |
 | P0.3 账户熔断与上限 | I02维持计划内既有保护与配置名义。[候选回归][candidate] [执行回归][demo] | D03亏损熔断及账户风险主体。 |
 | P0.4 告警和Fast | E01关Fast，I07增加安全分类、WARN和横幅。[候选回归][candidate] [运行回归][runtime] | D01配额。V02真实覆盖；告警渠道为日志及看板。 |
 | P0.5 治理文档 | I06短根入口、专项导航、编号及状态核对。[治理回执][governance] | X02核对独立ICT路径；保持当前状态标注。 |
@@ -138,7 +138,7 @@ V01手动补测已取得市价止损和限价止盈实际成交。BTC两笔部�
 | P2.2 组合风险层 | I02保护继续，I04会话时段与量能范围。[执行回归][demo] [量能回归][volume] | D03组合及事件禁入，D07事件源。 |
 | P2.3 费用资格去概率化 | E06净收益正、净RR≥1，毛方程原p继续；运行时守卫拒绝新概率门槛。[门槛回归][qualify] | D06校准；V04实际处置。 |
 | P2.4 分腿费用和滑点 | E08分腿费、有来源的实际成本、敏感性；未知资金费显式留空。[报表回归][report] | D07补数据源，V01/V04实际费率/滑点。 |
-| P2.5 突破入场 | E07 stop-limit，tick、极限价、TTL与partial。V01实测未触发撤单、受触发后母子单归属、六组突破成交保护及排空。[突破回归][stop] [首轮矩阵][latest-candidate] [突破补测][trigger-rechecks] | 普通market归D04。部分成交保留本地证据及现场未观察边界。 |
+| P2.5 突破入场 | E07 stop-limit，tick、极限价、TTL与partial。V01实测未触发撤单、受触发后母子单归属、六组突破成交保护及排空。部分成交同量保护通过普通限价独立场景和触发路径回归取证。[突破回归][stop] [首轮矩阵][latest-candidate] [突破补测][trigger-rechecks] [部分成交现场回执][partial-field] | 普通market归D04。突破单部分成交状态单独由回归覆盖，现场实际部分成交绑定普通限价。 |
 | P2.6 结构止盈与最低净RR | E05/E06结构TP及候选资格分别验收。[角色回归][trader] [资格回归][qualify] | D08固定RR对照，V03原输出。 |
 | P2.7 基差记录 | I04按采样时钟和产品检查双边可比、异步及单边触价。[跨所回归][basis] | D07切源、D09实盘配对，V01/V04真实路径。 |
 | P3.1 机会地图 | I01选定政策的[静态机会地图][map]，I08记录自然时段、方向、Gate及候选。[报表回归][report] | D08强制臂净R地图，V03自然样本。 |
@@ -188,6 +188,9 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 
 `bc9bb2b` 已安装，在目标VPS独立重放原XAU未提交意图，修复版以 `entry_disabled` 结案。新版手动XAU、ETH有可复核的联合等待及完整交付。新版手动BTC在VPA阶段停止，重复读取和调用预算见离线复放。首个自然时段三品种均在Stage 1因供应方额度耗尽终止，账本完整，收窗后恢复暂停。V03新版BTC完整联合和自然样本、V02覆盖与成功链耗时仍待验。[新版安装](evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json) [手动样本][v02-current-open] [自然窗终态][v02-current-closed]
 
+2026-12-02收口复核保留上方各历史窗口的原终态。V01含12组产品能力、真实SL/TP/部分成交、拒绝与恢复；V02按授权收窗口径取得3条自然完整链，20条标准性能样本仍不足；V03完成三个品种原稿复核，发现的XAU事实引用误报已修复并验收安装。I12在第106代暂停且正式Demo禁入条件下闭环。V04的正式登记仍未创建。用户跳过的浏览器验收、D01–D10、B01–B06、X01–X02各沿简化v1处理，正式前向、效果和校准结论留待约定阶段。[部分成交][partial-field] [V02收窗](evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json) [V03三品种](evidence/pa_vpa_v1_v03_bc9bb2b_three_symbols.json) [双平台](evidence/pa_vpa_v1_v03_73d8bc7_dual_platform.json) [现装版本](evidence/pa_vpa_v1_i12_73d8bc7_paused_install.json)
+
+[partial-field]: evidence/pa_vpa_v1_v01_73d8bc7_btc_partial_protection.json
 [audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
 [guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
 [v1]: ../../实施指南简化.md
