@@ -1,0 +1,30 @@
+{
+  "candidate": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "baseline": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "maintenance_archive": "pa-vpa-maintenance-73d8bc7.zip",
+  "maintenance_archive_sha256": "24830cbb9d2c950d899d2540d8ce07cd404b5521528d14e10264ce60fad9b7df",
+  "bundle_exact_head_and_baseline_verified": true,
+  "local_maintenance_rehearsal_passed": 14,
+  "vps_preflight_utc": "2026-12-01T12:30:18Z",
+  "vps_readback": {
+    "tracked_tree_clean": true,
+    "host_state": "paused",
+    "host_generation": 106,
+    "scheduler_pending": 0,
+    "codex_inbox_pending": 0,
+    "demo_entry_enabled": false,
+    "demo_state": "ready",
+    "demo_positions": 0,
+    "demo_outside_orders": 0,
+    "demo_active_plans": 0,
+    "demo_reconciliation_dimensions": 7,
+    "formal_forward_registry_present": false
+  },
+  "backup_capacity": {"before_bytes": 2296229888, "after_bytes": 3151794176, "required_bytes": 2790293723},
+  "closed_window_archive_compression": [
+    {"archive": "closed-window-mmh00sbe", "original_bytes": 535326720, "compressed_bytes": 108242410, "decompressed_matches_original_bytes": true},
+    {"archive": "retry-764a1c28cc2a/closed-window-ebvuhefn", "original_bytes": 537526272, "compressed_bytes": 108776198, "decompressed_matches_original_bytes": true}
+  ],
+  "closed_window_performance_and_freeze_registries_retained": true,
+  "maintenance_install_started": false
+}
