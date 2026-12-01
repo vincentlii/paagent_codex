@@ -1,0 +1,34 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "timezone": "Asia/Shanghai",
+  "local_date": "2026-12-02",
+  "environment": "okx_demo",
+  "instrument": "BTC-USDT-SWAP",
+  "harness_sha256": "f2095cca66ab0e6d09aeea18f1f44c3d7ac2c97bdab09ad6d024afdece9e773b",
+  "systemd_invocation_id": "dd7c3d56151c4dfa87cd105f8b6e80b2",
+  "pre_submit_max_display_age_ms": 750,
+  "pre_submit_max_window_ms": 1500,
+  "cases": [
+    {
+      "id": "v01-bc9bb2b-manual-partial-5-depth",
+      "prepared_quantity": "0.02",
+      "entry_requests": 0,
+      "refusal": "no_marketable_partial_depth_at_frozen_price",
+      "flat": true,
+      "receipt_sha256": "0a3c5be6374ff1d80cc7656ebf54240c4c32a64f8c51b608a1a61c5f2e424b9d"
+    },
+    {
+      "id": "v01-bc9bb2b-manual-partial-6-depth",
+      "prepared_quantity": "0.03",
+      "entry_requests": 0,
+      "refusal": "no_marketable_partial_depth_at_frozen_price",
+      "flat": true,
+      "receipt_sha256": "e89019b42bdb2e23c474254f16cc94a727438db039a154880d9414b07cbeaa56"
+    }
+  ],
+  "round_completed": true,
+  "production_demo_worker_restored": true,
+  "entry_enabled": false,
+  "partial_protection_observed": false,
+  "remaining_partial_entry_requests_after_round": 2
+}
