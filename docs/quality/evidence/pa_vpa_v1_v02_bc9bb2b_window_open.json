@@ -45,6 +45,15 @@
       "successful_gateway_events_before_denial": 12,
       "frozen_gateway_total_byte_budget": 196608,
       "successful_gateway_bytes_before_denial": 113110,
+      "same_frozen_job_offline_replay": {
+        "operations_matching_first_three_observed_payload_sizes": ["get_market_core", "get_role_baseline", "get_upstream_artifact"],
+        "matching_mcp_payload_bytes": [12150, 91144, 12439],
+        "mandatory_baseline_gateway_reads": 9,
+        "gateway_reads_after_first_three_replayed_mcp_calls": 11,
+        "baseline_first_remaining_gateway_reads": 3,
+        "denial_reproduced_after_saturating_call_limit": true,
+        "original_record_unchanged": true
+      },
       "individual_denial_reason_persisted": false,
       "official_joint_stage2_created": false,
       "codex_quota_exhaustion_confirmed": false
