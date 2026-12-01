@@ -41,12 +41,17 @@
       "vpa_stop_observation": "model_reported_evidence_budget_exhaustion",
       "denied_mcp_call_indices": [5, 6],
       "baseline_assembly_seen_at_call": 2,
+      "frozen_gateway_call_budget": 12,
+      "successful_gateway_events_before_denial": 12,
+      "frozen_gateway_total_byte_budget": 196608,
+      "successful_gateway_bytes_before_denial": 113110,
       "individual_denial_reason_persisted": false,
       "official_joint_stage2_created": false,
       "codex_quota_exhaustion_confirmed": false
     },
     {
       "symbol": "ETHUSDT",
+      "run_id": "5ddfdd2428f24659891dfb67a5fa276f",
       "record_sha256": "ee730968166d39f3712eea865dc6ada051918d96e2a37431dde222cd5b097188",
       "terminal": "wait",
       "execution_seconds": 200.74,
