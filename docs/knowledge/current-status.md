@@ -46,7 +46,7 @@ verification_scope:
 | I07超时诊断 | `dab0e3e`在主进程等待Worker回执到期时记录独立阶段，Worker进程预算超时沿原分类。修补已安装，新的现场失败样本尚未观察。BTC原超时原因仍未知。[阶段核对](../quality/pa_vpa_v1_implementation.md#i07-等待-worker-回执超时的诊断) |
 | V03三品种复核 | `bc9bb2b`复核19:00收盘的三个品种常驻调度结果。XAU、BTC等待，ETH为结构回调限价候选，三角色MCP交付逐份复算一致。XAU K4收盘位置误报由`73d8bc7`本地修复，现场固定候选保持`bc9bb2b`。[三品种回执](../quality/evidence/pa_vpa_v1_v03_bc9bb2b_three_symbols.json) [专业复核](../quality/pa_vpa_v1_implementation.md#v03-bc9bb2b-三品种专业复核) |
 | V02本轮收窗 | `bc9bb2b`新窗达两条自动暂停放行，第三条完成后第106代排空收窗。3条完整自然链，失败0，标准性能报表仍样本不足。XAU和ETH覆盖各1/1，BTC已完成但资格启用较晚，覆盖分母为0。[收窗回执](../quality/evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json) |
-| 下一阶段 | V01保留12组既有现场回执，本轮5笔手动Demo全成后触发真实市价止损，逐笔排空。限价止盈与部分成交回执待继续验收，两类本批授权用完。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[本轮订单回执](../quality/evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [历史逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) |
+| 下一阶段 | V01保留12组既有现场回执。7笔手动发起的BTC Demo计划全成、同量保护、触发真实市价止损并逐笔排空。限价止盈仍缺实际成交回执，补测两笔入场名额已用完。部分成交四次均在发单前拦截，仍有两笔入场名额，现场续验待腾讯云登录。I12固定候选 `73d8bc7` 已通过两平台验收，维护安装待授权。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[首轮订单回执](../quality/evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [最新现场回执](../quality/evidence/pa_vpa_v1_v01_bc9bb2b_manual_depth.json) [固定候选维护准备](../quality/evidence/pa_vpa_v1_i12_73d8bc7_maintenance_prepared.json) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 
