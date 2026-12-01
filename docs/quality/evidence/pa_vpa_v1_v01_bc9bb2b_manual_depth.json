@@ -1,0 +1,89 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "environment": "okx_demo",
+  "instrument": "BTC-USDT-SWAP",
+  "verified_at_utc": "2026-12-01T16:13:22Z",
+  "max_entry_requests_per_scenario": 2,
+  "max_notional_per_entry_simulated_usdt": 50,
+  "harness_sha256": "69fe245ea57d248be783939165a2e7c02264464496c2dff9439baa41bd758258",
+  "partial_retry_harness_sha256": "a1291592bb91f431dfb2ee004cca32e60f9db98f1fc245a7c4961a819ba362f5",
+  "cases": [
+    {
+      "case": "v01-bc9bb2b-manual-tp-1-depth",
+      "entry_requests": 1,
+      "entry_side": "sell",
+      "notional_usdt": "6.106452",
+      "requested": "0.01",
+      "filled": "0.01",
+      "protected": "0.01",
+      "exit": "sl_market",
+      "exit_average_price": "61111.1",
+      "exit_filled": "0.01",
+      "exit_reduce_only": true,
+      "parent_state": "effective",
+      "flat": true,
+      "receipt_sha256": "493e41e81157f3dcf7fc6882e54e8a1e9df273dbdf171a37c8bb7eef7daad8e7"
+    },
+    {
+      "case": "v01-bc9bb2b-manual-tp-2-depth",
+      "entry_requests": 1,
+      "entry_side": "sell",
+      "notional_usdt": "6.108824",
+      "requested": "0.01",
+      "filled": "0.01",
+      "protected": "0.01",
+      "exit": "sl_market",
+      "exit_average_price": "61130.25",
+      "exit_filled": "0.01",
+      "exit_reduce_only": true,
+      "parent_state": "effective",
+      "flat": true,
+      "receipt_sha256": "b2b7d307ae50940b32d2ef91bce2511193421321c6f6ab781e01554c3834797b"
+    },
+    {
+      "case": "v01-bc9bb2b-manual-partial-1-depth",
+      "entry_requests": 0,
+      "reason": "target_price_beyond_original_stop",
+      "reason_source": "isolated_intents_row",
+      "flat": true,
+      "receipt_sha256": "0be42a93519888d0be7ab1d331894422fd6c4d9d900a800d3f1913166c624fc0"
+    },
+    {
+      "case": "v01-bc9bb2b-manual-partial-2-depth",
+      "entry_requests": 0,
+      "reason": "no_shallow_demo_level_under_cap",
+      "flat": true,
+      "receipt_sha256": "672f4df87a60dd2199700823cee101c0d318270c24989d6b82cbbe745962e5aa"
+    },
+    {
+      "case": "v01-bc9bb2b-manual-partial-3-depth",
+      "entry_requests": 0,
+      "reason": "shallow_demo_level_changed",
+      "flat": true,
+      "receipt_sha256": "b7fd39a535657339edbe8831366fba62f6bc72e5bd575c858b9ca53de2011412"
+    },
+    {
+      "case": "v01-bc9bb2b-manual-partial-4-depth",
+      "entry_requests": 0,
+      "reason": "shallow_demo_level_changed",
+      "flat": true,
+      "receipt_sha256": "bb249512f2c87005444dbf39b434d2e08485f4816f4fb8bd441746d63eb9cd67"
+    }
+  ],
+  "observed_exchange_market_stop_fill": true,
+  "observed_exchange_limit_take_profit_fill": false,
+  "observed_exchange_partial_entry_with_matching_protection": false,
+  "unused_entry_requests": {"tp": 0, "partial": 2},
+  "after_round": {
+    "analysis_state": "paused",
+    "applied_control_generation": 106,
+    "demo_worker_active": true,
+    "demo_entry_enabled": false,
+    "mixed_exit_registry_present": false,
+    "active_plans": 0,
+    "outside_orders": 0,
+    "positions": 0,
+    "reconciliation_dimensions_complete": 7,
+    "reconciliation_age_ms": 5764
+  }
+}
