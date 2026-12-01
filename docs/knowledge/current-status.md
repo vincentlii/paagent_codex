@@ -4,10 +4,11 @@ capability: demo-execution-limited
 verification_scope:
   - local
   - VPS-controlled-live
-最后核验: 2026-12-01（55b9e25暂停安装、双备份独立恢复及公开行情复核）
-核验提交: 55b9e25
+最后核验: 2026-12-01（bc9bb2b暂停安装、双备份独立恢复及自然采样准备）
+核验提交: bc9bb2b
 权威来源:
   - docs/quality/pa_vpa_v1_implementation.md
+  - docs/quality/evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_i12_55b9e25_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_i12_dab0e3e_paused_install.json
   - docs/quality/evidence/pa_vpa_v1_i12_vps_space_cleanup.json
@@ -37,14 +38,14 @@ verification_scope:
 
 | 核对项 | 已有证据与待办 |
 | --- | --- |
-| 当前版本 | VPS现装 `55b9e25`，修正附具体K线的窗口极值误判，并包含自然窗时钟读取与Worker回执超时诊断。Windows与目标Ubuntu各通过3012项非实盘，固定安装包及313份内容已核对。[双平台回执](../quality/evidence/pa_vpa_v1_v03_55b9e25_candidate.json) |
-| VPS最后读回 | `55b9e25`完成双备份、五库独立恢复及暂停安装，新版1h、4h、日线公开探针三品种通过。两次手动锚点后第99代暂停，分析队列空、Demo禁入、七项对账覆盖、空仓空单。XAU有一条未曾提交的本地意图，仍待原Worker按时效收尾。Fast关、并发1，500 USDT和5小时为冻结配置。[现场安装与行情](../quality/evidence/pa_vpa_v1_i12_55b9e25_paused_install.json) [锚点中止](../quality/evidence/pa_vpa_v1_v02_55b9e25_anchor_interruption.json) |
+| 当前版本 | VPS现装 `bc9bb2b`，静态禁入时结案从未准备交易所请求的意图。继承窗口极值、自然窗时钟及Worker超时诊断修复。Windows和目标Ubuntu各3014项非实盘通过，已核对313份安装内容。[双平台回执](../quality/evidence/pa_vpa_v1_i02_bc9bb2b_entry_disable_candidate.json) |
+| VPS安装读回 | `bc9bb2b`完成两套备份、五库独立恢复及第99代暂停安装。原XAU意图按有效期结案、填量零，分析队列空、Demo禁入、七项对账覆盖、空仓空单、活动计划零。Fast关、并发1，500 USDT和5小时为冻结配置。上一版1h、4h、日线公开探针三品种通过。[本次暂停安装](../quality/evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json) [上一版行情](../quality/evidence/pa_vpa_v1_i12_55b9e25_paused_install.json) |
 | VPS空间 | 旧隔离测试产物清理和四套历史Host恢复树校验归档净释放3838 MiB。新维护完成并回收独立恢复临时副本后，最后一次读回可用2649 MiB。两套新备份、本次恢复清单和回滚归档已保留。[空间清理](../quality/evidence/pa_vpa_v1_i12_vps_space_cleanup.json) |
 | 真实分析 | `d5b8826`的XAU、BTC、ETH均通过正常暂停单次入口完成三角色联合分析，三个结果均为带专业警告的等待。复算九份基线的实测交付字节，三份联合交接含已验收VPA报告。首次真实调用期间原Codex认证文件发生更新，健康投影正常。OAuth端点响应未单独观测，`dab0e3e`的模型现场样本仍待验证。[该版现场回执](../quality/evidence/pa_vpa_v1_d5b8826_live_analysis_open.json) |
 | V02自然采样 | `d5b8826`的独立窗因Codex额度耗尽关闭。9次自然尝试有7条完整链，XAU 3/3、BTC和ETH各2/3。全链用时p50/p95为197.176/207.480秒，样本7/20和覆盖77.8%未达验收条件。BTC Stage 1超时独立于ETH额度耗尽，两次均缺供应方用量。`96d918f`修正整数值浮点收盘时点的读取，原窗由对应wheel复算。[时钟修复](../quality/evidence/pa_vpa_v1_v02_first_two_closes.json) [收窗统计](../quality/evidence/pa_vpa_v1_v02_d5b8826_closed.json) |
 | I07超时诊断 | `dab0e3e`在主进程等待Worker回执到期时记录独立阶段，Worker进程预算超时沿原分类。修补已安装，新的现场失败样本尚未观察。BTC原超时原因仍未知。[阶段核对](../quality/pa_vpa_v1_implementation.md#i07-等待-worker-回执超时的诊断) |
 | V03文字校验 | `dab0e3e` 的两条XAU与一条BTC手动分析完成并排空。首条XAU的区间极值被误绑到K1，`55b9e25` 只读复放原稿由1条硬错误降到0，错误极值价格和位置仍拒绝。修复已随现装版安装，ETH及新版自然样本尚待收集。[固定候选回执](../quality/evidence/pa_vpa_v1_v03_55b9e25_candidate.json) |
-| 下一阶段 | V01的12个订单组合均有真实成交、同量保护与完整排空证据，现场自然SL/TP成交和部分成交未观察。V02开窗前验收在两次成功手动锚点后中止，ETH与20条自然样本仍待验。XAU候选和BTC等待已留下V03专业复核证据，静态禁入的未提交意图收尾进入本地修复。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) [阶段台账](../quality/pa_vpa_v1_implementation.md#i02i07-静态禁入后的未提交意图收尾) |
+| 下一阶段 | V01的12个订单组合已有真实成交、同量保护和排空证据，现场自然SL/TP成交和部分成交未观察。`55b9e25` 的XAU候选和BTC等待保留为V03复核证据。`bc9bb2b` 已启动分析验收进程，开窗前等三品种新锚点，20条自然样本另计。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) [新版安装与启用准备](../quality/evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 

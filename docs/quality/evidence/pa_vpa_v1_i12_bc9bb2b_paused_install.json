@@ -1,0 +1,51 @@
+{
+  "baseline": "55b9e25d57f41c92de55950bc3f65d13692f5dce",
+  "installed": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "environment": "target_ubuntu_vps",
+  "maintenance_package_sha256": "0d3da61b3fd3d89a7832f2add0a298ba55474ce34c15287f9550712975327180",
+  "wheel_sha256": "37366c2f3bcccff7da9c5d71406eafff671d8c65d539bdbd62940e8dc4caa3f3",
+  "preflight": {
+    "old_xau_unsubmitted_intent_terminal": "decision_expired",
+    "old_xau_filled": "0",
+    "capacity_available_bytes": 4928860160,
+    "capacity_required_bytes": 2789220043
+  },
+  "backup": {
+    "host_members": 6691,
+    "demo_members": 945,
+    "database_count": 5,
+    "logical_restore_equal": true,
+    "forward_observations_present": true,
+    "forward_freeze_present": false,
+    "original_backups_and_rollback_archives_retained": true,
+    "restored_manifests_retained": 2,
+    "verified_restore_scratch_removed": true,
+    "available_mib_after_restore_scratch_removal": 3363,
+    "receipt_sha256": "56f3e08968eb6d88d6084a881acd1054ec5a74ad614f7c2c7c8118acec9d9121",
+    "restore_receipt_sha256": "5bcfe43d795c87e4db6591eb204cea42911b8af213b3df70522e4b7ca5c072f2"
+  },
+  "installation": {
+    "source_members_equal": 949,
+    "wheel_members_equal": 313,
+    "tracked_tree_clean": true,
+    "egress_assets_verified": true,
+    "startup_receipt_sha256": "5d045e05189b5f44c1c40535f6819bf379acf03cea8efa8a69b78e404c82b4b9",
+    "install_receipt_sha256": "1a663c44d0716f8297385f42c0138a97fa49fd48b133d073a17ff8f0f8be70dc",
+    "entry_enabled": false,
+    "paused_generation": 99,
+    "analysis_unfinished": 0,
+    "positions": 0,
+    "outside_orders": 0,
+    "active_trade_plans": 0,
+    "reconciliation_dimensions": 7
+  },
+  "authorized_analysis_only_runner": {
+    "systemd_unit": "pa-agent-v02-bc9bb2b.service",
+    "systemd_invocation_id": "28c96ff54f52408ca28431cc21aca054",
+    "phase_at_readback": "awaiting_fresh_hourly_close_for_anchors",
+    "anchor_start_not_before_utc": "2026-12-01T05:01:15Z",
+    "operator_archive_sha256": "88ce9fe2d1ba73fab376857cbe52027030b1915c226f078ea85414c0201ee6db",
+    "window_max_hours": 12
+  },
+  "formal_forward_started": false
+}

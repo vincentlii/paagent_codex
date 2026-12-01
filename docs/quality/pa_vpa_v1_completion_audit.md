@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS安装 `55b9e25`，通过双平台、暂停安装及公开行情验收。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[暂停安装][latest-installed] [双平台候选][latest-candidate] [订单矩阵][trigger-rechecks]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS已安装 `bc9bb2b`，通过双平台、暂停安装和两套备份恢复演练。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[新版暂停安装](evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json) [上一版公开行情][latest-installed] [订单矩阵][trigger-rechecks]
 
 ## 审查报告73个子项
 
