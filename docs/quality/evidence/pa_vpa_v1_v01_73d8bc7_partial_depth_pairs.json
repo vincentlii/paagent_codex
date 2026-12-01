@@ -1,0 +1,32 @@
+{
+  "environment": "okx_demo_public_rest",
+  "started_at_utc": "2026-12-01T16:49:52.377452+00:00",
+  "ended_at_utc": "2026-12-01T16:50:13.031246+00:00",
+  "credentials_used": false,
+  "entry_requests_sent": 0,
+  "cap_simulated_usdt": 50,
+  "requested_depth_per_side": 10,
+  "accepted_max_age_ms": 1500,
+  "accepted_pair_clock_gap_ms": [800, 3000],
+  "direction_semantics": "buy checks asks; sell checks bids",
+  "initial_shallow_rule": "Positive best-level quantity below maximum lots within the cap at that price",
+  "persistent_shallow_rule": "Second snapshot contains a level outside the same limit, with positive cumulative quantity inside the limit below the original maximum lots",
+  "products": {
+    "BTC-USDT-SWAP": {
+      "lot": "0.01", "minimum": "0.01", "contract_face": "0.01",
+      "buy": {"pairs": 16, "initial_shallow": 7, "persistent_shallow": 1},
+      "sell": {"pairs": 16, "initial_shallow": 6, "persistent_shallow": 0}
+    },
+    "ETH-USDT-SWAP": {
+      "lot": "0.01", "minimum": "0.01", "contract_face": "0.1",
+      "buy": {"pairs": 16, "initial_shallow": 3, "persistent_shallow": 0},
+      "sell": {"pairs": 16, "initial_shallow": 3, "persistent_shallow": 0}
+    },
+    "XAU-USDT-SWAP": {
+      "lot": "1", "minimum": "1", "contract_face": "0.001",
+      "buy": {"pairs": 16, "initial_shallow": 0, "persistent_shallow": 0},
+      "sell": {"pairs": 16, "initial_shallow": 3, "persistent_shallow": 3}
+    }
+  },
+  "evidence_limit": "Public snapshots sampled over a single short window; no matching or protection outcome observed"
+}
