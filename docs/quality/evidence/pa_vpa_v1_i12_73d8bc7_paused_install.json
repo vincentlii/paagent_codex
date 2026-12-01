@@ -1,0 +1,68 @@
+{
+  "local_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "target": "Tencent Cloud Lighthouse Ubuntu",
+  "baseline": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "candidate": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "maintenance_archive_sha256": "24830cbb9d2c950d899d2540d8ce07cd404b5521528d14e10264ce60fad9b7df",
+  "systemd_invocation_id": "6e166e7f1a134581b8123e994c3ea4d5",
+  "backup": {
+    "graceful_application_stop_count": 4,
+    "backup_timer_stopped": true,
+    "force_kill": false,
+    "host_manifest_members": 7047,
+    "demo_manifest_members": 953,
+    "restored_members_match": true,
+    "sqlite_logical_restore_match_count": 5,
+    "verified_forward_ledgers": ["forward-observations.sqlite3"],
+    "rollback_archives_verified": 2
+  },
+  "installation": {
+    "source_members_verified": 954,
+    "installed_wheel_members_verified": 313,
+    "tracked_source_clean": true,
+    "egress_bytes_match_baseline": true,
+    "packages_compatible": 48,
+    "runtime_permission_audit_passed": true
+  },
+  "startup": {
+    "host_state": "paused",
+    "generation": 106,
+    "fast": false,
+    "concurrency": 1,
+    "demo_entry_enabled": false,
+    "active_application_services": 4,
+    "active_egress_services": 2,
+    "backup_timer_active": true,
+    "application_restarts": 0,
+    "demo_state": "ready",
+    "demo_positions": 0,
+    "demo_outside_orders": 0,
+    "demo_active_plans": 0,
+    "demo_reconciliation_dimensions": 7,
+    "host_and_reconciliation_age_ms_at_readback": [3290, 2178],
+    "forward_window_started": false,
+    "execution_policy": {
+      "notional_usdt": "500",
+      "limit_validity_hours": 5,
+      "stop_exit_mode": "market",
+      "min_net_rr": "1",
+      "stop_entry_limit_max_bps": "5",
+      "stop_entry_limit_max_risk_fraction": "0.1"
+    }
+  },
+  "space": {
+    "backup_start_available_bytes": 3098681344,
+    "backup_required_bytes": 2790293723,
+    "temporary_restore_copy_removed_after_manifest_recheck": true,
+    "free_before_restore_cleanup_bytes": 473407488,
+    "free_after_restore_cleanup_bytes": 1672237056,
+    "consistent_backups_and_rollback_archives_retained": true
+  },
+  "private_receipts": {
+    "directory": "/var/backups/pa-agent/releases/pa-vpa-upgrade-73d8bc7",
+    "backup-result.json": "7ddf1d0228441fbea52017d8639917e533670f9fc53fad34b4789b9ee5f0f49c",
+    "install-result.json": "084fc7babe196da21c974c60033a94064091ac314eb59eefbbd58b6740265c08",
+    "startup-result.json": "3332b1cd77f3c1be166dcdf4d32ef1a2893fcb9edd549d36feb3c50b37726d37"
+  }
+}
