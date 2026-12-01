@@ -1,0 +1,86 @@
+{
+  "local_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "candidate": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "environment": "okx_demo",
+  "instrument": "XAU-USDT-SWAP",
+  "max_entry_requests": 2,
+  "max_notional_per_entry_simulated_usdt": 50,
+  "depth_harness_sha256": "8187e48214d906f9475bea70667e9a939159a740aae6566273c645cf0b142298",
+  "passive_harness_sha256": "1bf83255959d0509b303fd9154554e70a32d53b23067e7b633e1e33e2fc2a1dd",
+  "depth_preflight": [
+    {
+      "case": "v01-73d8bc7-manual-partial-1-xau-depth",
+      "entry_requests": 0,
+      "refusal": "no_stable_shallow_level_under_cap",
+      "flat": true,
+      "receipt_sha256": "d5a2c0f3d210d8bff171dc9183d81d1895994b6f14e1f56d0e1ea60c15c6e24d"
+    },
+    {
+      "case": "v01-73d8bc7-manual-partial-2-xau-depth",
+      "entry_requests": 0,
+      "refusal": "no_stable_shallow_level_under_cap",
+      "flat": true,
+      "receipt_sha256": "203c975c7c84ea8e9689cb0d07bc09a78f7d610cf4bbf83effdf5440a66575fe"
+    }
+  ],
+  "public_depth_readback": {
+    "quote_checks": 24,
+    "quotes_within_15_bps": 24,
+    "max_book_to_ticker_difference_bps": "0.00",
+    "best_bid_quantity_range": ["9361", "9361"],
+    "stable_shallow_observations": 0
+  },
+  "inside_spread_entry": [
+    {
+      "case": "v01-73d8bc7-manual-partial-1-xau-passive",
+      "side": "sell",
+      "entry_requests": 1,
+      "limit": "3612.4",
+      "entry_book_spread_ticks": 17,
+      "inside_spread_at_last_book_read": true,
+      "notional_usdt": "46.9612",
+      "requested": "13",
+      "filled": "13",
+      "protected": "13",
+      "entry_fills_by_exchange_order_id": [{"quantity": "13", "time_ms": 1796144419702}],
+      "cleanup_filled": "13",
+      "protective_parent_final_state": "canceled",
+      "flat": true,
+      "receipt_sha256": "78d14c54ad961c21bb3167759705b77cd47f62f07fa484cd2f658949bfd3ee22"
+    },
+    {
+      "case": "v01-73d8bc7-manual-partial-2-xau-passive",
+      "side": "sell",
+      "entry_requests": 1,
+      "limit": "3615.4",
+      "entry_book_spread_ticks": 8,
+      "inside_spread_at_last_book_read": true,
+      "notional_usdt": "47.0002",
+      "requested": "13",
+      "filled": "13",
+      "protected": "13",
+      "entry_fills_by_exchange_order_id": [{"quantity": "13", "time_ms": 1796144590756}],
+      "cleanup_filled": "13",
+      "protective_parent_final_state": "canceled",
+      "flat": true,
+      "receipt_sha256": "a09bd2772a507f333df1c9d04c6409529a43e46460e0a5135ad40a0f896f2b35"
+    }
+  ],
+  "real_partial_entry_with_matching_protection_observed": false,
+  "unused_entry_requests": 0,
+  "after_round": {
+    "host_state": "paused",
+    "control_generation": 106,
+    "host_queued_running_unfinished": [0, 0, 0],
+    "demo_worker_active": true,
+    "demo_entry_enabled": false,
+    "mixed_exit_registry_present": false,
+    "demo_positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "reconciliation_dimensions_complete": 7,
+    "projection_ages_ms_host_reconciliation": [710, 6711],
+    "formal_forward_registry_present": false
+  }
+}

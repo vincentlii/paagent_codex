@@ -8,7 +8,7 @@ V03已在`bc9bb2b`复核三品种同批常驻调度记录。XAU与BTC等待、ET
 
 V02按两条自然完整链的本轮条件完成，已有三条实际完整链。标准性能统计仍待足量，BTC本窗资格分母0与实际完成一条分别记载。[收窗回执](evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json)
 
-V01手动补测已取得市价止损和限价止盈实际成交。最后两笔部分成交场景各全成及保护0.08张，受控退出并完成对账，部分成交后同量保护仍缺真实回执，两笔现场名额已用完。[止损回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [止盈回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [最后两笔部分成交场景](evidence/pa_vpa_v1_v01_73d8bc7_partial_offset.json)
+V01手动补测已取得市价止损和限价止盈实际成交。BTC两笔部分成交场景各全成及保护0.08张；XAU两笔价差内限价各只有一笔13张入场成交，均获同量保护并受控排空。部分成交后同量保护仍缺真实回执，XAU本轮两笔名额已用完。[止损回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [止盈回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [BTC补测回执](evidence/pa_vpa_v1_v01_73d8bc7_partial_offset.json) [XAU补测回执](evidence/pa_vpa_v1_v01_73d8bc7_xau_partial.json)
 
 ## 审查报告73个子项
 
