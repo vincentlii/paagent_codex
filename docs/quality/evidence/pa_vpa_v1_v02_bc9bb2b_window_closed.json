@@ -34,6 +34,15 @@
   "demo_active_plans": 0,
   "demo_reconciliation_dimensions": 7,
   "formal_forward_registry_present": false,
+  "quota_followup": {
+    "observed_utc": "2026-12-01T07:59:00Z",
+    "read_only_account_rate_limits": true,
+    "five_hour_used_percent": 100,
+    "five_hour_reset_utc": "2026-12-01T09:48:07Z",
+    "weekly_used_percent": 78,
+    "weekly_reset_utc": "2026-12-05T16:59:02Z",
+    "model_calls": 0
+  },
   "archive": "closed-window-mmh00sbe",
   "performance_sha256": "e2778b1c7fd9de84df5983b9e27ad72baa274aa2b96a021197a62398ab0b5987"
 }
