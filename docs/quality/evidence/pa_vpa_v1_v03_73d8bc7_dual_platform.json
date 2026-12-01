@@ -1,0 +1,19 @@
+{
+  "candidate": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "installed_vps_commit_at_check": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "source_files_verified_in_linux": 954,
+  "source_sha256": "b71531342030cfb62068f3bf0f58cff54fcfc46d175edb8668a5b5c5c83c919",
+  "wheel_sha256": "7ded57570399259742af06bf5c8f10774e78cf76e89ef0d05e6fb23d5a327c2a",
+  "wheel_runtime_file_count": 313,
+  "only_runtime_delta": "pa_agent/ai/factual_grounding.py",
+  "unchanged_uv_lock_sha256": "abb473d3bbf778633ac0e6c22ce04c4f5e3143fb426132f676659be6e414beed",
+  "windows": {"not_live_passed": 3016, "live_excluded": 7, "junit_sha256": "2b6c71e0dd6e4e208a4d9d4681d267c860d44baa7466a801c76749be95c35263"},
+  "ubuntu": {"python": "3.11.16", "not_live_passed": 3016, "live_excluded": 7, "junit_sha256": "2f0d0893b5321ef23f844a87472a1c9ab1c9ede09cc7968513c9c74c83702904"},
+  "critical_lint_passed_both": true,
+  "isolated_wheel_prompt_resources_and_nine_cli_verified_both": true,
+  "headless_without_qt_or_ict_verified_both": true,
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "linux_acceptance_network_namespace": "private_loopback_only",
+  "linux_temporary_trees_cleaned": true,
+  "new_candidate_installed_on_vps": false
+}
