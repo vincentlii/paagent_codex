@@ -1,0 +1,26 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "environment": "okx_demo_public_rest",
+  "headers": {"x-simulated-trading": "1"},
+  "methods": ["GET /api/v5/public/instruments", "GET /api/v5/market/books"],
+  "credentials_used": false,
+  "started_at_utc": "2026-12-01T12:32:20.498653Z",
+  "ended_at_utc": "2026-12-01T12:32:35.229864Z",
+  "cap_simulated_usdt": 50,
+  "accepted_max_book_age_ms": 5000,
+  "instruments": [
+    {"instrument": "BTC-USDT-SWAP", "fresh_samples": 8, "lot_contracts": "0.01", "min_contracts": "0.01", "contract_face": "0.01", "best_bid_size_usdt_range": [6.12, 72939.60], "best_ask_size_usdt_range": [6.12, 104.04], "bid_shallow_observations": 5, "ask_shallow_observations": 7, "cap_contracts_at_top": "0.08"},
+    {"instrument": "ETH-USDT-SWAP", "fresh_samples": 8, "lot_contracts": "0.01", "min_contracts": "0.01", "contract_face": "0.1", "best_bid_size_usdt_range": [8.55, 54969.49], "best_ask_size_usdt_range": [8.55, 62536.95], "bid_shallow_observations": 2, "ask_shallow_observations": 2, "cap_contracts_at_top": "0.29"},
+    {"instrument": "XAU-USDT-SWAP", "fresh_samples": 8, "lot_contracts": "1", "min_contracts": "1", "contract_face": "0.001", "best_bid_size_usdt_range": [194.79, 194.79], "best_ask_size_usdt_range": [106.63, 106.63], "bid_shallow_observations": 0, "ask_shallow_observations": 0, "cap_contracts_at_top": "13"}
+  ],
+  "shallow_rule": "A strictly positive best-level quantity can be exceeded by an exchange-valid lot within the notional cap at that level, using only a recent public snapshot.",
+  "evidence_limit": "Public quote depth supports scenario selection only. It does not establish matching priority, partial fills or any execution protection.",
+  "entry_requests_sent": 0,
+  "maintenance_upload": {
+    "archive": "pa-vpa-maintenance-73d8bc7.zip",
+    "bytes": 10396042,
+    "sha256": "24830cbb9d2c950d899d2540d8ce07cd404b5521528d14e10264ce60fad9b7df",
+    "vps_home_staging_verified": true,
+    "installed": false
+  }
+}
