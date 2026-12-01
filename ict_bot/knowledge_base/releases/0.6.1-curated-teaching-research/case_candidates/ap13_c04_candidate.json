@@ -1,0 +1,215 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP13-C04-NOCHART-20261030",
+  "title": "SIBI回撤超过50%仍可在完整背景中反转，中点不是统一失效线",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP13-C04",
+  "source_case_sha256": "1d088ee7ae638b60bacc7e9e09516bd6c97b19871c354eb09ae0c806a3f6c072",
+  "source_family": "AP13-SIBI-BEAR-PAIR",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP13-K08"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP08-K02",
+    "AP03-K08"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP08-K02",
+    "AP13-K08"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP08-K02": "ffb9dedf65ffe3aa2e32e3170ead89ac4058aba6329b4ca33ba3c0dcc8825953",
+    "AP13-K08": "4f182b1723d2e95353517f91e9d84b20c8937867aa49a228eb41a02b1bf72cda"
+  },
+  "source_review": {
+    "video_id": "AP13-VIDEO-LOCAL",
+    "video_sha256": "8b7b73bf99cc2bbb0148ea16f2849d3e0f15cb6f922df32b9ed0ba72ac1f999b",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP13-SUB-ZH",
+    "subtitle_source_sha256": "dfaee995d8ba8a07083e0bb0f22be5acf80b80d2637c11a156f26599a211d44e",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap13/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap13/transcript_index.jsonl",
+    "subtitle_index_sha256": "83e8b16e5c87f58b85f802b7b716d495b6886450479299275ef8901eae38f4c2",
+    "subtitle_cue_range": [
+      253,
+      285
+    ],
+    "subtitle_cues_read": 33,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP13-T0261",
+      "AP13-T0262",
+      "AP13-T0265",
+      "AP13-T0274",
+      "AP13-T0275",
+      "AP13-T0276",
+      "AP13-T0277",
+      "AP13-T0278",
+      "AP13-T0279",
+      "AP13-T0284",
+      "AP13-T0285"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP13-F0820",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap13/frames/f0820.jpg",
+        "sha256": "556cc4ef7b364f89908d9a17f445f08bbb6957fdeded39e510c848b15d02eb4b",
+        "video_time_ms": 820019,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP13 all 838 translated cues (567 in ten case ranges, 271 shared context), all 24 current effective unit bodies/conditions/limits/misuse, all five lesson audits; viewed all ten original case frames. Existing reading corrections retained without new original audio or continuous video certification."
+  },
+  "context_and_object_identity": [
+    "820秒左右蓝SIBI/50%虚线与底部红SSL，均属同一事后并排案例。"
+  ],
+  "observed_source_sequence": [
+    "HTF巨阴形成SIBI。",
+    "回撤超过50%入区。",
+    "LTF高点反向位移并向折价SSL。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        253,
+        285
+      ],
+      "claim": "HTF巨阴留SIBI，回撤超过其中点；LTF买方到POI形成高并反向下位移，向折价侧卖方池。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先有看跌HTF和具体SIBI，超过50%本身不自动否定或确认；还需实际高点/反向交付。"
+  ],
+  "invalidation_and_management": [
+    "持续上行或所选POI失败需重评，不能用本例允许无限越线或替代具体结构保护。"
+  ],
+  "transferable_conditions": [
+    "先有看跌HTF和具体SIBI，超过50%本身不自动否定或确认；还需实际高点/反向交付。",
+    "持续上行或所选POI失败需重评，不能用本例允许无限越线或替代具体结构保护。"
+  ],
+  "no_chart_fact_requirements": [
+    "SIBI形成/边界/中点明确对象，HTF目标及回访后LTF关键高低/反向位移时序。"
+  ],
+  "unrecoverable_from_source": [
+    "教学事后并排图；没有实际成交审计。",
+    "未显示的品种、日期、精确周期、时区和订单价格保持unknown。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP08-X01",
+      "AP08-X02",
+      "AP08-X03",
+      "AP08-X04",
+      "AP08-X90",
+      "AP08-X91",
+      "AP13-X01",
+      "AP13-X02",
+      "AP13-X03",
+      "AP13-X04",
+      "AP13-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP13现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "价格超过SIBI50%后持续上行穿区，没有向下交付。",
+      "reasoning_effect": "超过中点不自动失效也不自动安全，需原背景和真实反证；不得无限容错。"
+    }
+  ],
+  "excluded_inferences": [
+    "不从50%定精确入场/止损、不把后续SSL触达变已审收益。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_higher_lower_program_time_and_confirmation_scope_plus_specific_array_definition_not_source_completed_entry_system",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 838,
+    "actual_case_cue_range": [
+      253,
+      285
+    ],
+    "actual_case_cue_count": 33,
+    "actual_viewed_frame_ids": [
+      "AP13-F0820"
+    ],
+    "scope": "independent_full_lesson_cues_24_effective_units_selected_complete_dependencies_current_audits_and_all_10_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

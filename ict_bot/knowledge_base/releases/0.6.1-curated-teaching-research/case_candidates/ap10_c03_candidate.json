@@ -1,0 +1,181 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP10-C03-NOCHART-20261029",
+  "title": "Breaker与SIBI重合不等于独立加分，后续参与仍核确认和目标空间",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP10-C03",
+  "source_case_sha256": "88d370808912d6d982db50840d1fe821e06d0a254d9c5268b8e1944441cad0ad",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP10-K10",
+    "AP10-K11"
+  ],
+  "requires_unit_ids": [
+    "AP09-K01",
+    "AP10-K01",
+    "AP10-K10",
+    "AP10-K11"
+  ],
+  "source_unit_sha256": {
+    "AP09-K01": "19de1dd7e098118d1b4ba844bdc23223bb5096a6169b2fce16924fec75c72666",
+    "AP10-K01": "e3ff507785fb393d2528e1674702d3f63c80a2ad08f95e068dd0baac7aa13bef",
+    "AP10-K10": "5ffe38083cda5961ca47c673eb5193f11311f60b11fb6479ec8bfb92602d3ec3",
+    "AP10-K11": "d76c458139d3399e461dd1a3234086d5d401b57986a6553e62faf8da480d196c"
+  },
+  "source_review": {
+    "video_id": "AP10-VIDEO-LOCAL",
+    "video_sha256": "09893a4d9e5fa76a9a19d9d85fb789623ced858b9a066f97e4b253d8ca9d8f06",
+    "subtitle_source_id": "AP10-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap10/transcript_index.jsonl",
+    "subtitle_index_sha256": "c14df570f4252288beae51d2111bbfbbd1016aa6eae9d793dfae3f46f0ff8a47",
+    "subtitle_cue_range": [
+      203,
+      256
+    ],
+    "subtitle_cues_read": 54,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP10-T0204",
+      "AP10-T0205",
+      "AP10-T0217",
+      "AP10-T0220",
+      "AP10-T0221",
+      "AP10-T0228",
+      "AP10-T0229",
+      "AP10-T0239",
+      "AP10-T0240",
+      "AP10-T0241",
+      "AP10-T0251",
+      "AP10-T0252",
+      "AP10-T0253",
+      "AP10-T0254",
+      "AP10-T0255"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP10-F0720",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0720.jpg",
+        "sha256": "e8569a6b6ed9356cd079272f8b910ef31819b3879e9488a5e578476525a4dd21",
+        "video_time_ms": 720019,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "历史事后图有左侧下行与反弹后磨高，上方粉色与蓝色叠加区域、更低蓝色后续区，右侧完整跌至18945.50附近；May03顶部是发布戳，不认证交易日，末价不是计划目标或成交。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "本case完整cue逐条读取，实际看所列原尺寸既有关键帧；非连续播放、原音认证或逐句精确同步。"
+  },
+  "context": [
+    "同一看跌论点内，曲线左侧慢磨上行、形成更高高后有向下位移；回撤叠加区或后续失衡是候选参与方式。",
+    "个人舒服度只解释为何等待更多确认，不替代技术前提或改方向。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP10-F0720",
+      "observation": "历史事后图有左侧下行与反弹后磨高，上方粉色与蓝色叠加区域、更低蓝色后续区，右侧完整跌至18945.50附近；May03顶部是发布戳，不认证交易日，末价不是计划目标或成交。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "同一看跌论点内，曲线左侧慢磨上行、形成更高高后有向下位移；回撤叠加区或后续失衡是候选参与方式。",
+      "个人舒服度只解释为何等待更多确认，不替代技术前提或改方向。"
+    ],
+    "hindsight_separation": "教学示意/事后图完整路径与当前事实分开；没有原始OHLC或标注时点，不能由右侧结果生成事前参与。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        203,
+        230
+      ],
+      "claim": "作者允许不同合理标记；若不信早期低风险卖，可等原论点里的下一次反向位移/新失衡，示例慢上行后更高高并大棒向下。"
+    },
+    {
+      "cue_range": [
+        231,
+        256
+      ],
+      "claim": "Breaker与同结构内SIBI重合可共同研究；错过者可等下一失衡及回撤，所选高为风险参照，但须保留A到B及剩余空间，左曲线影响右侧。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "重合须真实来自同一结构及交付段，不能把相同价格信息当多个独立统计证据。",
+    "后入需新增确认和仍有空间，不因更晚就一定更安全。"
+  ],
+  "invalidation_and_management": [
+    "原区域不再阻力、所选高/背景被反向证据损害时，叠加形状不提供继续资格。",
+    "目标空间已耗尽，不能用新缺口自动授权再入场。",
+    "源只示意对应结构高上的保护，不提供统一点数/数量/订单TTL。",
+    "第一次没参与与已有单管理分开，后续位置不是自动加仓。"
+  ],
+  "transferable_conditions": [
+    "相同论点下保留可等待后续机会，不为FOMO追价。",
+    "列出重合区域的共同来源及相互依赖，而非机械共振评分。"
+  ],
+  "no_chart_fact_requirements": [
+    "原市场/周期/来源、cutoff、原POI/DOL及相关结构形成的原始factID和最早可知时间。",
+    "三棒几何在完成后可复算，但关键性、位置价值、回测确认和失效层级归LLM，不由程序命名。",
+    "相同论点多个相关区间的上下层级、配对同尺度同步数据、剩余空间与实际保护/费用状态分别提供。"
+  ],
+  "unrecoverable_from_source": [
+    "仅1张本次看过的关键帧，完整先后来自cue，不声称连续视觉复核。",
+    "无原始OHLC、认证市场/日期/周期、真实订单或后入与早入的样本外收益比较。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_ap10_audit_ids": [
+      "AP10-X01",
+      "AP10-X02",
+      "AP10-X03",
+      "AP10-X04",
+      "AP10-X05",
+      "AP10-X90",
+      "AP10-X91"
+    ],
+    "scope_audit_ids": [
+      "AP10-X01",
+      "AP10-X02",
+      "AP10-X03",
+      "AP10-X04",
+      "AP10-X05"
+    ],
+    "timing_audit_ids": [
+      "AP10-X90",
+      "AP10-X91"
+    ],
+    "no_status_upgrade": "AP10-X01只校522/536秒C02具体SIBI对象，不全库CB替换；本批不恢复旧误词、不补BPR算法。X02保留绿棒示意非普遍必要条件；X03/X04分别保留具体跨周期与非唯一锚语境，不混入本例阈值。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "Breaker与SIBI叠加相同，但前方原目标很近。",
+      "reasoning_effect": "不能靠重合继续追入，应重评空间。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "更晚失衡出现，但原看跌论点已失效。",
+      "reasoning_effect": "不能以等待更多确认名义忽略背景变化。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把粉/蓝区重合计作独立概率加成，不直接生成二次入场或加仓。",
+    "不把18945.50末价或May03发布戳填成目标/成交或行情日期。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

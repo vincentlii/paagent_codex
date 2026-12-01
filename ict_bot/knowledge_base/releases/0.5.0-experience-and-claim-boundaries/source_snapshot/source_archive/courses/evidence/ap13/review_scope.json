@@ -1,0 +1,34 @@
+{
+  "all_cues_read": true,
+  "cue_count": 838,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    130,
+    300,
+    505,
+    700,
+    820,
+    1050,
+    1330,
+    1510,
+    1560,
+    1630,
+    1810,
+    1940,
+    2100,
+    2290,
+    2450
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音，未认证官方等价。",
+    "346条fraction歧义保留，无invalid cue。",
+    "作者延后的BPR、跨市场完整确认及价格网格选择不能由常识补齐。",
+    "原图未标明的市场日期、周期及实际SL/TP保持unknown。"
+  ]
+}

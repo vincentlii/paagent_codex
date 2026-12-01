@@ -1,0 +1,19 @@
+{
+  "episode": 3,
+  "video_name": "【Frank369二创】宙斯2025 003 精准算法 3 溢价折价阵列 [2025-11-23 T7RJQO15eSc].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 003 精准算法 3 溢价折价阵列.srt",
+  "video_sha256": "feb6757e7fafaa6aa8d449906647e5d3c25a43838ab2deb02673e1c366315ce9",
+  "subtitle_sha256": "0e77ae3612a04d64415abd54b90de4c26539fd51cb863bff96b35edefe6cf106",
+  "video_bytes": 31853942,
+  "subtitle_bytes": 43780,
+  "duration_ms": 1726380,
+  "fps": 24.0,
+  "cue_count": 556,
+  "invalid_cues": [
+    1
+  ],
+  "ambiguous_fraction_cues": 171,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

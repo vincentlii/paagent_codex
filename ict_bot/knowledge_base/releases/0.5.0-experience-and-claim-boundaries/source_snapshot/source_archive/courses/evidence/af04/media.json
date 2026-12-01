@@ -1,0 +1,19 @@
+{
+  "episode": 4,
+  "video_name": "【宙斯2024】 4 · 算法基础 4 · 应用 [2025-11-17 KHD00xSuyBI].mp4",
+  "subtitle_name": "【宙斯2024】 4 · 算法基础 4 · 应用 [2025-11-17 KHD00xSuyBI].srt",
+  "video_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+  "subtitle_sha256": "40f31481f72891628118dac0645c06320c060006524b1b1acce647b856a2a28e",
+  "video_bytes": 42460239,
+  "subtitle_bytes": 67226,
+  "duration_ms": 2632080,
+  "fps": 24.0,
+  "cue_count": 935,
+  "invalid_cues": [
+    935
+  ],
+  "ambiguous_fraction_cues": 320,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

@@ -1,0 +1,19 @@
+{
+  "episode": 5,
+  "video_name": "【宙斯2024】 5 · 算法基础 5 · 增补 [2025-11-17 S_zFxSFD0IY].mp4",
+  "subtitle_name": "【宙斯2024】 5 · 算法基础 5 · 增补 [2025-11-17 S_zFxSFD0IY].srt",
+  "video_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+  "subtitle_sha256": "096af77af0c4590d06016e6658a7a5f5ba9b503d4c6fd23e9efec67a2c39d5ae",
+  "video_bytes": 61093237,
+  "subtitle_bytes": 86444,
+  "duration_ms": 3599750,
+  "fps": 24.0,
+  "cue_count": 1182,
+  "invalid_cues": [
+    1
+  ],
+  "ambiguous_fraction_cues": 379,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

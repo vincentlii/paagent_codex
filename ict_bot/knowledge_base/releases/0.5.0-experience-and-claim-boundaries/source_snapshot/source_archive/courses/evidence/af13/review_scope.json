@@ -1,0 +1,38 @@
+{
+  "all_cues_read": true,
+  "cue_count": 783,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    120,
+    540
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音；专业缩写、口语绝对论断保留译文边界。",
+    "全课概览只见作者出镜；2张原尺寸帧确认载体，无市场图，不创建行情案例。",
+    "美元风险和月收入仅是个人经历/假设/激励，无账户规模、费用或收益审计。",
+    "第2—10集模型先修与第14课风险风格可由主Agent进一步连接；没有心理规则自动化授权。"
+  ],
+  "preparation_scope": "前制作Agent已通读全部cue、查看全部概览接触表及所列原尺寸帧；本续接依据该交接保留制作范围，不声称独立重复完成全课阅读。",
+  "continuation_verification": {
+    "cues_rechecked": [
+      [
+        241,
+        271
+      ],
+      [
+        611,
+        620
+      ]
+    ],
+    "full_resolution_frames_rechecked_seconds": [
+      540
+    ],
+    "audio_checked": false,
+    "scope": "检查生成稿、关键cue/画面、全cue结构覆盖、非空边界字段、引用及本地图像hash；未重复通看全视频或听原音。"
+  }
+}

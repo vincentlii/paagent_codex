@@ -1,0 +1,344 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF15-C05-NOCHART-20261029",
+  "title": "大区间内部可有小范围机会，但层级选择不能免背景或SMT",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF15-C05",
+  "source_case_sha256": "191c908de07f65b2594ee8decd91ad26e573a56d3d30493b5862e9b0ae604a5a",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF15-K18",
+    "AF15-K19"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K12",
+    "AF01-K13",
+    "AF08-K03",
+    "AF15-K18",
+    "AF15-K19"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K12": "f8eebe2a1e8ff3e12490a42fada8e206357464b030dab5323aaf9e226f1858e7",
+    "AF01-K13": "87b4158b14b1ba2d2a3f1c6ad1bd1150f70f671ee0eae3c383a6b689f0371be9",
+    "AF08-K03": "c22a5e450c953ba27e9ee71c1dd2b6e08ef888dcd2d6c1ec1391edd37acba3b6",
+    "AF15-K18": "e66c1b9eefbe414a131f6fa6a181d4a3e07f4dfebf50894965ce3f1f5fc2c318",
+    "AF15-K19": "4db96a984b47ca585de5edbcbbaca5b48d95a7ee361a29e5e6da77c0b097c73f"
+  },
+  "source_review": {
+    "video_id": "AF15-VIDEO-LOCAL",
+    "video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+    "subtitle_source_id": "AF15-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af15/transcript_index.jsonl",
+    "subtitle_index_sha256": "6ae50275a7da7a45a1f057fb06bf424406028567bea43937bfeedd4c38a7fadb",
+    "subtitle_cue_range": [
+      524,
+      557
+    ],
+    "subtitle_cues_read": 34,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF15-T0525",
+      "AF15-T0526",
+      "AF15-T0527",
+      "AF15-T0529",
+      "AF15-T0530",
+      "AF15-T0531",
+      "AF15-T0535",
+      "AF15-T0536",
+      "AF15-T0540",
+      "AF15-T0541",
+      "AF15-T0543",
+      "AF15-T0544",
+      "AF15-T0545",
+      "AF15-T0555",
+      "AF15-T0556"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF15-F1440",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f1440.jpg",
+        "sha256": "25b1ee47ef6095713db65914a8d279926b51f190568068776a8d35a5467a199e",
+        "video_time_ms": 1440000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "原尺寸可读Stefano提问同时涉及SMT必要性及0,25,50,75,100 full figure numbers，属于提问而非作者回答。"
+      },
+      {
+        "id": "AF15-F1500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f1500.jpg",
+        "sha256": "cbf9ecb331cc58627acf82417bf8ccb7dee24ff7dcb528e616d80f0f5d32df9f",
+        "video_time_ms": 1500000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "仅上方100、中间50、下方0三线，上端粉红区、下端绿色区，无蜡烛、市场、价格单位或时间轴；没有四分位线和精确层级算法。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读取34条本case字幕并原尺寸查看两帧；没有连续播放、原音核验或逐句精确同步。"
+  },
+  "context": [
+    "原问同时涉及SMT与价格层级，作者回答重心是范围中可以再嵌套范围，不能抽出省略的yes/no作为免SMT。",
+    "已有方向、位置、范围身份及相应确认，才讨论大范围内部潜在参与；不是从任意小范围制造机会。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF15-F1440",
+      "observation": "原尺寸可读Stefano提问同时涉及SMT必要性及0,25,50,75,100 full figure numbers，属于提问而非作者回答。"
+    },
+    {
+      "frame_id": "AF15-F1500",
+      "observation": "仅上方100、中间50、下方0三线，上端粉红区、下端绿色区，无蜡烛、市场、价格单位或时间轴；没有四分位线和精确层级算法。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "方向背景、小范围身份及来源所需SMT/时间/确认仍须独立说明。"
+    ],
+    "hindsight_separation": "两帧为问题截图与基础范围简图，不含可因果重放行情，也不提供当时的结构标签或订单。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        524,
+        544
+      ],
+      "claim": "作者主要说明未到大范围外缘就反转不自动低概率，因为内部层级仍可形成更小范围；在原看涨预期中可讨论延续，但这不是免SMT声明。"
+    },
+    {
+      "cue_range": [
+        545,
+        551
+      ],
+      "claim": "继续记录触及哪个层级及精确转折，让层级对象可回查，不能事后随意画范围。"
+    },
+    {
+      "cue_range": [
+        552,
+        557
+      ],
+      "claim": "0/50/100简图是可调整的基础说明，上端找空/下端找多依整体背景和确认，不是价格等于固定数字即下单。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先说明方向和范围层级，再核小范围为何重要、何时可知及当前确认。",
+    "同一较大范围内部位置可能延续、盘整或失败；只看到小范围不足以判定交易。"
+  ],
+  "invalidation_and_management": [
+    "小范围无来源身份或仅依赖未来走势画出时，不能支撑本次计划。",
+    "必要SMT/背景/确认缺失不能用“内部范围也可以”跳过。",
+    "本段没有SL/TP、数量或持仓管理协议；范围端点不自动生成订单和保护。"
+  ],
+  "transferable_conditions": [
+    "把大/小范围的身份、边界、方向、形成顺序与可知时点分别记录，再评价相互关系。",
+    "区别未达大外缘与没有位置依据；前者不直接否决所有内部机会，后者不能补造。"
+  ],
+  "no_chart_fact_requirements": [
+    "可回查的所选大/小窗口、原始事实ID、真实价格边界、方向基准及最早可知时点。",
+    "背景目标、配对适用性/同步事实、TOI及确认由LLM依据完整来源综合解释。",
+    "程序可测位置/距离/重叠，不自动挑最有利小区间或判其有效。"
+  ],
+  "unrecoverable_from_source": [
+    "百分比与full figure numbers的价格单位/映射未完整展开；没有统一小范围发现算法。",
+    "无原始OHLC、市场、日期、订单、annotation known_at或校准概率。",
+    "不能从本例上100下0方向覆盖其他示意的不同坐标方向，不能解决AF15-X03的CSD百分位疑义。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AF01-K12"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X06"
+    ],
+    "claim_boundaries": [
+      {
+        "id": "AF01-X05",
+        "known_claims": [
+          "本段比较同一范围内买卖交付及回访顺序"
+        ],
+        "unknown_claims": [
+          "CB的可靠完整原词"
+        ],
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "priority": "lexical",
+        "excluded_inferences": [
+          "不能把本句CB全局替换为SIBI或BPR"
+        ],
+        "evidence_needed": [
+          "原版同段清晰音频及讲者指向的具体区域"
+        ],
+        "affected_unit_ids": [
+          "AF01-K10"
+        ],
+        "usable_scope": "本段比较同一范围内买卖交付及回访顺序。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原版同段清晰音频及讲者指向的具体区域；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0515.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0620.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "c4e0c61b97ab9342e478ad287a2befe6998b2c8da57fdf12dbff50271fd76237",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF01",
+        "source_cue_range": [
+          201,
+          218
+        ]
+      },
+      {
+        "id": "AF01-X06",
+        "known_claims": [
+          "图标Failure Swing且过程为看涨Mitigation",
+          "对应ASR另有bearish FVG语境"
+        ],
+        "unknown_claims": [
+          "中文BPR和英文CB所对应的确切原词"
+        ],
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能以本句把BPR定义为任何单一失衡"
+        ],
+        "evidence_needed": [
+          "原音此句和前后解释，确认指针对象及原词而非只重跑ASR"
+        ],
+        "affected_unit_ids": [
+          "AF01-K12"
+        ],
+        "usable_scope": "图标Failure Swing且过程为看涨Mitigation；对应ASR另有bearish FVG语境。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原音此句和前后解释，确认指针对象及原词而非只重跑ASR；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X06"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "06578aa0606771820deffbae556d80e5f47bd32c44b19572eab758dc6c6f1349",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF01",
+        "source_cue_range": [
+          260,
+          262
+        ]
+      }
+    ],
+    "current_af15_audit_ids": [
+      "AF15-X01",
+      "AF15-X02",
+      "AF15-X03",
+      "AF15-X04",
+      "AF15-X05",
+      "AF15-X06",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "scope_audit_ids": [
+      "AF15-X05"
+    ],
+    "scope_constraint": "resolved_scope是本段回答价格层级的阅读限制，不是原音修订或免SMT证据；不回写转录。",
+    "timing_audit_ids": [
+      "AF15-X01",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "no_status_upgrade": "依赖AF01缩写主张及当前阅读修订继续保留；本例不关闭AF15-X03或任何62项未决。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "在大范围内任取一个小范围，但没有已知边界依据或确认。",
+      "reasoning_effect": "不能由嵌套性自动判断有效POI或入场。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "内部位置看似合适，但模型所需同步SMT缺失。",
+      "reasoning_effect": "不能抽取yes/no跳过该必要前提。"
+    }
+  ],
+  "excluded_inferences": [
+    "不固定0/25/50/75/100作跨资产价格步长或自动交易阈值。",
+    "不把内部反转不自动低概率转写为高概率/胜率数值。",
+    "不凭结果调整范围以使当前价格永远在适宜端部。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

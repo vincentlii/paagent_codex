@@ -1,0 +1,111 @@
+{
+  "schema_version": "ict_code_capabilities_v1",
+  "date": "2026-10-31",
+  "new_feature_implemented_by_this_audit": false,
+  "rows": [
+    {
+      "id": "causal_packet",
+      "status": "implemented_local",
+      "file": "pa_agent/ict_bot/snapshot.py",
+      "symbol": "build_packet",
+      "scope": "同源/闭盘/截止/known_at/原始十进制及fact身份；OHLC不证明机构订单或柱内路径。",
+      "source_file_sha256": "b167c6a647f07031d758b2ab3630034e9f23b2e66a7886c1e0adc57db3678f18"
+    },
+    {
+      "id": "selected_window_measurement",
+      "status": "implemented_local",
+      "file": "pa_agent/ict_bot/measurements.py",
+      "symbol": "measure_window",
+      "scope": "对已指定连续同流窗口计算极值/距离/指定价相对关系；不选择重要锚点。",
+      "source_file_sha256": "5309ffe783b39bca847b7c71b70835b8a9834054366f53e634d0cb7a7f1b823c"
+    },
+    {
+      "id": "cross_window_relationship",
+      "status": "implemented_local",
+      "file": "pa_agent/ict_bot/measurements.py",
+      "symbol": "compare_windows",
+      "scope": "时间/同标的价区关系；跨市场不比价格刻度，时间相同不等有效SMT。",
+      "source_file_sha256": "5309ffe783b39bca847b7c71b70835b8a9834054366f53e634d0cb7a7f1b823c"
+    },
+    {
+      "id": "calendar_conversion",
+      "status": "partial_local",
+      "file": "pa_agent/ict_bot/calendar.py",
+      "symbol": "session_for",
+      "scope": "以真实文件实际API为准；项目2026纽约研究日历/DST不是OKX交易时间或作者唯一时表。",
+      "source_file_sha256": "96966442f19d1a6545a4f80fd06aa18e464df6b6efa944692da3b987c70efcda"
+    },
+    {
+      "id": "local_order_geometry",
+      "status": "partial_local",
+      "file": "pa_agent/ict_bot/decision.py",
+      "symbol": "validate_decision",
+      "scope": "只含本地限价几何/标准数量模拟数学，不是完整tick/lot/账户费用/风险金额适配。",
+      "source_file_sha256": "c11145e0a64f912ec6e5e7e8781bba5ca5f7a8240c461f8dcf02448830768b22"
+    },
+    {
+      "id": "local_management_contract",
+      "status": "partial_local",
+      "file": "pa_agent/ict_bot/decision.py",
+      "symbol": "Management",
+      "scope": "hold/cancel/exit/reduce/amend_stop；需计划id/revision；不支持add。",
+      "source_file_sha256": "c11145e0a64f912ec6e5e7e8781bba5ca5f7a8240c461f8dcf02448830768b22"
+    },
+    {
+      "id": "local_protection",
+      "status": "implemented_local_simulation_only",
+      "file": "pa_agent/ict_bot/simulation.py",
+      "symbol": "Simulation.advance",
+      "scope": "本地模拟先推进已授权保护，路径歧义不计确定成交；没有交易所保护权限。",
+      "source_file_sha256": "cc06f739fd781ec0962a9a4f60dc5e9cbc3feeddb71aeba0bf325fd157ef6a69"
+    },
+    {
+      "id": "event_recording",
+      "status": "implemented_local",
+      "file": "pa_agent/ict_bot/service.py",
+      "symbol": "Journal",
+      "scope": "记录原稿、计划/管理事件和失败；恢复/对账限制独立保留。",
+      "source_file_sha256": "e72eef15b7612103c9ae593e75836a3b928e80ab916c0734296e53770a9362f8"
+    },
+    {
+      "id": "geometric_fvg_candidate",
+      "status": "not_implemented_no_signal_authority",
+      "file": "pa_agent/ict_bot/measurements.py",
+      "symbol": null,
+      "scope": "允许未来按明确几何公式和known_at实现候选，不代表本轮已实现或有效FVG。",
+      "source_file_sha256": "5309ffe783b39bca847b7c71b70835b8a9834054366f53e634d0cb7a7f1b823c"
+    },
+    {
+      "id": "causal_pivot_candidate",
+      "status": "not_implemented_no_signal_authority",
+      "file": "pa_agent/ict_bot/measurements.py",
+      "symbol": null,
+      "scope": "未来明确左右确认规则才可机械计算；origin/confirmation/known_at分开，重要性仍LLM。",
+      "source_file_sha256": "5309ffe783b39bca847b7c71b70835b8a9834054366f53e634d0cb7a7f1b823c"
+    },
+    {
+      "id": "broker_execution_adapter",
+      "status": "not_implemented",
+      "file": "pa_agent/ict_bot/service.py",
+      "symbol": null,
+      "scope": "需N9动态规格、成本、账户互斥、提交/部分成交/撤改/保护/断线对账。",
+      "source_file_sha256": "e72eef15b7612103c9ae593e75836a3b928e80ab916c0734296e53770a9362f8"
+    },
+    {
+      "id": "subminute_observation",
+      "status": "not_supported",
+      "file": "pa_agent/ict_bot/market.py",
+      "symbol": "API_BARS",
+      "scope": "当前1m/5m/15m/1h/4h/UTC日，不插值15秒。",
+      "source_file_sha256": "0ad92ed9842446adffb787a7f59dcce92b25c2f6f6dfe7da38f5ec201fdd570c"
+    },
+    {
+      "id": "correlated_pair_applicability",
+      "status": "not_verified",
+      "file": "ict_bot/work/market_applicability_20261029/REVIEW.md",
+      "symbol": null,
+      "scope": "US100/US500相同时戳和走势相似不证明宙斯原市场SMT可迁移。",
+      "source_file_sha256": "67ee978df0e98fd15d211e669bbec2addf4a9828ea8897096bc9235d8534d951"
+    }
+  ]
+}

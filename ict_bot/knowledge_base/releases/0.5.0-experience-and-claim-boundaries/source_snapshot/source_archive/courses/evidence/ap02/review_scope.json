@@ -1,0 +1,34 @@
+{
+  "all_cues_read": true,
+  "cue_count": 640,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    285,
+    355,
+    485,
+    650,
+    840,
+    950,
+    1020,
+    1080,
+    1260,
+    1380,
+    1530,
+    1620,
+    1710,
+    1770,
+    1860
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "图内市场合约/数据源不完整，不重建交易收益；图上2025-02-27为发布标注，非所有行情发生日。",
+    "时区为纽约，DST及跨市场时段适配未补；NFP/四周示意不能替代真实日历。",
+    "本课字幕名没有ID，视频名ID仅载体关联，不认证原版。",
+    "SMR、宏时间、TGIF全条件及预测价格系列仍需补来源；原音未听。",
+    "首cue超界及时间分位歧义保留。"
+  ]
+}

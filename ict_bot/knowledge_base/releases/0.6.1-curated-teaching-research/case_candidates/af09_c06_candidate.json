@@ -1,0 +1,682 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF09-C06-NOCHART-20261030",
+  "title": "嵌套范围与左侧压制共同筛选参与；18500未转新底时保留退出",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_conditional_teaching_with_explicit_source_limits",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF09-C06",
+  "source_case_sha256": "9de263d0da3ad3e0d61f72fc533551805c63f3651dc6d40af1482c7acc16bc5d",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF09-K21",
+    "AF09-K22",
+    "AF09-K23",
+    "AF09-K24",
+    "AF09-K25"
+  ],
+  "additional_context_unit_ids": [
+    "AF09-K01",
+    "AF09-K26"
+  ],
+  "additional_context_basis": "explicit_editorial_context_not_recovered_spoken_content_or_new_author_trading_rule",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K07",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K15",
+    "AF01-K16",
+    "AF01-K17",
+    "AF01-K26",
+    "AF01-K27",
+    "AF09-K01",
+    "AF09-K21",
+    "AF09-K22",
+    "AF09-K23",
+    "AF09-K24",
+    "AF09-K25",
+    "AF09-K26"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K07": "0606878510cd5e934eea6ebf0b48d5b3a9737c840297fadfa942befcdd4a36de",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K15": "c9e410c2109b5ab7ed28fc5ee050e5d5b7b87a969a922e34b023873e7cd45f8d",
+    "AF01-K16": "02ff6a2b89b4c40733d3d8220608df10984be0f1907968f2df2eebe32569fb1e",
+    "AF01-K17": "f074f490205ab0d5e3be5124cc187abd48bb946566eeb80107b33306b0db3002",
+    "AF01-K26": "3de16f7d9892873399c77f76f4bd95c38ba8f98ac3a840171930b96bf45b4816",
+    "AF01-K27": "ae6ff587a1355c40fb5b74aefd1bcd7e01f58063fbd54a826c228c449a39db9e",
+    "AF09-K01": "b1d0bf0d47fa38d08f76b0f867f50f07bd61040f7913855f3f8f4f707199529a",
+    "AF09-K21": "7e8fe1bc70e8cef2691b0aa4ba176a4dbb214422b19d026c055b5e820db8f32b",
+    "AF09-K22": "cc4b33a368e5480c2df27164ce38daa40b8b55eac65e7049217278ed01aeb324",
+    "AF09-K23": "ed8e7428a117cc07de1c2ff1fd2949d2cbbf67b6ce2ab6db7498467f1a691f9f",
+    "AF09-K24": "ae61f265d57774f302cf73d07fe7b3fa97d2567ccd3fb39d480c7570ef9a5005",
+    "AF09-K25": "7dcc9163c88cb61255eb2908849044c70aa2b7a873f2ed5b00cc1c7468340e9b",
+    "AF09-K26": "d67ff32948b4c726e04e9f0b9474917ec466d8dfbafc3f5ab8119d31588e8cfc"
+  },
+  "source_review": {
+    "video_id": "AF09-VIDEO-LOCAL",
+    "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AF09-SUB-ZH",
+    "subtitle_source_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af09/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af09/transcript_index.jsonl",
+    "subtitle_index_sha256": "0d351bdcc2c7d0385070a69280a51e7ee84f3f9bfcfe85beb40f2ed169e9ccf3",
+    "subtitle_cue_range": [
+      618,
+      759
+    ],
+    "subtitle_cues_read": 142,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF09-T0618",
+      "AF09-T0619",
+      "AF09-T0623",
+      "AF09-T0624",
+      "AF09-T0625",
+      "AF09-T0626",
+      "AF09-T0631",
+      "AF09-T0632",
+      "AF09-T0633",
+      "AF09-T0634",
+      "AF09-T0635",
+      "AF09-T0636",
+      "AF09-T0638",
+      "AF09-T0639",
+      "AF09-T0640",
+      "AF09-T0641",
+      "AF09-T0642",
+      "AF09-T0643",
+      "AF09-T0644",
+      "AF09-T0645",
+      "AF09-T0653",
+      "AF09-T0654",
+      "AF09-T0656",
+      "AF09-T0658",
+      "AF09-T0659",
+      "AF09-T0662",
+      "AF09-T0663",
+      "AF09-T0664",
+      "AF09-T0666",
+      "AF09-T0667",
+      "AF09-T0672",
+      "AF09-T0673",
+      "AF09-T0678",
+      "AF09-T0679",
+      "AF09-T0680",
+      "AF09-T0686",
+      "AF09-T0687",
+      "AF09-T0688",
+      "AF09-T0696",
+      "AF09-T0699",
+      "AF09-T0700",
+      "AF09-T0701",
+      "AF09-T0702",
+      "AF09-T0703",
+      "AF09-T0704",
+      "AF09-T0714",
+      "AF09-T0715",
+      "AF09-T0716",
+      "AF09-T0717",
+      "AF09-T0723",
+      "AF09-T0724",
+      "AF09-T0725",
+      "AF09-T0729",
+      "AF09-T0730",
+      "AF09-T0731",
+      "AF09-T0733",
+      "AF09-T0734",
+      "AF09-T0737",
+      "AF09-T0738",
+      "AF09-T0744",
+      "AF09-T0755",
+      "AF09-T0756"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF09-F2460",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f2460.jpg",
+        "sha256": "5c39703b8c4e77197586442b7063d5100c5bcb5c753dea141247cf99d9427039",
+        "video_time_ms": 2460000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "28/3 NQ一分钟图画18500/18450/18400及14:43附近新低，完整上冲高点后的回落可见；标签只是历史对象。"
+      },
+      {
+        "id": "AF09-F2520",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f2520.jpg",
+        "sha256": "4178235038e61c2fe0d62c9dd2cdbe5d4cfef56b5aca6247189d7c3047d5c6d3",
+        "video_time_ms": 2520000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同图Fib显示0%=18500.00、25%=18475.25、50%=18450.25、75%=18425.25、100%=18400.25；讲解取整价与图端点有差异，25%不是仓位。"
+      },
+      {
+        "id": "AF09-F2700",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f2700.jpg",
+        "sha256": "a541b8a603fb3cd7d663a22846ea8bdd992d160fd5addee2ec8951ae19585cf0",
+        "video_time_ms": 2700000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同图两处左侧蓝区、右侧越25%后的上行、18500上方未延续与回落、指示箭头可见；不按最终路径倒填原参与/退出价格。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "实际读本case全部已有cue，空档案例只有前后2条，不等于内部旁白已恢复。本批读487—795及开场/空档边界，相关有效单元/前提和当前审计完整合读；只看所列原尺寸帧，不认证原音/逐帧操作。"
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF09-F2460",
+      "AF09-F2520",
+      "AF09-F2700"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "周四处在先前BISI内的震荡，18500/18400与18450是课堂本例选定价格范围。",
+    "当前新低高于13:00—14:30低点、微周期与相关区域一起解释买方；中点未下破不独立保证上涨。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF09-F2460",
+      "observation": "28/3 NQ一分钟图画18500/18450/18400及14:43附近新低，完整上冲高点后的回落可见；标签只是历史对象。"
+    },
+    {
+      "frame_id": "AF09-F2520",
+      "observation": "同图Fib显示0%=18500.00、25%=18475.25、50%=18450.25、75%=18425.25、100%=18400.25；讲解取整价与图端点有差异，25%不是仓位。"
+    },
+    {
+      "frame_id": "AF09-F2700",
+      "observation": "同图两处左侧蓝区、右侧越25%后的上行、18500上方未延续与回落、指示箭头可见；不按最终路径倒填原参与/退出价格。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "后续路径和事后标注不提前当可知事实；单帧/作者自述不认证真实成交/净收益。"
+  },
+  "author_interpretation_basis": "有cue定位的研究者转述，非逐字原话；空档内部author_interpretation不编造。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        618,
+        658
+      ],
+      "claim": "先观察18500—18400中的18450未下位移并有反转迹象，再预期回溢价；图价是历史参照，所谓明显仍是作者条件判断。"
+    },
+    {
+      "cue_range": [
+        659,
+        683
+      ],
+      "claim": "新低高于前周期低，18500附近旧区内高是第一部分处理/观察位置；图四分位从高端标25%，未给仓位百分比。"
+    },
+    {
+      "cue_range": [
+        684,
+        724
+      ],
+      "claim": "不在第一个BISI买，等待18500—18450小区间EQ及相关区域被位移处理；之后突破买方却未IFVG支持、18500未成新底，作者退出，不能只留成功上冲。"
+    },
+    {
+      "cue_range": [
+        725,
+        759
+      ],
+      "claim": "更早上行未越左侧两CB与后来真正越过区别，14:45—15:15微周期与当前价格路径合读；25%一数不足。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "没有下破EQ并不自动看涨；仍需反转/区域/时间依据。",
+    "即使后续已突破18500，新底或IFVG不支持可以削弱继续上涨，不自动新单延续。",
+    "图上0.25端点差异、BC/ABC口述不能自动换成精确统一条件。"
+  ],
+  "invalidation_and_management": [
+    "部分处理处与最终退出分开，具体比例未知，不把四分位25%当减仓25%。",
+    "局部低止损来自本例所指结构，不按固定100/50/25点或图末价生成订单。",
+    "边界未成为新底是本例管理依据，不写成所有越整数位必须退出或反手。"
+  ],
+  "transferable_conditions": [
+    "同一位置可同时相对较大/较小范围，范围ID和端点必须明确，代码可算中点但不能定义其专业重要性。",
+    "初始等待、后来参与与目标附近续持失败都保存，不能把后续回落删成完美交易。"
+  ],
+  "no_chart_fact_requirements": [
+    "指定范围两个端点/四分位方向、所选左右区域、前周期低与新低形成/可知时间。",
+    "原始已收盘多周期棒、真实tick和当前计划/实际保护；若依赖更细参与须对应数据。"
+  ],
+  "unrecoverable_from_source": [
+    "讲解18500—18400/18450与图18400.25/18450.25/18475.25不完全一致；X03不关闭，不从约数生成订单。",
+    "ABC/BC精确词形和对象未核原音，X04保留；AF01前置的术语/阅读修订同读。",
+    "实际entry/SL/分批比例、成交顺序、账户费用/净收益、cutoff/标注known_at缺失。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AF01-K17",
+      "READ-AF01-K26"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X07",
+      "AF01-X08",
+      "AF09-X03",
+      "AF09-X04"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF01-K10"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版同段清晰音频及讲者指向的具体区域"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0515.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0620.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把本句CB全局替换为SIBI或BPR"
+        ],
+        "further_review": "当前记录不升级状态。原版同段清晰音频及讲者指向的具体区域；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X05",
+        "known_claims": [
+          "本段比较同一范围内买卖交付及回访顺序"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "c4e0c61b97ab9342e478ad287a2befe6998b2c8da57fdf12dbff50271fd76237",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          201,
+          218
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "CB的可靠完整原词"
+        ],
+        "usable_scope": "本段比较同一范围内买卖交付及回访顺序。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "reference_anchor",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF01-K16",
+          "AF01-K17"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音所选高/失衡指代段及对应完整图例"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X07"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0945.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0990.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能从CE中文词生成50%中点条件"
+        ],
+        "further_review": "当前记录不升级状态。原音所选高/失衡指代段及对应完整图例；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X07",
+        "known_claims": [
+          "所选高形成于讨论失衡范围，后被突破并提供支撑"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "1ea9469418b84f22599e784b1ff7ad477044b8d127ecb5c548a17ea360bf54f9",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          348,
+          368
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "CE或CB的原音及该处是否有中点含义"
+        ],
+        "usable_scope": "所选高形成于讨论失衡范围，后被突破并提供支撑。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "direction"
+        ],
+        "affected_unit_ids": [
+          "AF01-K26"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "左右曲线指代完整原音和有标签的原图"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X08"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f1715.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f1765.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能根据最后上涨将所有左侧阵列自动命名BISI"
+        ],
+        "further_review": "当前记录不升级状态。左右曲线指代完整原音和有标签的原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X08",
+        "known_claims": [
+          "左卖方交付范围不再压制、突破后转支撑"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "73ccebfea9554997b2b95defe3bbacbc19b4910c2dbcf953504c0023937283f7",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          627,
+          638
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "BISI/SIBI/CBS中的可靠原词"
+        ],
+        "usable_scope": "左卖方交付范围不再压制、突破后转支撑。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "reference_anchor",
+          "entry",
+          "stop_invalidation"
+        ],
+        "affected_unit_ids": [
+          "AF09-K23",
+          "AF09-K24"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原Fib工具端点值、tick信息和原音说明取整方式"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF09-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2520.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2520.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2700.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能从约数图生成精确entry/SL或视为真实成交"
+        ],
+        "further_review": "当前记录不升级状态。原Fib工具端点值、tick信息和原音说明取整方式；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF09-X03",
+        "known_claims": [
+          "图上0%=18500、25%=18475.25等坐标可读"
+        ],
+        "lesson_id": "AF09",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "a93ddaf4b116d1a1cb0943931828f56b8ad59ede33427f299079084462cbe3a8",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          684,
+          724
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "口述取整范围与图上Fib端点为何不一致"
+        ],
+        "usable_scope": "图上0%=18500、25%=18475.25等坐标可读。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "reference_anchor"
+        ],
+        "affected_unit_ids": [
+          "AF09-K23",
+          "AF09-K24"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音699—723语义段及标注区域原图"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF09-X04"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2520.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2520.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f2700.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能按行情方向自动把ABC统一为BISI"
+        ],
+        "further_review": "当前记录不升级状态。原音699—723语义段及标注区域原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF09-X04",
+        "known_claims": [
+          "所述低周期区域回访与目标未延续的管理过程清楚"
+        ],
+        "lesson_id": "AF09",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "d153e8d74443cd92f86b44e532489d32a051ac1869f66efd1b973c2d79d4385d",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          699,
+          723
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "ABC/BC的可靠原词及边界"
+        ],
+        "usable_scope": "所述低周期区域回访与目标未延续的管理过程清楚。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF09-X01",
+      "AF09-X02",
+      "AF09-X03",
+      "AF09-X04",
+      "AF09-X05",
+      "AF09-X06",
+      "AF09-X07",
+      "AF09-X08",
+      "AF09-X09",
+      "AF09-X10",
+      "AF09-X90",
+      "AF09-X91"
+    ],
+    "claim_scope": "case_plus_explicit_context_full_dependency_closure",
+    "no_status_upgrade": "当前源内日期/术语/端点问题与字幕空档全部保留；不以案例加工关闭62未决，不以空档JSON存在证明完整经验。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样越全区间25%，但左侧压制未被处理。",
+      "reasoning_effect": "不能只按比例认定延续，保留等待。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "18500上破后区域未支持且原新底论点落空。",
+      "reasoning_effect": "需重评，不能把早段上涨当无限续持理由。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把方向判断错仍赚钱当无依据交易许可，不把后来转向/错过的新单补入原收益。",
+    "不由固定时刻/25%或整数位自动下单/减仓，不从图中0.25误差造容差。",
+    "不将CB/BC/ABC未决字形全局统一，不将作者机制解释当真实订单证据。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_existing_case_cues_effective_dependency_audit_and_original_resolution_selected_frame_review",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      618,
+      759
+    ],
+    "actual_case_cue_count": 142,
+    "actual_viewed_frame_ids": [
+      "AF09-F2460",
+      "AF09-F2520",
+      "AF09-F2700"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

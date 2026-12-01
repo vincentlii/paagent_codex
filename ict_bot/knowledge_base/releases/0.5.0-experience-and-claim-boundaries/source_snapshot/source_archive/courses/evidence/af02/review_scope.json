@@ -1,0 +1,46 @@
+{
+  "all_cues_read": true,
+  "cue_count": 540,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    180,
+    240,
+    360,
+    480,
+    600,
+    660,
+    720,
+    1200,
+    1440
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "本地译制字幕并非官方原音逐字认证；未听音，未认证官方原片等价。",
+    "180条cue存在小数位歧义；cue540越界，按原索引保存。",
+    "BPR/CE/CB/ABC等缩写与失败摆动方向用词仍待原音；无确定时区DST规则。",
+    "示意图不提供真实市场、完整结构SL、费用、仓位、管理协议；环境选择将在后课补充。"
+  ],
+  "review_scope_note": "all_cues_read、overview_sheets_viewed与full_resolution_frames_viewed_seconds保留前制作Agent的通读/观看记录；接续审校并未重新全读全部集、全看概览，实际范围另列followup_review及review.md。",
+  "followup_review": {
+    "all_editorial_sections_and_units_read": true,
+    "continuous_cue_ranges_read": [
+      [
+        1,
+        540
+      ]
+    ],
+    "additional_cue_sampling": "每个unit的首2条与末2条cue，与连续范围取并集；不足处去重。",
+    "distinct_cues_read": 540,
+    "full_resolution_frames_viewed_seconds": [
+      660,
+      1200
+    ],
+    "overview_sheets_repeated": false,
+    "audio_checked": false,
+    "source_subtitles_modified": false
+  }
+}

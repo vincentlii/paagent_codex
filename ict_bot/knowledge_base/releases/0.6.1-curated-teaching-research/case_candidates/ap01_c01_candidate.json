@@ -1,0 +1,245 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP01-C01-NOCHART-20261030",
+  "title": "A到B是明确尺度的交付假设，不要求买在A，也不允许任意扭曲容错",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP01-C01",
+  "source_case_sha256": "9546a706c5ddb57231eb4bffe9d49e3fd29780b19662acfb6d3d707888d1136c",
+  "source_family": "AP01-bullish-schematic",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP01-K02",
+    "AP01-K03",
+    "AP01-K04",
+    "AP01-K05",
+    "AP01-K06"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP01-K03",
+    "AP01-K04",
+    "AP01-K05",
+    "AP01-K06"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP01-K03": "f9262eaa0f5b53ec6407dc72345c0ec1371633d0971555a94abf9137350aca74",
+    "AP01-K04": "cabe8b16928de838e27a79c8427f09789fd30bec69c685160013ae46c564186c",
+    "AP01-K05": "2d75332560281dd9cedb22ea71a2e1e7fa391172ce4bed13831ffe86564af422",
+    "AP01-K06": "686964676a842c7e14a7e1c30c438111aeda39f613d604221ffc98027980da74"
+  },
+  "source_review": {
+    "video_id": "AP01-VIDEO-LOCAL",
+    "video_sha256": "69d557e8e8a79e82b502f9ef4e49900994a153f5e88a3089dad3af7af1c836d6",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP01-SUB-ZH",
+    "subtitle_source_sha256": "bd99306175dbd7b45deb52f10ca4721fd7bd94e98e42f7d4c750f9632c884f0d",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap01/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap01/transcript_index.jsonl",
+    "subtitle_index_sha256": "5cbd5a4e526a2622ca6a59c707709e572a7aaae620ba1b01bc2a555728a5657f",
+    "subtitle_cue_range": [
+      34,
+      145
+    ],
+    "subtitle_cues_read": 112,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP01-T0040",
+      "AP01-T0041",
+      "AP01-T0052",
+      "AP01-T0053",
+      "AP01-T0057",
+      "AP01-T0058",
+      "AP01-T0060",
+      "AP01-T0061",
+      "AP01-T0066",
+      "AP01-T0067",
+      "AP01-T0068",
+      "AP01-T0070",
+      "AP01-T0071",
+      "AP01-T0072",
+      "AP01-T0074",
+      "AP01-T0079",
+      "AP01-T0080",
+      "AP01-T0093",
+      "AP01-T0094",
+      "AP01-T0099",
+      "AP01-T0100",
+      "AP01-T0101",
+      "AP01-T0102",
+      "AP01-T0103",
+      "AP01-T0104",
+      "AP01-T0107",
+      "AP01-T0108",
+      "AP01-T0110",
+      "AP01-T0111",
+      "AP01-T0114",
+      "AP01-T0115",
+      "AP01-T0124",
+      "AP01-T0125",
+      "AP01-T0126",
+      "AP01-T0127",
+      "AP01-T0128",
+      "AP01-T0129",
+      "AP01-T0130",
+      "AP01-T0132",
+      "AP01-T0133",
+      "AP01-T0134",
+      "AP01-T0135",
+      "AP01-T0136"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP01-F0150",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap01/frames/f0150.jpg",
+        "sha256": "9d2de12967c0269ed008ab42a3ba88afd69589738a65088500b72d874012d826",
+        "video_time_ms": 150000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP01-F0275",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap01/frames/f0275.jpg",
+        "sha256": "909f8eb4e451fa084294bab535b88a74e742e0c80e445816630d44a4447e6fac",
+        "video_time_ms": 275000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP01-F0400",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap01/frames/f0400.jpg",
+        "sha256": "8c5f929fdc8983c2962a641d5591a8d3e1b22f0273a4ce276c36b9477f54eaea",
+        "video_time_ms": 400000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read both complete case ranges cue34-291 (258 cues), all 12 current AP01 effective unit bodies/conditions/limits/misuse and 5 current audits. Five original-resolution case frames actually viewed; no new original audio review."
+  },
+  "context_and_object_identity": [
+    "150/275/400秒为同一无市场坐标方框，从A/B到内部水平与完整上行折线，不是历史成交。",
+    "A下/B上由图确认，cue57终点误写A只在当前阅读纠错，不改原字幕。"
+  ],
+  "observed_source_sequence": [
+    "先仅有A—B边界，指明起点和终点。",
+    "加入内部水平，折线上穿后回测，并有略穿或未精确触及的局部回撤。",
+    "完整折线到上方B；作者用它说明支撑转换和扭曲，不要求买在A。"
+  ],
+  "author_interpretation_basis": "按定位的研究者转述，非逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        34,
+        82
+      ],
+      "claim": "研究者转述：先定义所研究A/B与SMR/目标，可在预期范围折价研究参与，不要求精确买在A；如何确认A/选B及合理止损仍待后课。"
+    },
+    {
+      "cue_range": [
+        83,
+        121
+      ],
+      "claim": "研究者转述：穿越水平后观察支撑/后续交付；些许越界或未精确触及可作为价格扭曲解释，但原程序仍须证据支持。"
+    },
+    {
+      "cue_range": [
+        122,
+        145
+      ],
+      "claim": "研究者转述：本课为概念视角，作者跨市场/加密适用性是教学及学员反馈，不是本库实证。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "折价相对当时预期A/B，不能以未来兑现终点重算位置或从任意低于50%就买。",
+    "水平需有来源与专业重要性，穿越后可能拒绝；些许容许没有给tick/比例/时间阈值。",
+    "原程序是否继续成立要看新证据，不能把任何深度穿越都叫扭曲。"
+  ],
+  "invalidation_and_management": [
+    "合理结构保护须另有依据与风险预算；示意没有具体失效价/订单，不从“可入场”创造自动价单。",
+    "价格略穿的教学不授权放宽已确认硬保护或无限持有。"
+  ],
+  "transferable_conditions": [
+    "折价相对当时预期A/B，不能以未来兑现终点重算位置或从任意低于50%就买。",
+    "水平需有来源与专业重要性，穿越后可能拒绝；些许容许没有给tick/比例/时间阈值。",
+    "原程序是否继续成立要看新证据，不能把任何深度穿越都叫扭曲。"
+  ],
+  "no_chart_fact_requirements": [
+    "声明交易尺度、当时所选A/B、重要水平及选择依据、形成/最早可知时间。",
+    "原始已收盘多周期事实及指定几何/顺序；专业程序与重要性由LLM解释。",
+    "已持仓时读取原计划/实际保护/当前状态，不能靠相似示意或故事生成执行。"
+  ],
+  "unrecoverable_from_source": [
+    "没有真实市场/日期/原始OHLC、cutoff或annotation_known_at；完整折线只是示意。",
+    "具体水平选择、完整确认和费用/成交/数量/保护协议本课未给。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP01原有范围与未决不变，本轮未重看884-886英语专项证据，不认证原音。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "仅低于某个事后A/B中点，但A/目标当时尚未可知。",
+      "reasoning_effect": "不能视作当时合法折价参与证据。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "穿越水平后持续不支持原方向。",
+      "reasoning_effect": "不能用扭曲概念为原程序无限容错。"
+    }
+  ],
+  "excluded_inferences": [
+    "不以任意50%位置、固定1点反例、课程时长或评分误词生成规则。",
+    "不把作者普遍性/高频机制主张升级市场数据。",
+    "不以示意箭头或重标计真实交易与盈利证据。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "b97361ec23ca0f5ac6feae818faf5244e4474a228419ddbc54c45d56f7c80aca",
+    "actual_case_cue_range": [
+      34,
+      145
+    ],
+    "actual_case_cue_count": 112,
+    "actual_viewed_frame_ids": [
+      "AP01-F0150",
+      "AP01-F0275",
+      "AP01-F0400"
+    ],
+    "actual_scope": "independent_case34_291_258_cues_12_full_AP01_effective_units_and_5_current_audits_5_original_case_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "A下B上按原图，预期A/B均衡为当时位置参照，不按后来完成终点重新量程；起点确认/终点选择仍待后课。",
+      "price distortion保留水平附近未精确触及/轻微越界的概念，原程序须新证据支持，无tick/比例阈值且不能放宽硬保护。",
+      "跨资产尤其加密是作者/学员反馈，非本库实证。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "无市场坐标示意同时展示完整路径；各A/B是研究尺度对象，不代表真实当时可知锚或成交。"
+  }
+}

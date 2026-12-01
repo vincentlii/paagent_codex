@@ -1,0 +1,32 @@
+# AP08 独立ICT专业复核（2026-10-30）
+
+本批6个来源对象已完成独立AI专业复核，状态`reviewed_with_explicit_limits_pending_new_release`；知识用途`conditional_teaching_experience`。不等于真人/作者认证、已发行或运行验收，原发行/旧不可覆盖包不动。
+
+## 实际来源范围
+
+全课297条译字幕逐条实际阅读。本批case定位去重184条，所读范围内其余共享上下文113条；所有15个本课当前有效单元正文/条件/limits/misuse及所选递归前提实际复读，候选闭包合计20个唯一有效单元、39当前审计、0未决边界、1阅读修订同行。全部9张所列原尺寸case帧独立实际查看，无裁剪修改。
+
+视频hash仅冻结来源记录，未重hash视频、未连续观看、未听校原音；既有专项英文校正按当前有效阅读复核，不冒称重新看过那些专项帧。源码字幕毫秒损坏/歧义保留，cue身份和图PTS只作回源，不当行情时间戳。
+
+| 来源对象 | 实际case cue定位 | 实际原尺寸帧 | 复核后候选SHA-256 |
+| --- | --- | --- | --- |
+| AP08-C01 | 1—30（30） | AP08-F0065 | `a9c196f10b0d75b3ed4399124885d3056da40638633fd5b66c95f779ac4f8719` |
+| AP08-C02 | 31—71（41） | AP08-F0180 | `61d489d05e5ef6394941cc87bf7cf19ad4e10bb38956ccc99d7014ca2ac163dd` |
+| AP08-C04 | 124—137（14） | AP08-F0360 | `e437d6579db453e7e136d97c6c355a2c251acac603cc118e905a2fc9bf3a74e3` |
+| AP08-C05 | 178—219（42） | AP08-F0510, AP08-F0595 | `190a9b03cd4c16c220bb86147dd05c4623aebc48f44070d49adc6d1fa7a05d7b` |
+| AP08-C06 | 220—245（26） | AP08-F0650, AP08-F0700 | `2c12dd391ef1888f7cc5c1b9fb7059feca5e4553935512471c22bffe40127b4b` |
+| AP08-C07 | 246—276（31） | AP08-F0740, AP08-F0790 | `31b0ed64081eedcdb3f644ab6bd5c52ca435f3c946a00db67f0da97b84a47e45` |
+
+## 专业结论及必要修改
+
+名称Smart Money Time与Confirmation Tool功能分开，不覆盖Foundation别称。SMT只确认先前方向/位置/目标，不由detector逆造背景；中段Irrelevant仅不限定外形，不能删原事实或换端点。周期端点、局部摆动和key open各有比较身份。C05已有空头的局部减仓警告不授权新多，595右侧更晚大跌不能删当时提示也不能称全周多头。C06两市场用各自同类开盘，非相同绝对价或任意K线open。C07 Double为大结构内部小分歧偏好，不是恰好两个硬Gate/独立概率乘法。补完整前序program、时间与模型阶段上下文；六条反例均具体改条件。C03已发行只读字幕/单元上下文，未重看其帧或重做旧经验。
+
+构造反例明确为研究者反事实，不是作者历史失败/真实交易标签。新增additional_context及所有递归requires精确同读，未用简短综合替完整正文；作者强因果/机构归因、可见价格关系、后续路径与当时可知资料分层。
+
+## fresh验收与保留边界
+
+从当前源码fresh load_knowledge(include_reference=True)后，本课逐份_validate通过。case canonical hash、case+additional_context精确完整闭包、有效内容hash、current audit/claim/update集合、原SRT/字幕索引和全部实际帧字节hash一致。case_coverage核已发行重叠0。
+
+源manifest `c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6`。原SRT SHA-256 `ead46e405ea6e88416e187e078edc9bb6f3938abef209cf178ab9c1bbf93d245`；字幕索引 SHA-256 `a2557555f0c23aa06acc95a92643f48a063b901b1f134d599a7581601b7b2395`。每份候选保留具体源unit/frame/hash，未修改原字节或状态。
+
+原始交易、因果重建、运行、下单和发行覆盖变更全部false；62项关闭0。真实原音、原始OHLC、cutoff、标注可知时间、完整订单/费用与收益未补证。需主线程独立工程复核/新包冻结及后续知识发行，不能据本报告称当前bot已可交易。没有调用模型/回测/下单、没有创建临时helper或缓存。

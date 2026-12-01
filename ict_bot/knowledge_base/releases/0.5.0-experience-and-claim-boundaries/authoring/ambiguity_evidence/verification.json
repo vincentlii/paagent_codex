@@ -1,0 +1,15 @@
+{
+  "actions": 62,
+  "affected_source_units": 70,
+  "priority_counts": {
+    "lexical": 6,
+    "high": 32,
+    "critical": 24
+  },
+  "all_statuses_preserved": true,
+  "all_parent_audit_hashes_match": true,
+  "source_refs_valid": true,
+  "new_audio_certifications": 0,
+  "newly_closed_original_ambiguities": 0,
+  "risk_counterexample_recomputed": "99.48266212500"
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-31",
+  "branch": "codex-analysis-backend-v1",
+  "protected_files": {
+    "pa_agent/ict_bot/measurements.py": "5309ffe783b39bca847b7c71b70835b8a9834054366f53e634d0cb7a7f1b823c",
+    "pa_agent/ict_bot/decision.py": "c11145e0a64f912ec6e5e7e8781bba5ca5f7a8240c461f8dcf02448830768b22",
+    "pa_agent/ict_bot/wake.py": "1b2f51ac70f23a0d59cd75a6c8d636cbc168898b345a4873ea2f98ccadf56944",
+    "pa_agent/ict_bot/service.py": "e72eef15b7612103c9ae593e75836a3b928e80ab916c0734296e53770a9362f8",
+    "pa_agent/ict_bot/simulation.py": "cc06f739fd781ec0962a9a4f60dc5e9cbc3feeddb71aeba0bf325fd157ef6a69",
+    "pa_agent/ict_bot/market.py": "0ad92ed9842446adffb787a7f59dcce92b25c2f6f6dfe7da38f5ec201fdd570c",
+    "pa_agent/ict_bot/snapshot.py": "b167c6a647f07031d758b2ab3630034e9f23b2e66a7886c1e0adc57db3678f18",
+    "ict_bot/knowledge_base/releases/0.6.1-curated-teaching-research/manifest.json": "9cd7c01f315413b0071a03bd1ddc2e52064e4ddafd49c4e0f919bf4dbd5049db"
+  },
+  "runtime_changes_authorized_for_this_audit": false
+}

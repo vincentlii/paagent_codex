@@ -1,0 +1,269 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF11-C02-NOCHART-20261030",
+  "title": "CPI巨棒后缺清晰牵引的时段回避，不等于统一幅度阈值或全球禁做",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF11-C02",
+  "source_case_sha256": "bb313ebab326c5c60b0a54149be0e81260697faa3c621722cc697293028b819c",
+  "source_family": "AF11-APR2024-CPI-WEEK",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF11-K07",
+    "AF11-K08",
+    "AF11-K09"
+  ],
+  "additional_context_unit_ids": [
+    "AF11-K01",
+    "AF10-K06",
+    "AF10-K07"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF11-K01",
+    "AF11-K07",
+    "AF11-K08",
+    "AF11-K09"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF11-K01": "ee3413acf93306b1cc5d4fe9f046ca22ef6a1231c47d177ef38b077be95e2b28",
+    "AF11-K07": "229c56dda92a6f223fffd000e441f9cda992a6655fb16c57ccee5b7a9f96e954",
+    "AF11-K08": "405d3dff6569ce153d20012e1e8efb318dfdf856989df18d828bfc06761a8283",
+    "AF11-K09": "703e3c92a0d9f5cc66a28831d659deebd1ab2bc3d28dadbc83383e912f8482de"
+  },
+  "source_review": {
+    "video_id": "AF11-VIDEO-LOCAL",
+    "video_sha256": "23d07a610c6fc085499028637204904ca69ae6fc9d5bac621006ceb7729f4a87",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF11-SUB-ZH",
+    "subtitle_source_sha256": "77a4ce0cb8bcf4d210657c1d3527560ebf5106ef83a34532fe6ea1ffc8a81830",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af11/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af11/transcript_index.jsonl",
+    "subtitle_index_sha256": "9cb58a0d00e54c467097560f646f5e5c49f01d5c83a721f43793f8bea562b0c7",
+    "subtitle_cue_range": [
+      181,
+      275
+    ],
+    "subtitle_cues_read": 95,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF11-T0181",
+      "AF11-T0183",
+      "AF11-T0185",
+      "AF11-T0190",
+      "AF11-T0191",
+      "AF11-T0206",
+      "AF11-T0207",
+      "AF11-T0208",
+      "AF11-T0209",
+      "AF11-T0210",
+      "AF11-T0211",
+      "AF11-T0214",
+      "AF11-T0215",
+      "AF11-T0226",
+      "AF11-T0227",
+      "AF11-T0228",
+      "AF11-T0229",
+      "AF11-T0232",
+      "AF11-T0233",
+      "AF11-T0235",
+      "AF11-T0236",
+      "AF11-T0241",
+      "AF11-T0242",
+      "AF11-T0245",
+      "AF11-T0249",
+      "AF11-T0250",
+      "AF11-T0251",
+      "AF11-T0262"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF11-F0600",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f0600.jpg",
+        "sha256": "fafc70e8425f598a31ed3f996cae27be913ac6428cdffeba0a014ab91defdbab",
+        "video_time_ms": 600000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF11 all 605 translated cues, all 20 effective units, all 6 current lesson audits and four claim boundaries; viewed all 10 original case frames. No original audio or continuous video review."
+  },
+  "context_and_object_identity": [
+    "600秒NQM2024 60M周三巨阴与后续红框；-420.75/-2.28%是图测量，不是账户损失。"
+  ],
+  "observed_source_sequence": [
+    "新闻先向上后大幅下行。",
+    "高低两侧被越过，缺少新的清晰HTF目标。",
+    "作者回避后续红框时段，而不把来回波动强当模型。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        181,
+        221
+      ],
+      "claim": "CPI先上后下且越昨日两端，作者结合相对本周幅度及目标缺失判断后续高阻力，不再寻找本模型。"
+    },
+    {
+      "cue_range": [
+        222,
+        275
+      ],
+      "claim": "离开指当前交易时段而非只退出一笔；人的生活平衡/纪律话语保留，ML误词不解释成机器学习。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "巨棒相对原范围、两侧目标已取及剩余HTF目标须共同解释，不能按固定ATR或点数自动归类。",
+    "回避本模型仍不否认别的小级别策略机会，后来出现不同背景可另行重评。"
+  ],
+  "invalidation_and_management": [
+    "回避新机会不删除已有保护或抹去原计划；原课没有机器冷却分钟/调用预算。"
+  ],
+  "transferable_conditions": [
+    "巨棒相对原范围、两侧目标已取及剩余HTF目标须共同解释，不能按固定ATR或点数自动归类。",
+    "回避本模型仍不否认别的小级别策略机会，后来出现不同背景可另行重评。",
+    "回避新机会不删除已有保护或抹去原计划；原课没有机器冷却分钟/调用预算。"
+  ],
+  "no_chart_fact_requirements": [
+    "原周内/昨日范围、真实CPI事件、已发生高低越界与剩余目标身份，LLM解释环境。",
+    "当前仓位/订单状态与原保护协议须独立保留。"
+  ],
+  "unrecoverable_from_source": [
+    "测量标签属于该回顾图，不是账户亏损或普遍巨棒阈值。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91",
+      "AF11-X01",
+      "AF11-X02",
+      "AF11-X03",
+      "AF11-X04",
+      "AF11-X05",
+      "AF11-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF11-X04"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF11现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF11-K07"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音ML句，或该课程完整模型名称文字"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF11-X04"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af09_15_frames/af11_0532.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能解读为machine learning系统或模型指标"
+        ],
+        "further_review": "当前记录不升级状态。原音ML句，或该课程完整模型名称文字；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF11-X04",
+        "known_claims": [
+          "段落属于日内模型在CPI巨大棒后的环境回避"
+        ],
+        "lesson_id": "AF11",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "229d1bb327db320a049657fd3f3dc69fec6b65a467d52651fc02ef72fce34ea6",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          197,
+          198
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "ML具体原词"
+        ],
+        "usable_scope": "段落属于日内模型在CPI巨大棒后的环境回避。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "仍有相对大CPI棒，但两侧目标并未耗尽，后续形成清楚新HTF目标、配对与完整模型。",
+      "reasoning_effect": "本例回避理由不能仅按巨棒大小全局复制；需重新评估全部新条件，也不是大棒后自动参与。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将作者习惯变成盈利保证，不将大阴线方向自动延伸为新趋势。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_prerequisite_model_context_not_assertion_each_historical_example_has_certified_all_conditions_or_identical_clock_window",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 605,
+    "actual_case_cue_range": [
+      181,
+      275
+    ],
+    "actual_case_cue_count": 95,
+    "actual_viewed_frame_ids": [
+      "AF11-F0600"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

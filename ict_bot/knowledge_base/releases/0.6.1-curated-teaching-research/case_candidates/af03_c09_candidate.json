@@ -1,0 +1,392 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF03-C09-NOCHART-20261030",
+  "title": "PM3再清扫与基础PM窗口的范围张力",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF03-C09",
+  "source_case_sha256": "281facd3f9f16dc2e58ea138ecd8c98375f3805a40517cf36a4fb98d65277a7c",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF03-K40",
+    "AF03-K41",
+    "AF03-K42"
+  ],
+  "additional_context_unit_ids": [
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K35",
+    "AF03-K33",
+    "AF03-K43",
+    "AF02-K13"
+  ],
+  "additional_context_basis": "explicit_time_profile_background_progress_and_timezone_context_not_new_market_gate",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF02-K02",
+    "AF02-K13",
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K33",
+    "AF03-K35",
+    "AF03-K40",
+    "AF03-K41",
+    "AF03-K42",
+    "AF03-K43"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K01": "838a0b2cb35a5948b1d68186a65dafd7dc6f40f28c058536ebf3290a252f6814",
+    "AF03-K04": "c4ab166f73e9b30b27971ce42c733184e1e49a0b1be2b585510bf12e0e878ae1",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF03-K35": "53128887c2c6e5daa4bc561b82db86bfa4ffd2f9b300c3e36c26745bd84825fe",
+    "AF03-K40": "4fe0aecdacfd600ab2e8f5c5fc9208b13834db5a94be50c1648bf44fa55ed3f3",
+    "AF03-K41": "141b38780cba5eb89425ea0f39300c77f19cc94d92d7cc79f358fe8d59e00a98",
+    "AF03-K42": "73a3604b9a5c1f190230881bd1a436d418895a376fe81feebfe1c5bdc668454e",
+    "AF03-K43": "0ed5255570a679fbb930597c2d1846f2def68463d29865a742f11a982a5eb01b"
+  },
+  "source_review": {
+    "video_id": "AF03-VIDEO-LOCAL",
+    "video_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF03-SUB-ZH",
+    "subtitle_source_sha256": "6e926bb279b42eb12e47f46048f1dfb9b229516b4a4f43ad4cb0dc2f07ec782b",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af03/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af03/transcript_index.jsonl",
+    "subtitle_index_sha256": "f485d69f3b45f6e761c8e5af27639fdc88c2788fe38cd00928e03b1e746a705f",
+    "subtitle_cue_range": [
+      976,
+      1072
+    ],
+    "subtitle_cues_read": 97,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF03-T0979",
+      "AF03-T0982",
+      "AF03-T0983",
+      "AF03-T0987",
+      "AF03-T0991",
+      "AF03-T0992",
+      "AF03-T0993",
+      "AF03-T0994",
+      "AF03-T1002",
+      "AF03-T1003",
+      "AF03-T1007",
+      "AF03-T1008",
+      "AF03-T1016",
+      "AF03-T1024",
+      "AF03-T1032",
+      "AF03-T1038",
+      "AF03-T1046",
+      "AF03-T1047",
+      "AF03-T1052",
+      "AF03-T1061",
+      "AF03-T1063",
+      "AF03-T1064",
+      "AF03-T1070",
+      "AF03-T1071",
+      "AF03-T1072"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF03-F3000",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f3000.jpg",
+        "sha256": "afcac122f9039f03cb83242ba0a721f14216569edb8b87a2284f0d7703a8a855",
+        "video_time_ms": 3000000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Purge PM2H，横轴11:30/13:00/14:30/16:00，PM3开端扫PM2高后下行；不属于此前已完成的反转。"
+      },
+      {
+        "id": "AF03-F3060",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f3060.jpg",
+        "sha256": "4e7240207926f0c7c16ee5fba4c908d0a46b3c01e6fc1464c590d1fd9c5b5e37",
+        "video_time_ms": 3060000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Purge PM2L，横轴PM时段，14:30后黄色低点再上行，左侧缓降与13:00急跌可见。"
+      },
+      {
+        "id": "AF03-F3180",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f3180.jpg",
+        "sha256": "acf9a0c6a6cee23f17f6895477280bf1545a8ca8aec56c703b070b51592a112e",
+        "video_time_ms": 3180000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "横轴11:30–16:00，标题仍AM1L/AM2L，与PM课文冲突；黄色区在14:30之后扫双低再上行。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 1211,
+    "counting_policy": "All 1211 translated cues actually read once for nine cases; full current effective dependencies and audits read, no audio certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF03-F3000",
+      "AF03-F3060",
+      "AF03-F3180"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本课是纽约时间语境的外汇/指数日内教学；不默认适用于24/7资产、固定UTC偏移或当前5m/1m系统。",
+    "先有清楚方向/目标、对应前时段行为和POI，时间提供观察范围；概况可不出现，不把模板强套每日。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF03-F3000",
+      "observation": "Purge PM2H，横轴11:30/13:00/14:30/16:00，PM3开端扫PM2高后下行；不属于此前已完成的反转。"
+    },
+    {
+      "frame_id": "AF03-F3060",
+      "observation": "Purge PM2L，横轴PM时段，14:30后黄色低点再上行，左侧缓降与13:00急跌可见。"
+    },
+    {
+      "frame_id": "AF03-F3180",
+      "observation": "横轴11:30–16:00，标题仍AM1L/AM2L，与PM课文冲突；黄色区在14:30之后扫双低再上行。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "折线同时展示全部后续，最终日高/低及目标到达不属于原先可知事实；无真实决策cutoff。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        976,
+        1020
+      ],
+      "claim": "PM2扫Lunch高未向下位移，或先向上扩张，PM3再扫PM2高反转；MULO原词未核，不创造新指标。"
+    },
+    {
+      "cue_range": [
+        1021,
+        1049
+      ],
+      "claim": "午餐缓降、13:00急跌属HTF折价回撤；14:30仍保留PM2低，最后下扫POI后作者预期快速上行。"
+    },
+    {
+      "cue_range": [
+        1050,
+        1072
+      ],
+      "claim": "PM1/PM2相对等低且第二周期更高高，PM3向上；图标题AM1L/AM2L与PM时间轴冲突保持未决，不能据此自动化。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "首扫无位移与PM2先扩张是替代前史；PM3扫前周期极值不是每天必有。",
+    "14:30后变体与首选13:30–14:30并列，既不删除变体也不默并基础窗口。"
+  ],
+  "invalidation_and_management": [
+    "14:30开端已处在前低下不能照“尚留最后下扫”解释；低阻力不保证激进单边或确定收益。",
+    "本课未给各变体完整仓位/SL/退出和成本协议，不从钟点、黄框或后续箭头造自动订单。"
+  ],
+  "transferable_conditions": [
+    "可迁移已扫/未扫、位移/未位移及周期归属的关系；含AM/PM标签冲突的双低图只作有限解释，不认证精确交易资格。"
+  ],
+  "no_chart_fact_requirements": [
+    "同源多周期闭盘OHLC及每个参考高低/失衡/POI的稳定fact ID、所属交易日/时段、形成/确认/known_at及截止时是否已扫。",
+    "交易所日历/真实时区DST/常规时段及已确认新闻日历；时段内盘整/位移属于待解释序列，方向和目标由LLM根据完整背景判断。",
+    "当时保护、订单/账户状态及可执行数据另行提供；模板未给订单就保留未知，不用图的右侧补事实。"
+  ],
+  "unrecoverable_from_source": [
+    "AF03-X03 MULO未知；X04源内AM/PM冲突无权代裁；X05两种窗口范围并列，无原音统一裁决。",
+    "未取得原始市场身份/OHLC、事前cutoff、逐笔路径、实际订单/成交/费用；不能认证因果回放、胜率或净收益。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF03-X03",
+      "AF03-X04"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF03-K40"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版清单说明该句清晰音频"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF03-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF03_02938.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能新增MULO阶段或指标"
+        ],
+        "further_review": "当前记录不升级状态。原版清单说明该句清晰音频；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF03-X03",
+        "known_claims": [
+          "清单实际列PM1/PM2高低及Lunch，没有MULO文字"
+        ],
+        "lesson_id": "AF03",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "ac7558ce49b438cbe131545f72dfde8efaef144cd0ee884a26bb13106b339bca",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          976,
+          977
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "MULO原词"
+        ],
+        "usable_scope": "清单实际列PM1/PM2高低及Lunch，没有MULO文字。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "time_context",
+          "reference_anchor"
+        ],
+        "affected_unit_ids": [
+          "AF03-K42"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "作者更正或原始幻灯片，确认AM标签与PM上下文责任"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF03-X04"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF03_03163.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能将该错配图直接程序化为AM或PM条件"
+        ],
+        "further_review": "当前记录不升级状态。作者更正或原始幻灯片，确认AM标签与PM上下文责任；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF03-X04",
+        "known_claims": [
+          "图横轴为11:30至16:00，标题仍AM1L/AM2L"
+        ],
+        "lesson_id": "AF03",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "71e911f98b8b79c7d99c2008ee8c1656fe31dd61611875829a471b01fb138383",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          1050,
+          1066
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "哪组标签需要更正以及真实时段身份"
+        ],
+        "usable_scope": "图横轴为11:30至16:00，标题仍AM1L/AM2L。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "保留整课及跨课当前审计和完整修订；不关闭62未决，不擅修原字幕或AM/PM身份。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "保留相同钟点及局部V形，但HTF方向/DOL不清或目标已经完成。",
+      "reasoning_effect": "不能强行承认该概况或照后续箭头参与。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "14:35才出现PM3新的前高/低清扫。",
+      "reasoning_effect": "只能按较晚变体独立研究，不能回填13:30–14:30首选窗口已满足。"
+    }
+  ],
+  "excluded_inferences": [
+    "时间到/触前高低/出现大棒不直接授权入场。",
+    "A/M/D名称不证明机构持仓；示意目标不是实际成交收益。",
+    "不将不同变体合成同时必要规则，不把基础窗口与较晚变体静默统一，不补等高误差、位移强度或固定退出秒数。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      976,
+      1072
+    ],
+    "actual_case_cue_count": 97,
+    "actual_viewed_frame_ids": [
+      "AF03-F3000",
+      "AF03-F3060",
+      "AF03-F3180"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

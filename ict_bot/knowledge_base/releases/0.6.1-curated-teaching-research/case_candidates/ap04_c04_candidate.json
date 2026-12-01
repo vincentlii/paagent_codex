@@ -1,0 +1,255 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP04-C04-NOCHART-20261030",
+  "title": "看跌示意保留POI/TOI、BISI失败及重要低的先后，不能按巨大阳线追或反向",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP04-C04",
+  "source_case_sha256": "fa7b2442bd3cf88889c8c66175080ac3ad634a2d1534d870b21815366afbdd2c",
+  "source_family": "AP04-bear-schematic",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP04-K12",
+    "AP04-K13",
+    "AP04-K14",
+    "AP04-K15"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K12",
+    "AP03-K08",
+    "AP03-K09"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP03-K09",
+    "AP04-K01",
+    "AP04-K02",
+    "AP04-K12",
+    "AP04-K13",
+    "AP04-K14",
+    "AP04-K15"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP03-K09": "5420eb20bd4a9cf4a85a13b10fddb2423fe40d3942185c9d46c01ca55c8593c8",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP04-K12": "c69791deb682f8231d8223c3adfe16a0d0ee1b40a2feac0be1f4d77cde26cd03",
+    "AP04-K13": "1f25c758a339f77ce63ef62bf5387126411ad9f48b4db92fbc68102f373e6943",
+    "AP04-K14": "4129fa0ae8821f0b08a8d82b77feee30f57390a2760986f2c1a03f3b87ef5bed",
+    "AP04-K15": "0f2f12269780f623ab279c41d6c7c6ffe489807586f18be9b81d565e4497ba67"
+  },
+  "source_review": {
+    "video_id": "AP04-VIDEO-LOCAL",
+    "video_sha256": "57f34d8b2c72b8ef08ad5c889ec0eccee30231888579a4ec55c07e7a6f7e4700",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP04-SUB-ZH",
+    "subtitle_source_sha256": "8a9dd673f675bac054afc8f9f17c3394ff60d349dec4049bf0561e2e6262d420",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap04/transcript_index.jsonl",
+    "subtitle_index_sha256": "0bd03087c7ce2f1016524afeda5d99dc6d05a140eb62241e8d1afe856ce93b07",
+    "subtitle_cue_range": [
+      262,
+      380
+    ],
+    "subtitle_cues_read": 119,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP04-T0264",
+      "AP04-T0265",
+      "AP04-T0270",
+      "AP04-T0271",
+      "AP04-T0272",
+      "AP04-T0273",
+      "AP04-T0276",
+      "AP04-T0277",
+      "AP04-T0282",
+      "AP04-T0284",
+      "AP04-T0285",
+      "AP04-T0295",
+      "AP04-T0296",
+      "AP04-T0299",
+      "AP04-T0300",
+      "AP04-T0306",
+      "AP04-T0307",
+      "AP04-T0311",
+      "AP04-T0312",
+      "AP04-T0318",
+      "AP04-T0319",
+      "AP04-T0324",
+      "AP04-T0325",
+      "AP04-T0327",
+      "AP04-T0330",
+      "AP04-T0334",
+      "AP04-T0342",
+      "AP04-T0343",
+      "AP04-T0344",
+      "AP04-T0345",
+      "AP04-T0349",
+      "AP04-T0350",
+      "AP04-T0357",
+      "AP04-T0359",
+      "AP04-T0360",
+      "AP04-T0362",
+      "AP04-T0363",
+      "AP04-T0369",
+      "AP04-T0370",
+      "AP04-T0377",
+      "AP04-T0378",
+      "AP04-T0379"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP04-F0930",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0930.jpg",
+        "sha256": "b35cfa58e2b345549651a1c2fa2b95c7beac739c8ff3d7878f30f71e74f8ce0e",
+        "video_time_ms": 930000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F1010",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f1010.jpg",
+        "sha256": "3c372c3902877c0bb4196725435adacd7b3d053cca309feaff7ac5a70288d20a",
+        "video_time_ms": 1010000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F1145",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f1145.jpg",
+        "sha256": "da0b4bd7e6a924bd6296e3fbbd3f021ec277d19d94aac02cf455954226cc86c1",
+        "video_time_ms": 1145000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP04 all 555 translated cues, all 21 effective unit bodies/conditions/limits/misuse and recursive prerequisites, all current closure audits/reading updates; viewed all 17 original case frames. No new original audio/continuous video or correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "930/1010/1145秒同一镜像示意，上绿POI/下红DOL是两条线而非新I术语；红Breaker与左右BISI/SIBI各自有身份。"
+  ],
+  "observed_source_sequence": [
+    "等低盘整后上行到POI。",
+    "最后BISI失去支撑，扫高后下穿最后阴线。",
+    "重要低先在左BISI内形成，随后带新SIBI穿低。",
+    "红区/失衡回测受阻，向下方DOL交付。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        262,
+        319
+      ],
+      "claim": "看跌HTF中的内部买方程序到POI，关注反转；大阳到POI/TOI时的BISI失效需与下方DOL合读。"
+    },
+    {
+      "cue_range": [
+        320,
+        380
+      ],
+      "claim": "扫高后下位移穿最后阴线，阴线作Breaker阻力；重要低在左BISI形成，随后带SIBI穿低，回访拒绝延续。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "时间窗口不能为套形态调整，强阳速度本身既不保证多也不单独证明该空。",
+    "最后阴线/扫高/相关低/突破脉冲保持同结构，不能任取阴线或新低。"
+  ],
+  "invalidation_and_management": [
+    "所选Breaker须继续阻力以支持原空；失效判断不等于来源已给固定tick止损。"
+  ],
+  "transferable_conditions": [
+    "可迁移POI/TOI、原BISI失效、重要低的来源及带新SIBI下穿顺序；不能为套形态移动时间窗。"
+  ],
+  "no_chart_fact_requirements": [
+    "明确HTF DOL/POI/TOI、最后阴线/相关低/左BISI及新SIBI形成可知时间、回访与反证。"
+  ],
+  "unrecoverable_from_source": [
+    "概念折线，不能计时或计算收益。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [
+      "READ-AP04-K12"
+    ],
+    "no_status_upgrade": "AP04现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "大阳到上方POI后继续获得BISI支持，没有向下位移或关键低被破坏。",
+      "reasoning_effect": "仅到POI/TOI或大阳都不足认卖方已开启，保留继续上行替代路径。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将每个反弹称操纵，不把作者散户心理叙事当实际委托事实。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 555,
+    "actual_case_cue_range": [
+      262,
+      380
+    ],
+    "actual_case_cue_count": 119,
+    "actual_viewed_frame_ids": [
+      "AP04-F0930",
+      "AP04-F1010",
+      "AP04-F1145"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

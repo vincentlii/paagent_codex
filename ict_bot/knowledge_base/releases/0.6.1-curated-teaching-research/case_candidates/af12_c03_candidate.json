@@ -1,0 +1,299 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF12-C03-NOCHART-20261029",
+  "title": "先等有利位移，再按阵列作用更新心中参考；心理保本不等于实际改单",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF12-C03",
+  "source_case_sha256": "6c5d2b127157fac25a44ba713e802a0c3f6747d5bbf53152fdf9fd27c0a4e537",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF12-K12",
+    "AF12-K13"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF06-K01",
+    "AF07-K01",
+    "AF12-K01",
+    "AF12-K02",
+    "AF12-K09",
+    "AF12-K12",
+    "AF12-K13"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF12-K01": "63a4b7c9c57fb99b2f82eb82c7ef68c16025fa903f83e1cc3a2fd08c89da8802",
+    "AF12-K02": "79cf12947b9444895c526a85916d065f8246fee227f87bbf4e118d8ba0866819",
+    "AF12-K09": "5e650da5b61a193ce5f39a767b48e2be011c2bb6e73d25a66f28bc137dd99c5a",
+    "AF12-K12": "ef280959257ee338baef3fa7241437e3362174142f706233d0549ec7b4a32be1",
+    "AF12-K13": "6949d5af56dfb9291ff30566ad74867632c400253fcaab2d627f57ddc8679636"
+  },
+  "source_review": {
+    "video_id": "AF12-VIDEO-LOCAL",
+    "video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "subtitle_source_id": "AF12-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af12/transcript_index.jsonl",
+    "subtitle_index_sha256": "8b039c7f5f6d3c1065f477dc3fb48fed73ab170dbf283bf76a85ce1f6bad00c2",
+    "subtitle_cue_range": [
+      322,
+      399
+    ],
+    "subtitle_cues_read": 78,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF12-T0327",
+      "AF12-T0328",
+      "AF12-T0329",
+      "AF12-T0330",
+      "AF12-T0332",
+      "AF12-T0333",
+      "AF12-T0338",
+      "AF12-T0339",
+      "AF12-T0340",
+      "AF12-T0345",
+      "AF12-T0346",
+      "AF12-T0349",
+      "AF12-T0350",
+      "AF12-T0353",
+      "AF12-T0355",
+      "AF12-T0361",
+      "AF12-T0362",
+      "AF12-T0363",
+      "AF12-T0364",
+      "AF12-T0372",
+      "AF12-T0373",
+      "AF12-T0380",
+      "AF12-T0382",
+      "AF12-T0386",
+      "AF12-T0390",
+      "AF12-T0391",
+      "AF12-T0392",
+      "AF12-T0393",
+      "AF12-T0394",
+      "AF12-T0395",
+      "AF12-T0397",
+      "AF12-T0398"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF12-F0900",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f0900.jpg",
+        "sha256": "06cde012dc2365a15fe883219e6eb3f2eb1da16dd7703355b5591d72d68bf5f8",
+        "video_time_ms": 900000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "播放器名27.3.2024 NQ PM MMSM.mp4；图有红色区、两蓝线、Sellside和Big Down Candles Incoming，屏上位置/保护/目标线及数量2可见；不把这些线转录为认证订单。"
+      },
+      {
+        "id": "AF12-F1020",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1020.jpg",
+        "sha256": "ef1387528478d552ff48df1a374c37238deab6efc2159ee1adb8f8d8228f6f9a",
+        "video_time_ms": 1020000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同一录像显示价格进一步下行越过先前Sellside，屏上数量变为1并出现更低目标线；可见形态顺序与部分处理相符，但静帧不能独立认证每次实际成交/改单。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读本案例完整cue范围，原尺寸查看所列关键帧；未连续播放、未听原音，不以歧义时间作逐句精确同步。"
+  },
+  "context": [
+    "作者称2024-03-27 NQ下午空头执行录像，原下午DOL与反转FVG论点已有依据。",
+    "该段为回放旁白，展示的订单线、数量与ticks不等于账户类型、真实成交或成本后收益审计。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF12-F0900",
+      "observation": "播放器名27.3.2024 NQ PM MMSM.mp4；图有红色区、两蓝线、Sellside和Big Down Candles Incoming，屏上位置/保护/目标线及数量2可见；不把这些线转录为认证订单。"
+    },
+    {
+      "frame_id": "AF12-F1020",
+      "observation": "同一录像显示价格进一步下行越过先前Sellside，屏上数量变为1并出现更低目标线；可见形态顺序与部分处理相符，但静帧不能独立认证每次实际成交/改单。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "作者称2024-03-27 NQ下午空头执行录像，原下午DOL与反转FVG论点已有依据。",
+      "该段为回放旁白，展示的订单线、数量与ticks不等于账户类型、真实成交或成本后收益审计。"
+    ],
+    "hindsight_separation": "所看图像来自完整教学示意/执行回放，可能已有事后标注；后续路径和叙述与真实当时可知事实分开。没有原始行情及标注时间，不重建逐棒历史。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        322,
+        357
+      ],
+      "claim": "作者先说明IFVG空头与DOL，向下位移及回撤后认为相关高不应再越；心中保本是技术判断并明确不能过早进入该心态。"
+    },
+    {
+      "cue_range": [
+        358,
+        367
+      ],
+      "claim": "监控FVG中点及新溢价array是否继续阻力；字幕明确有些跟踪并未实际移动，而是心中参考。"
+    },
+    {
+      "cue_range": [
+        368,
+        388
+      ],
+      "claim": "到前周期低点卖方目标先减仓，因可能反转；继续监控有结构意义的阴棒/Breaker作用，不把所有阴棒等同。"
+    },
+    {
+      "cue_range": [
+        389,
+        399
+      ],
+      "claim": "继续有利位移后才选择新高和新溢价区为管理参照；后续叙述最终止损结束，不把它改造成一直持有到最大利润。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先有利位移、再回撤及阻力作用，然后才讨论新参考；原高的重要性须有结构理由。",
+    "BC全称未定，但原句明确IFVG语境，不据缩写补BISI/SIBI定义。"
+  ],
+  "invalidation_and_management": [
+    "相关缺口不再阻力、所选高被反向位移可削弱空头论点。",
+    "首目标附近可能反转是管理背景，不是必然反转预测。",
+    "区分作者心中保护、画面实际订单线及执行端已确认变更；不将“没有风险”计为净零风险。",
+    "减仓不等于全平，也未给可直接套用的比例；后续新参考仅在有利结构形成后更新。"
+  ],
+  "transferable_conditions": [
+    "在原计划及当时尺度内，把目标处处理与持续结构检验结合。",
+    "价格到过目标、浮盈或作者平静感受均不是解除保护的理由。"
+  ],
+  "no_chart_fact_requirements": [
+    "绑定当前计划及版本、原结构/目标/位置和形成顺序的事实ID、明确尺度与最早可知时间。",
+    "给定区间/水平的OHLC关系、完整窗口与跨周期对应及缺失状态；程序只测量，不能直接命名有效确认。",
+    "实际保护/仓位状态和模型管理意见分别保存，保留实际交付时间及执行/成本unknown。"
+  ],
+  "unrecoverable_from_source": [
+    "没有完整原始OHLC、逐次成交/改单账本、费用滑点、账户身份与认证cutoff。",
+    "两个静帧没有完整展示最终止损，其终态来自cue392—393旁白；不可把旁白当独立执行审计。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [
+      "AF12-X03"
+    ],
+    "claim_boundaries": [
+      {
+        "id": "AF12-X03",
+        "known_claims": [
+          "原句明确反转FVG语境与开仓后关键高不再被越的预期"
+        ],
+        "unknown_claims": [
+          "BC的可靠展开"
+        ],
+        "affected_decision_fields": [
+          "terminology",
+          "stop_invalidation"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能由BC缩写猜BISI/SIBI或解除实际保护"
+        ],
+        "evidence_needed": [
+          "原音327—338语义段及入场时该区域原图"
+        ],
+        "affected_unit_ids": [
+          "AF12-K12"
+        ],
+        "usable_scope": "原句明确反转FVG语境与开仓后关键高不再被越的预期。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原音327—338语义段及入场时该区域原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "open_needs_original_audio",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF12-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af12/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af12/frames/f0900.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af12/frames/f0900.jpg"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "2ab9048ae2f37f024d3f5ce90c93ce23d33a2ed212f5d3ac17072b80c2c45b9d",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF12",
+        "source_cue_range": [
+          332,
+          333
+        ]
+      }
+    ],
+    "current_af12_audit_ids": [
+      "AF12-X01",
+      "AF12-X02",
+      "AF12-X03",
+      "AF12-X04",
+      "AF12-X05",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "timing_audit_ids": [
+      "AF12-X01",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "no_status_upgrade": "本次候选不改旧主张状态；没有原音/实际成交/因果重建认证。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "价格只有成交后小波动，尚未形成原文所需有利位移和回撤。",
+      "reasoning_effect": "不能提前套用心中保本/新高跟踪。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "到前周期低后尚无继续向下结构。",
+      "reasoning_effect": "不能因为原远目标还在就无条件保留全部仓位。"
+    }
+  ],
+  "excluded_inferences": [
+    "不在刚成交时自动保本，不把心理参考写成交易所已改单。",
+    "不因最后止损反推中间管理错误或将净风险当0。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

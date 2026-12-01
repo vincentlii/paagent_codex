@@ -1,0 +1,33 @@
+{
+  "schema_version": "ict_research_batch_v1",
+  "batch_id": "ict-local-paper-20261102-candidate01",
+  "approved_for_execution": false,
+  "state_root_sha256": "03dafef78a608faa887bffce75d51e50e81f0e09e4decfc67a417855ce8e38b7",
+  "runtime_sha256": "873fd935fe877ca0fdac534eeb0cb5db471774125bcd389ec5ff515c37af7bb0",
+  "knowledge_manifest_sha256": "9cd7c01f315413b0071a03bd1ddc2e52064e4ddafd49c4e0f919bf4dbd5049db",
+  "catalog_sha256": "7110a2224a5ab6fccc67ef1585c5e7dd014d8038d3f7c805edb77462b79fc005",
+  "history_sha256": "a34175d302ef380d7704e5e5cfe5ad45c54304aa52ee34e4726d9be23f1a541b",
+  "data_profile": "ict_structured_market_v1",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "xhigh",
+  "execution_route": "local_paper_v1",
+  "knowledge_delivery": "curated_knowledge_research_v1",
+  "evidence_transport": "direct_mcp_batches_v1",
+  "starts_ms": 1793630100000,
+  "ends_ms": 1793653200000,
+  "max_new_tasks": 3,
+  "max_new_opportunity_tasks": 1,
+  "max_reported_tokens_per_task": 100000,
+  "max_model_seconds": 120,
+  "slow_end_to_end_ms": 90000,
+  "slow_task_limit": 2,
+  "wake_policy": {
+    "full_review_interval_ms": 3600000,
+    "max_daily_jobs": 20,
+    "max_total_jobs": 20,
+    "protocol": "ict_managed_wake_v1",
+    "pending_review_interval_ms": 1800000,
+    "active_review_interval_ms": 900000,
+    "management_reserve": 8
+  }
+}

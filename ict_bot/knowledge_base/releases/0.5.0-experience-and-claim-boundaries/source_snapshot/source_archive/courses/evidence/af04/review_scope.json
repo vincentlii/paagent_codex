@@ -1,0 +1,63 @@
+{
+  "all_cues_read": true,
+  "cue_count": 935,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    240,
+    420,
+    600,
+    840,
+    1140,
+    1320,
+    1500,
+    1740,
+    1920,
+    2100,
+    2340,
+    2435,
+    2455,
+    2480,
+    2500
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "本地译制字幕及抽样关键图的来源研究；未听原音、未认证官方全片等价。",
+    "320条cue小数位歧义；cue935越界未改。",
+    "本课图表为事后展示，完整HTF背景和实际执行录屏引用未独立获取，不认证盈利。",
+    "第一段道琼斯/NQ SMT仅核NQ单图，未核完整配对；第二段ES/NQ并列图已看。",
+    "CB/BC、09:30转译、实体/影线、未达目标的分批位置及等高卖方用词待核。",
+    "SL只保留图中结构位置，无固定tick、比例、费用或完整仓位协议。"
+  ],
+  "review_scope_note": "all_cues_read、overview_sheets_viewed与full_resolution_frames_viewed_seconds保留前制作Agent的通读/观看记录；接续审校并未重新全读全部集、全看概览，实际范围另列followup_review及review.md。",
+  "followup_review": {
+    "all_editorial_sections_and_units_read": true,
+    "continuous_cue_ranges_read": [
+      [
+        212,
+        250
+      ],
+      [
+        336,
+        420
+      ],
+      [
+        761,
+        894
+      ]
+    ],
+    "additional_cue_sampling": "每个unit的首2条与末2条cue，与连续范围取并集；不足处去重。",
+    "distinct_cues_read": 322,
+    "full_resolution_frames_viewed_seconds": [
+      600,
+      2480
+    ],
+    "overview_sheets_repeated": false,
+    "audio_checked": false,
+    "source_subtitles_modified": false
+  }
+}

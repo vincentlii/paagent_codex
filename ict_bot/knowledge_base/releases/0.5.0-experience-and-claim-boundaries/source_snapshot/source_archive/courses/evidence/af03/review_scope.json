@@ -1,0 +1,78 @@
+{
+  "all_cues_read": true,
+  "cue_count": 1211,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg",
+    "sheet_05.jpg",
+    "sheet_06.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    420,
+    540,
+    720,
+    900,
+    1020,
+    1200,
+    1380,
+    1560,
+    1800,
+    1860,
+    1980,
+    2040,
+    2100,
+    2220,
+    2400,
+    2520,
+    2700,
+    2880,
+    3000,
+    3060,
+    3180,
+    3240,
+    3360
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "本地中文译制正文及抽取视觉已核范围不等于官方原音/原片等价认证；未听音。",
+    "352条cue存在小数位歧义，未自动改写。",
+    "所有时间沿前课New York Time，DST、假日和其他市场适用性未给出。",
+    "London high段的昨日高点、AM3局部11:00、PM图AM标签及PM3与首选TOI范围差异仍待核。",
+    "多数图为事后完整示意；本课不提供可审计收益、完整仓位成本规则或充分环境选择。"
+  ],
+  "review_scope_note": "all_cues_read、overview_sheets_viewed与full_resolution_frames_viewed_seconds保留前制作Agent的通读/观看记录；接续审校并未重新全读全部集、全看概览，实际范围另列followup_review及review.md。",
+  "followup_review": {
+    "all_editorial_sections_and_units_read": true,
+    "continuous_cue_ranges_read": [
+      [
+        249,
+        318
+      ],
+      [
+        615,
+        645
+      ],
+      [
+        815,
+        895
+      ],
+      [
+        976,
+        1109
+      ]
+    ],
+    "additional_cue_sampling": "每个unit的首2条与末2条cue，与连续范围取并集；不足处去重。",
+    "distinct_cues_read": 452,
+    "full_resolution_frames_viewed_seconds": [
+      2100,
+      2520,
+      3180,
+      3240
+    ],
+    "overview_sheets_repeated": false,
+    "audio_checked": false,
+    "source_subtitles_modified": false
+  }
+}

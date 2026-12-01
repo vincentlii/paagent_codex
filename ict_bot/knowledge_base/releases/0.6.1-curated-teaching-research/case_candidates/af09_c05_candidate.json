@@ -1,0 +1,267 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF09-C05-NOCHART-20261030",
+  "title": "远DOL判断可错，阶段理由与反证仍须管理；不把错过多头补为收益",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_conditional_teaching_with_explicit_source_limits",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF09-C05",
+  "source_case_sha256": "ae982144f3b6d36d31aa06b8a579eaed2802afbc23cd66510db43ca6d7b87c84",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF09-K18",
+    "AF09-K19",
+    "AF09-K20"
+  ],
+  "additional_context_unit_ids": [
+    "AF09-K01",
+    "AF09-K26"
+  ],
+  "additional_context_basis": "explicit_editorial_context_not_recovered_spoken_content_or_new_author_trading_rule",
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF07-K01",
+    "AF07-K06",
+    "AF09-K01",
+    "AF09-K18",
+    "AF09-K19",
+    "AF09-K20",
+    "AF09-K26"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K06": "4512ef9345ecdf1233c91299b87e32f483cb402c4243b07e2b380ea58eaf3350",
+    "AF09-K01": "b1d0bf0d47fa38d08f76b0f867f50f07bd61040f7913855f3f8f4f707199529a",
+    "AF09-K18": "b22104e1eb20804c1ce1fe1346770cb935e12ae24a5c60ee77f3567e4e034971",
+    "AF09-K19": "a10d18c4d996b554142180443072b2e095998a0e89dee4f3cfe6a5e15466e988",
+    "AF09-K20": "23fd0efca322238f27673814c01c9bb72169384cbdbd42e06602ed396f44fabf",
+    "AF09-K26": "d67ff32948b4c726e04e9f0b9474917ec466d8dfbafc3f5ab8119d31588e8cfc"
+  },
+  "source_review": {
+    "video_id": "AF09-VIDEO-LOCAL",
+    "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AF09-SUB-ZH",
+    "subtitle_source_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af09/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af09/transcript_index.jsonl",
+    "subtitle_index_sha256": "0d351bdcc2c7d0385070a69280a51e7ee84f3f9bfcfe85beb40f2ed169e9ccf3",
+    "subtitle_cue_range": [
+      514,
+      617
+    ],
+    "subtitle_cues_read": 104,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF09-T0516",
+      "AF09-T0517",
+      "AF09-T0518",
+      "AF09-T0519",
+      "AF09-T0524",
+      "AF09-T0525",
+      "AF09-T0528",
+      "AF09-T0533",
+      "AF09-T0534",
+      "AF09-T0545",
+      "AF09-T0546",
+      "AF09-T0549",
+      "AF09-T0557",
+      "AF09-T0566",
+      "AF09-T0567",
+      "AF09-T0570",
+      "AF09-T0571",
+      "AF09-T0573",
+      "AF09-T0574",
+      "AF09-T0575",
+      "AF09-T0576",
+      "AF09-T0577",
+      "AF09-T0582",
+      "AF09-T0585",
+      "AF09-T0586",
+      "AF09-T0590",
+      "AF09-T0596",
+      "AF09-T0597",
+      "AF09-T0598",
+      "AF09-T0612",
+      "AF09-T0613",
+      "AF09-T0614"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF09-F1980",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1980.jpg",
+        "sha256": "a80766b7bf700dba6d57a897a3bbeb0e0f317240c7472382ebe76f922c827243",
+        "video_time_ms": 1980000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "27/3/2024 NQM2024一分钟事后图显示上方SMT w/ ES、原BISI/IFVG、Sellside、下行后关键高上破与新BISI，最后大涨已可见；单图不认证ES同步。"
+      },
+      {
+        "id": "AF09-F2100",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f2100.jpg",
+        "sha256": "527f46680c6841d206c788034827579a6eba0a5a7c7668ca5d57f0649c6d010a",
+        "video_time_ms": 2100000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同27/3 NQ一分钟复盘再次显示下取Sellside后转上和连串新蓝区；与1980秒属同一路径，不把后来漂亮多头补为作者已执行。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "实际读本case全部已有cue，空档案例只有前后2条，不等于内部旁白已恢复。本批读487—795及开场/空档边界，相关有效单元/前提和当前审计完整合读；只看所列原尺寸帧，不认证原音/逐帧操作。"
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF09-F1980",
+      "AF09-F2100"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "周三下午在作者所称1h CB/早盘大下行背景中寻找阶段空头；更远卖方论点未实现，下午大部分向上。",
+    "同图1980/2100为一条过程的复述，作者自述盈利不是经审计结果，错过多头也保留。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF09-F1980",
+      "observation": "27/3/2024 NQM2024一分钟事后图显示上方SMT w/ ES、原BISI/IFVG、Sellside、下行后关键高上破与新BISI，最后大涨已可见；单图不认证ES同步。"
+    },
+    {
+      "frame_id": "AF09-F2100",
+      "observation": "同27/3 NQ一分钟复盘再次显示下取Sellside后转上和连串新蓝区；与1980秒属同一路径，不把后来漂亮多头补为作者已执行。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "后续路径和事后标注不提前当可知事实；单帧/作者自述不认证真实成交/净收益。"
+  },
+  "author_interpretation_basis": "有cue定位的研究者转述，非逐字原话；空档内部author_interpretation不编造。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        514,
+        553
+      ],
+      "claim": "原预期回到1h区继续下探，第二高已越、第三周期向第二低；低点SMT被作者当更远未成的反证，阶段下探与最终方向错误可以并存。"
+    },
+    {
+      "cue_range": [
+        554,
+        590
+      ],
+      "claim": "选定BISI失守/IFVG、前周期EQ和外到内比较支持原阶段路径；阴线/阳线指代自我修正为两者都重要，不定唯一颜色规则。"
+    },
+    {
+      "cue_range": [
+        591,
+        617
+      ],
+      "claim": "促成向外部下行的特定CB内高被越并形成BISI，旧向下论点需重评；作者错过新买方，不补执行。时间已结束/反转更可能为其本例解释，不生成概率或固定钟点。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "原1h背景不保证更远DOL必达；阶段下行不等于全日方向正确。",
+    "关键高上破及新BISI是重新解释的依据，不是任意越高立即反手。",
+    "作者外到内必须回撤的强措辞不成为未来确定路径。"
+  ],
+  "invalidation_and_management": [
+    "计划中的阶段参照、更远目标和关键失效锚分别存身份/形成时点；原论点被削弱时不能以远目标存在强行续持。",
+    "源未完整给出具体退出/减仓/保护数量协议；不凭方向错仍赚钱允许随意入场。",
+    "谨慎退出与后来新机会可以并存，实际保护持续有效，不因后来大涨回写原交易。"
+  ],
+  "transferable_conditions": [
+    "方向、目标与执行/管理质量分开评价，保留竞争解释和论点的变化。",
+    "只有指定形成依据的关键高参与专业重评，程序只测可知几何/顺序，不按最近高点自动定CSD。"
+  ],
+  "no_chart_fact_requirements": [
+    "同截止多周期数据、1h区域/所选BISI/前范围EQ和促成外部下行高点的fact ID、形成和known_at。",
+    "若SMT被用于论点需真实同步配对；实际持仓/保护/目标与管理revision另有账本。"
+  ],
+  "unrecoverable_from_source": [
+    "只有NQ复盘图，ES对应数据/同步未独立认证。",
+    "无原始OHLC、事前cutoff/标注时点、真实entry/SL/退出/费用或账户记录，阶段利润只为作者陈述。",
+    "“下派时间结束”“反转更可能”无通用自动时限/概率阈值。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_closure_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91",
+      "AF09-X01",
+      "AF09-X02",
+      "AF09-X03",
+      "AF09-X04",
+      "AF09-X05",
+      "AF09-X06",
+      "AF09-X07",
+      "AF09-X08",
+      "AF09-X09",
+      "AF09-X10",
+      "AF09-X90",
+      "AF09-X91"
+    ],
+    "claim_scope": "case_plus_explicit_context_full_dependency_closure",
+    "no_status_upgrade": "当前源内日期/术语/端点问题与字幕空档全部保留；不以案例加工关闭62未决，不以空档JSON存在证明完整经验。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "仍在1h看跌区，但促成下行的关键高被上破并出现新买方依据。",
+      "reasoning_effect": "旧区域不提供无限空头容错，须重评而非按最终观点硬持。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "后来的多头很漂亮，但作者明确错过。",
+      "reasoning_effect": "不得把它加入原单PnL或“全天都捕捉”统计。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把方向判断错仍赚钱当无依据交易许可，不把后来转向/错过的新单补入原收益。",
+    "不由固定时刻/25%或整数位自动下单/减仓，不从图中0.25误差造容差。",
+    "不将CB/BC/ABC未决字形全局统一，不将作者机制解释当真实订单证据。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_existing_case_cues_effective_dependency_audit_and_original_resolution_selected_frame_review",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      514,
+      617
+    ],
+    "actual_case_cue_count": 104,
+    "actual_viewed_frame_ids": [
+      "AF09-F1980",
+      "AF09-F2100"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

@@ -1,0 +1,39 @@
+{
+  "research_date": "2026-10-28",
+  "all_internet_sources_complete": false,
+  "original_audio_certified": false,
+  "model_evaluated": false,
+  "counts": {
+    "course_units": 641,
+    "public_units": 22,
+    "concepts": 21,
+    "modules": 10,
+    "public_sources": 26,
+    "ambiguity_decisions": 200
+  },
+  "metadata_video_inventory_count": 102,
+  "local_course_video_candidates": 30,
+  "audit_status_counts": {
+    "confirmed_original_correction": 18,
+    "resolved_by_visible_original_language_text": 14,
+    "resolved_scope": 21,
+    "resolved_external_constraint": 1,
+    "partially_resolved": 19,
+    "open_source_conflict": 15,
+    "open_needs_original_audio": 28,
+    "technical_timestamp_issue": 69,
+    "coverage_gap": 5,
+    "epistemic_boundary": 10
+  },
+  "source_body_counts": {
+    "read": 10,
+    "metadata_or_unavailable": 16
+  },
+  "remaining_gaps": [
+    "官方原音/具体指代仍有未闭合；详见逐项审计。",
+    "2025私课叙事和未提供的实时教学仍缺正文。",
+    "新发现2026公开视频仅元数据，未声称读完；频道仅首屏不穷尽。",
+    "TIME/MMXM讲义和Notion执行明细未取得。",
+    "DST/争议宏窗、账户/市场适用与模型/视觉/收益未验收。"
+  ]
+}

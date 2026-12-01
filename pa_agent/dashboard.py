@@ -22,6 +22,8 @@ from urllib.parse import urlsplit
 from pa_agent.config.paths import RuntimePaths, resolve_runtime_paths
 from pa_agent.dashboard_page import DASHBOARD_HTML, LOGIN_HTML
 from pa_agent.trading_page import TRADING_HTML
+from pa_agent.ict_bot.page import ICT_HTML
+from pa_agent.ict_bot.presentation import build_ict_payload
 from pa_agent.operations.analysis_profile import (
     analysis_capabilities,
     validate_analysis_profile,
@@ -592,8 +594,8 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
                 )
                 self._json(200 if health["state"] in {"running", "paused"} else 503, health)
                 return
-            if path in {"/", "/login", "/trading"}:
-                page = TRADING_HTML if path == "/trading" else DASHBOARD_HTML
+            if path in {"/", "/login", "/trading", "/ict"}:
+                page = ICT_HTML if path == "/ict" else TRADING_HTML if path == "/trading" else DASHBOARD_HTML
                 body = (page if path != "/login" and self._has_auth() else LOGIN_HTML).encode("utf-8")
                 self._headers(200, "text/html; charset=utf-8")
                 self.wfile.write(body)
@@ -605,6 +607,9 @@ def create_server(config: DashboardConfig, paths: RuntimePaths) -> ThreadingHTTP
                 return
             if path == "/api/trading":
                 self._json(200, build_trading_dashboard_payload(paths))
+                return
+            if path == "/api/ict":
+                self._json(200, build_ict_payload(paths))
                 return
             self._json(404, {"error": "not_found"})
 

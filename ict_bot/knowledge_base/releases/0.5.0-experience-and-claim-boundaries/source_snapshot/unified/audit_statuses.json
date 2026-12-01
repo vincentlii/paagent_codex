@@ -1,0 +1,12 @@
+{
+  "confirmed_original_correction": "保持历史已由可见文字支持的有限校正，不表示本轮重听原音。",
+  "resolved_by_visible_original_language_text": "新增实际PTS画面中的英文文字解决该句阅读拼写；不认证音频。",
+  "resolved_scope": "已可界定完整语境/限制，原文无需猜改。",
+  "resolved_external_constraint": "由拥有该事实的外部官方来源限定应用范围，不改作者历史教义。",
+  "partially_resolved": "已确定部分名称/尺度，仍保留未能确认的对象/原音。",
+  "open_source_conflict": "同一来源存在文字/图表/数字冲突，不能任意选一方。",
+  "open_needs_original_audio": "当前原音/逐对象/版本证据不足，保留未决。",
+  "technical_timestamp_issue": "时间字段损坏或多义，非教义错误，未生成伪精确同步。",
+  "coverage_gap": "字幕缺口，尚未核音，不能认定静默或补旁白。",
+  "epistemic_boundary": "作者主张、教育语言与可验证事实的边界，不能当交易效果证明。"
+}

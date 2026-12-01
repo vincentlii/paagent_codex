@@ -1,0 +1,52 @@
+{
+  "all_cues_read": true,
+  "cue_count": 786,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    240,
+    360,
+    390,
+    480,
+    720,
+    840,
+    900,
+    1080,
+    1260,
+    1680,
+    1800,
+    2040
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音，未认证官方原片等价；cue4结束时间超媒体长度，原稿不改。",
+    "SMT/关键POI/SMR先修待其他课完整关联，区间知识不能独立成为完整模型。",
+    "市场、时区/DST与真实OHLC未独立核实；已显示后续路径的历史截图不能倒填决策时可知。",
+    "作者明确保留部分高级知识；本课没有给所有关键价格的唯一选择方式或账户风险配置。"
+  ],
+  "production_history": [
+    "前制作Agent已分块阅读并看本集概览/关键帧；AF06—09主稿保存于af06/author_editorials.py，接续沿用其知识与案例。",
+    "接续审校Agent再次分块读完本集全部transcript.full.md、实际查看全部接触表、重新查看本集所列关键原尺寸图；AF10正文由接续Agent完成。"
+  ],
+  "continuation_all_cues_read": true,
+  "continuation_full_resolution_frames_viewed_seconds": [
+    240,
+    360,
+    390,
+    480,
+    720,
+    840,
+    900,
+    1080,
+    1260,
+    1680,
+    1800,
+    2040
+  ],
+  "original_equivalence_certified": false,
+  "subtitle_gap_review": []
+}

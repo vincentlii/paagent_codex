@@ -1,0 +1,20 @@
+{
+  "episode": 12,
+  "video_name": "【Frank369二创】宙斯2025 012 精准算法 12 风险管理 [2025-11-30 H82Hyxx2GAE].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 012 精准算法 12 风险管理 [2025-11-30 H82Hyxx2GAE].srt",
+  "video_sha256": "bf2818aea77a5cdd0a260331136b55204e12c87d4027b4e336e7575f12b25c84",
+  "subtitle_sha256": "be0403c7ae093646a41c9cebd8ff0af6ef0e45811953ba55dbf3973ac9cf0e84",
+  "video_bytes": 14821069,
+  "subtitle_bytes": 21824,
+  "duration_ms": 864930,
+  "fps": 29.97,
+  "cue_count": 285,
+  "invalid_cues": [
+    9,
+    10
+  ],
+  "ambiguous_fraction_cues": 102,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

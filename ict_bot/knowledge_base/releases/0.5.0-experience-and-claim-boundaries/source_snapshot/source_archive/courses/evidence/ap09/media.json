@@ -1,0 +1,19 @@
+{
+  "episode": 9,
+  "video_name": "【Frank369二创】宙斯2025 009 精准算法 9 交付状态改变 CSD [2025-11-28 Rfb4ADCbYho].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 009 精准算法 9 交付状态改变 CSD [2025-11-28 Rfb4ADCbYho].srt",
+  "video_sha256": "32f7352003fdee2f0b2f79b4ebbaa910b2cb5cc6ea31b9e71feea99886ca48fe",
+  "subtitle_sha256": "bd165c0e541b12fd7cb0ae6d71bbc8b186860d0183b75426ed7feecc6749ec29",
+  "video_bytes": 22877990,
+  "subtitle_bytes": 34528,
+  "duration_ms": 1350960,
+  "fps": 29.97,
+  "cue_count": 453,
+  "invalid_cues": [
+    1
+  ],
+  "ambiguous_fraction_cues": 144,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

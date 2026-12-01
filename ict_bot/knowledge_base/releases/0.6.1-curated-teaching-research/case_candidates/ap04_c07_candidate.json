@@ -1,0 +1,183 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP04-C07-NOCHART-20261030",
+  "title": "跨周看跌是持续受SIBI约束的条件预期，不把旧方向无期限继承",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP04-C07",
+  "source_case_sha256": "d938aa3633e1c1d43dc7a37e397f284505561898b85bd6588d61cd371ce58e43",
+  "source_family": "AP04-bear-hour-week",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP04-K20"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K12",
+    "AP03-K08"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP04-K01",
+    "AP04-K02",
+    "AP04-K20"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP04-K20": "9fa672238349c367ef6188c05fbd714a2f5f77c7d1bc1d1ceefe3522d3e761ef"
+  },
+  "source_review": {
+    "video_id": "AP04-VIDEO-LOCAL",
+    "video_sha256": "57f34d8b2c72b8ef08ad5c889ec0eccee30231888579a4ec55c07e7a6f7e4700",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP04-SUB-ZH",
+    "subtitle_source_sha256": "8a9dd673f675bac054afc8f9f17c3394ff60d349dec4049bf0561e2e6262d420",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap04/transcript_index.jsonl",
+    "subtitle_index_sha256": "0bd03087c7ce2f1016524afeda5d99dc6d05a140eb62241e8d1afe856ce93b07",
+    "subtitle_cue_range": [
+      505,
+      525
+    ],
+    "subtitle_cues_read": 21,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP04-T0505",
+      "AP04-T0507",
+      "AP04-T0508",
+      "AP04-T0520",
+      "AP04-T0522",
+      "AP04-T0523",
+      "AP04-T0525"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP04-F1610",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f1610.jpg",
+        "sha256": "faf877fadd08c149056b0f38937ffde34dcfe71e0d143520bec2a14619dc3458",
+        "video_time_ms": 1610000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP04 all 555 translated cues, all 21 effective unit bodies/conditions/limits/misuse and recursive prerequisites, all current closure audits/reading updates; viewed all 17 original case frames. No new original audio/continuous video or correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "1610秒图跨Tuesday到下Tuesday，1H为口述；与前图的同日/聚合关系未独立核实，不造同family。"
+  ],
+  "observed_source_sequence": [
+    "周五上冲大蓝区并扫PDH。",
+    "下位移产生多个失衡。",
+    "回所选SIBI再跌向PDL。",
+    "作者条件性预期下周延续，直到该SIBI被上位移破坏。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        505,
+        525
+      ],
+      "claim": "周五回上方区/扫PDH后下位移，新SIBI回访阻力后走低；下周预期以未向上位移越该SIBI为条件。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "所选SIBI重要性来自左侧结构和前述方法，不能任意选蓝框维持方向。",
+    "新周需核当前目标/阻碍和该区是否仍有效，旧周终点不能当事前输入。"
+  ],
+  "invalidation_and_management": [
+    "向上位移越该SIBI则原条件不满足；也要区分旧目标已取与新的延续论点。"
+  ],
+  "transferable_conditions": [
+    "可迁移跨周继续检验同一重要区域/剩余目标；不能自动带旧周方向或倒填周五最终行情。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实1H市场/跨日身份、所选SIBI边界与形成知晓时间、当前目标/反证及实际持仓状态。"
+  ],
+  "unrecoverable_from_source": [
+    "1小时为口述身份；与前幅图的聚合/同日未独立核实，不造same-family跨图关联。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP04现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "新周价格向上位移越过指定SIBI，仍仅凭上周五扫高继续看空。",
+      "reasoning_effect": "跨周延续的显式条件已不成立，旧方向不能无限继承。"
+    }
+  ],
+  "excluded_inferences": [
+    "不据周五结果在周初倒填看空，不将跨图关系未核的画面算同源回放。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 555,
+    "actual_case_cue_range": [
+      505,
+      525
+    ],
+    "actual_case_cue_count": 21,
+    "actual_viewed_frame_ids": [
+      "AP04-F1610"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

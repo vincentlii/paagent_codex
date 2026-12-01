@@ -1,0 +1,254 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF04-C07-NOCHART-20261030",
+  "title": "NQ旧高早扫与交易图日/复盘日分开",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF04-C07",
+  "source_case_sha256": "7fe9a48370330d9f300597c02391af1dc53d7445aeaacc9c050e90452af2d25f",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF04-K14"
+  ],
+  "additional_context_unit_ids": [
+    "AF04-K01",
+    "AF04-K23",
+    "AF02-K13",
+    "AF03-K33",
+    "AF03-K34"
+  ],
+  "additional_context_basis": "explicit_lesson_framework_time_and_where_needed_prior_AM_context_not_new_market_rule",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF02-K02",
+    "AF02-K13",
+    "AF03-K05",
+    "AF03-K33",
+    "AF03-K34",
+    "AF04-K01",
+    "AF04-K14",
+    "AF04-K23"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K05": "5b8466617a3ccf0b9e71000f6ec3c9b0699fc74dc31515a656c9b4590095cf9c",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF03-K34": "6e894abf084f92e1be23450fc581d3303e5be3ec24c4b2be8bed5d4e8a5da1c0",
+    "AF04-K01": "9414790b87a9abd597316b527fa86ff70d63177a8a2ba2a349dd677ef7a5ea08",
+    "AF04-K14": "bb77ae9c12cbdb706e4a0f14fd0048a2a1061bddb5172a9001e5b478811a5f41",
+    "AF04-K23": "6316d4d739be6cd2e8e00db9d6493629351d37dc987fbace5da338357658ce91"
+  },
+  "source_review": {
+    "video_id": "AF04-VIDEO-LOCAL",
+    "video_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF04-SUB-ZH",
+    "subtitle_source_sha256": "40f31481f72891628118dac0645c06320c060006524b1b1acce647b856a2a28e",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af04/transcript_index.jsonl",
+    "subtitle_index_sha256": "fddb642ef0c2bf933a094270ff168194ae650e620dd56959b906d096758e7d61",
+    "subtitle_cue_range": [
+      482,
+      539
+    ],
+    "subtitle_cues_read": 58,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF04-T0482",
+      "AF04-T0483",
+      "AF04-T0484",
+      "AF04-T0485",
+      "AF04-T0486",
+      "AF04-T0487",
+      "AF04-T0488",
+      "AF04-T0489",
+      "AF04-T0490",
+      "AF04-T0492",
+      "AF04-T0505",
+      "AF04-T0506",
+      "AF04-T0509",
+      "AF04-T0510",
+      "AF04-T0512",
+      "AF04-T0513",
+      "AF04-T0522",
+      "AF04-T0523",
+      "AF04-T0531",
+      "AF04-T0532",
+      "AF04-T0533",
+      "AF04-T0534",
+      "AF04-T0537",
+      "AF04-T0538",
+      "AF04-T0539"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF04-F1500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af04/frames/f1500.jpg",
+        "sha256": "fe9de38911b37d8c4a1fa517dac9b3c296f7b3a7b4fb371e3dd20de34a10ffdd",
+        "video_time_ms": 1500000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "日期角标23/2/2024，顶部发布Feb24，09:30–10:30高点和重叠红蓝区，后向London Sellside下行；发布日与交易图日期分开。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 935,
+    "counting_policy": "All935 translated cues actually read once across13 cases;15 distinct original-resolution case frames actually viewed. Cross-lesson effective dependencies and current audits reviewed, not original audio."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF04-F1500"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "HTF方向多来自作者说明，未独立取得完整高周期/同源市场历史；历史图右侧不是入场前知识。",
+    "沿本课程纽约时间/品种语境，不直接移植当前5m/1m或24/7；trade/保护资格仍未晋级。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF04-F1500",
+      "observation": "日期角标23/2/2024，顶部发布Feb24，09:30–10:30高点和重叠红蓝区，后向London Sellside下行；发布日与交易图日期分开。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "历史图为回看，已见后续与标注时点未知；发布/复盘/交易图日期不互换，不从截图恢复OHLC或真实cutoff。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        482,
+        539
+      ],
+      "claim": "London/Asia/昨日高早扫，09:30再次到POI后，在TOI破所选阴线范围并下移，作者在回撤空指向London低；Feb24是所引复盘/发布日。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "早扫多个高点也不能替代09:30后的价格变化；不同高点身份保留。",
+    "可见交易图Feb23与Feb24发布/复盘不合并为同一交易日。"
+  ],
+  "invalidation_and_management": [
+    "原图后来达到下方线不认证账户成交/净收益；其称做空仍是作者自述。"
+  ],
+  "transferable_conditions": [
+    "期望目标及当前事实分开，发布时刻、图日期、决策cutoff各保存原身份。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时同源已闭盘多周期OHLC、所选高低/区域稳定fact ID、形成/确认/known_at及截止时点，LLM说明参照意义。",
+    "交易日、真实venue/symbol/timeframe、纽约时区/DST及目标身份分别核实；需要SMT时提供真实同步配对，不用发布日期代替。",
+    "现有计划/订单/保护/账户状态与专业意见分层，代码只复算几何及执行安全，不从图片像素猜tick/成交。"
+  ],
+  "unrecoverable_from_source": [
+    "未取得该复盘完整执行/原始价格与账户回执；不由发布日建立跨市场同步。",
+    "无原始OHLC/事前cutoff或annotation_known_at、完整逐笔与执行/费用账，不能认证真实收益/因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91",
+      "AF04-X01",
+      "AF04-X02",
+      "AF04-X03",
+      "AF04-X04",
+      "AF04-X05",
+      "AF04-X06",
+      "AF04-X07",
+      "AF04-X08",
+      "AF04-X90",
+      "AF04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "源内对象/时间/管理冲突与全部当前审计继续同行；未听原音，62未决关闭0。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "用Feb24发布戳与另一市场Feb24行情作同步SMT。",
+      "reasoning_effect": "身份未经核实，不得建立真实配对确认。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "局部路径相同，但HTF方向/DOL不清、目标已完成或现有保护不允许该计划。",
+      "reasoning_effect": "需保留缺口/竞争解释，不能照教学后续授权同样交易。"
+    }
+  ],
+  "excluded_inferences": [
+    "不从后续涨跌补当时确认或成交，不把影线/实体/50%全局化。",
+    "不以蜡烛颜色或时刻单独定方向，不强行合并不同尺度和方案。",
+    "作者机构/算法解释不是实测订单/概率，未决只限制具体依赖，不成为全库禁用。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      482,
+      539
+    ],
+    "actual_case_cue_count": 58,
+    "actual_viewed_frame_ids": [
+      "AF04-F1500"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "source_family": "AF04-history-07"
+}

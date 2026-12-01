@@ -1,0 +1,331 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP15-C02-NOCHART-20261030",
+  "title": "周四新闻是作者叙事案例，旧低效区反应不能证明新闻由算法安排",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP15-C02",
+  "source_case_sha256": "5c410481c83606e58e17f3977b56674bba89777cc95f485d0d6f16adf5005506",
+  "source_family": "AP15-NQ-20250602-06-WEEK",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP15-K08"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP15-K09",
+    "AP15-K14",
+    "AF06-K03",
+    "AF06-K04"
+  ],
+  "requires_unit_ids": [
+    "AF06-K03",
+    "AF06-K04",
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP15-K02",
+    "AP15-K08",
+    "AP15-K09",
+    "AP15-K14"
+  ],
+  "source_unit_sha256": {
+    "AF06-K03": "c8ff9c7f1c07a8beea2ac04c1da229cd9b943846c15d336f3b8dd11af62d9cdb",
+    "AF06-K04": "58cc00ba21aa720e71ba1e96e1bb128f251f390fc16bbde16308841eb57be404",
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP15-K02": "72ec971d27a78d68e036b6710b3b4c273053f9027d7c64fb9f61915e149e1496",
+    "AP15-K08": "ed6551ca5c05bd32a11e2e8c0e34c4ef616228799bcc4cf3415b93cbf2ca77dd",
+    "AP15-K09": "bd7774224bccb38e86b2b565ad7dff7457e89e6c7d9153f47526c62176447ffc",
+    "AP15-K14": "a4b434857a9fe8764c5ea7202e2374bfb2b685703dc821ca4c0cff6e90d58ecd"
+  },
+  "source_review": {
+    "video_id": "AP15-VIDEO-LOCAL",
+    "video_sha256": "e4b58d24c40a326e9bf6653f913ae87c37bf384212bb8f57ad035032390d1898",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP15-SUB-ZH",
+    "subtitle_source_sha256": "9ab9c67f45bcc5854272e24981302cbf88081e17e415ac4ecdc35c22c716d7f6",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap15/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap15/transcript_index.jsonl",
+    "subtitle_index_sha256": "ff4d1fe1d15c99198d9f1eeddd1bcc74adae8916e4a4eb35ad29d92c3bdcce8c",
+    "subtitle_cue_range": [
+      178,
+      211
+    ],
+    "subtitle_cues_read": 34,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP15-T0185",
+      "AP15-T0188",
+      "AP15-T0189",
+      "AP15-T0192",
+      "AP15-T0193",
+      "AP15-T0195"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP15-F0575",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap15/frames/f0575.jpg",
+        "sha256": "c406c91144b52bfdaf0c5828f78c91114b27b88b7efb6b6813c0c80551b1ea03",
+        "video_time_ms": 575008,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP15 cue1-211 (111+34 case cues and 66 shared cues), all 15 current effective unit bodies/conditions/limits/misuse and four lesson audits; viewed original f0230/f0340/f0575. Did not reread cue212-374 or certify audio/continuous video."
+  },
+  "context_and_object_identity": [
+    "575秒与C01同一NQ周图，周四下跌穿00:00至周二蓝区/Y.O.附近再回升，非第二个独立周样本。"
+  ],
+  "observed_source_sequence": [
+    "作者回顾当时周四公开争执与市场下行。",
+    "价格回访周二旧失衡，在开盘下方重定价。",
+    "随后回升；作者将新闻与填补低效区联系，继续监控SIBI内高。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        178,
+        211
+      ],
+      "claim": "作者以当周特朗普与Elon Musk争执解释向旧低效区重定价及回升，并监控在SIBI内形成的高；事件和因果未由本轮外部核证。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "只保存作者当时解释与可见路径；同类新闻也可直接续跌，仍需实际结构。",
+    "有旧区不等于应交易NFP周四，不越过AF06已有环境范围；没有完整配对及实时确认。"
+  ],
+  "invalidation_and_management": [
+    "反向位移/旧区失败或既定目标变化要重评；不以新闻相反交易替代保护。"
+  ],
+  "transferable_conditions": [
+    "只保存作者当时解释与可见路径；同类新闻也可直接续跌，仍需实际结构。",
+    "有旧区不等于应交易NFP周四，不越过AF06已有环境范围；没有完整配对及实时确认。",
+    "反向位移/旧区失败或既定目标变化要重评；不以新闻相反交易替代保护。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实当时日历/市场事实、旧周二失衡及开盘线身份、形成知晓时间、当前反应及专业确认；新闻若使用需独立可信事实来源。"
+  ],
+  "unrecoverable_from_source": [
+    "只记录作者当时叙述，未外部核实事件或因果。",
+    "分析案例不等于建议在NFP周四冒险，也不覆盖AF06环境限制。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP15-X01",
+      "AP15-X02",
+      "AP15-X03",
+      "AP15-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF06-X03",
+      "AP15-X02"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP15现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF06-K03"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "新闻示例完整原音及CB所指区域原图"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF06-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF06_00226.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把疑似CB位移当新闻前开仓充分条件"
+        ],
+        "further_review": "当前记录不升级状态。新闻示例完整原音及CB所指区域原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF06-X03",
+        "known_claims": [
+          "重大新闻前贸然猜反转与已确认模型成熟阶段应区分"
+        ],
+        "lesson_id": "AF06",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "43426cd49d69865ade306326099182e307c3902a71a669f6ac7aa6d86f600e04",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          81,
+          82
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "CB在该例的原词"
+        ],
+        "usable_scope": "重大新闻前贸然猜反转与已确认模型成熟阶段应区分。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AP15-K09"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "本句原音或原作者文字展开",
+          "保留上下文已定IOF主题"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP15-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/frames/f0700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap15_0629.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能另造FOI指标，也不能认证原音已核"
+        ],
+        "further_review": "当前记录不升级状态。本句原音或原作者文字展开；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP15-X02",
+        "known_claims": [
+          "画面HTF IOF且上下文讨论高周期订单流后向DOL"
+        ],
+        "lesson_id": "AP15",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "baed821f0e4a71f64676ab27a540eb00d82b0706798378d574804b0a4dfd1e6b",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          216,
+          216
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "FOI是否原音就是IOF"
+        ],
+        "usable_scope": "画面HTF IOF且上下文讨论高周期订单流后向DOL。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只有负面新闻与旧区触价，却无实际回升/反转确认，仍假定新闻必由算法安排并做多。",
+      "reasoning_effect": "作者因果叙事不提供独立证据，事件可继续下跌；不能用后来上涨认证机制或新订单。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把当年新闻当当前行情或机制证明，不认证新闻操纵/指令，也不自动负面新闻买入。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "explicit_full_protocol_background_risk_and_event_scope_not_assertion_all_old_frames_have_fully_verified_confirmation",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_transcript_read_range": [
+      1,
+      211
+    ],
+    "actual_transcript_read_count": 211,
+    "actual_case_cue_range": [
+      178,
+      211
+    ],
+    "actual_case_cue_count": 34,
+    "actual_viewed_frame_ids": [
+      "AP15-F0575"
+    ],
+    "scope": "independent_declared_cues_full_current_lesson_effective_units_selected_complete_prerequisites_audits_and_all_assigned_original_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

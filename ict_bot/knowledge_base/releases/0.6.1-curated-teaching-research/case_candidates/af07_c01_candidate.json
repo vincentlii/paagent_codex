@@ -1,0 +1,295 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF07-C01-NOCHART-20261030",
+  "title": "A到B的支持与失效分开；退出后新机会不倒推原保护错误",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF07-C01",
+  "source_case_sha256": "3ea16ab8797f3e594c108d643147ecea27d01a9ddf4f00f2209d82e69c438059",
+  "source_family": "AF07-ab-schematic",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF07-K02",
+    "AF07-K03",
+    "AF07-K04",
+    "AF07-K05",
+    "AF07-K06"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF06-K01",
+    "AF07-K01",
+    "AF07-K02",
+    "AF07-K03",
+    "AF07-K04",
+    "AF07-K05",
+    "AF07-K06"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K02": "7bd68d9c04526ef6f09f4fc1e2e96cddc3c9d14855c5545c1e0341d51057d4c5",
+    "AF07-K03": "aa684f100467b3e225868679e6b6b2bc8c48eb9b383396481d38b474293ccba8",
+    "AF07-K04": "ebd92946c80861a18b4665e23310536a23ed8441e08cad52db9cf08de8ed0c11",
+    "AF07-K05": "9d1cb341ec54b5fc1a2be43f51b9b07919fd840f3f00db1e16c80be2c0df23a0",
+    "AF07-K06": "4512ef9345ecdf1233c91299b87e32f483cb402c4243b07e2b380ea58eaf3350"
+  },
+  "source_review": {
+    "video_id": "AF07-VIDEO-LOCAL",
+    "video_sha256": "3ce9930d5d59bcb64e0984e92e71ea93d95ef5269c366bb46a5e5c3d34e2a686",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF07-SUB-ZH",
+    "subtitle_source_sha256": "085025e4c4a2630fcc0d87f5c66b98c141aa907ce5c35e37bdaa1847003e78fe",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af07/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af07/transcript_index.jsonl",
+    "subtitle_index_sha256": "154d0331d4aec90c6cd7495d67764577ab0b7d0eb04c6f8a1827a18d1e70dac3",
+    "subtitle_cue_range": [
+      41,
+      189
+    ],
+    "subtitle_cues_read": 149,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF07-T0041",
+      "AF07-T0043",
+      "AF07-T0044",
+      "AF07-T0049",
+      "AF07-T0051",
+      "AF07-T0053",
+      "AF07-T0054",
+      "AF07-T0055",
+      "AF07-T0057",
+      "AF07-T0058",
+      "AF07-T0059",
+      "AF07-T0064",
+      "AF07-T0065",
+      "AF07-T0068",
+      "AF07-T0075",
+      "AF07-T0086",
+      "AF07-T0089",
+      "AF07-T0090",
+      "AF07-T0093",
+      "AF07-T0094",
+      "AF07-T0095",
+      "AF07-T0096",
+      "AF07-T0100",
+      "AF07-T0101",
+      "AF07-T0103",
+      "AF07-T0104",
+      "AF07-T0107",
+      "AF07-T0108",
+      "AF07-T0111",
+      "AF07-T0113",
+      "AF07-T0114",
+      "AF07-T0115",
+      "AF07-T0118",
+      "AF07-T0119",
+      "AF07-T0120",
+      "AF07-T0121",
+      "AF07-T0125",
+      "AF07-T0126",
+      "AF07-T0138",
+      "AF07-T0143",
+      "AF07-T0144",
+      "AF07-T0150",
+      "AF07-T0151",
+      "AF07-T0159",
+      "AF07-T0160",
+      "AF07-T0161",
+      "AF07-T0162",
+      "AF07-T0167",
+      "AF07-T0168",
+      "AF07-T0169",
+      "AF07-T0172",
+      "AF07-T0177",
+      "AF07-T0178",
+      "AF07-T0189"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF07-F0180",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af07/frames/f0180.jpg",
+        "sha256": "be2df51263e2b074d7170980bcc75095a8a3a190bfef3d48f7267b03efeb90a8",
+        "video_time_ms": 180000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF07-F0240",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af07/frames/f0240.jpg",
+        "sha256": "38012e5a08b7ba69815619538716db00f5431492d54c49e64a9924fe0bd632c6",
+        "video_time_ms": 240000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF07-F0360",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af07/frames/f0360.jpg",
+        "sha256": "820bfa1371c5d89c92873099a7278825109771251f1bf916a9aa8057a13c78b1",
+        "video_time_ms": 360000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF07-F0500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af07/frames/f0500.jpg",
+        "sha256": "6044fcf02719f947cb4126a98395948a54d5261692264b43d7fa07e3962a5b0d",
+        "video_time_ms": 500000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read full case captions, effective prerequisites/audits and viewed original-resolution listed frames. AF07 all 539 cues also read as shared context; no original audio certification."
+  },
+  "context_and_object_identity": [
+    "180/240秒示意以A/B表示原论点起点和DOL，扩张/回撤与盘整是不同路径。",
+    "360/500秒是反向位移破坏关键结构的示意，只有线条，无真实价格或市场。"
+  ],
+  "observed_source_sequence": [
+    "先选A起点与B目标，扩张回撤或盘整。",
+    "观察造成扩张的关键摆动是否被反向位移破坏。",
+    "失效先退出；后来新拒绝、位移与回撤可重审。"
+  ],
+  "author_interpretation_basis": "研究者按cue定位转述，不冒充逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        41,
+        98
+      ],
+      "claim": "研究者转述：已有A/B时观察相关结构是否继续支持朝B交付；反向越过促成扩张的关键高低须质疑原论点。"
+    },
+    {
+      "cue_range": [
+        99,
+        156
+      ],
+      "claim": "研究者转述：技术论点受损时可以提前保护权益，不一定等最远原止损；退出后若有新的拒绝/扩张/回撤证据可重新研究。"
+    },
+    {
+      "cue_range": [
+        157,
+        189
+      ],
+      "claim": "研究者转述：空头结构被向上位移越过应谨慎；随后若越高立即拒绝并下行，是之后的新机会，不能倒推此前必须续持。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "关键高低必须是促成所研究扩张的具体结构，不用任意最近棒替代。",
+    "A/B仍为当前证据支持的论点，盘整不自动意味着方向失效或无限持有。",
+    "原保护、主动退出与后来的再入是不同动作和时点；新机会不等于立即买回/卖回。"
+  ],
+  "invalidation_and_management": [
+    "已有实际硬保护持续有效；新主动保护必须绑定原计划及当前风险，不能扩大/删除保护。",
+    "没有新拒绝、位移与回撤证据时不因害怕错过而重入；来源未规定重入次数/预算，不能创造无限重试。",
+    "cue78—80孤立说法和后文相反，AF07-X01仍未由原音裁决，不据该句反向确认。"
+  ],
+  "transferable_conditions": [
+    "关键高低必须是促成所研究扩张的具体结构，不用任意最近棒替代。",
+    "A/B仍为当前证据支持的论点，盘整不自动意味着方向失效或无限持有。",
+    "原保护、主动退出与后来的再入是不同动作和时点；新机会不等于立即买回/卖回。"
+  ],
+  "no_chart_fact_requirements": [
+    "明确原计划、所选A/B或资金政策对象、形成与最早可知时间；实际保护与状态版本另列。",
+    "当前事实、专业意见、作者教育和项目应用政策分层，不靠寻找相似图表产生交易。",
+    "代码只计算指定价格/资金关系和执行安全，LLM解释市场意义；人类心理内容不伪装成程序测量。"
+  ],
+  "unrecoverable_from_source": [
+    "只有线图，无真实OHLC、闭盘时点、柱内顺序、账户执行、价格或成本。",
+    "立即拒绝/位移没有机器阈值，不能自动生成ATR/固定棒数规则。",
+    "无真实账户/订单/成本与事前cutoff/annotation_known_at，不作因果交易或收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF07-X01"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "全部既有审计和未决保持，本轮没有原音补证或关闭主张。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "相关高被反向位移穿越，却因为远目标未到坚持原空。",
+      "reasoning_effect": "原论点需重评，远目标不能取消反证。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "退出后后来又走向原目标。",
+      "reasoning_effect": "只能说明后有新路径，不能仅凭结果判原退出错误或计算原单全程收益。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把教学建议/假设序列变已启用执行政策。",
+    "不由事后结果证明原退出对错或校准盈利概率。",
+    "不新增代码专业判断、固定风险或自动仓位/加仓。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "c91225c7a917b6de53edf914dd8b146945e9c982660851c656146e2179cd9e60",
+    "actual_case_cue_range": [
+      41,
+      189
+    ],
+    "actual_case_cue_count": 149,
+    "actual_viewed_frame_ids": [
+      "AF07-F0180",
+      "AF07-F0240",
+      "AF07-F0360",
+      "AF07-F0500"
+    ],
+    "actual_scope": "independent_full_case_caption_current_effective_dependency_and_audit_review_all_case_original_resolution_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "原始cue78—80否定词未核，不能凭后文猜改；完整后文反向位移支持谨慎/退出的解释。",
+      "原结构失效、实际保护、后来拒绝和新参与分别有时点；后来到目标不倒推原退出错误。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "非真实市场/账户事前样本；完整图路或预设十笔结果不能倒填较早信息或认证真实收益。"
+  }
+}

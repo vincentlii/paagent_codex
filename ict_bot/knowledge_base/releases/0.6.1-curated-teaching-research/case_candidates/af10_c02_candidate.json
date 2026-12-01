@@ -1,0 +1,209 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF10-C02-NOCHART-20261030",
+  "title": "新闻下压须在既有HTF多头中确认；早反转可以由后续宏时间承担扩张",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF10-C02",
+  "source_case_sha256": "7c28b1fe4dc63383a2c2a9c1ceddb04fa739bd7f33eb5e4b0381ae306ffb3de8",
+  "source_family": "AF10-friday-news-bull",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF10-K10",
+    "AF10-K11",
+    "AF10-K12"
+  ],
+  "additional_context_unit_ids": [
+    "AF10-K06",
+    "AF10-K07",
+    "AF10-K08"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF10-K08",
+    "AF10-K10",
+    "AF10-K11",
+    "AF10-K12"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF10-K08": "33348b7a5b6f7418d188fe1c9cb3b14ae623e54ea9e990d3654ccbf9c16df548",
+    "AF10-K10": "da7e19b2d3af546327b2ff272bd3eb138c9495054237421aaff2dd662dc57641",
+    "AF10-K11": "0bec27a8826c079df8f92c22139ad65d0945aed909d96fb211acd27e62a8a4b3",
+    "AF10-K12": "290da2001a595c0149382ab23bd4a306a21261fe55a09476b7d53591152e96fc"
+  },
+  "source_review": {
+    "video_id": "AF10-VIDEO-LOCAL",
+    "video_sha256": "20c593b4158726fe70c5b5c0ae3b8e33d67babad769389b937c3310e7d49f54c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF10-SUB-ZH",
+    "subtitle_source_sha256": "3aac3922aa0ed1d272c1e675e573136882b9a684aabfc94f2908ec76e0ddf8b1",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af10/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af10/transcript_index.jsonl",
+    "subtitle_index_sha256": "6cbd492ea8e8e1cb09f4f81edfcafa7edb30d0fb64e28d1d3cb5f842cb48714f",
+    "subtitle_cue_range": [
+      145,
+      221
+    ],
+    "subtitle_cues_read": 77,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF10-T0147",
+      "AF10-T0148",
+      "AF10-T0149",
+      "AF10-T0150",
+      "AF10-T0154",
+      "AF10-T0157",
+      "AF10-T0158",
+      "AF10-T0159",
+      "AF10-T0164",
+      "AF10-T0165",
+      "AF10-T0170",
+      "AF10-T0175",
+      "AF10-T0176",
+      "AF10-T0177",
+      "AF10-T0185",
+      "AF10-T0186",
+      "AF10-T0189",
+      "AF10-T0190",
+      "AF10-T0191",
+      "AF10-T0200",
+      "AF10-T0201",
+      "AF10-T0203",
+      "AF10-T0204",
+      "AF10-T0206",
+      "AF10-T0207",
+      "AF10-T0208",
+      "AF10-T0210",
+      "AF10-T0221"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF10-F0550",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f0550.jpg",
+        "sha256": "7cb7db4b6ca5d5477b7ff78c2a38e673f87af3441066467c5f142b584cbcbc30",
+        "video_time_ms": 550000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF10 all 460 translated cues, all 22 effective units and recursive prerequisites, all 8 current lesson audits; viewed 9 original case/context frames. C05 only has two adjacent cues, not recovered speech inside gap."
+  },
+  "context_and_object_identity": [
+    "550秒NQZ2023 1M，图中10/11/2023与2024年发布戳分开。",
+    "09:30开盘线、低点比较、蓝色回撤区和08:30—10:00买方是不同对象；没有完整ES配对图。"
+  ],
+  "observed_source_sequence": [
+    "作者先给日历10:00新闻与小时看涨结构。",
+    "新闻下压回09:30线，低点SMT与向上Breaker/位移，回撤。",
+    "10:45—11:15用于向上扩张而非要求反转刚好在窗口开始。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        145,
+        180
+      ],
+      "claim": "作者由周五10点新闻及小时CB/阴线突破支撑建立多头预期，再以ES/NQ低点和09:30线差异解释SMT。"
+    },
+    {
+      "cue_range": [
+        181,
+        221
+      ],
+      "claim": "新闻下压回09:30附近，盘整/低点SMT后越高形成Breaker并回撤；反转早于10:45可用10:45—11:15研究扩张。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "仅有新闻跌幅不构成买入；原HTF多头及POI、SMT、位移仍须支持。",
+    "比较开盘线行为和低点比较须各有对象，单图虚线不能验证另一市场。",
+    "早反转不自动失效，也不豁免后续实际交付检验。"
+  ],
+  "invalidation_and_management": [
+    "回撤需仍支持同一目标；原始结构SL、费用与实际成交未知，不从像素补价单。"
+  ],
+  "transferable_conditions": [
+    "仅有新闻跌幅不构成买入；原HTF多头及POI、SMT、位移仍须支持。",
+    "比较开盘线行为和低点比较须各有对象，单图虚线不能验证另一市场。",
+    "早反转不自动失效，也不豁免后续实际交付检验。",
+    "回撤需仍支持同一目标；原始结构SL、费用与实际成交未知，不从像素补价单。"
+  ],
+  "no_chart_fact_requirements": [
+    "已收盘HTF/LTF及真实事件日历、所选09:30线/POI/关键高、配对同截止事实。",
+    "反转、回撤、后续扩张分别的发生与可知时间。"
+  ],
+  "unrecoverable_from_source": [
+    "配对ES全图未在引帧展示；具体新闻身份、真实entry/SL及账户未知。",
+    "图中10/11/2023与发布Apr06/2024分开，发布不是交易日。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "不关闭AF10-X03/X04或载体空隙，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只保留新闻下跌和09:30线触价，缺原HTF多头、POI内可核SMT及向上位移。",
+      "reasoning_effect": "新闻反向猜测不构成本例完整反转；早反转允许后续扩张不等于免除确认。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将新闻相反交易、某周五时刻或未来上行当固定信号。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 460,
+    "actual_case_cue_range": [
+      145,
+      221
+    ],
+    "actual_case_cue_count": 77,
+    "actual_viewed_frame_ids": [
+      "AF10-F0550"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

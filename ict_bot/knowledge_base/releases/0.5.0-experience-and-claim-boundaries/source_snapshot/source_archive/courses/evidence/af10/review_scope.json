@@ -1,0 +1,61 @@
+{
+  "all_cues_read": true,
+  "cue_count": 460,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    150,
+    300,
+    550,
+    770,
+    900,
+    1050,
+    1078,
+    1200,
+    1320
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "只核本地中文译稿与画面，未听原音，未认证与官方原片等价。",
+    "字幕cue2结束时间异常，cue460结束时间超过媒体；毫秒歧义不批量修复。",
+    "图表的发布日期、画内日期、课程口述日期分别保留；并非已认证同步数据。",
+    "无字幕716.838—822.029秒只核概览与770秒中段，不能认证无语音或审计整个订单操作。",
+    "会员完整拆解未取得；本课未给完整仓位比例、结构SL价单、费用或账户账本。",
+    "无字幕执行片段已按范围和中段另记；不等于该范围全部教学或音频已核。"
+  ],
+  "production_history": [
+    "前制作Agent已分块阅读并看本集概览/关键帧；AF06—09主稿保存于af06/author_editorials.py，接续沿用其知识与案例。",
+    "接续审校Agent再次分块读完本集全部transcript.full.md、实际查看全部接触表、重新查看本集所列关键原尺寸图；AF10正文由接续Agent完成。"
+  ],
+  "continuation_all_cues_read": true,
+  "continuation_full_resolution_frames_viewed_seconds": [
+    150,
+    300,
+    550,
+    770,
+    900,
+    1050,
+    1078,
+    1200,
+    1320
+  ],
+  "original_equivalence_certified": false,
+  "subtitle_gap_review": [
+    {
+      "start_seconds": 716.838,
+      "end_seconds": 822.029,
+      "bracketing_cues": [
+        253,
+        254
+      ],
+      "frames": [
+        770
+      ],
+      "visible": "NQZ2023 1M标4/10/2023；Want to see unfilled、两个目标和多头订单样式标记。",
+      "audio_checked": false,
+      "limitation": "仅核概览及选取中段，未听音，不能把字幕空档认证为静默，亦未逐帧审计交易。"
+    }
+  ]
+}

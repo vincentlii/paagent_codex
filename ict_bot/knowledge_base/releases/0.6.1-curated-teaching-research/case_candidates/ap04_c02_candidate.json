@@ -1,0 +1,229 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP04-C02-NOCHART-20261030",
+  "title": "HTF阵列支持中的LTF模型；后期重要高决定观察缺口，不按高度统一选优",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP04-C02",
+  "source_case_sha256": "77a6f8dbf1397fd6227689731107e0edddba3052cb758cdcf769859861668df6",
+  "source_family": "AP04-bull-htf-ltf",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP04-K08",
+    "AP04-K09"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K12",
+    "AP03-K16",
+    "AP03-K17"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K16",
+    "AP03-K17",
+    "AP04-K01",
+    "AP04-K02",
+    "AP04-K08",
+    "AP04-K09"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP03-K17": "3bd261156f7aed3d9f5cdb4172aef4446dc075a440e08aabeb5a3a258f57aeea",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP04-K08": "9ccea7d8d15d09e8da2fb97d2bccdad33c6be765c0c85d5a31df0e0c1352a31b",
+    "AP04-K09": "6537ddb34cc1930f89034e48f6c7eb788d501c33498f98abf2778e8d855ac624"
+  },
+  "source_review": {
+    "video_id": "AP04-VIDEO-LOCAL",
+    "video_sha256": "57f34d8b2c72b8ef08ad5c889ec0eccee30231888579a4ec55c07e7a6f7e4700",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP04-SUB-ZH",
+    "subtitle_source_sha256": "8a9dd673f675bac054afc8f9f17c3394ff60d349dec4049bf0561e2e6262d420",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap04/transcript_index.jsonl",
+    "subtitle_index_sha256": "0bd03087c7ce2f1016524afeda5d99dc6d05a140eb62241e8d1afe856ce93b07",
+    "subtitle_cue_range": [
+      144,
+      226
+    ],
+    "subtitle_cues_read": 83,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP04-T0144",
+      "AP04-T0145",
+      "AP04-T0146",
+      "AP04-T0147",
+      "AP04-T0148",
+      "AP04-T0150",
+      "AP04-T0151",
+      "AP04-T0160",
+      "AP04-T0161",
+      "AP04-T0162",
+      "AP04-T0168",
+      "AP04-T0169",
+      "AP04-T0170",
+      "AP04-T0171",
+      "AP04-T0177",
+      "AP04-T0178",
+      "AP04-T0189",
+      "AP04-T0190",
+      "AP04-T0200",
+      "AP04-T0201",
+      "AP04-T0202",
+      "AP04-T0203",
+      "AP04-T0212",
+      "AP04-T0213"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP04-F0490",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0490.jpg",
+        "sha256": "162b1e1fd16ded6d05c00637b82f97b407fb41867aeb446d7a086c6a68f8b076",
+        "video_time_ms": 490000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F0570",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0570.jpg",
+        "sha256": "5092b4c181ccd9a01ce9b1ea333d9bf0b933daf0cbd42971ea9d15f9708ded37",
+        "video_time_ms": 570000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F0680",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0680.jpg",
+        "sha256": "42e8fcbdcb6e84e79414d7d1c0a8403b6606ac4330b152f2f2c3b53a7386b2af",
+        "video_time_ms": 680000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP04 all 555 translated cues, all 21 effective unit bodies/conditions/limits/misuse and recursive prerequisites, all current closure audits/reading updates; viewed all 17 original case frames. No new original audio/continuous video or correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "490秒HTF裁图未有独立日线身份；570/680秒LTF的PDL/PDH、大蓝区及小BISI为作者关联，不能独立认证聚合。"
+  ],
+  "observed_source_sequence": [
+    "HTF上扩、回BISI再上。",
+    "LTF慢跌扫PDL入大蓝区，再扫局部低后大阳/BISI。",
+    "后期重要高在左SIBI内形成，越高新BISI支撑。",
+    "最终向PDH，形成可用于后续观察的新失衡。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        144,
+        184
+      ],
+      "claim": "HTF连续上扩与回撤支撑后，LTF慢跌扫PDL深入大失衡，局部再扫低后大阳/BISI并支持。"
+    },
+    {
+      "cue_range": [
+        185,
+        226
+      ],
+      "claim": "模型后期两BISI中选高者，因为对应左SIBI内形成的重要高；越高后新BISI支持，最终向PDH。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "高者被选有具体左侧结构理由，不能变成总选最高/最近缺口。",
+    "局部模型与HTF阵列支持共同解释；后续扩张不提前证明最初已确认。"
+  ],
+  "invalidation_and_management": [
+    "原HTF支持或选定新BISI失败会改变论点；模型后期机会仍需新的可承担结构失效。"
+  ],
+  "transferable_conditions": [
+    "可迁移HTF阵列→LTF局部反转→模型后期重要高的嵌套链；每个新阶段仍有自身风险/反证，不把HTF称谓强定日线。"
+  ],
+  "no_chart_fact_requirements": [
+    "同源HTF/LTF可核聚合关系、所选大区与PDL/PDH、相关高/左SIBI及新脉冲/回测的身份和最早可知时间。"
+  ],
+  "unrecoverable_from_source": [
+    "HTF裁图与LTF被作者关联，缺原始数据不能独立验证逐棒聚合。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP04现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只因新失衡价格最高就选它，没有对应左侧SIBI内重要高的形成/突破顺序。",
+      "reasoning_effect": "本例高者优先的理由已缺失，不能建立最高缺口一律最佳。"
+    }
+  ],
+  "excluded_inferences": [
+    "不以巨阳证明机构，不把模型后期重标计新独立样本。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 555,
+    "actual_case_cue_range": [
+      144,
+      226
+    ],
+    "actual_case_cue_count": 83,
+    "actual_viewed_frame_ids": [
+      "AP04-F0490",
+      "AP04-F0570",
+      "AP04-F0680"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

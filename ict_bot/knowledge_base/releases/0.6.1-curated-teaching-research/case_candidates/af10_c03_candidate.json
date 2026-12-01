@@ -1,0 +1,301 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF10-C03-NOCHART-20261030",
+  "title": "早盘BISI到下午目标的重评链；替代配对意图不能消除日期冲突",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF10-C03",
+  "source_case_sha256": "3dd65bad8d1a54fea0742ae74aa082032e9b28ad1d2c1a1f9924fff04fd2f021",
+  "source_family": "AF10-oct4-afternoon",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF10-K14",
+    "AF10-K15",
+    "AF10-K16",
+    "AF10-K17"
+  ],
+  "additional_context_unit_ids": [
+    "AF10-K06",
+    "AF10-K07"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF07-K01",
+    "AF07-K06",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF10-K14",
+    "AF10-K15",
+    "AF10-K16",
+    "AF10-K17"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K06": "4512ef9345ecdf1233c91299b87e32f483cb402c4243b07e2b380ea58eaf3350",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF10-K14": "f0e397194dc46782f2558f46b6a0810c8875c72595a80cc1fb29e1f900addcf9",
+    "AF10-K15": "87ba90dae12b218016d51112918c290f87fd5d062340960b720d8aca7ba6f1fd",
+    "AF10-K16": "49dc9c630e2838a67cdb06ad4b6758da34d03f759aa382419d26ce1b7cf78b3d",
+    "AF10-K17": "5dcbbbdb0133097a0ef035c0b0cfe830a38e829a3eb3596074664e35aaba1505"
+  },
+  "source_review": {
+    "video_id": "AF10-VIDEO-LOCAL",
+    "video_sha256": "20c593b4158726fe70c5b5c0ae3b8e33d67babad769389b937c3310e7d49f54c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF10-SUB-ZH",
+    "subtitle_source_sha256": "3aac3922aa0ed1d272c1e675e573136882b9a684aabfc94f2908ec76e0ddf8b1",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af10/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af10/transcript_index.jsonl",
+    "subtitle_index_sha256": "6cbd492ea8e8e1cb09f4f81edfcafa7edb30d0fb64e28d1d3cb5f842cb48714f",
+    "subtitle_cue_range": [
+      254,
+      346
+    ],
+    "subtitle_cues_read": 93,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF10-T0254",
+      "AF10-T0256",
+      "AF10-T0257",
+      "AF10-T0258",
+      "AF10-T0259",
+      "AF10-T0260",
+      "AF10-T0261",
+      "AF10-T0262",
+      "AF10-T0268",
+      "AF10-T0271",
+      "AF10-T0272",
+      "AF10-T0287",
+      "AF10-T0309",
+      "AF10-T0317",
+      "AF10-T0325",
+      "AF10-T0326",
+      "AF10-T0332",
+      "AF10-T0333",
+      "AF10-T0336",
+      "AF10-T0337",
+      "AF10-T0338",
+      "AF10-T0346"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF10-F0900",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f0900.jpg",
+        "sha256": "09fe177db6f70973b9919271d2904fc2f34a0ea3472be31741e9b0ff952b90f1",
+        "video_time_ms": 900000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF10-F1050",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f1050.jpg",
+        "sha256": "6a26a780f2bd6249c2affc71d53939f1ff01bb1c32fe020850074e40d246a6bc",
+        "video_time_ms": 1050000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF10-F1078",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f1078.jpg",
+        "sha256": "9e4faca89e6b77e40606860aef837bb82bde30badbb1b5c5442eb182f112f493",
+        "video_time_ms": 1078000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF10 all 460 translated cues, all 22 effective units and recursive prerequisites, all 8 current lesson audits; viewed 9 original case/context frames. C05 only has two adjacent cues, not recovered speech inside gap."
+  },
+  "context_and_object_identity": [
+    "900/1050秒同段NQZ2023，1078秒右图明确DXY而非Dow。",
+    "1078秒NQ标5/10/2023而DXY标4/10/2023；与单图/口述10月4日并列，不认证同步。"
+  ],
+  "observed_source_sequence": [
+    "早盘多头及等高目标，午餐盘整，第二下午周期回到早盘BISI。",
+    "14:00后取相对等低，立即上穿SIBI成BISI，再在14:30开盘下回访。",
+    "越促成下跌的高点，14:45—15:15上行穿旧SIBI，作者称持至买方。",
+    "作者补另一反相关市场SMT解释，但其译名/画内日期冲突未消。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        254,
+        287
+      ],
+      "claim": "作者由早盘BISI支撑与午餐等高，解释下午回访、压缩/反转与向买方交付。"
+    },
+    {
+      "cue_range": [
+        288,
+        329
+      ],
+      "claim": "先扫旧周期低及相对等低，再上穿SIBI形成BISI，14:30开盘下回访，越促成先前下行的关键高后扩张。"
+    },
+    {
+      "cue_range": [
+        330,
+        346
+      ],
+      "claim": "没有ES确认时作者寻找另一反相关市场解释；图支持DXY身份，但日期冲突保留。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "早盘BISI必须仍起支持且上方目标尚未完成；午餐横盘本身不代表可买。",
+    "14:30开盘下的周期折价与价格范围50%不是同一参照。",
+    "缺同步配对时不能填为SMT已验证，更不能用本例证明该模型不需SMT。"
+  ],
+  "invalidation_and_management": [
+    "越过的高点须确实参与促成前次下行；目标到达后建立新论点，不无限延长原理由。",
+    "作者称买入持至目标，仍无可审账户或完整价单，不认证真实收益。"
+  ],
+  "transferable_conditions": [
+    "早盘BISI必须仍起支持且上方目标尚未完成；午餐横盘本身不代表可买。",
+    "14:30开盘下的周期折价与价格范围50%不是同一参照。",
+    "缺同步配对时不能填为SMT已验证，更不能用本例证明该模型不需SMT。",
+    "越过的高点须确实参与促成前次下行；目标到达后建立新论点，不无限延长原理由。",
+    "作者称买入持至目标，仍无可审账户或完整价单，不认证真实收益。"
+  ],
+  "no_chart_fact_requirements": [
+    "已发生早盘/午餐/PM的完整事实与旧低身份、BISI边界/形成可知时间、周期开盘线。",
+    "NQ/DXY确切日期时区/同截止数据；不可见旧低不补OHLC。"
+  ],
+  "unrecoverable_from_source": [
+    "显示完整后续路径，不能把终点当事前已知。",
+    "保留口述10月4日及NQ标10月5日的差异；同步性未认证。",
+    "无完整价单、费用与账户审计。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF10-X03"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "不关闭AF10-X03/X04或载体空隙，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "market_pair_identity",
+          "time_context",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF10-K17"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版双图带真实时间戳以及说明是否录制/导出标签出错"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF10-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/frames/f1050.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/frames/f1078.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能用DXY截图的比较自动认证同步SMT"
+        ],
+        "further_review": "当前记录不升级状态。原版双图带真实时间戳以及说明是否录制/导出标签出错；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF10-X03",
+        "known_claims": [
+          "右图可见DXY而非Dow",
+          "左右日期5/10和4/10不一致"
+        ],
+        "lesson_id": "AF10",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "1dd1792431d624f1938e15c0ff402b5ee6e0dd29da9e3885ed591416512d24a0",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          335,
+          346
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "反相关配对在同一时点是否成立"
+        ],
+        "usable_scope": "右图可见DXY而非Dow；左右日期5/10和4/10不一致。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "早盘BISI已向下失守，上方旧目标也已完成，却仍凭午餐横盘及14:30开盘下方做多。",
+      "reasoning_effect": "原支持及剩余交付前提不在，必须另建当前论点；日期不一致的配对图不能补认证。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将DXY误写Dow；不擅修日期、不将终点倒填成事前确认。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 460,
+    "actual_case_cue_range": [
+      254,
+      346
+    ],
+    "actual_case_cue_count": 93,
+    "actual_viewed_frame_ids": [
+      "AF10-F0900",
+      "AF10-F1050",
+      "AF10-F1078"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

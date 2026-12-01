@@ -1,0 +1,247 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF12-C01-NOCHART-20261029",
+  "title": "同一DOL下入场可后移，但确认增加不保证剩余空间；逆向新计划须独立成立",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF12-C01",
+  "source_case_sha256": "81e3c87d829876be73957aa942f81736175b989e7f9995630e7b78ea60eba67e",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF12-K02",
+    "AF12-K03",
+    "AF12-K04",
+    "AF12-K05"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF06-K01",
+    "AF07-K01",
+    "AF12-K01",
+    "AF12-K02",
+    "AF12-K03",
+    "AF12-K04",
+    "AF12-K05"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF12-K01": "63a4b7c9c57fb99b2f82eb82c7ef68c16025fa903f83e1cc3a2fd08c89da8802",
+    "AF12-K02": "79cf12947b9444895c526a85916d065f8246fee227f87bbf4e118d8ba0866819",
+    "AF12-K03": "5ca7600410e2f1673cad200796531cdfe67242bad9ebe762debd3b0b768d203b",
+    "AF12-K04": "5e8467654744f45cc8bc77a18e3c9fff078e1b5850ca50a39f343a80f1ccacf2",
+    "AF12-K05": "0e4bd5f63d440cabd3f8a9cf15bf1be3f77032845736d08f0ac8d20453d28601"
+  },
+  "source_review": {
+    "video_id": "AF12-VIDEO-LOCAL",
+    "video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "subtitle_source_id": "AF12-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af12/transcript_index.jsonl",
+    "subtitle_index_sha256": "8b039c7f5f6d3c1065f477dc3fb48fed73ab170dbf283bf76a85ce1f6bad00c2",
+    "subtitle_cue_range": [
+      19,
+      141
+    ],
+    "subtitle_cues_read": 123,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF12-T0025",
+      "AF12-T0030",
+      "AF12-T0031",
+      "AF12-T0032",
+      "AF12-T0039",
+      "AF12-T0041",
+      "AF12-T0042",
+      "AF12-T0044",
+      "AF12-T0052",
+      "AF12-T0053",
+      "AF12-T0057",
+      "AF12-T0061",
+      "AF12-T0067",
+      "AF12-T0069",
+      "AF12-T0070",
+      "AF12-T0088",
+      "AF12-T0099",
+      "AF12-T0100",
+      "AF12-T0101",
+      "AF12-T0107",
+      "AF12-T0115",
+      "AF12-T0120",
+      "AF12-T0121",
+      "AF12-T0125",
+      "AF12-T0128",
+      "AF12-T0132",
+      "AF12-T0133",
+      "AF12-T0134",
+      "AF12-T0135",
+      "AF12-T0136"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF12-F0180",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f0180.jpg",
+        "sha256": "8124a8c900b93140190289427b6585261f2d798b4763fe765df319fa47bfb28d",
+        "video_time_ms": 180000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none"
+      },
+      {
+        "id": "AF12-F0360",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f0360.jpg",
+        "sha256": "789861da7b126a1f9bccc3d61262d6b359735f7c09c402dbf22457b1f8dc5823",
+        "video_time_ms": 360000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "实际阅读该段全部123条中文字幕索引，并原尺寸查看两个关键图。不是连续播放、逐帧看完或官方原音认证；cue有小数时间歧义，不以统一换算伪造与画面逐句同步。"
+  },
+  "context": [
+    "来源假设已有完整模型、相关时间/位置与可解释的DOL，再讨论如何从A参与并管理到B；管理技巧不能补不存在的交易依据。",
+    "同方向比较建立在同一个已选区间和B目标上，A可因所需确认和参与层级不同而变化。",
+    "目标触达后讨论的反向参与是另一个逆HTF计划，必须等待潜在反转及交付变化，不是原单到B自动反手。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF12-F0180",
+      "observation": "左右为完整线图示意，Range High/Low和50%线已画出；左侧A在均衡下方、B在Range High，右侧A在均衡上方、B在Range Low。该图有事后完整路径，不是实时行情窗口。"
+    },
+    {
+      "frame_id": "AF12-F0360",
+      "observation": "同样的完整路径上，左图A移到接近上方极值后的回撤位置、B在50%附近；右图A在下方极值后的回撤位置、B在50%附近。该图解释逆向计划的管理参照，不证明目标必达或50%统一退出。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "原计划的方向/模型及DOL已独立建立。",
+      "新入场点只能利用截至该次判断已发生的确认；图中未来到B的路径不属于当时已知事实。",
+      "逆向研究前，原目标触达及反转/交付变化必须是已经出现的证据。"
+    ],
+    "hindsight_separation": "完整线图展示到达极值及回到均衡的后续过程，仅作教学关系；没有原始K线、当时标注记录或冻结快照，无法重建真正事前决策。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        19,
+        56
+      ],
+      "claim": "A是参与位置，B是已选计划的目标；DOL不清晰则一开始没有该设置。B固定描述该计划，不是市场必达保证或禁止新证据下重新评价。"
+    },
+    {
+      "cue_range": [
+        57,
+        86
+      ],
+      "claim": "早期反应/位移后的首回撤与等待更多位移后的后续回撤是不同参与方式，A可以后移，原B不因追价而外移。"
+    },
+    {
+      "cue_range": [
+        87,
+        116
+      ],
+      "claim": "不能统一称最早阶段优于后续确认；若新A到原B的空间太小，等待新数据/下次机会。来源未给最小空间数值。"
+    },
+    {
+      "cue_range": [
+        117,
+        141
+      ],
+      "claim": "原DOL触达后逆HTF交易先需反转迹象与交付转向，再研究首反向回撤；来源建议在均衡附近大幅减仓或全平，而非机械追求区间另一端。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "更多确认可能改变可参与位置，但并不保证新A仍有足够剩余空间；可选择等待而非追价。",
+    "同样后续回撤可以是原方向延续、盘整或原论点失败；该示意不提供自动分类器。",
+    "到达原目标并不同时证明反转；缺反向交付时保留不交易，不用图中右侧结果倒推。"
+  ],
+  "invalidation_and_management": [
+    "此段讨论参与选择与目标范围，不给精确的结构失效价；SL及主动退出判断须结合所选当前结构和相关完整知识，不能从该卡直接生成。",
+    "原B在同一论点中保持为参照，不允许为了让晚入看起来有空间而追逐改远；新证据改变DOL时应明确重新评价，而非伪称旧计划未变。",
+    "均衡减仓/退出只属于本段已确认逆HTF的语境，具体比例未知；不能扩成所有模型到中点自动减50%或全平。",
+    "本卡不修改实际保护、数量、账户风险、成交和撤单协议。"
+  ],
+  "transferable_conditions": [
+    "先说明方向/尺度/已选范围及DOL理由，再比较每种参与方式带来的确认与剩余空间。",
+    "把目标的身份、入场的身份、确认出现时间分别记录，避免事后优化入场或移动目标。",
+    "每次重评都保留等待/放弃；有确认不等于任意价位都能追入。",
+    "另起逆向论点时独立验证其前提，并区分目标管理参照与实际执行规则。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前与高周期已收盘事实及来源/时间身份；所选区间和目标的原始锚点及首次可知时间。",
+    "每次被讨论的候选A、所需确认及其原始事实ID，不让程序自动命名低风险阶段。",
+    "候选A至同一B的实际价格距离，以及结构SL/费用等上下文；距离由代码测量，是否足够由LLM判断。",
+    "若讨论逆向计划，原目标触达与后续反转/交付证据分别列出；区间均衡可复算但不自带交易含义。"
+  ],
+  "unrecoverable_from_source": [
+    "示意无资产、原始OHLC、真实报价、时间轴、订单或成交，不能据像素补价格。",
+    "没有统一的最小剩余空间、RR、强位移阈值、最优入场阶段或固定减仓比例。",
+    "没有事前标注时间，无法检验当时是否已经知道某段为确认或目标。",
+    "图中0%在上/100%在下是本图标注方向，不可默认为所有图表的统一Fibonacci坐标。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "timing_audit_ids": [
+      "AF12-X01",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "timing_boundary": "原字幕部分时间损坏/小数解释有歧义，按cue范围和已保存帧定位，不重写时间。",
+    "nearby_audits_not_used_to_define_this_candidate": [
+      "AF12-X02",
+      "AF12-X03",
+      "AF12-X04",
+      "AF12-X05"
+    ],
+    "no_status_upgrade": "所选直接范围未相交62项未决，不证明所有管理知识已闭合；本次不关闭或改写任何主张。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "已有相同后续确认，但新A距原B很近。",
+      "reasoning_effect": "不能只因确认更多而追入，也不能扩大B来制造空间；等待或放弃仍有效。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "原B已到，但没有反转/交付变化。",
+      "reasoning_effect": "不能机械反手，也不能把示意回均衡的箭头当已发生。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样的50%价位，当前仍顺HTF而非本段逆HTF。",
+      "reasoning_effect": "本卡的均衡管理理由不直接适用，不能由数字相同强制退出。"
+    }
+  ],
+  "excluded_inferences": [
+    "不生成买卖信号、固定止损/ATR或加仓规则。",
+    "不将图示到达目标当胜率、收益或真实成交。",
+    "不以个人偏好直接映射机器人风险偏好参数。",
+    "不把B固定解释为任何新证据下都禁止重评。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

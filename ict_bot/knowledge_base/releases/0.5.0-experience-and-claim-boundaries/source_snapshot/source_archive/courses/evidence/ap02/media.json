@@ -1,0 +1,19 @@
+{
+  "episode": 2,
+  "video_name": "【Frank369二创】宙斯2025 002 精准算法 2 时间周期 [2025-11-23 k4gArPDPbR4].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 002 精准算法 2 时间周期.srt",
+  "video_sha256": "4081a6cc8e1acf9dc790af0f00ffe5bd2bdef6517676ffafa4c5e79e513f9517",
+  "subtitle_sha256": "ee2c344cc04edcf9875cb152854469af948539d79188bcc3b38d201b06227156",
+  "video_bytes": 33795829,
+  "subtitle_bytes": 48880,
+  "duration_ms": 1938560,
+  "fps": 24.0,
+  "cue_count": 640,
+  "invalid_cues": [
+    1
+  ],
+  "ambiguous_fraction_cues": 164,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

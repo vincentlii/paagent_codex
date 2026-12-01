@@ -1,0 +1,19 @@
+{
+  "id": "EN-AF01-ASR",
+  "kind": "user_supplied_english_auto_generated_subtitle_export",
+  "file_name": "[English (auto-generated)] Algorithmic Foundations 1 - Orderflow [DownSub.com].srt",
+  "sha256": "3351319fc6c09f28a21138da04e31b40eae82d6cf7bcacd9d8228519f8139bea",
+  "bytes": 73155,
+  "cue_count": 1032,
+  "candidate_video_id": "2bnviOCmGoA",
+  "identity_basis": "user_supplied_title_plus_semantic_match_to_local_AF01_not_original_media_certification",
+  "source_path": "english_asr/[English (auto-generated)] Algorithmic Foundations 1 - Orderflow [DownSub.com].srt",
+  "index_path": "english_asr/transcript_index.jsonl",
+  "language": "en",
+  "auto_generated": true,
+  "audio_checked": false,
+  "asr_accuracy_certified": false,
+  "same_timeline_as_local_carrier": false,
+  "alignment_policy": "semantic_cue_mapping_only_no_global_time_transform",
+  "source_unchanged": true
+}

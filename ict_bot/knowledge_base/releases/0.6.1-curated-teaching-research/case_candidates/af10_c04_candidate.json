@@ -1,0 +1,280 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF10-C04-NOCHART-20261030",
+  "title": "周五无新闻仍可有完整空头论点，依据是周背景、目标与确认共同成立",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF10-C04",
+  "source_case_sha256": "ce8c7f8190d49b1c5c600d1d35205e2bd4bc08ad12a11eecebd972cf9734d002",
+  "source_family": "AF10-feb23-friday-bear",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF10-K18",
+    "AF10-K19",
+    "AF10-K20"
+  ],
+  "additional_context_unit_ids": [
+    "AF10-K06",
+    "AF10-K07"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF06-K02",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF10-K18",
+    "AF10-K19",
+    "AF10-K20"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF06-K02": "be82ab0cd608b89514c5da209a25db734a61731429fdc6f912331631031d4169",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF10-K18": "21e348c01e62f51264dd850cb9f9b76f3ce79e3e73a7754100ebade139598811",
+    "AF10-K19": "f15a06c8ee8f00782c56687381eb046e7bc7f8900435ca3c060b3a10415e35b1",
+    "AF10-K20": "661700fa14c49999da7bf443baf7f251c56bb45e80dce2814dd4d927ac968a58"
+  },
+  "source_review": {
+    "video_id": "AF10-VIDEO-LOCAL",
+    "video_sha256": "20c593b4158726fe70c5b5c0ae3b8e33d67babad769389b937c3310e7d49f54c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF10-SUB-ZH",
+    "subtitle_source_sha256": "3aac3922aa0ed1d272c1e675e573136882b9a684aabfc94f2908ec76e0ddf8b1",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af10/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af10/transcript_index.jsonl",
+    "subtitle_index_sha256": "6cbd492ea8e8e1cb09f4f81edfcafa7edb30d0fb64e28d1d3cb5f842cb48714f",
+    "subtitle_cue_range": [
+      347,
+      412
+    ],
+    "subtitle_cues_read": 66,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF10-T0347",
+      "AF10-T0348",
+      "AF10-T0349",
+      "AF10-T0350",
+      "AF10-T0351",
+      "AF10-T0356",
+      "AF10-T0357",
+      "AF10-T0358",
+      "AF10-T0360",
+      "AF10-T0361",
+      "AF10-T0362",
+      "AF10-T0363",
+      "AF10-T0364",
+      "AF10-T0365",
+      "AF10-T0370",
+      "AF10-T0371",
+      "AF10-T0373",
+      "AF10-T0375",
+      "AF10-T0376",
+      "AF10-T0377",
+      "AF10-T0379",
+      "AF10-T0381",
+      "AF10-T0382",
+      "AF10-T0385",
+      "AF10-T0386",
+      "AF10-T0387",
+      "AF10-T0388",
+      "AF10-T0399",
+      "AF10-T0400"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF10-F1200",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f1200.jpg",
+        "sha256": "eaadc50093ef568dbece3ca3f1b025854c249b0c36f842af5bdcbce4351bfddb",
+        "video_time_ms": 1200000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF10 all 460 translated cues, all 22 effective units and recursive prerequisites, all 8 current lesson audits; viewed 9 original case/context frames. C05 only has two adjacent cues, not recovered speech inside gap."
+  },
+  "context_and_object_identity": [
+    "1200秒NQH2024 1M标23/2/2024，09:37/09:45高点、SMT w/ ES、Sellside/LO SSL及蓝区。",
+    "可见图只有NQ，ES高点比较仍为作者叙述。"
+  ],
+  "observed_source_sequence": [
+    "整周上涨及上午越此前高点，作者期待TGIF回到周范围、伦敦卖方。",
+    "09:30后上冲，相关高点SMT，下破BISI，再回访区域。",
+    "卖出程序延伸，结构不应反向越CB；90分卖方可作部分目标。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        347,
+        368
+      ],
+      "claim": "整周上行、上午越旧高并拒绝，作者以TGIF情境研究回周范围和伦敦卖方。"
+    },
+    {
+      "cue_range": [
+        369,
+        397
+      ],
+      "claim": "高点比较后BISI失守，下位移再回访，空头不应向上位移越过所指CB；90分钟卖方可作部分目标。"
+    },
+    {
+      "cue_range": [
+        398,
+        412
+      ],
+      "claim": "09:30—10:30为宽TOI，09:45—10:15为重点，SMR可以先发生，窄窗承担卖出程序扩张。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "无新闻并非单独理由，也不能因其无新闻就删除有完整背景的周五方案。",
+    "周背景、拒绝、具体高点SMT及向下位移须分别成立；09:37/09:45不构成信号。",
+    "单句ABC不补成新技术条件或批量改BISI。"
+  ],
+  "invalidation_and_management": [
+    "指定CB不应被向上位移越过是本空头论点反证，未给统一固定tick止损。",
+    "部分目标没有统一比例；未取得会员拆解和账户账本，不补完整成交。"
+  ],
+  "transferable_conditions": [
+    "无新闻并非单独理由，也不能因其无新闻就删除有完整背景的周五方案。",
+    "周背景、拒绝、具体高点SMT及向下位移须分别成立；09:37/09:45不构成信号。",
+    "单句ABC不补成新技术条件或批量改BISI。",
+    "指定CB不应被向上位移越过是本空头论点反证，未给统一固定tick止损。",
+    "部分目标没有统一比例；未取得会员拆解和账户账本，不补完整成交。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前周范围、被越的高、拒绝与关键区域、多周期/配对同步数据及完整时间身份。",
+    "如已有仓位，原目标/失效/实际保护与当前执行状态必须同行。"
+  ],
+  "unrecoverable_from_source": [
+    "未获得会员平台完整拆解；真实入出场价、数量和成本未知。",
+    "时间与价位属作者该例，非现行交易指令。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF10-X04"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "不关闭AF10-X03/X04或载体空隙，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "reference_anchor"
+        ],
+        "affected_unit_ids": [
+          "AF10-K19"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "第三例原音ABC句及所指区域形成过程"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF10-X04"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/frames/f1200.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/frames/f1200.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能以ABC词强行添一个新确认或全局替换"
+        ],
+        "further_review": "当前记录不升级状态。第三例原音ABC句及所指区域形成过程；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF10-X04",
+        "known_claims": [
+          "案例明确BISI失守、向下位移及回访的结构管理"
+        ],
+        "lesson_id": "AF10",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "889d5c87431dc49a09a412f36113a2ca3f2b1e08271a2dc389bf11388089e1e3",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          373,
+          373
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "单句ABC原词"
+        ],
+        "usable_scope": "案例明确BISI失守、向下位移及回访的结构管理。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只有周五无新闻和扫高，没有高点SMT/向下位移，甚至价格向上位移越过指定CB。",
+      "reasoning_effect": "TGIF称呼和钟点不足以维持本空头论点；不能用后来跌至目标抵销当时反证。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将TGIF当每周必空、将图示目标当收益或用ABC未决词作Gate。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 460,
+    "actual_case_cue_range": [
+      347,
+      412
+    ],
+    "actual_case_cue_count": 66,
+    "actual_viewed_frame_ids": [
+      "AF10-F1200"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

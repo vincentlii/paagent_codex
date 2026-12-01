@@ -1,0 +1,54 @@
+{
+  "schema_version": "ict_compilation_boundary_v1",
+  "runtime_ready": false,
+  "items": [
+    {
+      "id": "timestamps_and_geometry",
+      "owner": "deterministic_fact",
+      "scope": "闭盘、同步时间、来源身份、三棒价格几何与被引用点位关系",
+      "limits": "需真实同源数据、可知时间和已验证时区；不赋予FVG价值/入场资格"
+    },
+    {
+      "id": "cycle_boundaries",
+      "owner": "conditionally_deterministic",
+      "scope": "已明确市场/时区/DST的周期边界和前周期极值",
+      "limits": "源内争议宏窗/未知DST不得猜补或直接编交易Gate"
+    },
+    {
+      "id": "SMT_observations",
+      "owner": "facts_then_LLM",
+      "scope": "同步配对价格是否突破所选前极值可测量；配对/尺度/重要性由LLM解释",
+      "limits": "不同步、未知配对和未确认摆动必须显式不足"
+    },
+    {
+      "id": "direction_DOL_POI",
+      "owner": "LLM_judgment",
+      "scope": "背景、竞争路径、重要目标、位置价值与层级选择",
+      "limits": "不能用一个百分位/最近高低替代"
+    },
+    {
+      "id": "CSD_MSS_invalidation",
+      "owner": "LLM_judgment",
+      "scope": "判断哪一重要摆动/失衡体现变化，以及结构SL对应什么失效",
+      "limits": "保留多种有效锚，不发明ATR/N棒阈值"
+    },
+    {
+      "id": "risk_management",
+      "owner": "mixed_responsibility",
+      "scope": "LLM组成结构计划；程序验证风险/费用/价格/数量/保护几何",
+      "limits": "作者示例风险比例不默认执行；加仓尚需总风险执行契约"
+    },
+    {
+      "id": "author_mechanisms",
+      "owner": "illustration_not_measured_fact",
+      "scope": "机构意图/算法安排/新闻烟幕/高概率等原作者叙事",
+      "limits": "不得由OHLC验证成真，不输入校准概率"
+    },
+    {
+      "id": "new_369_branch",
+      "owner": "research_only",
+      "scope": "按作者新来源独立留档",
+      "limits": "未做定义/市场/因果/收益验收，不进入默认应用"
+    }
+  ]
+}

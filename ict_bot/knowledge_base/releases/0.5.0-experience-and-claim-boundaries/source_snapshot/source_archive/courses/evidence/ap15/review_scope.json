@@ -1,0 +1,26 @@
+{
+  "all_cues_read": true,
+  "cue_count": 374,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    230,
+    340,
+    575,
+    700,
+    850,
+    940,
+    1030
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音，未认证官方原片等价。",
+    "112条fraction歧义保留，无invalid cue。",
+    "叙事依赖的2025 Swing Trading系列尚未读取，不能用通用ICT补齐。",
+    "RECB/CB/FOI词形未决；宏观原始方向证据没有全部展示。",
+    "严格HTF依赖与进阶按时段逆宏观的边界仍需后续例证。",
+    "新闻事件及机构因果仅来源叙述，不做外部事实认证。"
+  ]
+}

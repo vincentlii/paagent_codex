@@ -1,0 +1,294 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF03-C06-NOCHART-20261030",
+  "title": "AM三种扫高：首轮已位移与待第二轮必须区分",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF03-C06",
+  "source_case_sha256": "a6d43041836a8740ae830287e2d42d3aa92c2507a243139d074a7eaac1d705a7",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF03-K26",
+    "AF03-K27",
+    "AF03-K28"
+  ],
+  "additional_context_unit_ids": [
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K25",
+    "AF03-K31",
+    "AF03-K33",
+    "AF03-K34",
+    "AF02-K13"
+  ],
+  "additional_context_basis": "explicit_time_profile_background_progress_and_timezone_context_not_new_market_gate",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF02-K02",
+    "AF02-K13",
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K25",
+    "AF03-K26",
+    "AF03-K27",
+    "AF03-K28",
+    "AF03-K31",
+    "AF03-K33",
+    "AF03-K34"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K01": "838a0b2cb35a5948b1d68186a65dafd7dc6f40f28c058536ebf3290a252f6814",
+    "AF03-K04": "c4ab166f73e9b30b27971ce42c733184e1e49a0b1be2b585510bf12e0e878ae1",
+    "AF03-K25": "dc7f6199dc81a8d900f935117e87051790e65bf567994a0055347e0f4eb6e24f",
+    "AF03-K26": "98a9b45855fa29c1648aa790e7d6d3d58627af1f0e9de0a5fc00ccd91cd5e087",
+    "AF03-K27": "7a621c2ba13d029f8111ea66b7cadec7ca50cd11dd30d0cc83464697cd6210df",
+    "AF03-K28": "9375bde00e70966d7b1d18471c7fe065d688b9e4e2fb5834aadc0868b8482053",
+    "AF03-K31": "387097d0913abaa5cd3ef4675306e028c9c2904d556bd68afc8c6668db70a6f9",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF03-K34": "6e894abf084f92e1be23450fc581d3303e5be3ec24c4b2be8bed5d4e8a5da1c0"
+  },
+  "source_review": {
+    "video_id": "AF03-VIDEO-LOCAL",
+    "video_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF03-SUB-ZH",
+    "subtitle_source_sha256": "6e926bb279b42eb12e47f46048f1dfb9b229516b4a4f43ad4cb0dc2f07ec782b",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af03/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af03/transcript_index.jsonl",
+    "subtitle_index_sha256": "f485d69f3b45f6e761c8e5af27639fdc88c2788fe38cd00928e03b1e746a705f",
+    "subtitle_cue_range": [
+      646,
+      720
+    ],
+    "subtitle_cues_read": 75,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF03-T0646",
+      "AF03-T0647",
+      "AF03-T0652",
+      "AF03-T0661",
+      "AF03-T0664",
+      "AF03-T0665",
+      "AF03-T0666",
+      "AF03-T0667",
+      "AF03-T0669",
+      "AF03-T0670",
+      "AF03-T0671",
+      "AF03-T0674",
+      "AF03-T0695",
+      "AF03-T0696",
+      "AF03-T0697",
+      "AF03-T0698",
+      "AF03-T0707",
+      "AF03-T0708",
+      "AF03-T0712",
+      "AF03-T0713",
+      "AF03-T0715"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF03-F1980",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f1980.jpg",
+        "sha256": "b366a121f0a78107d2d25c4ae1fc4fe2be8c744358c270f6b04dd9d5d647b896",
+        "video_time_ms": 1980000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "07:00、08:30、10:00、11:30及A/M/D，AM2超过AM1高后下移，AM3继续下行。"
+      },
+      {
+        "id": "AF03-F2040",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f2040.jpg",
+        "sha256": "801787dd39d535c996668998c3c71d085b30e7c19e6e8d70539dfd74302b747f",
+        "video_time_ms": 2040000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Purge AM2H，AM2扫前高后未持续下移，10:00后更高高再向下；与首轮即位移路径不同。"
+      },
+      {
+        "id": "AF03-F2100",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f2100.jpg",
+        "sha256": "0e28b4ebdb6d34a32f6001d280ac20cad169ddbcadf60a5e8325383489392fc7",
+        "video_time_ms": 2100000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "AM1H/AM2H两周期相近高点，10:00后扫两高再下行；没有可校准等高误差。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 1211,
+    "counting_policy": "All 1211 translated cues actually read once for nine cases; full current effective dependencies and audits read, no audio certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF03-F1980",
+      "AF03-F2040",
+      "AF03-F2100"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本课是纽约时间语境的外汇/指数日内教学；不默认适用于24/7资产、固定UTC偏移或当前5m/1m系统。",
+    "先有清楚方向/目标、对应前时段行为和POI，时间提供观察范围；概况可不出现，不把模板强套每日。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF03-F1980",
+      "observation": "07:00、08:30、10:00、11:30及A/M/D，AM2超过AM1高后下移，AM3继续下行。"
+    },
+    {
+      "frame_id": "AF03-F2040",
+      "observation": "Purge AM2H，AM2扫前高后未持续下移，10:00后更高高再向下；与首轮即位移路径不同。"
+    },
+    {
+      "frame_id": "AF03-F2100",
+      "observation": "AM1H/AM2H两周期相近高点，10:00后扫两高再下行；没有可校准等高误差。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "折线同时展示全部后续，最终日高/低及目标到达不属于原先可知事实；无真实决策cutoff。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        646,
+        674
+      ],
+      "claim": "AM1盘整，AM2扫AM1高后向下位移，AM3派发；累空/诱捕属于作者机制解释。"
+    },
+    {
+      "cue_range": [
+        675,
+        692
+      ],
+      "claim": "AM2首扫却没有下移，继续盘整，AM3再扫AM2高才下行；10:00新闻只为例。"
+    },
+    {
+      "cue_range": [
+        693,
+        720
+      ],
+      "claim": "两周期相对等高后再扫，需HTF偏空及POI时空汇合；作者“不必看图”不取消这些证据。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "首扫后是否位移决定前两条路径的区别，不能为了模板补未来第二扫。",
+    "两周期等高没有固定误差；HTF POI/方向不足时不下钻强找。"
+  ],
+  "invalidation_and_management": [
+    "基础AM首选与AM3较晚变体的适用窗口同时保留，不能以最终上午高认证首次扫高。",
+    "本课未给各变体完整仓位/SL/退出和成本协议，不从钟点、黄框或后续箭头造自动订单。"
+  ],
+  "transferable_conditions": [
+    "保留每轮参考高点所属窗口、首扫后的位移/盘整及其发生顺序，交给LLM做条件匹配。"
+  ],
+  "no_chart_fact_requirements": [
+    "同源多周期闭盘OHLC及每个参考高低/失衡/POI的稳定fact ID、所属交易日/时段、形成/确认/known_at及截止时是否已扫。",
+    "交易所日历/真实时区DST/常规时段及已确认新闻日历；时段内盘整/位移属于待解释序列，方向和目标由LLM根据完整背景判断。",
+    "当时保护、订单/账户状态及可执行数据另行提供；模板未给订单就保留未知，不用图的右侧补事实。"
+  ],
+  "unrecoverable_from_source": [
+    "“相对等高”、强位移和概况切换没有可直接复制的数值算法；持仓累积未实测。",
+    "未取得原始市场身份/OHLC、事前cutoff、逐笔路径、实际订单/成交/费用；不能认证因果回放、胜率或净收益。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "保留整课及跨课当前审计和完整修订；不关闭62未决，不擅修原字幕或AM/PM身份。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "保留相同钟点及局部V形，但HTF方向/DOL不清或目标已经完成。",
+      "reasoning_effect": "不能强行承认该概况或照后续箭头参与。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "AM2首扫AM1高后继续盘整且没有下移。",
+      "reasoning_effect": "不套首轮位移分支，不预先把AM3第二扫和最终高当已知。"
+    }
+  ],
+  "excluded_inferences": [
+    "时间到/触前高低/出现大棒不直接授权入场。",
+    "A/M/D名称不证明机构持仓；示意目标不是实际成交收益。",
+    "不将不同变体合成同时必要规则，不把基础窗口与较晚变体静默统一，不补等高误差、位移强度或固定退出秒数。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      646,
+      720
+    ],
+    "actual_case_cue_count": 75,
+    "actual_viewed_frame_ids": [
+      "AF03-F1980",
+      "AF03-F2040",
+      "AF03-F2100"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

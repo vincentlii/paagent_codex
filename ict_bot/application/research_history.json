@@ -1,0 +1,209 @@
+{
+  "schema_version": "ict_research_budget_history_v1",
+  "history_id": "zeussy_ict_pre_forward_history_20261102",
+  "original_total_ceiling": 20,
+  "slots": [
+    {
+      "slot_id": "e05d350932edad4553234e74d1a3cce7ea76192fda081c61037b6d662dd4be17",
+      "aliases": [
+        "cf9f25f26dbbd68c8704c879d7384731d71a2bc470ac32498ebea62a4e122c16",
+        "e05d350932edad4553234e74d1a3cce7ea76192fda081c61037b6d662dd4be17"
+      ],
+      "day": "2026-10-28",
+      "budget_kind": "opportunity",
+      "reconciliation": "archived_diagnostic_completed",
+      "recorded_model_called": true,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/implementation_20261028/retrospective_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/job/job.json",
+          "sha256": "e3a202861ed440eed397ad8489abfea7487e5d6cc193b99d9aea4e56a34eb8d5"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/observations.sqlite",
+          "sha256": "1ef34c95013dc1523bccb0c573c3e000b6914cdc6377553f0e687cecb8ebe13d"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_diagnostic/runs/e05d350932edad4553234e74d1a3cce7ea76192fda081c61037b6d662dd4be17/result.json",
+          "sha256": "d19ba909abd2dd648a11cb217f3ef56c5a04ea07bd7d1b90684b9b928e37c36e"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_diagnostic/runs/e05d350932edad4553234e74d1a3cce7ea76192fda081c61037b6d662dd4be17/attempt.json",
+          "sha256": "071a7bc6d58c7502461ef353c71ffa21323aaf32a031b8f0b95568d747a388e3"
+        }
+      ]
+    },
+    {
+      "slot_id": "70c485aa00765c8d2e5bc8fa8423cc5829ae1e3c6bbd9402fcab559d9e6c6e79",
+      "aliases": [
+        "70c485aa00765c8d2e5bc8fa8423cc5829ae1e3c6bbd9402fcab559d9e6c6e79",
+        "9c911e710f970c8683089a6f649cd9013351333b1244339df19a1cc5bc0e781c"
+      ],
+      "day": "2026-10-28",
+      "budget_kind": "opportunity",
+      "reconciliation": "reconciled_before_model_start_failure",
+      "recorded_model_called": false,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/job/job.json",
+          "sha256": "ae928e6e7280c9cabe61d131fcdaf8571702e95c6daaf8a4802cbe4f48ea2b64"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/observations.sqlite",
+          "sha256": "3bf3ee85cee68ecb77ae6bd23b24c9b6a8049097ed2378a67b6960bcabde8bd2"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic/preflight_failure.json",
+          "sha256": "d79d2151d3ae01a738189144df915469a59ae45c9e0309f60d5b678eb2aab966"
+        }
+      ]
+    },
+    {
+      "slot_id": "8f61112c76d23139db73e5df077cbf52885ce1055248bd4ab4ff921bffad7d0b",
+      "aliases": [
+        "297096a0fbfe1af813f9440f4e3c971ccf2e50116aee82c6e891fbbccb7fcc56",
+        "8f61112c76d23139db73e5df077cbf52885ce1055248bd4ab4ff921bffad7d0b"
+      ],
+      "day": "2026-10-28",
+      "budget_kind": "opportunity",
+      "reconciliation": "archived_diagnostic_completed",
+      "recorded_model_called": true,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic_v2/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/job/job.json",
+          "sha256": "03ffd826035c6b1c424f5638a88900fd3faebb23de51375a02f6f2caa14fc25c"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic_v2/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/observations.sqlite",
+          "sha256": "85c6473c20845b0d0817c203b25a65ef0353fc166df807a94103b110efa2ae37"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic_v2/runs/8f61112c76d23139db73e5df077cbf52885ce1055248bd4ab4ff921bffad7d0b/result.json",
+          "sha256": "f4b734bd8fb5b6c4d53749d65661c9d8840517130ba9ce9e9adcdd8d1aa7f4a1"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_baseline_diagnostic_v2/runs/8f61112c76d23139db73e5df077cbf52885ce1055248bd4ab4ff921bffad7d0b/attempt.json",
+          "sha256": "4dd809dcf1169e40ee04c9c954e3d6d45265807739dff894763281eb250793b8"
+        }
+      ]
+    },
+    {
+      "slot_id": "74f46afe3c32b17388c26016811702c82bc38f37779b9f0920aeb5b01837d9e9",
+      "aliases": [
+        "74f46afe3c32b17388c26016811702c82bc38f37779b9f0920aeb5b01837d9e9",
+        "eb76f4b0a4f55c051a0ec9abf01e5eae7f2ed34beaa32d176c1d5eef14226eee"
+      ],
+      "day": "2026-10-28",
+      "budget_kind": "opportunity",
+      "reconciliation": "archived_diagnostic_failed",
+      "recorded_model_called": true,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/implementation_20261028/retrospective_delivery_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/job/job.json",
+          "sha256": "332ab4485db456db0c0cc18472535f2e11ce20a93c4d4c087204044194f379af"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_delivery_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/observations.sqlite",
+          "sha256": "103819297d4936576f1996668cac00199c6643a46b69f782b93f39e2f9daf073"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_delivery_diagnostic/runs/74f46afe3c32b17388c26016811702c82bc38f37779b9f0920aeb5b01837d9e9/result.json",
+          "sha256": "390b458ecf499d828b5a21de1f8e328443faf322358719b96c649bd8d8b04989"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_delivery_diagnostic/runs/74f46afe3c32b17388c26016811702c82bc38f37779b9f0920aeb5b01837d9e9/attempt.json",
+          "sha256": "a98c0fdf985cf455e94de5aa4214962618a9c467dc5903626ac79e63e52a56c7"
+        }
+      ]
+    },
+    {
+      "slot_id": "c9d208330d37b950ebbaf011cf7e3a0ecb4e1a791df5b5962c50bf149cf7938e",
+      "aliases": [
+        "b8a5a659e942909444da492c7725b70bc6edb504b8d5a780c2535e818ee28474",
+        "c9d208330d37b950ebbaf011cf7e3a0ecb4e1a791df5b5962c50bf149cf7938e"
+      ],
+      "day": "2026-10-28",
+      "budget_kind": "opportunity",
+      "reconciliation": "archived_diagnostic_failed",
+      "recorded_model_called": true,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/implementation_20261028/retrospective_teaching_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/job/job.json",
+          "sha256": "dea27686c435ed537be0a76f8b2148a6fd8d58af135b8150b7be1678bda8faf1"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_teaching_diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/observations.sqlite",
+          "sha256": "2956d4e196f7e36648aecf7c7810721f652920b551128cba9435e9c49308055c"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_teaching_diagnostic/runs/c9d208330d37b950ebbaf011cf7e3a0ecb4e1a791df5b5962c50bf149cf7938e/result.json",
+          "sha256": "bcaaa3bad5c4dbf53e9439058862eb074d4f05e52099f45a5c8ab6f9d0790b39"
+        },
+        {
+          "path": "work/implementation_20261028/retrospective_teaching_diagnostic/runs/c9d208330d37b950ebbaf011cf7e3a0ecb4e1a791df5b5962c50bf149cf7938e/attempt.json",
+          "sha256": "a4036a93ce75d67fbe7845739bf64918c30612a5a4d6ae1bc95ea291570a9cb8"
+        }
+      ]
+    },
+    {
+      "slot_id": "a794c98007fd57ce67f481d863b76e1cb19923bc04ec10d2e08e0d2427ce5d5d",
+      "aliases": [
+        "a794c98007fd57ce67f481d863b76e1cb19923bc04ec10d2e08e0d2427ce5d5d"
+      ],
+      "day": "2026-10-29",
+      "budget_kind": "opportunity",
+      "reconciliation": "archived_diagnostic_failed",
+      "recorded_model_called": true,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/layered_delivery_20261029/direct_transport_probe/job/job.json",
+          "sha256": "309e5a10449b0f5cad4d2253b4be12e124591473ed45f58bff63af9b421fb7b5"
+        },
+        {
+          "path": "work/layered_delivery_20261029/direct_transport_probe/runs/a794c98007fd57ce67f481d863b76e1cb19923bc04ec10d2e08e0d2427ce5d5d/result.json",
+          "sha256": "45a33e8ec30b680952ec8ca561700edb34802acce8d7c2cef140cb72464abd95"
+        },
+        {
+          "path": "work/layered_delivery_20261029/direct_transport_probe/runs/a794c98007fd57ce67f481d863b76e1cb19923bc04ec10d2e08e0d2427ce5d5d/attempt.json",
+          "sha256": "51dafafdab092265fd54a93162a9a756f202216682ffbcf85a3c3848c4d1cf3a"
+        }
+      ]
+    },
+    {
+      "slot_id": "f5d7537a3eff90e52f9c5c2d8fdf043a8b7ddcd9b2e0e0326142a62f75cbbea2",
+      "aliases": [
+        "c6d423a1d0debe5547d658112120d78a2b5ac5d08eb4148ba3474f8cc3d8d3f9",
+        "f5d7537a3eff90e52f9c5c2d8fdf043a8b7ddcd9b2e0e0326142a62f75cbbea2"
+      ],
+      "day": "2026-10-28",
+      "budget_kind": "opportunity",
+      "reconciliation": "archived_diagnostic_failed",
+      "recorded_model_called": true,
+      "scope": "historical_research_not_forward",
+      "evidence": [
+        {
+          "path": "work/layered_delivery_20261029/historical_direct_diagnostic/diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/job/job.json",
+          "sha256": "807e69fde176cbcfc640585a20f05ef6c5ba7dfcfafc6d02a28632757a5814ef"
+        },
+        {
+          "path": "work/layered_delivery_20261029/historical_direct_diagnostic/diagnostic/9768e6adae065da430dfb520c00b527669330619f28a9bcb528d28d4601df720/observations.sqlite",
+          "sha256": "c53d89a8dc36693651fedd7b08ee67752fdccccf9f54d9c50f617e5c6c671ff0"
+        },
+        {
+          "path": "work/layered_delivery_20261029/historical_direct_diagnostic/diagnostic/runs/f5d7537a3eff90e52f9c5c2d8fdf043a8b7ddcd9b2e0e0326142a62f75cbbea2/result.json",
+          "sha256": "d80c8f4b891c4ff5b81bfa895be3d003829eb85e7c2002ae2d2d94e6bc2bdad4"
+        },
+        {
+          "path": "work/layered_delivery_20261029/historical_direct_diagnostic/diagnostic/runs/f5d7537a3eff90e52f9c5c2d8fdf043a8b7ddcd9b2e0e0326142a62f75cbbea2/attempt.json",
+          "sha256": "1ae45978acccb9ef98231827e067fffa9dac6f9266c3d8d7e7e4c1bdf03e0e88"
+        }
+      ]
+    }
+  ],
+  "policy": "Preserve original history and all distinct attempts. This is budget carryover, not execution receipts or new call approval."
+}

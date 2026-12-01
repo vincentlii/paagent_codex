@@ -1,0 +1,324 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP11-C01-NOCHART-20261029",
+  "title": "先有模型与有利扩张，再重评结构失效；微型SMT及加仓不提供无限容错",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP11-C01",
+  "source_case_sha256": "3957a69c753d7b5713e725e6c1aacef2a33b679195530f55218792c8d53050f5",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP11-K02",
+    "AP11-K03",
+    "AP11-K04",
+    "AP11-K05",
+    "AP11-K06",
+    "AP11-K07",
+    "AP11-K08",
+    "AP11-K09"
+  ],
+  "requires_unit_ids": [
+    "AP11-K02",
+    "AP11-K03",
+    "AP11-K04",
+    "AP11-K05",
+    "AP11-K06",
+    "AP11-K07",
+    "AP11-K08",
+    "AP11-K09"
+  ],
+  "source_unit_sha256": {
+    "AP11-K02": "7b5b6a555dc6f3381fef389ba61d556e89fc089125e7927e0be9490a28075c5b",
+    "AP11-K03": "54154cabb1776466d5ea4425b9e6caa1c38639ace2a91792fb7ceb19280a0098",
+    "AP11-K04": "570b53fc96ebe33738d1ce41298f273e364ef3d45d57c5ae60cf06ede24a0f29",
+    "AP11-K05": "a63c912348961cc83c194346ccf0436103a82bdd21489f691a2ddfb719f3b3c1",
+    "AP11-K06": "7cd2d57f2f16999dc8fb8ba09229ff9b2e43354f4a140eb66739bcb4e833c0f0",
+    "AP11-K07": "eeed0b58dc4849a4307430fd2c232d438fa6e5570eca40f27939677cb1812910",
+    "AP11-K08": "bf4e0ac4f7e5e05cbdec161b8ede2ea2b88decc53c6a4add27f6fa113adb9278",
+    "AP11-K09": "6b555ba1fef95ba3cffebb45d736f83f7c67b1189b7d62b9a8e77e7ab83a1f8b"
+  },
+  "source_review": {
+    "video_id": "AP11-VIDEO-LOCAL",
+    "video_sha256": "d07811d67eb9745114ad52f2c008c66e805237cb6c501f04fa3ed410ecf58556",
+    "subtitle_source_id": "AP11-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap11/transcript_index.jsonl",
+    "subtitle_index_sha256": "8ec4924d2f58122b38b680799d8256605278eb38fcde14fafa690a1879cad097",
+    "subtitle_cue_range": [
+      43,
+      343
+    ],
+    "subtitle_cues_read": 301,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP11-T0051",
+      "AP11-T0052",
+      "AP11-T0053",
+      "AP11-T0056",
+      "AP11-T0057",
+      "AP11-T0066",
+      "AP11-T0067",
+      "AP11-T0068",
+      "AP11-T0075",
+      "AP11-T0076",
+      "AP11-T0077",
+      "AP11-T0080",
+      "AP11-T0083",
+      "AP11-T0087",
+      "AP11-T0088",
+      "AP11-T0089",
+      "AP11-T0091",
+      "AP11-T0092",
+      "AP11-T0097",
+      "AP11-T0114",
+      "AP11-T0115",
+      "AP11-T0119",
+      "AP11-T0120",
+      "AP11-T0125",
+      "AP11-T0126",
+      "AP11-T0131",
+      "AP11-T0137",
+      "AP11-T0138",
+      "AP11-T0139",
+      "AP11-T0140",
+      "AP11-T0146",
+      "AP11-T0147",
+      "AP11-T0150",
+      "AP11-T0152",
+      "AP11-T0153",
+      "AP11-T0154",
+      "AP11-T0165",
+      "AP11-T0166",
+      "AP11-T0167",
+      "AP11-T0172",
+      "AP11-T0173",
+      "AP11-T0175",
+      "AP11-T0176",
+      "AP11-T0177",
+      "AP11-T0179",
+      "AP11-T0180",
+      "AP11-T0186",
+      "AP11-T0187",
+      "AP11-T0195",
+      "AP11-T0200",
+      "AP11-T0201",
+      "AP11-T0211",
+      "AP11-T0212",
+      "AP11-T0218",
+      "AP11-T0219",
+      "AP11-T0227",
+      "AP11-T0228",
+      "AP11-T0229",
+      "AP11-T0230",
+      "AP11-T0242",
+      "AP11-T0243",
+      "AP11-T0247",
+      "AP11-T0258",
+      "AP11-T0259",
+      "AP11-T0266",
+      "AP11-T0267",
+      "AP11-T0269",
+      "AP11-T0270",
+      "AP11-T0271",
+      "AP11-T0272",
+      "AP11-T0274",
+      "AP11-T0276",
+      "AP11-T0288",
+      "AP11-T0299",
+      "AP11-T0300",
+      "AP11-T0314",
+      "AP11-T0315",
+      "AP11-T0319",
+      "AP11-T0320",
+      "AP11-T0324",
+      "AP11-T0329",
+      "AP11-T0330",
+      "AP11-T0334",
+      "AP11-T0335",
+      "AP11-T0336",
+      "AP11-T0337",
+      "AP11-T0341",
+      "AP11-T0342",
+      "AP11-T0343"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP11-F0450",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap11/frames/f0450.jpg",
+        "sha256": "99166befb225361da3df0c5fee640651122c7c6137eab7c747add428ef5ee9b6",
+        "video_time_ms": 450016,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "NQ一分钟事后图显示Tue06May25，19750紫线、低点SMT标注、红/蓝区和绘图风险工具；工具上的Closed P&L/qty0不是经认证真实成交。"
+      },
+      {
+        "id": "AP11-F0840",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap11/frames/f0840.jpg",
+        "sha256": "777da95d840978037f1df5045871640fa727afefa691be0182f19391a2594381",
+        "video_time_ms": 840006,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同日期图右侧已扩张，三层低点管理箭头、左侧蓝区、上方Buyside及最高SIBI/IOFED参照可见；本帧仅NQ单图，不能独立认证所述ES同步。"
+      },
+      {
+        "id": "AP11-F0930",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap11/frames/f0930.jpg",
+        "sha256": "85cfaae2a6101f2f6d10eccc35ef4a1e1bc6590d7b30ab7645876cbd74d9e18d",
+        "video_time_ms": 930029,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "价格已越Buyside，原盘整被延伸为绿色区；新回撤及上方局部标注可见，完整后续图不能证明每个锚在当时已知。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "阅读完整case的301条cue并原尺寸看450/840/930秒三帧；未连续播放、未核原音，配对ES画面未另认证。"
+  },
+  "context": [
+    "来源事后讲解2025-05-06 NQ一分钟，先假定已识别卖转买曲线和HTF到LTF背景，再讨论入场/失效/目标与持仓。",
+    "19750等价格及10:00/10:09/10:14只是本例教学对象，不是跨市场机器阈值。",
+    "初始失效与后续管理参考不同，较紧结构层级须有已发生的清算/反转依据而非为了改善RR。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP11-F0450",
+      "observation": "NQ一分钟事后图显示Tue06May25，19750紫线、低点SMT标注、红/蓝区和绘图风险工具；工具上的Closed P&L/qty0不是经认证真实成交。"
+    },
+    {
+      "frame_id": "AP11-F0840",
+      "observation": "同日期图右侧已扩张，三层低点管理箭头、左侧蓝区、上方Buyside及最高SIBI/IOFED参照可见；本帧仅NQ单图，不能独立认证所述ES同步。"
+    },
+    {
+      "frame_id": "AP11-F0930",
+      "observation": "价格已越Buyside，原盘整被延伸为绿色区；新回撤及上方局部标注可见，完整后续图不能证明每个锚在当时已知。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "完整模型、方向、DOL、相关阵列/结构形成依据及所需同步配对事实在当次判断已存在。"
+    ],
+    "hindsight_separation": "可见日期/周期是画面描述，不认证完整合约和事前时点；图上后续路径、绘图工具和作者解释不回填真实当时订单或思想。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        43,
+        91
+      ],
+      "claim": "先有卖转买整体思路，再定义入场、失效及目标；失效最初一处，后续随证据变化，不是固定追踪公式。"
+    },
+    {
+      "cue_range": [
+        92,
+        164
+      ],
+      "claim": "实体守位、低点SMT、Breaker/BISI与所选SIBI联系解释本次反转；新手/熟练者选择不同失效层级，不能据整数位或固定点数判断机构买单。"
+    },
+    {
+      "cue_range": [
+        165,
+        199
+      ],
+      "claim": "穿越推动原下行的最高SIBI后研究转支撑及后续参与；作者讲盈利加仓且有130%信心修辞，这不是胜率、具体组合风险公式或本bot加仓授权。"
+    },
+    {
+      "cue_range": [
+        200,
+        268
+      ],
+      "claim": "有利扩张之后才更新由相关阵列形成的低点失效参考；明确位移可触发手动退出，作者区分不把实际硬SL直接贴该低；微型SMT可能例外但并非理想，不是无限容忍。"
+    },
+    {
+      "cue_range": [
+        269,
+        308
+      ],
+      "claim": "讲解NQ清局部低、ES对应低未破的微型SMT来解释浅回撤；更深回撤会改变对震荡/低阻力的预期。配对细节本轮只有cue而非独立完整ES图证。"
+    },
+    {
+      "cue_range": [
+        309,
+        343
+      ],
+      "claim": "原买方目标完成后，另研究原盘整和前30分钟相关高/Breaker能否转支撑；不是自动延续新单，所选阳棒有结构形成原因。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先明确HTF到LTF背景、结构及目标，再解释实体、位移与区域反应，不能以单个特征证明机构行为。",
+    "越SIBI后的回撤可继续支撑，也可失效/加深转震荡；不能由作者130%措辞排除竞争路径。",
+    "配对对应尺度和同步性缺失时，微型SMT例外不能由单图补造。"
+  ],
+  "invalidation_and_management": [
+    "反向位移穿推动扩张且形成于阵列内的低，或原支撑失守，可削弱原持仓理由；不是任何影线越界即失效。",
+    "管理建议绑定原计划及实际保护；主动监控不代替硬保护，不允许把SMT例外扩为放宽已定风险。",
+    "源中盈利加仓描述保留为教学内容，但数量/组合风险/成交费用未闭合，当前bot不支持加仓，不据此生成加仓命令。",
+    "目标完成后的延续需新的当前证据；原盘整、前周期极值与Breaker所指对象不混为任意价位。"
+  ],
+  "transferable_conditions": [
+    "把原计划、结构形成、随后有利扩张、管理参考更新和反证各自保留时点及身份。",
+    "同一局部越界要结合尺度/配对/原论点判断，代码只计算原始关系。",
+    "区分初始结构SL、LLM管理意见、实际已确认保护和研究者对后续路径的说明。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时已收盘多周期数据、原POI/DOL与阵列锚点、形成顺序和最早可知时间。",
+    "原持仓/挂单、计划revision、实际保护、所选新低点形成的原始factID及后续反应。",
+    "同截止配对数据和参照尺度，原目标是否已到及后续新结构；没有这些不能复制微型SMT/延续解释。"
+  ],
+  "unrecoverable_from_source": [
+    "三帧含完整事后价格/标注，没有原始OHLC、标注known_at、认证cutoff、账户或逐笔执行账本。",
+    "未独立认证对应ES完整画面/同步原始数据，不能将本例用于US100/US500适配证明。",
+    "没有统一位移强度/快速反转数值，亦无完整加仓数量、组合风险与费用协议。",
+    "绘图RR/Closed P&L不是真实收益记录，作者算法/订单机制解释不是机构身份事实。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_ap11_audit_ids": [
+      "AP11-X01",
+      "AP11-X02",
+      "AP11-X03",
+      "AP11-X04",
+      "AP11-X90",
+      "AP11-X91"
+    ],
+    "confidence_audit_ids": [
+      "AP11-X02"
+    ],
+    "timing_audit_ids": [
+      "AP11-X01",
+      "AP11-X90",
+      "AP11-X91"
+    ],
+    "no_status_upgrade": "130%为作者夸张信心；当前case无阅读修订不代表完整执行或配对已核。AP11-X03/X04是后段C02修订，不移作本例原音已核。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样低点被扫，但没有独立配对事实或后续快速反转。",
+      "reasoning_effect": "不能用微型SMT例外容忍原结构破坏。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样上破原SIBI，但原目标已完成或所选区未转支撑。",
+      "reasoning_effect": "不能沿用首次买入论点无限延续或加仓。"
+    }
+  ],
+  "excluded_inferences": [
+    "不由整数位/任意BISI/最近低点生成买入、保本或固定追踪。",
+    "不将130%信心当胜率，也不把盈利加仓等同免费风险。",
+    "不以绘图工具和后续路径证明原单净收益或当时可执行。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

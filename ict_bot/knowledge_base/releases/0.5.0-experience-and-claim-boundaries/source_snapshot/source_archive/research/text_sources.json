@@ -1,0 +1,231 @@
+[
+  {
+    "id": "WEB-T01",
+    "url": "https://x.com/zeussy_mmxm/status/1729966303320920202",
+    "archive_url": "https://threadreaderapp.com/thread/1729966303320920202.html",
+    "title": "TAPDA — Time and PD Arrays Theory",
+    "owner": "Zeussy and Richthebull008",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2023-11-29",
+    "retrieved_date": "2026-10-28",
+    "summary": "补充阵列与形成/回访时间的关系。",
+    "limitations": [
+      "同刻文字与3PM/3AM例并列，12/24小时范围仍未决。"
+    ],
+    "origin": "0.1.0-public-text:src-x-1729966303320920202",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T02",
+    "url": "https://x.com/zeussy_mmxm/status/1746238304377311662",
+    "archive_url": "https://threadreaderapp.com/thread/1746238304377311662.html",
+    "title": "90m / PCH-PCL / DOL-POI",
+    "owner": "Zeussy",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2024-01-13",
+    "retrieved_date": "2026-10-28",
+    "summary": "前周期高低与方向背景共同组织观察。",
+    "limitations": [
+      "时区/DST未由此帖统一定义。"
+    ],
+    "origin": "0.1.0-public-text:src-x-1746238304377311662",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T03",
+    "url": "https://x.com/zeussy_mmxm/status/1765444308289913207",
+    "archive_url": "https://threadreaderapp.com/thread/1765444308289913207.html",
+    "title": "Measure Orderflow By Looking At Time Cycles",
+    "owner": "Zeussy",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2024-03-06",
+    "retrieved_date": "2026-10-28",
+    "summary": "区分延续反应与变化警告。",
+    "limitations": [
+      "存档13/14项不同，非媒体完整认证。"
+    ],
+    "origin": "0.1.0-public-text:src-x-1765444308289913207",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T04",
+    "url": "https://x.com/zeussy_mmxm/status/1841464680172126242",
+    "archive_url": "https://threadreaderapp.com/thread/1841464680172126242.html",
+    "title": "Time Cycles & Market Swings",
+    "owner": "Zeussy",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2024-10-02",
+    "retrieved_date": "2026-10-28",
+    "summary": "时间与价格特征共同分析。",
+    "limitations": [
+      "主文视频本轮未看，高概率属作者措辞。"
+    ],
+    "origin": "0.1.0-public-text:src-x-1841464680172126242",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T05",
+    "url": "https://x.com/zeussy_mmxm/status/1844676941535719516",
+    "archive_url": "https://unrollnow.com/status/1844676941535719516",
+    "title": "Utilizing Time Cycles To Find Trade Setups",
+    "owner": "Zeussy",
+    "source_tier": "C-discovery-unread",
+    "access_scope": "historical_search_index_only_current_body_unavailable",
+    "body_read": false,
+    "date": "2024-10-11",
+    "retrieved_date": "2026-10-28",
+    "summary": "旧索引载有反转/延续两路径。",
+    "limitations": [
+      "原站/存档正文仍不可得；不生成新正式主张。"
+    ],
+    "origin": "0.1.0-public-text:src-x-1844676941535719516",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T06",
+    "url": "https://x.com/zeussy_mmxm/status/1676892836787101698",
+    "archive_url": "https://threadreaderapp.com/thread/1676892836787101698.html",
+    "title": "ICT Execution Time Data — Part One",
+    "owner": "Zeussy",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2023-07-06",
+    "retrieved_date": "2026-10-28",
+    "summary": "作者汇总公开视频中的执行时点，非全体交易。",
+    "limitations": [
+      "总160与分组110+14+37=161不一致；底层库当前404。"
+    ],
+    "origin": "newly_read_author_thread",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T07",
+    "url": "https://x.com/zeussy_mmxm/status/1678443420455510037",
+    "archive_url": "https://threadreaderapp.com/thread/1678443420455510037.html",
+    "title": "ICT Execution Time Data — Part Two",
+    "owner": "Zeussy",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2023-07-10",
+    "retrieved_date": "2026-10-28",
+    "summary": "以选定周期研究PO3和开盘价关系。",
+    "limitations": [
+      "09:30—10:30本帖57对首帖58；未核底层执行。"
+    ],
+    "origin": "newly_read_author_thread",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original"
+  },
+  {
+    "id": "WEB-T08",
+    "url": "https://x.com/FrankOf369/status/1971962531230220766",
+    "archive_url": "https://threadreaderapp.com/thread/1971962531230220766.html",
+    "title": "ICT 369 Time Thread",
+    "owner": "Frank369",
+    "source_tier": "B-archived-author",
+    "access_scope": "thread_body_text_only_no_media_or_original_certification",
+    "body_read": true,
+    "date": "2025-09-27",
+    "retrieved_date": "2026-10-28",
+    "summary": "以不同时间数字口径解释公开执行例。",
+    "limitations": [
+      "不能由所选例证明预测优势或补旧宏窗。"
+    ],
+    "origin": "newly_read_author_thread",
+    "original_body_read": false,
+    "audio_checked": false,
+    "media_reviewed_this_round": false,
+    "full_body_cached": false,
+    "cache_scope": "limited_quote_and_paragraph_receipt_not_full_original",
+    "research_branch": "369_time",
+    "default_application_status": "excluded_pending_validation"
+  },
+  {
+    "id": "WEB-T09",
+    "url": "https://zeussypublic.notion.site/ICT-execution-data-1aa15f1dfed64eeb9accd12ce75e61b2?pvs=4",
+    "title": "Execution data linked by Part One",
+    "owner": "Zeussy public Notion link as cited by author thread",
+    "source_tier": "A-link-body-unavailable",
+    "access_scope": "public_URL_fetch_returned_404",
+    "body_read": false,
+    "date": null,
+    "retrieved_date": "2026-10-28",
+    "summary": "作者线程公开链接已登记，正文未取得。",
+    "limitations": [
+      "不认证数据内容、完整性、可复制性或交易表现。"
+    ],
+    "linked_by": "WEB-T06",
+    "full_body_cached": false
+  },
+  {
+    "id": "WEB-T10",
+    "url": "https://zeussypublic.notion.site/ICT-time-x-po3-data-449e50a1ca434f729dab680547cd30b3?pvs=4",
+    "title": "Time × PO3 data linked by Part Two",
+    "owner": "Zeussy public Notion link as cited by author thread",
+    "source_tier": "A-link-body-unavailable",
+    "access_scope": "public_URL_fetch_returned_404",
+    "body_read": false,
+    "date": null,
+    "retrieved_date": "2026-10-28",
+    "summary": "作者线程公开链接已登记，正文未取得。",
+    "limitations": [
+      "不认证数据内容、完整性、可复制性或交易表现。"
+    ],
+    "linked_by": "WEB-T07",
+    "full_body_cached": false
+  },
+  {
+    "id": "WEB-T11",
+    "url": "https://zeussypublic.notion.site/The-Database-7bddfa78bef443048c53b76f1f2e960f?pvs=4",
+    "title": "The Database study template",
+    "owner": "Zeussy public Notion link as cited by author thread",
+    "source_tier": "A-link-body-unavailable",
+    "access_scope": "public_URL_fetch_returned_404",
+    "body_read": false,
+    "date": null,
+    "retrieved_date": "2026-10-28",
+    "summary": "作者线程公开链接已登记，正文未取得。",
+    "limitations": [
+      "不认证数据内容、完整性、可复制性或交易表现。"
+    ],
+    "linked_by": "WEB-T07",
+    "full_body_cached": false
+  }
+]

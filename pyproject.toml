@@ -17,9 +17,16 @@ dependencies = [
     "jsonschema>=4.22",
     "pydantic>=2.7",
     "cryptography>=42",
+    "tzdata>=2024.1; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
+ict-cli = [
+    "mcp==2.1.1",
+]
+ict-execution = [
+    "hyperliquid-python-sdk==0.24.0",
+]
 tradingview = [
     "pandas>=2.2",
     "requests>=2.32",

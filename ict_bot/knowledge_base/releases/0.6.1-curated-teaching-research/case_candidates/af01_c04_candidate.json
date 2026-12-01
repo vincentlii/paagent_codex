@@ -1,0 +1,220 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF01-C04-NOCHART-20261030",
+  "title": "Failure Swing与Full Swing比较，不用单图补造SMT",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF01-C04",
+  "source_case_sha256": "ed1b1a845165240c429fb99117b58486673cb8ec215153bb46cd53644a3fd998",
+  "source_family": "schematic-mitigation",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF01-K12",
+    "AF01-K13",
+    "AF01-K14"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K12",
+    "AF01-K13",
+    "AF01-K14"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K12": "f8eebe2a1e8ff3e12490a42fada8e206357464b030dab5323aaf9e226f1858e7",
+    "AF01-K13": "87b4158b14b1ba2d2a3f1c6ad1bd1150f70f671ee0eae3c383a6b689f0371be9",
+    "AF01-K14": "f2d2581009b48afe9a0c2f0083262536d91a1ea058c84e22f4b92afde06849a6"
+  },
+  "source_review": {
+    "video_id": "AF01-VIDEO-LOCAL",
+    "video_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF01-SUB-ZH",
+    "subtitle_source_sha256": "3365ef0b5ccf4f5d7e3b2ab0b18590c679cd4f8d279cca1d719df82f6c666699",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af01/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af01/transcript_index.jsonl",
+    "subtitle_index_sha256": "fa515859c60c9058777ff4e0bcb076d9673664b8bc08ecc5c876ce9f10697c7e",
+    "subtitle_cue_range": [
+      245,
+      300
+    ],
+    "subtitle_cues_read": 56,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF01-T0245",
+      "AF01-T0246",
+      "AF01-T0247",
+      "AF01-T0248",
+      "AF01-T0249",
+      "AF01-T0252",
+      "AF01-T0255",
+      "AF01-T0256",
+      "AF01-T0264",
+      "AF01-T0265",
+      "AF01-T0274",
+      "AF01-T0275",
+      "AF01-T0279",
+      "AF01-T0280",
+      "AF01-T0289",
+      "AF01-T0291",
+      "AF01-T0292",
+      "AF01-T0293",
+      "AF01-T0294",
+      "AF01-T0295"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF01-F0700",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f0700.jpg",
+        "sha256": "e9ee4189cee04321d78420f3d4bf66e584c632e0421a4ce741e953388f80d384",
+        "video_time_ms": 700000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F0770",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f0770.jpg",
+        "sha256": "a4d181850327375e9363d04183f3038c41608f7fc1a20fa5df0b2eb9d35acfea",
+        "video_time_ms": 770000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_context_read": "Parent actually read all 748 Chinese cues and all 30 effective AF01 units once; case counts do not duplicate this shared context."
+  },
+  "context_and_object_identity": [
+    "700秒图标Mitigation Block/Failure Swing，770秒切回Breaker/Full Swing。",
+    "第二低是否越过同一结构第一低是本图比较，仍有POI/背景和时间前提。"
+  ],
+  "observed_source_sequence": [
+    "触及所讨论的POI附近。",
+    "反应后再次下行但未创新低，再向上扩张。",
+    "讲者延伸到相关市场不同路径的SMT解释。"
+  ],
+  "author_interpretation_basis": "以下按case cue定位的研究者转述，非逐字原话；其他前置单元按各自cue可追溯。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        245,
+        300
+      ],
+      "claim": "cue245—278解释回撤后未创新低与随后扩张；260—262原BPR措辞应合读READ-AF01-K12，限称所讨论失衡。"
+    },
+    {
+      "cue_range": [
+        245,
+        300
+      ],
+      "claim": "cue279—300延伸到相关市场路径差异及看跌镜像，但屏幕未展示完整同步配对或完整另画看跌锚。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "用明确的前后低点比较，不能把所有更高低点叫Mitigation。",
+    "若要用SMT支持当前论点，必须提供真实同步相关市场及参照；单市场示意不补造配对确认。"
+  ],
+  "invalidation_and_management": [
+    "没有精确entry、结构保护或风险协议；看跌口述的“低点”不等同任意整根蜡烛价区。"
+  ],
+  "transferable_conditions": [
+    "用明确的前后低点比较，不能把所有更高低点叫Mitigation。",
+    "若要用SMT支持当前论点，必须提供真实同步相关市场及参照；单市场示意不补造配对确认。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前选择的尺度、POI/DOL和结构锚的原始fact ID及形成/最早可知时间；LLM解释专业意义。",
+    "若使用跨市场论点，须有真实同步配对；若管理既有交易，须有当前计划、实际保护和状态版本。",
+    "原图用于离线来源核查，不要求运行时匹配图片或抄图中价格。"
+  ],
+  "unrecoverable_from_source": [
+    "本处中文BPR/英文ASR CB字形未由原音裁定；“所有反转只有两类”只作作者强论断。",
+    "无原始OHLC、真实cutoff/annotation_known_at、完整订单/成本和账户账本；不作为事前交易或因果收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X06"
+    ],
+    "reading_update_ids": [
+      "READ-AF01-K12"
+    ],
+    "no_status_upgrade": "保留当前已知/未知与对象范围，本轮没有原音补证或未决关闭。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "一个市场未创新低，但没有配对市场数据。",
+      "reasoning_effect": "只能讨论单市场顺序，不能声称已证SMT。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "外形为更高低点但背景/时间不支持。",
+      "reasoning_effect": "不能由Failure Swing几何单独授权买入。"
+    }
+  ],
+  "excluded_inferences": [
+    "不能把同一行情重标/尺度切换计为独立成功样本。",
+    "不能把作者机制、必然性或图后路径升级为已验证市场事实、概率或成交。",
+    "不补造时间、价格、保护规则或作者未给出的完整交易契约。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "independent_professional_scope_review_against_current_full_effective_units_audits_source_case_cues_and_selected_original_resolution_frames",
+    "status": "completed_with_explicit_source_limits_not_runtime_acceptance",
+    "previous_candidate_sha256": "1c6f539e57153c02c42bceca98c65b41c98731cbba1d1aa1ca6a8d97a7b7aa30",
+    "actual_case_cue_range": [
+      245,
+      300
+    ],
+    "actual_case_cue_count": 56,
+    "actual_viewed_frame_ids": [
+      "AF01-F0700",
+      "AF01-F0770"
+    ],
+    "selected_frames_only": "Independent reviewer viewed only these listed frames; parent source review separately records all original frames. Do not sum repeated views as new evidence.",
+    "source_text_scope": "All nine case cue ranges fully reread, 583 unique case cues; additional 168—175 context makes 591 distinct cues. Not a new full 748-cue or original-audio certification.",
+    "findings": [
+      "Failure Swing与Full Swing按同一结构比较；单图不生成实际SMT。",
+      "READ-AF01-K12范围保留，BPR/CB原词未知，镜像锚没完整画出不补订单。"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP14-C02-NOCHART-20261030",
+  "title": "技术序列之外必须有资金与执行过程协议，可定制变量不等于随意删核心前提",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "human_process_and_risk_protocol_teaching_not_automatic_market_rule",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP14-C02",
+  "source_case_sha256": "fdbdd6c824fc473660873c2e294e76a2c7ddd4d2018db04ed7483ba71d249422",
+  "source_family": "AP14-MIRO-REVERSAL-BOARD",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP14-K15",
+    "AP14-K16",
+    "AP14-K17",
+    "AP14-K18"
+  ],
+  "additional_context_unit_ids": [
+    "AP14-K01",
+    "AP14-K04",
+    "AP14-K08",
+    "AP14-K11"
+  ],
+  "requires_unit_ids": [
+    "AP12-K01",
+    "AP14-K01",
+    "AP14-K02",
+    "AP14-K04",
+    "AP14-K08",
+    "AP14-K11",
+    "AP14-K15",
+    "AP14-K16",
+    "AP14-K17",
+    "AP14-K18"
+  ],
+  "source_unit_sha256": {
+    "AP12-K01": "d4b25a939df3d37ae1043e07f46bb46d74570070a37bb8ed89aa9403bb7ef5dd",
+    "AP14-K01": "74b4dda91391c0cd4f94965390d545ff7c44815594abe94e5a5d745923c519b9",
+    "AP14-K02": "0cc09d7d7d09424ef8bdd8d3cb464bbf7ac377da1dd7cfd5d4b13922a4dec482",
+    "AP14-K04": "fd931d4223ea05f6511eb65bbc01cc0c6e357e1879bdc21ea9bf87e9a22d8b38",
+    "AP14-K08": "7c2feb72705bc897095aa7faa0ac268e66f61e45417e6744cc16da315cf1e930",
+    "AP14-K11": "1a170f1107d0f19aaa8db80cf6344e7053560a7ad17f83e970eb133cf16f0795",
+    "AP14-K15": "36380ecc1234e6a6c36f638bd5656aa5b3f8c10ed6a51d151d6f7ac75bd421da",
+    "AP14-K16": "322ba1b9e0a0fbd471eb594a65af45cd5479ce7418f8d5eb2a7e650e8cd3c3e6",
+    "AP14-K17": "09f56704341b2dd3d44af7014a7fc4a5f8ab15158b3164783a3bb0c59a70c740",
+    "AP14-K18": "37ba3b315392f49392c8acf2d9c898cc1223a8c8cbb525f9fd331574faf9fe56"
+  },
+  "source_review": {
+    "video_id": "AP14-VIDEO-LOCAL",
+    "video_sha256": "d71631ea386cf5533443e05a901608d04278b4f14a22164a50f50c5bd2654392",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP14-SUB-ZH",
+    "subtitle_source_sha256": "2cb1e2fe67756ec30282eecff303a55fa5b91cd38ac732c245ac396d9cbd2ce6",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap14/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap14/transcript_index.jsonl",
+    "subtitle_index_sha256": "2e780f08706b7d1094b57e19bc5e0df40e366775f0b3324d9313d1415d7e5474",
+    "subtitle_cue_range": [
+      487,
+      587
+    ],
+    "subtitle_cues_read": 101,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP14-T0495",
+      "AP14-T0502",
+      "AP14-T0503",
+      "AP14-T0511",
+      "AP14-T0512",
+      "AP14-T0514",
+      "AP14-T0515",
+      "AP14-T0517",
+      "AP14-T0519",
+      "AP14-T0520",
+      "AP14-T0525",
+      "AP14-T0526",
+      "AP14-T0536",
+      "AP14-T0537",
+      "AP14-T0541",
+      "AP14-T0542",
+      "AP14-T0545",
+      "AP14-T0546",
+      "AP14-T0552",
+      "AP14-T0553",
+      "AP14-T0557",
+      "AP14-T0558",
+      "AP14-T0579",
+      "AP14-T0580",
+      "AP14-T0581",
+      "AP14-T0582"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP14-F1400",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap14/frames/f1400.jpg",
+        "sha256": "f29a09ea28d727f5f903cf14dc5dad6c262b36348b515e395c173742c2bfd6f9",
+        "video_time_ms": 1400032,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP14-F1570",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap14/frames/f1570.jpg",
+        "sha256": "9473578bbc4141268f5c9f4b5e9d9038197878beab76e4f1b5c4db904d83cd95",
+        "video_time_ms": 1570002,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP14 cue487-587 (101 case cues), all 18 current AP14 effective unit bodies/conditions/limits/misuse, AP12-K01 prerequisite and current closure audits; viewed original f1400 and f1570. Did not reread cue1-486 or certify audio/continuous video."
+  },
+  "context_and_object_identity": [
+    "1400/1570秒同一Miro画布，六步反转之下另列Risk Management和Operator Management，不是历史市场/成交图。"
+  ],
+  "observed_source_sequence": [
+    "承认可按个人工具/时段建立变体，但保留与核心必需步骤的范围问题。",
+    "另写想法风险、目标、回撤与资本管理。",
+    "以日志认识人的执行动机，先模拟、持续经验积累；不以复制图替代个人协议。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        487,
+        518
+      ],
+      "claim": "作者允许选择工具/时段发展个人协议，同时要求写风险、目标、回撤和资本管理；不能代其解决与核心缺一步不可之间的范围张力。"
+    },
+    {
+      "cue_range": [
+        519,
+        587
+      ],
+      "claim": "Operator是人的自我认识/日志与经验，学员盈利和激进高回报属于作者未审自述；截图只是基础并非完整系统。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "基础六步仍有其明确前提，选择较少工具/时段不自动授权删HTF/DOL/SMT/CSD。",
+    "每想法风险及账户权益/目标/回撤须另有适用政策，不能在本课填1%或激进必更赚。"
+  ],
+  "invalidation_and_management": [
+    "技术判断正确仍可能因费用、执行/风险失控失败；本课没有总组合/故障保护契约，应用层需独立定义。"
+  ],
+  "transferable_conditions": [
+    "基础六步仍有其明确前提，选择较少工具/时段不自动授权删HTF/DOL/SMT/CSD。",
+    "每想法风险及账户权益/目标/回撤须另有适用政策，不能在本课填1%或激进必更赚。",
+    "技术判断正确仍可能因费用、执行/风险失控失败；本课没有总组合/故障保护契约，应用层需独立定义。"
+  ],
+  "no_chart_fact_requirements": [
+    "选定变体及保留的来源前提、当前账户类型/资本/风险政策、原计划/实际执行/失败记录；人的情绪不伪造成机器市场证据。"
+  ],
+  "unrecoverable_from_source": [
+    "无具体账户规则、百分比或自动化operator定义。",
+    "学员成果只是作者自述，非审计样本。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP12-X01",
+      "AP12-X02",
+      "AP12-X03",
+      "AP12-X90",
+      "AP12-X91",
+      "AP14-X01",
+      "AP14-X02",
+      "AP14-X03",
+      "AP14-X90",
+      "AP14-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP14现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只复制六步图并选择喜欢的工具，未定义每想法风险、资本/回撤政策，也用可增删变量取消SMT/CSD。",
+      "reasoning_effect": "技术图不是完整协议；个性化张力未决不能替作者授权删除核心确认。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把机器人无情绪当已掌握Operator管理，不以学员出金自述证明本方法收益。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "explicit_full_protocol_background_risk_and_event_scope_not_assertion_all_old_frames_have_fully_verified_confirmation",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_transcript_read_range": [
+      487,
+      587
+    ],
+    "actual_transcript_read_count": 101,
+    "actual_case_cue_range": [
+      487,
+      587
+    ],
+    "actual_case_cue_count": 101,
+    "actual_viewed_frame_ids": [
+      "AP14-F1400",
+      "AP14-F1570"
+    ],
+    "scope": "independent_declared_cues_full_current_lesson_effective_units_selected_complete_prerequisites_audits_and_all_assigned_original_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

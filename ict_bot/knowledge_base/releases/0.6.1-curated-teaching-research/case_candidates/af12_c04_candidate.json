@@ -1,0 +1,209 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF12-C04-NOCHART-20261029",
+  "title": "左侧阵列作用与关键低点共同验证多头持有，目标到达不抹去中途反证",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF12-C04",
+  "source_case_sha256": "e08dc0f04c02d69b16365304fbda1144f44e3f20699b56e2a9a079adf9522bef",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF12-K14",
+    "AF12-K15"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF06-K01",
+    "AF07-K01",
+    "AF12-K01",
+    "AF12-K02",
+    "AF12-K14",
+    "AF12-K15"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF12-K01": "63a4b7c9c57fb99b2f82eb82c7ef68c16025fa903f83e1cc3a2fd08c89da8802",
+    "AF12-K02": "79cf12947b9444895c526a85916d065f8246fee227f87bbf4e118d8ba0866819",
+    "AF12-K14": "1f8aeb4703d312c5a94b0b96ad300590dcda37eecdd418fce40f55538af65aaa",
+    "AF12-K15": "dab12453e23994aca5b31d57d4a520b2045ceb8c812554963e22bd5e0e65e06e"
+  },
+  "source_review": {
+    "video_id": "AF12-VIDEO-LOCAL",
+    "video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "subtitle_source_id": "AF12-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af12/transcript_index.jsonl",
+    "subtitle_index_sha256": "8b039c7f5f6d3c1065f477dc3fb48fed73ab170dbf283bf76a85ce1f6bad00c2",
+    "subtitle_cue_range": [
+      400,
+      467
+    ],
+    "subtitle_cues_read": 68,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF12-T0404",
+      "AF12-T0413",
+      "AF12-T0414",
+      "AF12-T0415",
+      "AF12-T0425",
+      "AF12-T0431",
+      "AF12-T0432",
+      "AF12-T0442",
+      "AF12-T0443",
+      "AF12-T0445",
+      "AF12-T0446",
+      "AF12-T0447",
+      "AF12-T0448"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF12-F1200",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1200.jpg",
+        "sha256": "9c187ce6d6e8eb5cd8815cc8d4bcb465d329df64075e0a80fe9118100e5ad00c",
+        "video_time_ms": 1200000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "图示9/4/2024、1M，15:10附近先低后上行；红区、PCL X、蓝线、Big Green Candles Incoming及上方TARGET1可见。屏显数字仅作来源对象，未补成原始订单。"
+      },
+      {
+        "id": "AF12-F1295",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1295.jpg",
+        "sha256": "b9b0c964b918ef622da4c881b43d98a7f4686f3742fbfcacec2f0e34911687d4",
+        "video_time_ms": 1295000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "播放器名9.4.2024 PM MMBM.mp4，价格已向上触及/越过TARGET1线；推广覆盖挡住下方一部分路径，不能据此恢复被遮OHLC、订单或完整思考时序。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读本案例完整cue范围，原尺寸查看所列关键帧；未连续播放、未听原音，不以歧义时间作逐句精确同步。"
+  },
+  "context": [
+    "作者展示2024-04-09下午多头，已有MMBM与上方DOL，原参与在看涨Breaker及BISI内部低点关系中。",
+    "与AF11同日期行情共享source family，不另计独立市场样本。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF12-F1200",
+      "observation": "图示9/4/2024、1M，15:10附近先低后上行；红区、PCL X、蓝线、Big Green Candles Incoming及上方TARGET1可见。屏显数字仅作来源对象，未补成原始订单。"
+    },
+    {
+      "frame_id": "AF12-F1295",
+      "observation": "播放器名9.4.2024 PM MMBM.mp4，价格已向上触及/越过TARGET1线；推广覆盖挡住下方一部分路径，不能据此恢复被遮OHLC、订单或完整思考时序。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "作者展示2024-04-09下午多头，已有MMBM与上方DOL，原参与在看涨Breaker及BISI内部低点关系中。",
+      "与AF11同日期行情共享source family，不另计独立市场样本。"
+    ],
+    "hindsight_separation": "所看图像来自完整教学示意/执行回放，可能已有事后标注；后续路径和叙述与真实当时可知事实分开。没有原始行情及标注时间，不重建逐棒历史。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        400,
+        424
+      ],
+      "claim": "作者先有预期低点/反转及Breaker多头，管理时观察左侧溢价array能否被突破并转支撑，不只是看浮盈数字。"
+    },
+    {
+      "cue_range": [
+        425,
+        444
+      ],
+      "claim": "曾引发下行扫低的高被突破后，推动扩张且形成于相关失衡的低成为心中管理参考；不是所有左高或最新低自动重要。"
+    },
+    {
+      "cue_range": [
+        445,
+        467
+      ],
+      "claim": "在原TOI与多头交付前提下，继续期待相关区被有力突破；前周期高附近有部分止盈，之后才到最终目标。若区域未突破或关键低受反向位移，则承认原论点可能错。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "以已发生的位移、重要高的形成理由及相关低/失衡关系解释持仓。",
+    "“快速有力”没有统一阈值，不能以连续阳线数量替代。"
+  ],
+  "invalidation_and_management": [
+    "预期阵列未按计划突破/转作用，或关键低受反向位移，继续持有依据受损。",
+    "未来到B不能免除在上述反证出现时的重新评价。",
+    "在前周期高附近部分处理与原目标继续研究可以并存；不能推成固定百分比。",
+    "心中保本/低点参考不等于实际订单已更新，实际保护与LLM意见分开。"
+  ],
+  "transferable_conditions": [
+    "管理检验围绕原方向、目标、位置与关键结构，不围绕当前浮盈多少。",
+    "同一日跨课解释只可补充不同教学用途，不能重复计算样本量。"
+  ],
+  "no_chart_fact_requirements": [
+    "绑定当前计划及版本、原结构/目标/位置和形成顺序的事实ID、明确尺度与最早可知时间。",
+    "给定区间/水平的OHLC关系、完整窗口与跨周期对应及缺失状态；程序只测量，不能直接命名有效确认。",
+    "实际保护/仓位状态和模型管理意见分别保存，保留实际交付时间及执行/成本unknown。"
+  ],
+  "unrecoverable_from_source": [
+    "原始OHLC、annotation_known_at、当时冻结计划、完整交易/费用账本未知。",
+    "截图有部分遮挡；不能从目标触达推真实净收益或所有中途结构均已在当时标注。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_af12_audit_ids": [
+      "AF12-X01",
+      "AF12-X02",
+      "AF12-X03",
+      "AF12-X04",
+      "AF12-X05",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "timing_audit_ids": [
+      "AF12-X01",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "no_status_upgrade": "本次候选不改旧主张状态；没有原音/实际成交/因果重建认证。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样上方目标仍未到，但原左侧阵列未突破且关键低反向位移。",
+      "reasoning_effect": "远目标不提供无条件持有资格，应重评或退出。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "相同视觉上涨却没有既定背景和DOL。",
+      "reasoning_effect": "不能仅从右侧上涨事后补MMBM完整论点。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把所有旧高突破都当支撑，不从强势描述构造固定速度阈值。",
+    "不把同一行情当新样本或将最终到目标当持有到最后的唯一正确答案。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

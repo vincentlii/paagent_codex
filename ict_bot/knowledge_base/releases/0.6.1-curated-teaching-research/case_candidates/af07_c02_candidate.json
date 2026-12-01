@@ -1,0 +1,279 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF07-C02-NOCHART-20261030",
+  "title": "人的参与/离场流程与技术判断分开，机器人继承可审计纪律而非情绪打分",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "human_process_teaching_not_automatic_market_rule",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF07-C02",
+  "source_case_sha256": "33fdc3a8d0ac0dd8601c1975a821b276bb487eefa1efcd4d2deacbe8e904e1c5",
+  "source_family": "AF07-human-protocol",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF07-K10",
+    "AF07-K11",
+    "AF07-K12",
+    "AF07-K13",
+    "AF07-K14"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K12",
+    "AF01-K13",
+    "AF06-K01",
+    "AF06-K13",
+    "AF07-K01",
+    "AF07-K04",
+    "AF07-K10",
+    "AF07-K11",
+    "AF07-K12",
+    "AF07-K13",
+    "AF07-K14"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K12": "f8eebe2a1e8ff3e12490a42fada8e206357464b030dab5323aaf9e226f1858e7",
+    "AF01-K13": "87b4158b14b1ba2d2a3f1c6ad1bd1150f70f671ee0eae3c383a6b689f0371be9",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF06-K13": "b1f1b647ade2f12cc0df8e6464940bb7d105afc1abd3d3008993f69b4ae120ad",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K04": "ebd92946c80861a18b4665e23310536a23ed8441e08cad52db9cf08de8ed0c11",
+    "AF07-K10": "b395a5fe8c8c0fb9b67b671d947fa8d610dfd3c43fb0839d7d0e3289d9b207a8",
+    "AF07-K11": "9e8442dea8d7defc60d38bf5fe98c5d4ed8da0e581e58a2a21c922902986b0ff",
+    "AF07-K12": "fc87fdf383b7d7625fe4dd20f0e4dfc876627da0a98f556c87e9181a39e699fe",
+    "AF07-K13": "64eab9d4f52aef9baf5958cf8815cd7f1b7833a5106759cf4a5c7e85c6798aa5",
+    "AF07-K14": "021ff680e7cb683df9a690adb05d4e3baeaba3ff9487aa49d9ba551927b33547"
+  },
+  "source_review": {
+    "video_id": "AF07-VIDEO-LOCAL",
+    "video_sha256": "3ce9930d5d59bcb64e0984e92e71ea93d95ef5269c366bb46a5e5c3d34e2a686",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF07-SUB-ZH",
+    "subtitle_source_sha256": "085025e4c4a2630fcc0d87f5c66b98c141aa907ce5c35e37bdaa1847003e78fe",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af07/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af07/transcript_index.jsonl",
+    "subtitle_index_sha256": "154d0331d4aec90c6cd7495d67764577ab0b7d0eb04c6f8a1827a18d1e70dac3",
+    "subtitle_cue_range": [
+      289,
+      407
+    ],
+    "subtitle_cues_read": 119,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF07-T0294",
+      "AF07-T0298",
+      "AF07-T0302",
+      "AF07-T0303",
+      "AF07-T0306",
+      "AF07-T0307",
+      "AF07-T0320",
+      "AF07-T0323",
+      "AF07-T0327",
+      "AF07-T0329",
+      "AF07-T0330",
+      "AF07-T0336",
+      "AF07-T0343",
+      "AF07-T0344",
+      "AF07-T0353",
+      "AF07-T0354",
+      "AF07-T0355",
+      "AF07-T0358",
+      "AF07-T0365",
+      "AF07-T0367",
+      "AF07-T0368",
+      "AF07-T0369",
+      "AF07-T0370",
+      "AF07-T0377",
+      "AF07-T0381",
+      "AF07-T0386",
+      "AF07-T0388",
+      "AF07-T0390",
+      "AF07-T0391",
+      "AF07-T0393",
+      "AF07-T0394",
+      "AF07-T0395",
+      "AF07-T0396",
+      "AF07-T0399",
+      "AF07-T0400",
+      "AF07-T0403",
+      "AF07-T0404"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF07-F0900",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af07/frames/f0900.jpg",
+        "sha256": "799aeba8380a5f6431933f023fe5097f3c999ff02c5b1cfb4f7d24c2795c0ee6",
+        "video_time_ms": 900000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF07-F1080",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af07/frames/f1080.jpg",
+        "sha256": "73a4799a65307fd04470aae38755c359d71a8c38c22d2b10c144f4d333893241",
+        "video_time_ms": 1080000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read full case captions, effective prerequisites/audits and viewed original-resolution listed frames. AF07 all 539 cues also read as shared context; no original audio certification."
+  },
+  "context_and_object_identity": [
+    "900秒Rules Of Engagement先问担忧/平静，再进技术流程、环境、自己的Setup及记录。",
+    "1080秒Rules Of Disengagement并列技术IOF支持和持仓恐惧/焦虑分支；cut the position未给数量。"
+  ],
+  "observed_source_sequence": [
+    "先检查担忧与平静。",
+    "确认高概率环境和自己的Setup，无疑虑才执行。",
+    "持仓中技术支持决定持有/积极管理，焦虑可触发切仓观察；结果均记录。"
+  ],
+  "author_interpretation_basis": "研究者按cue定位转述，不冒充逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        289,
+        338
+      ],
+      "claim": "研究者转述：人的担忧或不平静时离开；技术环境、模型及疑虑再决定参与/等待，感觉好不直接授权交易。"
+    },
+    {
+      "cue_range": [
+        339,
+        387
+      ],
+      "claim": "研究者转述：用是/否问题外化自己的流程，持仓后问价格是否支持朝DOL扩张；反证时积极管理、支持时持有至目标并按具体计划处理。"
+    },
+    {
+      "cue_range": [
+        388,
+        407
+      ],
+      "claim": "研究者转述：焦虑时切仓/read the tape属于人的行为示例，没有统一半仓指令，图也不穷尽技术方法。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "状态检查、专业环境/模型、实际执行与复盘分层；不能以情绪平静替代技术依据。",
+    "机器人不具有同类人的焦虑/FOMO，不编造情绪分数；原心理教学仍完整归档。",
+    "模型判断不确定、事实不足和技术失败是不同状态，不能都叫人类疑虑。"
+  ],
+  "invalidation_and_management": [
+    "原目标与交付依据需持续更新；不以最初环境正确而拒绝后续反证。",
+    "cut the position没有明定全平/部分或比例，不生成自动平半仓。",
+    "可迁移的是明确参与/等待/停止理由、实际动作和结果留痕，不新增代码专业Gate或自动认定高概率。"
+  ],
+  "transferable_conditions": [
+    "状态检查、专业环境/模型、实际执行与复盘分层；不能以情绪平静替代技术依据。",
+    "机器人不具有同类人的焦虑/FOMO，不编造情绪分数；原心理教学仍完整归档。",
+    "模型判断不确定、事实不足和技术失败是不同状态，不能都叫人类疑虑。"
+  ],
+  "no_chart_fact_requirements": [
+    "明确原计划、所选A/B或资金政策对象、形成与最早可知时间；实际保护与状态版本另列。",
+    "当前事实、专业意见、作者教育和项目应用政策分层，不靠寻找相似图表产生交易。",
+    "代码只计算指定价格/资金关系和执行安全，LLM解释市场意义；人类心理内容不伪装成程序测量。"
+  ],
+  "unrecoverable_from_source": [
+    "该图是人的简化教育协议，未定义完整entry/SL/TP/费用/仓位或技术高概率规则。",
+    "Miro只为来源制作工具，不新增项目依赖或声称当前功能/价格。",
+    "无真实账户/订单/成本与事前cutoff/annotation_known_at，不作因果交易或收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X06"
+    ],
+    "reading_update_ids": [
+      "READ-AF01-K12"
+    ],
+    "no_status_upgrade": "全部既有审计和未决保持，本轮没有原音补证或关闭主张。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "人状态平静但没有自己的Setup。",
+      "reasoning_effect": "仍应等待/不参与；好心情不创造交易依据。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "机器人没有人类恐惧，所以删除技术反证和停止分支。",
+      "reasoning_effect": "无情绪不等于免流程；技术论点和执行保护仍须完整。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把教学建议/假设序列变已启用执行政策。",
+    "不由事后结果证明原退出对错或校准盈利概率。",
+    "不新增代码专业判断、固定风险或自动仓位/加仓。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "5e93ddb43d36ce8219891e7705255fa6236734268a82d50f1e9a15c0c1868a3d",
+    "actual_case_cue_range": [
+      289,
+      407
+    ],
+    "actual_case_cue_count": 119,
+    "actual_viewed_frame_ids": [
+      "AF07-F0900",
+      "AF07-F1080"
+    ],
+    "actual_scope": "independent_full_case_caption_current_effective_dependency_and_audit_review_all_case_original_resolution_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "平静、担忧与FOMO是人的状态，不能转换成机器情绪分或凭LLM自评提高资格。",
+      "cut the position没有数量，目标处partial/full均保留；技术反证和现有硬保护不因机器人无情绪而删除。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "非真实市场/账户事前样本；完整图路或预设十笔结果不能倒填较早信息或认证真实收益。"
+  }
+}

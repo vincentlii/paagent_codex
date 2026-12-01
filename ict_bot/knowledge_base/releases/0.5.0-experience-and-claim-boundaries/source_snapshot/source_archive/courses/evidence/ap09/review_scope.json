@@ -1,0 +1,28 @@
+{
+  "all_cues_read": true,
+  "cue_count": 453,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    340,
+    480,
+    680,
+    730,
+    850,
+    920,
+    1010,
+    1080,
+    1210,
+    1310
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "cue1坏时码保留，其余分数位不全局修。",
+    "RECB/CB、ACV/ACA未决，未听原音。",
+    "位移没有固定tick/ATR/收盘规则，不自造。",
+    "永久机制/事前预测仅作者自述，无收益证据。",
+    "原始OHLC、合约及真实执行未取得。"
+  ]
+}

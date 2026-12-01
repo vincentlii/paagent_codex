@@ -1,0 +1,40 @@
+{
+  "all_cues_read": true,
+  "cue_count": 456,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    480,
+    570,
+    660,
+    720,
+    780,
+    960,
+    1020
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音；小数时间歧义未修。",
+    "保守降风险表与收益/曲线数值冲突未决，需原始工作表或原音进一步审校。",
+    "三组输赢序列不同、均为假设，无matched效果比较、账户权益基数、成本、滑点或复利约定。",
+    "没有模型时学习优先建模不代表基础保护可停用。",
+    "第2—10集结构止损、区间与入场依赖待主Agent关联，不派生新风险参数。"
+  ],
+  "preparation_scope": "前制作Agent已通读全部cue、查看全部概览接触表及所列原尺寸帧；本续接依据该交接保留制作范围，不声称独立重复完成全课阅读。",
+  "continuation_verification": {
+    "cues_rechecked": [
+      [
+        192,
+        257
+      ]
+    ],
+    "full_resolution_frames_rechecked_seconds": [
+      570,
+      660
+    ],
+    "audio_checked": false,
+    "scope": "检查生成稿、关键cue/画面、全cue结构覆盖、非空边界字段、引用及本地图像hash；未重复通看全视频或听原音。"
+  }
+}

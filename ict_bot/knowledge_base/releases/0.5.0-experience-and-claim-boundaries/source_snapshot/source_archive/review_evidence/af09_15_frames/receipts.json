@@ -1,0 +1,62 @@
+[
+  {
+    "lesson_id": "AF11",
+    "requested_seconds": 532,
+    "actual_pts_seconds": 532.0,
+    "path": "af09_15_frames/af11_0532.jpg",
+    "sha256": "c944b6fc9d5d908f8652e7fd388d27b496a1b96ac62c5cedc90b0af175c2bf5d",
+    "method": "accurate_input_seek_copyts_showinfo",
+    "source_file_name": "【宙斯2024】 11 · 算法基础 11 · 突破 [2025-11-19 TFs1Xl-OGhA].mp4",
+    "source_video_sha256": "23d07a610c6fc085499028637204904ca69ae6fc9d5bac621006ceb7729f4a87",
+    "audio_checked": false,
+    "visual_reviewed": true
+  },
+  {
+    "lesson_id": "AF11",
+    "requested_seconds": 930,
+    "actual_pts_seconds": 930.0,
+    "path": "af09_15_frames/af11_0930.jpg",
+    "sha256": "f6a5c5989488e5559d0c4a9e92a32feaf53e5f708f1058197c5614cfe5b3304b",
+    "method": "accurate_input_seek_copyts_showinfo",
+    "source_file_name": "【宙斯2024】 11 · 算法基础 11 · 突破 [2025-11-19 TFs1Xl-OGhA].mp4",
+    "source_video_sha256": "23d07a610c6fc085499028637204904ca69ae6fc9d5bac621006ceb7729f4a87",
+    "audio_checked": false,
+    "visual_reviewed": true
+  },
+  {
+    "lesson_id": "AF12",
+    "requested_seconds": 1322,
+    "actual_pts_seconds": 1322.0,
+    "path": "af09_15_frames/af12_1322.jpg",
+    "sha256": "740059a21d69b32875cd8808e48a637f135f40b4dd9706895025b51b19ba04c9",
+    "method": "accurate_input_seek_copyts_showinfo",
+    "source_file_name": "【宙斯2024】 12 · 算法基础 12 · 交易管理 [2025-11-19 mPCAuq5yy1E].mp4",
+    "source_video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "audio_checked": false,
+    "visual_reviewed": true
+  },
+  {
+    "lesson_id": "AF12",
+    "requested_seconds": 1335,
+    "actual_pts_seconds": 1335.0,
+    "path": "af09_15_frames/af12_1335.jpg",
+    "sha256": "bc88f9a46a1f1b635eea43ab483311acc0aa6c9df2eeff8ab4e12e8da55be1b6",
+    "method": "accurate_input_seek_copyts_showinfo",
+    "source_file_name": "【宙斯2024】 12 · 算法基础 12 · 交易管理 [2025-11-19 mPCAuq5yy1E].mp4",
+    "source_video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "audio_checked": false,
+    "visual_reviewed": true
+  },
+  {
+    "lesson_id": "AF15",
+    "requested_seconds": 1615,
+    "actual_pts_seconds": 1615.0,
+    "path": "af09_15_frames/af15_1615.jpg",
+    "sha256": "8837bc982e9a250e14d7446f43de5bf04ba18df6351b59e26d6883382e103ec2",
+    "method": "accurate_input_seek_copyts_showinfo",
+    "source_file_name": "【宙斯2024】 15 · 算法基础 15 · 总结 [2025-11-20 VAmgBB-80o8].mp4",
+    "source_video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+    "audio_checked": false,
+    "visual_reviewed": true
+  }
+]

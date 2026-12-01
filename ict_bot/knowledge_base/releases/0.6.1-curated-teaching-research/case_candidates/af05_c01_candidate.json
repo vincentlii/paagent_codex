@@ -1,0 +1,356 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF05-C01-NOCHART-20261030",
+  "title": "四向SMT角色独立，背离不替代CSD",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF05-C01",
+  "source_case_sha256": "1a319802884e0d84f35bc93a07d512072268eaa707e713f8339bc2651525699d",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF05-K02",
+    "AF05-K03",
+    "AF05-K04",
+    "AF05-K05"
+  ],
+  "additional_context_unit_ids": [
+    "AF05-K01",
+    "AF05-K34",
+    "AF02-K13",
+    "AF05-K02",
+    "AF05-K06",
+    "AF05-K07",
+    "AF05-K28"
+  ],
+  "additional_context_basis": "explicit_full_model_SMT_management_and_scoped_time_context_not_assertion_every_recording_meets_every_preferred_window",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF02-K13",
+    "AF03-K12",
+    "AF03-K33",
+    "AF04-K23",
+    "AF05-K01",
+    "AF05-K02",
+    "AF05-K03",
+    "AF05-K04",
+    "AF05-K05",
+    "AF05-K06",
+    "AF05-K07",
+    "AF05-K28",
+    "AF05-K34"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K12": "3c25e074d80f47ea6e33e0699d9293f920f00d2c18535f3029608fd8a0e1376f",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF04-K23": "6316d4d739be6cd2e8e00db9d6493629351d37dc987fbace5da338357658ce91",
+    "AF05-K01": "7978cbe1ce5ba5ad91587c560ff2f3d9f921e2a8f3a59bda791d9b645ce85618",
+    "AF05-K02": "900b7bc722e7d61b12137805bf5c5dc9cf03d221bffe9340e7d2807928efbd30",
+    "AF05-K03": "2c8ab5587333fb4cc20a8515296e4835f980b0d4e3dfdaff3161240652d16f85",
+    "AF05-K04": "11b134e7ceabdb9bfe42ef1fb66ac6a983f822566444d7f84edfc69f74e858a9",
+    "AF05-K05": "9eb69fa9fb7eff4b24aa4203994643073046857b947bca36cd3d6da16347d8ff",
+    "AF05-K06": "350fb3d62aac2f6939caffaf56fddeb3a8035d811eee6f977da1eba5247bae9e",
+    "AF05-K07": "84a175c0b767da6a077b6c41352aba5f3f08d2ca0f18d26a83b821a0d3294f37",
+    "AF05-K28": "e475934116a85dd81309654f9c6c4cb39eaf3f3783b6aa6eae859bf02e6369a4",
+    "AF05-K34": "99321e5de218fde1b472880c5ec34a97f889d8426eb2c12d1d5bbca9579ecada"
+  },
+  "source_review": {
+    "video_id": "AF05-VIDEO-LOCAL",
+    "video_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF05-SUB-ZH",
+    "subtitle_source_sha256": "096af77af0c4590d06016e6658a7a5f5ba9b503d4c6fd23e9efec67a2c39d5ae",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af05/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af05/transcript_index.jsonl",
+    "subtitle_index_sha256": "1ed35daedd69e822078b411567325ee2f773f2c667869b5d67d33ed56d58607f",
+    "subtitle_cue_range": [
+      27,
+      155
+    ],
+    "subtitle_cues_read": 129,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF05-T0035",
+      "AF05-T0036",
+      "AF05-T0037",
+      "AF05-T0038",
+      "AF05-T0049",
+      "AF05-T0055",
+      "AF05-T0056",
+      "AF05-T0063",
+      "AF05-T0064",
+      "AF05-T0068",
+      "AF05-T0069",
+      "AF05-T0070",
+      "AF05-T0071",
+      "AF05-T0075",
+      "AF05-T0076",
+      "AF05-T0078",
+      "AF05-T0079",
+      "AF05-T0084",
+      "AF05-T0085",
+      "AF05-T0091",
+      "AF05-T0092",
+      "AF05-T0093",
+      "AF05-T0094",
+      "AF05-T0099",
+      "AF05-T0100",
+      "AF05-T0106",
+      "AF05-T0107",
+      "AF05-T0122",
+      "AF05-T0123",
+      "AF05-T0124",
+      "AF05-T0125",
+      "AF05-T0126",
+      "AF05-T0137",
+      "AF05-T0138",
+      "AF05-T0148",
+      "AF05-T0150",
+      "AF05-T0154",
+      "AF05-T0155"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF05-F0240",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af05/frames/f0240.jpg",
+        "sha256": "946679b3dffb5824f6d3aae15d2dfc2fb2a29a3c807e4d087ec9620283f9e128",
+        "video_time_ms": 240000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "正相关MMBM示意，ES/YM两低向下、NQ第二低较高，各自黄色POI框；不是实测同步三市场。"
+      },
+      {
+        "id": "AF05-F0300",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af05/frames/f0300.jpg",
+        "sha256": "28d6d0fbac2bfcea4c6e9d3d80b57434abe7c3ae32f2213f9e5c695544f33ba6",
+        "video_time_ms": 300000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "反相关MMBM，DXY黄色上方POI第二高更高，EUR黄色下方POI第二低较高；两者价格尺度独立。"
+      },
+      {
+        "id": "AF05-F0430",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af05/frames/f0430.jpg",
+        "sha256": "fc19574536a6480e0f589aa5ebb8463fc54a275aa45581cf2a52ee9fe7dbb475",
+        "video_time_ms": 430000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "正相关MMSM，ES第二高较低而NQ/YM较高，黄色为各自POI；后续下箭头为示意。"
+      },
+      {
+        "id": "AF05-F0460",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af05/frames/f0460.jpg",
+        "sha256": "9064a0d5610b98799c39ccaa0cd79fbea8a914d01428d07c79b7dffeb7a34391",
+        "video_time_ms": 460000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "反相关MMSM，DXY较高低与EUR较高高，各自POI框；高低端点角色不能机械同侧比较。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 1182,
+    "counting_policy": "All1182 translated cues actually read across9 cases,34 effective lesson units and complete current dependencies/audits read;17 distinct original-resolution case frames viewed. No original audio/continuous execution certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF05-F0240",
+      "AF05-F0300",
+      "AF05-F0430",
+      "AF05-F0460"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本讲补充前四讲，所选完整反转方案保留HTF方向/DOL、POI/TOI、相关或反相关SMT及CSD和入后管理，不单一形态化。",
+    "执行录屏为作者事后讲解/抽样，完整实际TOI/HTF/配对与账户数据未认证；后文偏好时表不自动证明每段旧录屏已满足。",
+    "已发生SMR后新时间窗可看扩张，不强求每周期重新扫取或重新反转；进阶晚窗与原首选并列。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF05-F0240",
+      "observation": "正相关MMBM示意，ES/YM两低向下、NQ第二低较高，各自黄色POI框；不是实测同步三市场。"
+    },
+    {
+      "frame_id": "AF05-F0300",
+      "observation": "反相关MMBM，DXY黄色上方POI第二高更高，EUR黄色下方POI第二低较高；两者价格尺度独立。"
+    },
+    {
+      "frame_id": "AF05-F0430",
+      "observation": "正相关MMSM，ES第二高较低而NQ/YM较高，黄色为各自POI；后续下箭头为示意。"
+    },
+    {
+      "frame_id": "AF05-F0460",
+      "observation": "反相关MMSM，DXY较高低与EUR较高高，各自POI框；高低端点角色不能机械同侧比较。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "示意/历史执行回看与当前可知事实分开；播放条、标注tick和订单显示不构成完整成交/因果审计。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        27,
+        77
+      ],
+      "claim": "正相关多头ES/YM更低低而NQ较高低，在各自POI/TOI后看CSD；每次反转必有SMT是作者强主张。"
+    },
+    {
+      "cue_range": [
+        78,
+        107
+      ],
+      "claim": "反相关多头DXY较高高而EUR较高低，领先抵达自身POI是作者解释，不是每个未破低都已到目标。"
+    },
+    {
+      "cue_range": [
+        108,
+        139
+      ],
+      "claim": "正相关空头ES较低高、NQ/YM较高高，HTF偏空，CSD为最终确认。"
+    },
+    {
+      "cue_range": [
+        140,
+        155
+      ],
+      "claim": "反相关空头EUR较高高、DXY较高低，随后EUR向下位移确认；不能混淆两者端点。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "必须区分各市场自己的POI/价格尺度与正/反相关角色；仅任意不同步不足。",
+    "所选来源完整方案需要SMT及CSD，不能因缺配对删除确认，也不把作者强普遍论断当市场定律。"
+  ],
+  "invalidation_and_management": [
+    "无同步真实数据不能认证实盘SMT；SMT不代替结构失效/风险，不能无限搜配对到事后解释。"
+  ],
+  "transferable_conditions": [
+    "可迁移各自极值顺序、正反角色及到达/确认时序，不创造相关系数或同步误差阈值。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时同源已闭盘多周期OHLC、所选高低/区域稳定fact ID、形成/确认/known_at及截止时点，LLM说明参照意义。",
+    "交易日、真实venue/symbol/timeframe、纽约时区/DST及目标身份分别核实；需要SMT时提供真实同步配对，不用发布日期代替。",
+    "现有计划/订单/保护/账户状态与专业意见分层，代码只复算几何及执行安全，不从图片像素猜tick/成交。"
+  ],
+  "unrecoverable_from_source": [
+    "示意不提供真实市场同步、相关性稳定性/数据源差异与完整适配；不比较绝对价格。",
+    "无同源原始OHLC、逐笔路径、事前cutoff/annotation_known_at、完整成交/费用，不补净收益/胜率或运行资格。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91",
+      "AF04-X01",
+      "AF04-X02",
+      "AF04-X03",
+      "AF04-X04",
+      "AF04-X05",
+      "AF04-X06",
+      "AF04-X07",
+      "AF04-X08",
+      "AF04-X90",
+      "AF04-X91",
+      "AF05-X01",
+      "AF05-X02",
+      "AF05-X03",
+      "AF05-X04",
+      "AF05-X05",
+      "AF05-X06",
+      "AF05-X07",
+      "AF05-X90",
+      "AF05-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "阶段、缩写、cue635方向及时间原词按当前审计限定同行；不关闭62，不合并基础/进阶时间窗。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "DXY高点与EUR低点按同向市场两低规则硬比较。",
+      "reasoning_effect": "反相关角色错误，不能从形状造有效SMT。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "首个SMR已在前窗完成，下一个窗口只出现原方向扩张，没有重新扫旧极值。",
+      "reasoning_effect": "不能因没有新Purge否决已有反转的延续；仍逐项核原论点、目标/保护和当前反证。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把SMT普遍性、HFT加仓或预设价格故事当实测机制/概率。",
+    "不将图示三机会当三单/自动加仓，既有保护、结构管理和净保本分开。",
+    "不每周期强求resweep，不平均基础20分与进阶30分macro，不把晚窗/无动能警告写成统一TTL/平半仓。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      27,
+      155
+    ],
+    "actual_case_cue_count": 129,
+    "actual_viewed_frame_ids": [
+      "AF05-F0240",
+      "AF05-F0300",
+      "AF05-F0430",
+      "AF05-F0460"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "source_family": "AF05-teaching-01"
+}

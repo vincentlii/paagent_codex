@@ -1,0 +1,249 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF01-C08-NOCHART-20261030",
+  "title": "左侧失衡作用失败要合读POI/TOI与确认，重标不增加独立证据",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF01-C08",
+  "source_case_sha256": "19dcc3b226f80f6fd1481d906b1495f9b4d164667d434289357be9e195fc2ae0",
+  "source_family": "same-market-episode-bull-A",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF01-K26",
+    "AF01-K27"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K07",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K15",
+    "AF01-K16",
+    "AF01-K17",
+    "AF01-K26",
+    "AF01-K27"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K07": "0606878510cd5e934eea6ebf0b48d5b3a9737c840297fadfa942befcdd4a36de",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K15": "c9e410c2109b5ab7ed28fc5ee050e5d5b7b87a969a922e34b023873e7cd45f8d",
+    "AF01-K16": "02ff6a2b89b4c40733d3d8220608df10984be0f1907968f2df2eebe32569fb1e",
+    "AF01-K17": "f074f490205ab0d5e3be5124cc187abd48bb946566eeb80107b33306b0db3002",
+    "AF01-K26": "3de16f7d9892873399c77f76f4bd95c38ba8f98ac3a840171930b96bf45b4816",
+    "AF01-K27": "ae6ff587a1355c40fb5b74aefd1bcd7e01f58063fbd54a826c228c449a39db9e"
+  },
+  "source_review": {
+    "video_id": "AF01-VIDEO-LOCAL",
+    "video_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF01-SUB-ZH",
+    "subtitle_source_sha256": "3365ef0b5ccf4f5d7e3b2ab0b18590c679cd4f8d279cca1d719df82f6c666699",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af01/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af01/transcript_index.jsonl",
+    "subtitle_index_sha256": "fa515859c60c9058777ff4e0bcb076d9673664b8bc08ecc5c876ce9f10697c7e",
+    "subtitle_cue_range": [
+      623,
+      689
+    ],
+    "subtitle_cues_read": 67,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF01-T0623",
+      "AF01-T0624",
+      "AF01-T0627",
+      "AF01-T0628",
+      "AF01-T0632",
+      "AF01-T0633",
+      "AF01-T0637",
+      "AF01-T0638",
+      "AF01-T0639",
+      "AF01-T0640",
+      "AF01-T0641",
+      "AF01-T0643",
+      "AF01-T0644",
+      "AF01-T0647",
+      "AF01-T0648",
+      "AF01-T0650",
+      "AF01-T0651",
+      "AF01-T0653",
+      "AF01-T0654",
+      "AF01-T0658",
+      "AF01-T0660",
+      "AF01-T0674",
+      "AF01-T0675",
+      "AF01-T0676",
+      "AF01-T0682",
+      "AF01-T0683",
+      "AF01-T0684",
+      "AF01-T0685"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF01-F1715",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1715.jpg",
+        "sha256": "4bdf3d6c85253c8027db53560352a76bad3bb0f0b9806424db5da60f680f9792",
+        "video_time_ms": 1715000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1765",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1765.jpg",
+        "sha256": "6654c70c42712d790fa3b75c07d3ba9ddb8a6979a553e57d5b7d70b55e8e03b8",
+        "video_time_ms": 1765000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1805",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1805.jpg",
+        "sha256": "8ffea70f20025e600a2cf09001d4a9645323ee6578b379fde7ba52e09f8e40e8",
+        "video_time_ms": 1805000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1870",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1870.jpg",
+        "sha256": "9dd41e87930eb887e5a89e33bfa0d181e287a54797997f7c7e658b35ac31f35e",
+        "video_time_ms": 1870000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_context_read": "Parent actually read all 748 Chinese cues and all 30 effective AF01 units once; case counts do not duplicate this shared context."
+  },
+  "context_and_object_identity": [
+    "1715/1765秒示意蓝区位于曲线卖方一侧；1805/1870秒重标C05同一买入行情。",
+    "左侧失衡、其中形成的重要高点和后续支撑作用必须各有身份与时序。"
+  ],
+  "observed_source_sequence": [
+    "第二条分析线是PD arrays保持或失去其预期支撑/阻力作用。",
+    "同一买入案例用另一组标线强调所选高点和左侧失衡。",
+    "作者再解释向上突破和后续支撑作用。"
+  ],
+  "author_interpretation_basis": "以下按case cue定位的研究者转述，非逐字原话；其他前置单元按各自cue可追溯。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        623,
+        689
+      ],
+      "claim": "cue623—654说区域原有阻力作用失败后改变解释，但明确附加POI在TOI触达及所需确认。"
+    },
+    {
+      "cue_range": [
+        623,
+        689
+      ],
+      "claim": "cue655—689重标同例展示重要性和后续作用；中文BISI/SIBI及ASR CBS通过READ-AF01-K26保持中性对象说明。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "不是任意单一区域失守就翻转HTF或入场。",
+    "同一对象先前作用、失守和回访后的作用分列，不凭矩形颜色判断专业价值。"
+  ],
+  "invalidation_and_management": [
+    "本段预告左侧可服务于入场/管理，却没有给全部执行协议；不能把每次区域变化都变追踪止损。"
+  ],
+  "transferable_conditions": [
+    "不是任意单一区域失守就翻转HTF或入场。",
+    "同一对象先前作用、失守和回访后的作用分列，不凭矩形颜色判断专业价值。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前选择的尺度、POI/DOL和结构锚的原始fact ID及形成/最早可知时间；LLM解释专业意义。",
+    "若使用跨市场论点，须有真实同步配对；若管理既有交易，须有当前计划、实际保护和状态版本。",
+    "原图用于离线来源核查，不要求运行时匹配图片或抄图中价格。"
+  ],
+  "unrecoverable_from_source": [
+    "C05/C08属于同一行情family；缩写未获原音核验，不作普遍字典替换。",
+    "无原始OHLC、真实cutoff/annotation_known_at、完整订单/成本和账户账本；不作为事前交易或因果收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X07",
+      "AF01-X08"
+    ],
+    "reading_update_ids": [
+      "READ-AF01-K17",
+      "READ-AF01-K26"
+    ],
+    "no_status_upgrade": "保留当前已知/未知与对象范围，本轮没有原音补证或未决关闭。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "局部蓝区被穿过，但原POI/TOI或确认不成立。",
+      "reasoning_effect": "不能按突破区间独立宣布买入。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同例多张图均支持相同叙述。",
+      "reasoning_effect": "只是同源解释，不作为独立确认或胜率加成。"
+    }
+  ],
+  "excluded_inferences": [
+    "不能把同一行情重标/尺度切换计为独立成功样本。",
+    "不能把作者机制、必然性或图后路径升级为已验证市场事实、概率或成交。",
+    "不补造时间、价格、保护规则或作者未给出的完整交易契约。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "independent_professional_scope_review_against_current_full_effective_units_audits_source_case_cues_and_selected_original_resolution_frames",
+    "status": "completed_with_explicit_source_limits_not_runtime_acceptance",
+    "previous_candidate_sha256": "9dd3cc96bcbb171d74c6019c7b8c0a2314689573eb01d0dbe3f854065361f8a7",
+    "actual_case_cue_range": [
+      623,
+      689
+    ],
+    "actual_case_cue_count": 67,
+    "actual_viewed_frame_ids": [
+      "AF01-F1715",
+      "AF01-F1870"
+    ],
+    "selected_frames_only": "Independent reviewer viewed only these listed frames; parent source review separately records all original frames. Do not sum repeated views as new evidence.",
+    "source_text_scope": "All nine case cue ranges fully reread, 583 unique case cues; additional 168—175 context makes 591 distinct cues. Not a new full 748-cue or original-audio certification.",
+    "findings": [
+      "C05/C08同例重标不增加独立确认/收益样本；左侧作用变化保留POI/TOI与确认前提。",
+      "BISI/SIBI/CBS冲突按当前READ-AF01-K26限定，不全局字典替换。"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  }
+}

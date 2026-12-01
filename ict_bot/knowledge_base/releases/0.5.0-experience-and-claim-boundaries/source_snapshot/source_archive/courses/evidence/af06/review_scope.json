@@ -1,0 +1,52 @@
+{
+  "all_cues_read": true,
+  "cue_count": 760,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    240,
+    390,
+    540,
+    600,
+    780,
+    900,
+    1410,
+    1500,
+    1690,
+    1740,
+    1800,
+    1890
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "本地中文译稿与选取画面已读；未听原音，未认证与作者原片完整等价。",
+    "多数字幕毫秒位格式含混；不批量换算或修复。",
+    "日历星期、时间与机构因果属于本课历史教学，未外查当前经济日历、时区/DST及跨市场适用性。",
+    "前课经济日历、跨市场关系及完整TOI定义待全局关联；不预造其他集ID。",
+    "cue254—255把反向市场称道琼斯工业指数；未原音核实，不能据该句固定道琼斯与其他指数的反向关系。"
+  ],
+  "production_history": [
+    "前制作Agent已分块阅读并看本集概览/关键帧；AF06—09主稿保存于af06/author_editorials.py，接续沿用其知识与案例。",
+    "接续审校Agent再次分块读完本集全部transcript.full.md、实际查看全部接触表、重新查看本集所列关键原尺寸图；AF10正文由接续Agent完成。"
+  ],
+  "continuation_all_cues_read": true,
+  "continuation_full_resolution_frames_viewed_seconds": [
+    240,
+    390,
+    540,
+    600,
+    780,
+    900,
+    1410,
+    1500,
+    1690,
+    1740,
+    1800,
+    1890
+  ],
+  "original_equivalence_certified": false,
+  "subtitle_gap_review": []
+}

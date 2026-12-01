@@ -1,0 +1,72 @@
+[
+  {
+    "episode": 9,
+    "gaps": [
+      {
+        "after_cue": 51,
+        "before_cue": 52,
+        "minimum_gap_ms": 83952,
+        "start_candidates": [
+          133064,
+          133640
+        ],
+        "end_candidates": [
+          217592
+        ]
+      },
+      {
+        "after_cue": 225,
+        "before_cue": 226,
+        "minimum_gap_ms": 252804,
+        "start_candidates": [
+          724184
+        ],
+        "end_candidates": [
+          976988
+        ]
+      },
+      {
+        "after_cue": 486,
+        "before_cue": 487,
+        "minimum_gap_ms": 58431,
+        "start_candidates": [
+          1701612
+        ],
+        "end_candidates": [
+          1760043,
+          1760430
+        ]
+      },
+      {
+        "after_cue": 617,
+        "before_cue": 618,
+        "minimum_gap_ms": 197680,
+        "start_candidates": [
+          2139537
+        ],
+        "end_candidates": [
+          2337217
+        ]
+      }
+    ],
+    "lesson_id": "AF09"
+  },
+  {
+    "episode": 10,
+    "gaps": [
+      {
+        "after_cue": 253,
+        "before_cue": 254,
+        "minimum_gap_ms": 105191,
+        "start_candidates": [
+          716838
+        ],
+        "end_candidates": [
+          822029,
+          822290
+        ]
+      }
+    ],
+    "lesson_id": "AF10"
+  }
+]

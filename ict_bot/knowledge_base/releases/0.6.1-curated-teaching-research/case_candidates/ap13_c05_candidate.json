@@ -1,0 +1,244 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP13-C05-NOCHART-20261030",
+  "title": "旧低/SIBI回访的交付功能与完整模型分开，时间扭曲不许可代码跳棒",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP13-C05",
+  "source_case_sha256": "eb0d502f890e44fc4399ae0862c580b73300430f1bb57ff1cc2e5cf15d08bde0",
+  "source_family": "AP13-BREAKER-BEAR-PAIR",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP13-K10",
+    "AP13-K11"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP08-K02",
+    "AP03-K09"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K09",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP08-K02",
+    "AP13-K10",
+    "AP13-K11"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K09": "5420eb20bd4a9cf4a85a13b10fddb2423fe40d3942185c9d46c01ca55c8593c8",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP08-K02": "ffb9dedf65ffe3aa2e32e3170ead89ac4058aba6329b4ca33ba3c0dcc8825953",
+    "AP13-K10": "1b4833a71b512b85c86980a0711fb2fd084b20bca8003b34a308036558eb918b",
+    "AP13-K11": "f82928883cfe702980fd8929d31c95c88622ece9980b085123514e80dfc6c15a"
+  },
+  "source_review": {
+    "video_id": "AP13-VIDEO-LOCAL",
+    "video_sha256": "8b7b73bf99cc2bbb0148ea16f2849d3e0f15cb6f922df32b9ed0ba72ac1f999b",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP13-SUB-ZH",
+    "subtitle_source_sha256": "dfaee995d8ba8a07083e0bb0f22be5acf80b80d2637c11a156f26599a211d44e",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap13/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap13/transcript_index.jsonl",
+    "subtitle_index_sha256": "83e8b16e5c87f58b85f802b7b716d495b6886450479299275ef8901eae38f4c2",
+    "subtitle_cue_range": [
+      308,
+      389
+    ],
+    "subtitle_cues_read": 82,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP13-T0310",
+      "AP13-T0314",
+      "AP13-T0315",
+      "AP13-T0316",
+      "AP13-T0320",
+      "AP13-T0321",
+      "AP13-T0322",
+      "AP13-T0323",
+      "AP13-T0327",
+      "AP13-T0328",
+      "AP13-T0332",
+      "AP13-T0335",
+      "AP13-T0336",
+      "AP13-T0337",
+      "AP13-T0338",
+      "AP13-T0340",
+      "AP13-T0341",
+      "AP13-T0352",
+      "AP13-T0353",
+      "AP13-T0355",
+      "AP13-T0358",
+      "AP13-T0359",
+      "AP13-T0360",
+      "AP13-T0361",
+      "AP13-T0362",
+      "AP13-T0363",
+      "AP13-T0364",
+      "AP13-T0371",
+      "AP13-T0372",
+      "AP13-T0377",
+      "AP13-T0378",
+      "AP13-T0380",
+      "AP13-T0385",
+      "AP13-T0386",
+      "AP13-T0389"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP13-F1050",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap13/frames/f1050.jpg",
+        "sha256": "8492db9e03a6f182b70805df0c546bfc2e69ab0c02cdb57cf0ce63ba9173ff5a",
+        "video_time_ms": 1050016,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP13 all 838 translated cues (567 in ten case ranges, 271 shared context), all 24 current effective unit bodies/conditions/limits/misuse, all five lesson audits; viewed all ten original case frames. Existing reading corrections retained without new original audio or continuous video certification."
+  },
+  "context_and_object_identity": [
+    "1050秒左旧低红线及下破，右红线回访/粉SIBI和原低目标。"
+  ],
+  "observed_source_sequence": [
+    "上冲后跌破促成冲高的低点。",
+    "伴SIBI下扩后回旧低。",
+    "多次拒绝后下破并取原低SSL。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        308,
+        389
+      ],
+      "claim": "向上取高后带SIBI下破促成冲高的低，回该旧低多次拒绝，最后下位移向原盘整卖方；作者讨论卖买功能，不把每段都命名完整MMXM。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "旧低必须参与促成末次冲高，非任意支撑转阻力。",
+    "作者跳过时间扭曲是解释选择，程序仍保留全窗口及不利交付，不能删棒凑两卖一买。"
+  ],
+  "invalidation_and_management": [
+    "回旧低上并持续上位移会损害原空，不能用重平衡故事豁免反证。"
+  ],
+  "transferable_conditions": [
+    "旧低必须参与促成末次冲高，非任意支撑转阻力。",
+    "作者跳过时间扭曲是解释选择，程序仍保留全窗口及不利交付，不能删棒凑两卖一买。",
+    "回旧低上并持续上位移会损害原空，不能用重平衡故事豁免反证。"
+  ],
+  "no_chart_fact_requirements": [
+    "原低/所指高/两侧失衡/回访拒绝与最终下位移的对象、顺序和最早可知时间；全已收盘事实不跳过。"
+  ],
+  "unrecoverable_from_source": [
+    "教学事后并排图；没有实际成交审计。",
+    "未显示的品种、日期、精确周期、时区和订单价格保持unknown。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP08-X01",
+      "AP08-X02",
+      "AP08-X03",
+      "AP08-X04",
+      "AP08-X90",
+      "AP08-X91",
+      "AP13-X01",
+      "AP13-X02",
+      "AP13-X03",
+      "AP13-X04",
+      "AP13-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP13现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "为得到两卖一买计数而删掉中间反向棒和不利交付。",
+      "reasoning_effect": "原课程只是选择解释功能，代码无权跳棒或将各段强标完整模型。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把两卖一买写成机械计数或BPR完整定义，不用强拒绝预期造胜率。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_higher_lower_program_time_and_confirmation_scope_plus_specific_array_definition_not_source_completed_entry_system",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 838,
+    "actual_case_cue_range": [
+      308,
+      389
+    ],
+    "actual_case_cue_count": 82,
+    "actual_viewed_frame_ids": [
+      "AP13-F1050"
+    ],
+    "scope": "independent_full_lesson_cues_24_effective_units_selected_complete_dependencies_current_audits_and_all_10_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

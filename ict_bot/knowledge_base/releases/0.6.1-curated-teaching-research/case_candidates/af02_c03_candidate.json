@@ -1,0 +1,419 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF02-C03-NOCHART-20261030",
+  "title": "Mitigation失败摆动与多层背景相连，分阶段不是固定三次数棒",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF02-C03",
+  "source_case_sha256": "2dc275b398b3e180bc8eb830f01ec6d014a58f86cd192d89dc021a55261fb96b",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF02-K06",
+    "AF02-K07"
+  ],
+  "additional_context_unit_ids": [
+    "AF02-K02",
+    "AF02-K03",
+    "AF02-K20",
+    "AF02-K21"
+  ],
+  "additional_context_basis": "explicit_source_framework_and_target_context_not_new_market_gate",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K12",
+    "AF01-K15",
+    "AF02-K02",
+    "AF02-K03",
+    "AF02-K06",
+    "AF02-K07",
+    "AF02-K20",
+    "AF02-K21"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K12": "f8eebe2a1e8ff3e12490a42fada8e206357464b030dab5323aaf9e226f1858e7",
+    "AF01-K15": "c9e410c2109b5ab7ed28fc5ee050e5d5b7b87a969a922e34b023873e7cd45f8d",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K03": "c172154b1ada3fd7ed16630f9e86f037d42afcef1731c96b028d2ef901af35d3",
+    "AF02-K06": "911e617ecd00d885f9778c83fd9bac7dbcd80450a188e6662875151c98a0216d",
+    "AF02-K07": "5b54a2fd1c5d19fd4e88cfc2caa79f8ec218fe0a3df0f914a0a188f2e7a5fed8",
+    "AF02-K20": "cc7c3a0fc042783480da308abcdb2d36c730c36dc6c53535ecfe81ea09cb04b4",
+    "AF02-K21": "7355b7c3cf06d99c840a0252841aa69dfa12ace25093e2ba08cfe48b64b84100"
+  },
+  "source_review": {
+    "video_id": "AF02-VIDEO-LOCAL",
+    "video_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF02-SUB-ZH",
+    "subtitle_source_sha256": "19c954fbaf173195575e6256c8e046a83a7373d11c5bb354ed291bdd5f155a6f",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af02/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af02/transcript_index.jsonl",
+    "subtitle_index_sha256": "4549c0463c65b32177be73ffedf1f88c1e39bcc00a24ffd022e585a83d29773b",
+    "subtitle_cue_range": [
+      115,
+      170
+    ],
+    "subtitle_cues_read": 56,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF02-T0115",
+      "AF02-T0116",
+      "AF02-T0118",
+      "AF02-T0119",
+      "AF02-T0123",
+      "AF02-T0124",
+      "AF02-T0128",
+      "AF02-T0130",
+      "AF02-T0131",
+      "AF02-T0135",
+      "AF02-T0139",
+      "AF02-T0140",
+      "AF02-T0141",
+      "AF02-T0142",
+      "AF02-T0143",
+      "AF02-T0148",
+      "AF02-T0149",
+      "AF02-T0150"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF02-F0360",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af02/frames/f0360.jpg",
+        "sha256": "50e1fc8d708664d40a5bfb6be09232b73b44d43171fe0edeb4bb27677a142c03",
+        "video_time_ms": 360000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "左标Mitigation Block，第二低高于首低；右有多段下行至红线和灰区后转上，阶段数量仅示意。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 540,
+    "counting_policy": "All 540 existing translated cues actually read once across five candidates; case ranges and shared context reported separately. Cross-lesson prerequisites reread as full current text, not original-audio certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF02-F0360"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本例第二低高于初低，区别于Breaker清前低；先越所选高点再观察回测。",
+    "日线看涨/小时Mitigation只是作者假设，不能改成项目固定周期配比。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF02-F0360",
+      "observation": "左标Mitigation Block，第二低高于首低；右有多段下行至红线和灰区后转上，阶段数量仅示意。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "纯示意同时展示完整路径，不是事前原始数据/订单；HTF最终棒和目标不倒填较早时刻。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        115,
+        138
+      ],
+      "claim": "等高原盘整后多段卖方到对应Mitigation高价、SMR后指向原盘整与更远；图中三阶段是具体讲法。"
+    },
+    {
+      "cue_range": [
+        139,
+        170
+      ],
+      "claim": "作者把日线假设、小时POI及日内合适时刻相连，巨大优势/不随机为未验证主张。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "如果后低实际越前低，应重新解释结构，不能为维持标签删掉事实。",
+    "目标/方向没有独立证据时，局部低点不反推所有HTF看涨。"
+  ],
+  "invalidation_and_management": [
+    "区分POI、对向目标和结构失效，未给实际保护/数量不补。",
+    "多段卖方不是必须恰好三阶段或任何阶段都可参与。"
+  ],
+  "transferable_conditions": [
+    "固定HTF方向/目标、相关POI与较低尺度变化的对象及知情时点，同一过程的尺度展开不算独立确认。",
+    "SMR确认后的目标与初学者所选范围50%只是不同研究层级，不把50%当胜率/仓位或每次必达。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时同源多周期OHLC、已形成HTF区域/目标及LTF锚的fact ID、时间/窗口和known_at；依赖配对时另有真实同步数据。",
+    "当前原计划、结构失效与实际保护/账户状态；只凭教材示意不能生成订单数学。"
+  ],
+  "unrecoverable_from_source": [
+    "没有量化各尺度配比、优势/概率或三阶段通用检测标准。",
+    "AF01-K12相关BPR/CB未决保留，不能借当前图裁决原词。",
+    "无原始市场身份/OHLC、事前cutoff/annotation_known_at、账户/成交/成本，不能因果回放或认证收益。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X06",
+      "AF02-X01"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF01-K10"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版同段清晰音频及讲者指向的具体区域"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0515.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0620.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把本句CB全局替换为SIBI或BPR"
+        ],
+        "further_review": "当前记录不升级状态。原版同段清晰音频及讲者指向的具体区域；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X05",
+        "known_claims": [
+          "本段比较同一范围内买卖交付及回访顺序"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "c4e0c61b97ab9342e478ad287a2befe6998b2c8da57fdf12dbff50271fd76237",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          201,
+          218
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "CB的可靠完整原词"
+        ],
+        "usable_scope": "本段比较同一范围内买卖交付及回访顺序。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF01-K12"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音此句和前后解释，确认指针对象及原词而非只重跑ASR"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X06"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能以本句把BPR定义为任何单一失衡"
+        ],
+        "further_review": "当前记录不升级状态。原音此句和前后解释，确认指针对象及原词而非只重跑ASR；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X06",
+        "known_claims": [
+          "图标Failure Swing且过程为看涨Mitigation",
+          "对应ASR另有bearish FVG语境"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "06578aa0606771820deffbae556d80e5f47bd32c44b19572eab758dc6c6f1349",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          260,
+          262
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "中文BPR和英文CB所对应的确切原词"
+        ],
+        "usable_scope": "图标Failure Swing且过程为看涨Mitigation；对应ASR另有bearish FVG语境。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF02-K03"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "官方原音POI分类列举段及原幻灯片文字"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF02-X01"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF02_00109.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能任选一个熟悉缩写替代"
+        ],
+        "further_review": "当前记录不升级状态。官方原音POI分类列举段及原幻灯片文字；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF02-X01",
+        "known_claims": [
+          "幻灯片把BPR、Breaker、Mitigation、Imbalance列作HTF POI候选"
+        ],
+        "lesson_id": "AF02",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "4b63866f08164166c97cee25cb8def8fce06d4887d767db0af7bb065d1464090",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          39,
+          40
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "S A P Y的原词"
+        ],
+        "usable_scope": "幻灯片把BPR、Breaker、Mitigation、Imbalance列作HTF POI候选。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "case_reading_update_ids": [
+      "READ-AF01-K12"
+    ],
+    "no_status_upgrade": "全课审计与跨课前置当前修订保留，未核原音不扩张术语或参数；62未决关闭0。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "相同POI外观，但HTF目标已到或背景不再支持原方向。",
+      "reasoning_effect": "不能照成功示意生成同样参与结论。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "如果后低实际越前低，应重新解释结构，不能为维持标签删掉事实。",
+      "reasoning_effect": "保留对应缺失/竞争解释，不以最终箭头代替确认。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把POI触达、固定时间/50%、相同颜色或单一蜡烛形状变自动入场。",
+    "不合并替代模型为一组同时必要条件，不以每次波动都有模型证明优势。",
+    "不补原始数据、订单、概率或收益，不把纽约时钟当全年固定UTC偏移。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      115,
+      170
+    ],
+    "actual_case_cue_count": 56,
+    "actual_viewed_frame_ids": [
+      "AF02-F0360"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

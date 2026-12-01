@@ -1,0 +1,7 @@
+{
+  "data_profile": "ict_structured_market_v1",
+  "required_windows": {
+    "US100-USDT-SWAP": {"1m":120,"5m":576,"15m":1000,"1h":400,"4h":180,"1d":40},
+    "US500-USDT-SWAP": {"1m":120,"5m":576,"15m":1000,"1h":400,"4h":180,"1d":40}
+  }
+}

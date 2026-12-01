@@ -1,0 +1,195 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP05-C05-NOCHART-20261030",
+  "title": "EURUSD到1.05后保留接受与拒绝分支；强越均衡未必回测",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP05-C05",
+  "source_case_sha256": "452130e11f10d7ebd92581c4ef9ae799ba6245149269b61eb92914f80f7a4358",
+  "source_family": "ap05-eurusd104",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP05-K12",
+    "AP05-K13"
+  ],
+  "additional_context_unit_ids": [
+    "AP05-K11",
+    "AP02-K12"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP01-K03",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K08",
+    "AP05-K11",
+    "AP05-K12",
+    "AP05-K13"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP01-K03": "f9262eaa0f5b53ec6407dc72345c0ec1371633d0971555a94abf9137350aca74",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K08": "9610684d8f902642d68578661b0fd263c7c996a3e93f3a16f63d1a93e3196ad4",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP05-K12": "bf64c17388ae4e7cf2f8144b85fc7d44c70d0097f7d3111833c57207735892df",
+    "AP05-K13": "6d9f4fcbe32b5862e8588c75f7451544ad44e1d82ad0794dab52e4021c18b8f4"
+  },
+  "source_review": {
+    "video_id": "AP05-VIDEO-LOCAL",
+    "video_sha256": "33108a39e0fdc8ebbb3d21a337709790dfb2e8731c3382050eec35a4f2a9dc64",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP05-SUB-ZH",
+    "subtitle_source_sha256": "38bb90160df6852b1fea0a486df03b4392b5a80625c222dad4e4bc1688d88e92",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap05/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap05/transcript_index.jsonl",
+    "subtitle_index_sha256": "3aa17a9ecacdcd3846f42c36e7eeb575f059ee6f1bc9b20d96c33a79deb703eb",
+    "subtitle_cue_range": [
+      348,
+      395
+    ],
+    "subtitle_cues_read": 48,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP05-T0348",
+      "AP05-T0349",
+      "AP05-T0352",
+      "AP05-T0369",
+      "AP05-T0374",
+      "AP05-T0378",
+      "AP05-T0379",
+      "AP05-T0382",
+      "AP05-T0390",
+      "AP05-T0391",
+      "AP05-T0393",
+      "AP05-T0394",
+      "AP05-T0395"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP05-F1085",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f1085.jpg",
+        "sha256": "d41e9ed6e6372aefa34d8ed586f596fe2c1b2cdb8b26c919acb5df9bfe74931f",
+        "video_time_ms": 1085000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP05-F1145",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f1145.jpg",
+        "sha256": "75fa96fb327b583317cb99ca8f77429f23ba8025724efaa2dbda9388294913e5",
+        "video_time_ms": 1145000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP05 all 807 translated cues (410 in six new case ranges, 397 shared/previously published case context), all 28 current effective units and recursive prerequisite bodies/conditions/limits/misuse, six lesson audits and two claim boundaries; viewed 12 original frames for these six new candidates. No new audio/continuous video or prior correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "1085/1145秒同一EURUSD图，1.04/1.045/1.05、M.O./00:00参照分开。",
+    "低端实体句at未完整支持above/equal，当前阅读限制保留，不据图补精确收盘规则。"
+  ],
+  "observed_source_sequence": [
+    "1.04附近下影后上行。",
+    "上穿1.045且不回测，作者解释为紧迫性。",
+    "到1.05后监测位移支撑进入新区间或拒绝留原区间。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        348,
+        395
+      ],
+      "claim": "1.04附近影线/实体不同反应后上位移越1.045且不回测，作者以紧迫性研究1.05；到达后观察穿越支撑进新区间或拒绝留原范围。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "目标已达与下一段是否接受分开，不因触1.05自动反手。",
+    "不回测可以是该背景强交付线索，不能保证所有越均衡必达边界或强求先回测。"
+  ],
+  "invalidation_and_management": [
+    "新区域/原区域由后续事实解释；没有原始OHLC和完整入场保护，不从像素补价单。"
+  ],
+  "transferable_conditions": [
+    "可迁移目标到达后的接受/拒绝分支及强越EQ不必回测；不从at补above/equal或全局实体条件。"
+  ],
+  "no_chart_fact_requirements": [
+    "选定范围/开盘线真实身份及可知时间，均衡穿越与后续支撑/拒绝过程，真实报价精度。"
+  ],
+  "unrecoverable_from_source": [
+    "截图不足以还原全部OHLC，字幕实体措辞未完。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP05现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "1.05被向上位移穿过且获支持，仍仅因达到旧范围高就自动反手做空。",
+      "reasoning_effect": "目标完成与新范围接受是不同问题；需观察当前分支，不沿旧目标倒转方向。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将at补成之上/精确等于，不规定1.04附近容差或从外汇示例泛化全品种格距。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 807,
+    "actual_case_cue_range": [
+      348,
+      395
+    ],
+    "actual_case_cue_count": 48,
+    "actual_viewed_frame_ids": [
+      "AP05-F1085",
+      "AP05-F1145"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

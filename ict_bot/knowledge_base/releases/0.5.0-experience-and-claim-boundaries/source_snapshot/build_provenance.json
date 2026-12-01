@@ -1,0 +1,69 @@
+{
+  "course_release": "0.3.0-ict-domain-knowledge",
+  "course_manifest_sha256": "06de555b182af3fee8f61c001f962ba90d18d988a9f4770f28cd3079d943ee1e",
+  "builder_sha256": "a796c69bb79e0f704d80408e895a05e0f13dfa1ea2c2b83557d0ba4285551c6a",
+  "input_files": [
+    {
+      "path": "af01_08_resolutions.json",
+      "sha256": "45726b0b10df05c6e98eb6ce13c77743fc8152d9161bd0d3e7b8f06fea050c47"
+    },
+    {
+      "path": "af09_15_reading_updates.json",
+      "sha256": "59425c863aec2e72cb0bf86800de69a04244650e3315d6c3edc25344a0bc96fe"
+    },
+    {
+      "path": "af09_15_resolutions.json",
+      "sha256": "6a9ea8db5b9249768f256af2f6db92b7df8efac40ec0aa5bf92d2e8590efe1e3"
+    },
+    {
+      "path": "ambiguity_decisions.json",
+      "sha256": "0cb4a8e243318ed7d181da011b5e791f08a908a9ace28d95d2c620507f1ae91a"
+    },
+    {
+      "path": "application_seed.json",
+      "sha256": "6d2fbbd07d670a0e59cb40f8a1fabefb3436782eb3a97078dc627b378de20873"
+    },
+    {
+      "path": "baseline.json",
+      "sha256": "775b75f02260495034ba66d9d1fc5f15c080a619d7ccf80d28c9a73d77250f23"
+    },
+    {
+      "path": "compilation_seed.json",
+      "sha256": "61f2c94957d72aec24529db7902e7fd1b0e833820c37483f3868b96367f7182a"
+    },
+    {
+      "path": "data_requirements_seed.json",
+      "sha256": "f537668d57554c214519517fc83fa0f325398be4170e79d95aa63658ade8e708"
+    },
+    {
+      "path": "english_asr_reading_updates.json",
+      "sha256": "e25be248e2e081729d30cf5f712dfbdc9f35e30de1591bf3d998b1650dcef4a1"
+    },
+    {
+      "path": "english_asr_resolutions.json",
+      "sha256": "03f2349ca6bccac49fb43dcb0d09efbdacb5b0528959f478fa3281af3ca7e493"
+    },
+    {
+      "path": "primary_sources.json",
+      "sha256": "69b2e8d31354338877a1254445b86d41f56158e665c94b7c3bf9f896aa888201"
+    },
+    {
+      "path": "primary_units.json",
+      "sha256": "81c9d64f5cf0ae4d2537381d2fd2420b13cc53122d401595b6bdb2445d0a09dd"
+    },
+    {
+      "path": "reading_updates.json",
+      "sha256": "2e854554292b7eaafcaf90bc9e28ec641a38aae72b2bcad42794c5e4139f949c"
+    },
+    {
+      "path": "text_sources.json",
+      "sha256": "5ffd7c995fd352815a247107b28f154391da4b39b93ce547f187ca46190aa0ec"
+    },
+    {
+      "path": "text_units.json",
+      "sha256": "60386bd8bb6819fc6f573bd322cddb97b35169b2d79d84413807c4942484277d"
+    }
+  ],
+  "baseline_sha256": "775b75f02260495034ba66d9d1fc5f15c080a619d7ccf80d28c9a73d77250f23",
+  "old_release_rewritten": false
+}

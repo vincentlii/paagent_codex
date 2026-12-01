@@ -1,0 +1,213 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF06-C05-NOCHART-20261030",
+  "title": "下个时间窗结合反转迹象重评空头，不编固定TTL或减半仓",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF06-C05",
+  "source_case_sha256": "055e8dfaa1f9fa561c471f999c397633942d1a97e4c7336bfe280b07ddaf60f8",
+  "source_family": "AF06-time-exit",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF06-K18"
+  ],
+  "additional_context_unit_ids": [
+    "AF06-K01",
+    "AF06-K12",
+    "AF06-K14",
+    "AF02-K13"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF02-K13",
+    "AF06-K01",
+    "AF06-K12",
+    "AF06-K14",
+    "AF06-K18"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF06-K12": "9a44917bb0cf98d00bd8951cd2af8cc7eb30cf9e8d54941842e3dd6f2478ae86",
+    "AF06-K14": "8dda4b77eb045cbfabf104e85209f9e7c1ce952bfc60b41d7fef7402dc645096",
+    "AF06-K18": "f1b2faaf3c83a915227acc66d2a4c58545101f4daf6dfed9d5c17f8f52df969e"
+  },
+  "source_review": {
+    "video_id": "AF06-VIDEO-LOCAL",
+    "video_sha256": "2a51db437d5cb8758dedfe646e64bd1fefd3f31f29b1cd45b4f59a8ef13cc81f",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF06-SUB-ZH",
+    "subtitle_source_sha256": "49bcbce50d757e02510ab2c1a7c94e13706694b45c2b3255be365d806e2b13c2",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af06/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af06/transcript_index.jsonl",
+    "subtitle_index_sha256": "9b7831019064923ba78c356208da909ba95419874f52d8e71b2d5b97d4198da9",
+    "subtitle_cue_range": [
+      666,
+      700
+    ],
+    "subtitle_cues_read": 35,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF06-T0666",
+      "AF06-T0673",
+      "AF06-T0674",
+      "AF06-T0677",
+      "AF06-T0680",
+      "AF06-T0688",
+      "AF06-T0694",
+      "AF06-T0695",
+      "AF06-T0698",
+      "AF06-T0699"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF06-F1890",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af06/frames/f1890.jpg",
+        "sha256": "c447d033d8c8af74c91ec4a5718b286d59113f1dbcc3aab5826c00059abf5a8a",
+        "video_time_ms": 1890000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read all five case cue ranges (223 total), all 20 current AF06 effective unit bodies/conditions/limits/misuse and full declared cross-lesson prerequisites/current audits. Six case frames viewed at original resolution. Other lesson captions not claimed reread."
+  },
+  "context_and_object_identity": [
+    "1890秒早窗上方三蓝区、后来低点蓝区及09:45—10:15/10:45—11:15两个窗口；仅假想上方做空。"
+  ],
+  "observed_source_sequence": [
+    "首窗口卖出程序。",
+    "下一窗口形成低点并反转。",
+    "后续上涨回到此前空头所在区。"
+  ],
+  "author_interpretation_basis": "研究者按case cue定位转述，环境例外另见所列完整上下文；非作者逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        666,
+        700
+      ],
+      "claim": "cue666—700从首窗口向下交付，讨论下一窗口出现反转迹象并结合价格时的部分退出/离场参考。"
+    },
+    {
+      "cue_range": [
+        666,
+        700
+      ],
+      "claim": "之后折价区域支撑、价格回到假想入场区是后续展示，不证明实际单或必须追多。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "时间、价格水平及反转证据共同作用；时间窗本身不产生强制离场或相反方向入场。",
+    "当前专业失效与实际硬保护分开，新证据只能在可知后用于管理。"
+  ],
+  "invalidation_and_management": [
+    "没有统一分批比例，不把部分退出填成50%；没有强制TTL，不把下一宏窗当挂单expiry。",
+    "原空头结束/减仓和新多头计划另立依据，原保护对账持续。"
+  ],
+  "transferable_conditions": [
+    "时间、价格水平及反转证据共同作用；时间窗本身不产生强制离场或相反方向入场。",
+    "当前专业失效与实际硬保护分开，新证据只能在可知后用于管理。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实当前事件日历与市场/时区身份、已收盘多周期事实和所选目标/区域的锚点及形成/可知时间。",
+    "以已有假设比较新交付、等待事实和反证；程序只测原始关系与事件，专业解释归LLM。",
+    "管理既有交易须读原计划/当前状态/实际保护，不能根据教学图或时钟单独改单。"
+  ],
+  "unrecoverable_from_source": [
+    "本例是假想管理，未给订单/减仓比例/费用、真实执行时点与账户。",
+    "无原始OHLC和标注known_at，不能恢复柱内次序或量化管理绩效。",
+    "未核原音、原始OHLC、事前cutoff/annotation_known_at和真实净成本；不构成因果回放或盈利样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF06-X03/X04/X05及跨课前置限制按实际闭包同行；原有主张状态不改。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "下个窗到了，但没有反转迹象且原空头继续被支持。",
+      "reasoning_effect": "不能只按时钟强平，需按当前证据重评。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "后来涨回假想入场位。",
+      "reasoning_effect": "不是本单真实损益，更不能倒推所有早退都优越。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把事件前/某星期叙述硬编码为跨市场统一Gate或确定方向。",
+    "不把宏窗变挂单TTL、固定平仓/减仓或LLM每棒调用节奏。",
+    "不由图末端/作者强语气证明真实订单、机构机制或校准成功率。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_scope_explicit_model_maturity_news_exception_and_New_York_time_context_not_new_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "bd3ebc00704bcc7884d521caf27d41e8488494a0c4bf19ed18ee57b5d5d6431e",
+    "actual_case_cue_range": [
+      666,
+      700
+    ],
+    "actual_case_cue_count": 35,
+    "actual_viewed_frame_ids": [
+      "AF06-F1890"
+    ],
+    "actual_scope": "all760_AF06_translated_cues_read_for_independent_review_20_full_effective_units_dependencies_current_audits_and_6_original_case_frames_no_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "假想空头到下一窗口并见反转/价位时可研究管理，不机械TTL或平半仓。",
+      "早空管理与之后新多头论点分开，涨回假想入场不证明所有早退都优越。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "完整历史回看图与真实当时可知事实分开；发布日期/事件标签不认证真实事件日期或已成交订单。"
+  }
+}

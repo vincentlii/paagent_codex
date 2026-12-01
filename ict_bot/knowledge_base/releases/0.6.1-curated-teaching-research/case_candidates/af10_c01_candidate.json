@@ -1,0 +1,415 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF10-C01-NOCHART-20261030",
+  "title": "流程存在停止与重评分支；环境、模型、管理及结果须连成完整论点",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF10-C01",
+  "source_case_sha256": "82d218a654a691c5355fd03016b6865f7a10ab1c93c1cb8926670710ce1cc577",
+  "source_family": "AF10-flowchart",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K04",
+    "AF10-K05",
+    "AF10-K06",
+    "AF10-K07",
+    "AF10-K08",
+    "AF10-K09"
+  ],
+  "additional_context_unit_ids": [
+    "AF10-K13"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K12",
+    "AF01-K13",
+    "AF06-K01",
+    "AF06-K13",
+    "AF06-K14",
+    "AF07-K01",
+    "AF07-K04",
+    "AF07-K13",
+    "AF07-K19",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K04",
+    "AF10-K05",
+    "AF10-K06",
+    "AF10-K07",
+    "AF10-K08",
+    "AF10-K09",
+    "AF10-K13"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K12": "f8eebe2a1e8ff3e12490a42fada8e206357464b030dab5323aaf9e226f1858e7",
+    "AF01-K13": "87b4158b14b1ba2d2a3f1c6ad1bd1150f70f671ee0eae3c383a6b689f0371be9",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF06-K13": "b1f1b647ade2f12cc0df8e6464940bb7d105afc1abd3d3008993f69b4ae120ad",
+    "AF06-K14": "8dda4b77eb045cbfabf104e85209f9e7c1ce952bfc60b41d7fef7402dc645096",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K04": "ebd92946c80861a18b4665e23310536a23ed8441e08cad52db9cf08de8ed0c11",
+    "AF07-K13": "64eab9d4f52aef9baf5958cf8815cd7f1b7833a5106759cf4a5c7e85c6798aa5",
+    "AF07-K19": "8ed37a92a51806a13d2791a10eff19cba7d2308366f9c5d8daa201717f39f7db",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K04": "ffe643718a57e5ad3de37962d154ee81c934bc7eae9f833fd0f1e899a0facd24",
+    "AF10-K05": "59d2d338133cadd78212758c4ebc85736f40d11755967b72bbcd7ceb05667459",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF10-K08": "33348b7a5b6f7418d188fe1c9cb3b14ae623e54ea9e990d3654ccbf9c16df548",
+    "AF10-K09": "dbb726e1366af1f99164d2db7dd8044a87d1e9f4bf408cd94c60f1870b02c354",
+    "AF10-K13": "7d9b5e47d666bd0881f620f49aef999aeafee42996cac6622b43f3518493ef4d"
+  },
+  "source_review": {
+    "video_id": "AF10-VIDEO-LOCAL",
+    "video_sha256": "20c593b4158726fe70c5b5c0ae3b8e33d67babad769389b937c3310e7d49f54c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF10-SUB-ZH",
+    "subtitle_source_sha256": "3aac3922aa0ed1d272c1e675e573136882b9a684aabfc94f2908ec76e0ddf8b1",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af10/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af10/transcript_index.jsonl",
+    "subtitle_index_sha256": "6cbd492ea8e8e1cb09f4f81edfcafa7edb30d0fb64e28d1d3cb5f842cb48714f",
+    "subtitle_cue_range": [
+      21,
+      144
+    ],
+    "subtitle_cues_read": 124,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF10-T0022",
+      "AF10-T0023",
+      "AF10-T0040",
+      "AF10-T0041",
+      "AF10-T0046",
+      "AF10-T0047",
+      "AF10-T0049",
+      "AF10-T0058",
+      "AF10-T0059",
+      "AF10-T0062",
+      "AF10-T0063",
+      "AF10-T0064",
+      "AF10-T0069",
+      "AF10-T0077",
+      "AF10-T0078",
+      "AF10-T0080",
+      "AF10-T0081",
+      "AF10-T0082",
+      "AF10-T0084",
+      "AF10-T0085",
+      "AF10-T0089",
+      "AF10-T0090",
+      "AF10-T0095",
+      "AF10-T0096",
+      "AF10-T0105",
+      "AF10-T0106",
+      "AF10-T0107",
+      "AF10-T0110",
+      "AF10-T0122",
+      "AF10-T0128",
+      "AF10-T0132",
+      "AF10-T0133",
+      "AF10-T0137",
+      "AF10-T0138",
+      "AF10-T0139",
+      "AF10-T0140",
+      "AF10-T0141",
+      "AF10-T0143",
+      "AF10-T0144"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF10-F0150",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f0150.jpg",
+        "sha256": "b64cdebfa836ac08880dbf428abbcb0a10a79ab7a86a7a31f6c13488f5da4a6d",
+        "video_time_ms": 150000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF10-F0300",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f0300.jpg",
+        "sha256": "3af98c78022f6514cd31ac7d96c6e92b9e1639a7192738899cced3e2f4e170f4",
+        "video_time_ms": 300000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF10 all 460 translated cues, all 22 effective units and recursive prerequisites, all 8 current lesson audits; viewed 9 original case/context frames. C05 only has two adjacent cues, not recovered speech inside gap."
+  },
+  "context_and_object_identity": [
+    "150秒为环境识别图，300秒为模型到结果循环；不是历史交易。",
+    "X回到环境选择，宏时间盘整是警告；环境同步与具体POI单侧SMT作用不同。"
+  ],
+  "observed_source_sequence": [
+    "先选择合适环境，再识别其当前是否受支持。",
+    "有否定或警告分支，不只存在通向入场的一条线。",
+    "完整模型之后管理、结果与循环。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        21,
+        73
+      ],
+      "claim": "先选择环境再用当下DOL、配对关系、宏时间实际交付检验；否定和警告分支保留。"
+    },
+    {
+      "cue_range": [
+        74,
+        120
+      ],
+      "claim": "HTF DOL—TOI—POI—SMT—位移—回撤；失衡不必位于Breaker内部，错过首机会需新位移。"
+    },
+    {
+      "cue_range": [
+        121,
+        144
+      ],
+      "claim": "原持仓继续管理并记录结果，再重新选择；循环不等于连续交易。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "当前HTF目标须未耗尽；整体配对关系正常不等于没有局部SMT，也不等于双侧差异越多越好。",
+    "特定模型仍须其完整SMT及位移条件；不硬要求每个Breaker内部必有FVG。",
+    "在原目标尚可达且新条件支持时可研究参与；追价或无限次重入没有本流程授权。"
+  ],
+  "invalidation_and_management": [
+    "管理须回答论点仍有效、如何保护和目标；本图未给固定风险/追踪距离/分批比例。",
+    "X不删除实际订单或硬保护，不抹掉旧判断和结果。"
+  ],
+  "transferable_conditions": [
+    "当前HTF目标须未耗尽；整体配对关系正常不等于没有局部SMT，也不等于双侧差异越多越好。",
+    "特定模型仍须其完整SMT及位移条件；不硬要求每个Breaker内部必有FVG。",
+    "在原目标尚可达且新条件支持时可研究参与；追价或无限次重入没有本流程授权。",
+    "管理须回答论点仍有效、如何保护和目标；本图未给固定风险/追踪距离/分批比例。",
+    "X不删除实际订单或硬保护，不抹掉旧判断和结果。"
+  ],
+  "no_chart_fact_requirements": [
+    "声明HTF目标/所选范围、时间窗口、POI及选择依据，逐对象形成和可知时间。",
+    "配对同步事实、实际位移/回撤的顺序、当前计划及执行状态；专业结构由LLM解释。"
+  ],
+  "unrecoverable_from_source": [
+    "教学流程图，不是可直接执行的软件规格；缺量化阈值及完整资金/订单边界。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X06"
+    ],
+    "reading_update_ids": [
+      "READ-AF01-K12"
+    ],
+    "no_status_upgrade": "不关闭AF10-X03/X04或载体空隙，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF01-K10"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版同段清晰音频及讲者指向的具体区域"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0515.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0620.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把本句CB全局替换为SIBI或BPR"
+        ],
+        "further_review": "当前记录不升级状态。原版同段清晰音频及讲者指向的具体区域；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X05",
+        "known_claims": [
+          "本段比较同一范围内买卖交付及回访顺序"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "c4e0c61b97ab9342e478ad287a2befe6998b2c8da57fdf12dbff50271fd76237",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          201,
+          218
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "CB的可靠完整原词"
+        ],
+        "usable_scope": "本段比较同一范围内买卖交付及回访顺序。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF01-K12"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音此句和前后解释，确认指针对象及原词而非只重跑ASR"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X06"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "excluded_inferences": [
+          "不能以本句把BPR定义为任何单一失衡"
+        ],
+        "further_review": "当前记录不升级状态。原音此句和前后解释，确认指针对象及原词而非只重跑ASR；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF01-X06",
+        "known_claims": [
+          "图标Failure Swing且过程为看涨Mitigation",
+          "对应ASR另有bearish FVG语境"
+        ],
+        "lesson_id": "AF01",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "06578aa0606771820deffbae556d80e5f47bd32c44b19572eab758dc6c6f1349",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          260,
+          262
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "中文BPR和英文CB所对应的确切原词"
+        ],
+        "usable_scope": "图标Failure Swing且过程为看涨Mitigation；对应ASR另有bearish FVG语境。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "当前HTF目标已被触及，或配对高低两侧均出现冲突，却继续沿旧目标寻找入场。",
+      "reasoning_effect": "所选流程要求返回环境选择/重评，不能只因局部回撤或后来的终点重新包装同一机会。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把图中方框直接编码成ICT标签扫描器。",
+    "不把XX:45—XX:15遍历为每小时交易窗口，不制造校准胜率或20例上线门槛。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 460,
+    "actual_case_cue_range": [
+      21,
+      144
+    ],
+    "actual_case_cue_count": 124,
+    "actual_viewed_frame_ids": [
+      "AF10-F0150",
+      "AF10-F0300"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "ict_question_identity_v1",
+  "questions_file_sha256": "73447e5603007b0e9dedfca85da7ab5d66056861f8d16676a00fe716c252af26",
+  "initial_reported_normalized_text_sha256": "4109e6815c9f979bc5d3ac50021bb0fd80ef82dec633e788557ab5cbc4b765f2",
+  "cause": "Windows text write used CRLF, initial printed digest was computed on LF text before writing. Verify frozen byte SHA for actual read; question content has not changed.",
+  "semantic_content_changed": false,
+  "first_answers_repeated": false
+}

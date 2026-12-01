@@ -1,0 +1,217 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP05-C04-NOCHART-20261030",
+  "title": "21000下位移后的20000目标仍受SIBI约束，20500反复影线不等于已完成推进",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP05-C04",
+  "source_case_sha256": "0421b731291fdda17790122051dd627ad9ade7ecfbafd9b94daca5b937bcb8f4",
+  "source_family": "ap05-nasdaq21000",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP05-K09",
+    "AP05-K10"
+  ],
+  "additional_context_unit_ids": [
+    "AP05-K11",
+    "AP02-K12",
+    "AP03-K08"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP01-K03",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K08",
+    "AP05-K09",
+    "AP05-K10",
+    "AP05-K11"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP01-K03": "f9262eaa0f5b53ec6407dc72345c0ec1371633d0971555a94abf9137350aca74",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K08": "9610684d8f902642d68578661b0fd263c7c996a3e93f3a16f63d1a93e3196ad4",
+    "AP05-K09": "c843f49d515ad5cedd1cc8d7fff3034a85096580d61dca0374071e3a4ace6914",
+    "AP05-K10": "3c975cd411be0554d19fc161cbedd5f70229002ace581efc4397d3a4d219a1e2",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc"
+  },
+  "source_review": {
+    "video_id": "AP05-VIDEO-LOCAL",
+    "video_sha256": "33108a39e0fdc8ebbb3d21a337709790dfb2e8731c3382050eec35a4f2a9dc64",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP05-SUB-ZH",
+    "subtitle_source_sha256": "38bb90160df6852b1fea0a486df03b4392b5a80625c222dad4e4bc1688d88e92",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap05/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap05/transcript_index.jsonl",
+    "subtitle_index_sha256": "3aa17a9ecacdcd3846f42c36e7eeb575f059ee6f1bc9b20d96c33a79deb703eb",
+    "subtitle_cue_range": [
+      256,
+      319
+    ],
+    "subtitle_cues_read": 64,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP05-T0258",
+      "AP05-T0259",
+      "AP05-T0268",
+      "AP05-T0269",
+      "AP05-T0270",
+      "AP05-T0271",
+      "AP05-T0276",
+      "AP05-T0277",
+      "AP05-T0278",
+      "AP05-T0279",
+      "AP05-T0280",
+      "AP05-T0281",
+      "AP05-T0282",
+      "AP05-T0283",
+      "AP05-T0284",
+      "AP05-T0290",
+      "AP05-T0292",
+      "AP05-T0293",
+      "AP05-T0304",
+      "AP05-T0312",
+      "AP05-T0313",
+      "AP05-T0314"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP05-F0815",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f0815.jpg",
+        "sha256": "4dc74ab6b7911424bc7875bfe1c104856e098e798513a9501f8729de7166539f",
+        "video_time_ms": 815000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP05 all 807 translated cues (410 in six new case ranges, 397 shared/previously published case context), all 28 current effective units and recursive prerequisite bodies/conditions/limits/misuse, six lesson audits and two claim boundaries; viewed 12 original frames for these six new candidates. No new audio/continuous video or prior correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "815秒Nasdaq口述身份，21000/20500/20000对应本例1000点范围；不是全品种报价步长。"
+  ],
+  "observed_source_sequence": [
+    "下位移穿21000并留SIBI。",
+    "未上破该SIBI条件下预期向20000。",
+    "20500附近反复影线后才下位移达20000。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        256,
+        319
+      ],
+      "claim": "作者复述下穿21000并留SIBI后，只要未上位移越该SIBI便研究20000；20500均衡反复影线后才真下位移。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "所选大范围与SIBI需当时已存在，不能以事后终点反选范围。",
+    "均衡附近盘整与有方向位移分别观察，影线穿越不单独给新目标已确认。"
+  ],
+  "invalidation_and_management": [
+    "上位移越指定SIBI则原空条件不满足；20000已取后原任务完成，延续须新论点。"
+  ],
+  "transferable_conditions": [
+    "可迁移范围尺度、均衡附近影线/真正交付不同及SIBI持续约束；不复制1000点网格到所有市场。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实市场/尺度、范围端点与选择依据、SIBI形成知晓时间、均衡附近完整路径和当时目标状态。"
+  ],
+  "unrecoverable_from_source": [
+    "作者复述事前预期未经发布记录核验，无成交收益。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP05现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "原SIBI已被向上位移越过，仍只因曾跌破21000与20500影线穿越便承诺20000。",
+      "reasoning_effect": "原看跌限制已被反证，历史关键价不永久赋予方向。"
+    }
+  ],
+  "excluded_inferences": [
+    "不认证作者事前预测/真实盈利，不把历史算法或预知新闻标题当已验证事实。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 807,
+    "actual_case_cue_range": [
+      256,
+      319
+    ],
+    "actual_case_cue_count": 64,
+    "actual_viewed_frame_ids": [
+      "AP05-F0815"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

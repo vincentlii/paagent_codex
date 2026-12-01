@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "experiences": 14,
+    "source_cases": 178,
+    "distilled_source_cases": 16,
+    "claim_boundaries": 62,
+    "public_scenarios": 14
+  },
+  "parent_scope_unchanged": true,
+  "all_source_cases_distilled": false,
+  "all_ambiguities_resolved": false,
+  "original_audio_certified": false,
+  "production_model_evaluated": false,
+  "runtime_ready": false,
+  "case_family_policy": "同一family及同一案例多卡不计独立交易/统计样本。",
+  "evidence_policy": "来源未来图只作复核，构造场景不冒充历史因果回放。"
+}

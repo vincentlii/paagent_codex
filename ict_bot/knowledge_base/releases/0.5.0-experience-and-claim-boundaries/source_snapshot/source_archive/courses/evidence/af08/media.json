@@ -1,0 +1,19 @@
+{
+  "episode": 8,
+  "video_name": "【宙斯2024】 8 · 算法基础 8 · 区间 [2025-11-18 Hc869tP8kOs].mp4",
+  "subtitle_name": "【宙斯2024】 8 · 算法基础 8 · 区间 [2025-11-18 Hc869tP8kOs].srt",
+  "video_sha256": "7cf01a22bbe80f8a077321bc84b60710a9454eff82320ed3293f30b344f1d5da",
+  "subtitle_sha256": "0836a5b2bf4912a459748838ab0509d1e0c740d9ff03113a12da3590720a24b8",
+  "video_bytes": 29994953,
+  "subtitle_bytes": 56457,
+  "duration_ms": 2216700,
+  "fps": 24.0,
+  "cue_count": 786,
+  "invalid_cues": [
+    4
+  ],
+  "ambiguous_fraction_cues": 303,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

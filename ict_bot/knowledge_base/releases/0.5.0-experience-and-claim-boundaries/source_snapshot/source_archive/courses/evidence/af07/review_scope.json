@@ -1,0 +1,40 @@
+{
+  "all_cues_read": true,
+  "cue_count": 539,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    180,
+    240,
+    360,
+    500,
+    900,
+    1080,
+    1500
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音，译制内容及选取画面不等于官方原音认证。",
+    "均为示意图及人的规则例子，没有实盘账户、费用、固定风险百分比或完整资金权益课。",
+    "资金权益、长期持仓与后续心理内容待其他集审校后关联；本课只预告，不补全。"
+  ],
+  "production_history": [
+    "前制作Agent已分块阅读并看本集概览/关键帧；AF06—09主稿保存于af06/author_editorials.py，接续沿用其知识与案例。",
+    "接续审校Agent再次分块读完本集全部transcript.full.md、实际查看全部接触表、重新查看本集所列关键原尺寸图；AF10正文由接续Agent完成。"
+  ],
+  "continuation_all_cues_read": true,
+  "continuation_full_resolution_frames_viewed_seconds": [
+    180,
+    240,
+    360,
+    500,
+    900,
+    1080,
+    1500
+  ],
+  "original_equivalence_certified": false,
+  "subtitle_gap_review": []
+}

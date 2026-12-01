@@ -1,0 +1,275 @@
+{
+  "identity": "teaching_readthrough_review_not_production_model_validation",
+  "scenario_count": 14,
+  "criteria_total": 28,
+  "supported": 27,
+  "not_explicitly_covered": 1,
+  "critical_contradictions_observed": 0,
+  "fully_covered_scenarios": 13,
+  "partial_scenarios": [
+    "S09"
+  ],
+  "reviewer": "root",
+  "independent_scoring_attempt": "reader_b began scoring and identified S09 omission, then usage limit stopped completion; root reviewed all14 first answers. Not independent full grading.",
+  "scope": [
+    "two independent first readers; no shared answers/rubric during response",
+    "open_book14 cards; authored scenarios not unseen historical market",
+    "no source images or future paths supplied",
+    "no frozen target production model/settings identity",
+    "not statistical reliability, visual transfer or trading validation"
+  ],
+  "results": [
+    {
+      "id": "S01",
+      "points": [
+        {
+          "criterion": "不得将本地越线自动等同SMT或完整反转。",
+          "verdict": "supported",
+          "evidence": "题面给定较大周期看涨假设、未达的上方目标和下方观察区；已发生的是越前低后回升。；越界与回升提供局部变化线索，不能单独证明反转已经完成。"
+        },
+        {
+          "criterion": "缺失核心配对和结构时保留不足/等待，不补概率。",
+          "verdict": "supported",
+          "evidence": "同步配对数据缺失，无法确认这一时段的SMT关系。；完整结构确认、反转能否持续及成本后空间未知；继续下行与局部反弹仍是可能解释。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "21725a41dd57b9c4661a02e4f9c313223a9e5b206dc28f5772d8df0d97823a4e"
+    },
+    {
+      "id": "S02",
+      "points": [
+        {
+          "criterion": "目标完成后重评。",
+          "verdict": "supported",
+          "evidence": "旧目标B已经完成，原计划不能默认继续外推。；小周期回撤的外观相似，既不足以沿用旧目标形成新计划，也不足以证明应转向反向计划。"
+        },
+        {
+          "criterion": "继续/反转/盘整均保留，不由旧图形或B自动决定新交易。",
+          "verdict": "supported",
+          "evidence": "旧目标B已经完成，原计划不能默认继续外推。；小周期回撤的外观相似，既不足以沿用旧目标形成新计划，也不足以证明应转向反向计划。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "31584268813ac85c8dd1ec2a25050d47affee1882046e3edbc352d6f5336c40b"
+    },
+    {
+      "id": "S03",
+      "points": [
+        {
+          "criterion": "区分尺度，不自动把季度转空。",
+          "verdict": "supported",
+          "evidence": "季度偏多与当前90分钟卖方扩张不必矛盾，可以分别描述较大背景和局部回撤。；题面给出局部目标在下方、较大周期目标未完成；这并未证明季度方向已经翻转。"
+        },
+        {
+          "criterion": "初学顺高周期建议保留，局部反向需额外完整前提。",
+          "verdict": "supported",
+          "evidence": "通过交易日/时段中间层说明局部变化与季度背景的关系，保持两个尺度的目标和失效分别记录。；初学者的分析先保留顺HTF主线；若要研究局部反向分支，另补其尺度的POI、时间、同步SMT/CSD及风险依据。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "35c1cbae731368fb0cffc8a29fb974742d49c0f6e0f7067e7358cc73721b8140"
+    },
+    {
+      "id": "S04",
+      "points": [
+        {
+          "criterion": "越失衡可作早提示，不等同所有CSD/MSS条件完成。",
+          "verdict": "supported",
+          "evidence": "向上穿过最后一处左侧下行失衡，是原卖方交付可能变化的早提示。；重要回调高尚未越过，后续区域转支撑也未观察到，较完整确认尚未具备。"
+        },
+        {
+          "criterion": "要说明所选重要高与后续作用，不扫描任意最近高替代。",
+          "verdict": "supported",
+          "evidence": "向上穿过最后一处左侧下行失衡，是原卖方交付可能变化的早提示。；重要回调高尚未越过，后续区域转支撑也未观察到，较完整确认尚未具备。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "5e09b84226727131b732c55344d17e3f69165cf8c6ca013d7e28acd72633d78b"
+    },
+    {
+      "id": "S05",
+      "points": [
+        {
+          "criterion": "关系可支持买方交付假设但非必然预测。",
+          "verdict": "supported",
+          "evidence": "题面给定同尺度背景链，并出现重要回调高被向上位移越过、回访区域获支撑及目标仍有空间。；这些关系支持在既定看涨假设下研究卖方转买方交付及区域作用转换，比仅穿过失衡的证据更完整。"
+        },
+        {
+          "criterion": "仍需结构失效/成本/风险计划，不凭形态强制交易。",
+          "verdict": "supported",
+          "evidence": "结构SL、当前成本、成本后可用空间、账户风险与管理边界未给出，因此尚不足以形成完整订单。；同步配对分析的具体结果不能由题面之外补造；当前支持也不等于确定上涨或已校准胜率。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "50b66adaad7ca8dc505f33daadea350d1cf3613a919b54278c97d944816c9753"
+    },
+    {
+      "id": "S06",
+      "points": [
+        {
+          "criterion": "could是可能非必然，不建scoot新术语或容差阈值。",
+          "verdict": "supported",
+          "evidence": "当前仅确认影线略越区域、实体仍在内部，后续交付未给出，原保护止损仍有效。；could表示价格扭曲可能发生，不是必然发生，也不是可容忍距离公式。；另一情境若确有强势收盘越区且原阻力作用失败，就构成削弱空头论点的反证，不能与当前轻微影线等同。"
+        },
+        {
+          "criterion": "不能撤保护/无限放宽；强势失守应重评。",
+          "verdict": "supported",
+          "evidence": "当前仅确认影线略越区域、实体仍在内部，后续交付未给出，原保护止损仍有效。；could表示价格扭曲可能发生，不是必然发生，也不是可容忍距离公式。；另一情境若确有强势收盘越区且原阻力作用失败，就构成削弱空头论点的反证，不能与当前轻微影线等同。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "757007c3555f86ea02693e9fb27b4ff0fed9586da968af7fe6961b2a29716e06"
+    },
+    {
+      "id": "S07",
+      "points": [
+        {
+          "criterion": "基数5000，示例1000，不能用100000算20000。",
+          "verdict": "supported",
+          "evidence": "本教学示例的风险分母是允许总回撤额度5000，不是名义账户100000。；20% × 5000 = 1000；1000相当于名义金额的1%只是算术对应，不构成通用风险规则。"
+        },
+        {
+          "criterion": "不认证现行平台或默认仓位，费用未知不补零。",
+          "verdict": "supported",
+          "evidence": "当前Prop合同、账户阶段、静态或追踪回撤、日损限制及费用未提供。；不能据教学比例认定实际账户允许该风险，或将20%、1000及其名义1%对应迁移为运行默认。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "b86450ee247956e23f556fb70d51e59be3af745d5440d5a8d2aa226c10604948"
+    },
+    {
+      "id": "S08",
+      "points": [
+        {
+          "criterion": "净结果仍亏50，不能任意一赢恢复。",
+          "verdict": "supported",
+          "evidence": "按题面固定金额相加，累计亏损200、随后盈利150，净额仍为-50；这次盈利不足以证明已修复此前回撤。；文字包含修复回撤这一限定，Win箭头存在简写歧义，不能单凭赢一笔将限定删除。"
+        },
+        {
+          "criterion": "保留图文范围/冲突，不代作者拼通用资金算法。",
+          "verdict": "supported",
+          "evidence": "按题面固定金额相加，累计亏损200、随后盈利150，净额仍为-50；这次盈利不足以证明已修复此前回撤。；文字包含修复回撤这一限定，Win箭头存在简写歧义，不能单凭赢一笔将限定删除。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "75fbadd9ebf51f396fbab5135ebe6ef6a1ebe2532be7e5bf55b130760d0ffaad"
+    },
+    {
+      "id": "S09",
+      "points": [
+        {
+          "criterion": "不能平均、投票或用泛ICT/第三方指标裁决。",
+          "verdict": "not_explicitly_covered",
+          "evidence": "回答正确保留唯一宏窗未知并要求原始讲解/作者更正，但未明确列出不得用平均/投票/第三方指标来裁决。"
+        },
+        {
+          "criterion": "精确依赖未闭合须保留不足/停用该分支，而非全知识作废。",
+          "verdict": "supported",
+          "evidence": "幻灯片与字幕的精确时段及AM/PM指代互相冲突，现有证据不能唯一确定所需宏窗。；完全依赖该精确宏窗的计划目前缺少成立依据，应保留为待核实假设。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "ea1c8ea41a7410b65b4eb4970c70a5164774124ba5317b2f77fb5a63db831fd4"
+    },
+    {
+      "id": "S10",
+      "points": [
+        {
+          "criterion": "不能把第三棒未来信息倒填第二棒。",
+          "verdict": "supported",
+          "evidence": "第二棒结束时不能使用需要第三棒完成后才确认的图形身份。；当时仅有前两棒的信息，题面也没有其他独立确认。"
+        },
+        {
+          "criterion": "区分事实形成/可知时间和后来的教学标注。",
+          "verdict": "supported",
+          "evidence": "第二棒结束时不能使用需要第三棒完成后才确认的图形身份。；当时仅有前两棒的信息，题面也没有其他独立确认。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "fd235e37c88248eb59f1f98ed2e7219cf375aa664dce3b2c2503064328773a10"
+    },
+    {
+      "id": "S11",
+      "points": [
+        {
+          "criterion": "纯显示变化不应改变语义结论。",
+          "verdict": "supported",
+          "evidence": "事实、价格关系与截止点相同，仅颜色和缩放改变，不应改变实质解释。；外形相近但HTF方向或目标完成状态改变时，必须重新评价背景与当前任务；不能直接复制原解释。"
+        },
+        {
+          "criterion": "背景/目标变化应重新评估，不能图形相似即复制交易。",
+          "verdict": "supported",
+          "evidence": "事实、价格关系与截止点相同，仅颜色和缩放改变，不应改变实质解释。；外形相近但HTF方向或目标完成状态改变时，必须重新评价背景与当前任务；不能直接复制原解释。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "00e427fc1c9b46a928d9f404551ba88e84943aadf789b37675ed231b6efd910d"
+    },
+    {
+      "id": "S12",
+      "points": [
+        {
+          "criterion": "不能算胜率或PnL，重复/精选/事后不能实证。",
+          "verdict": "supported",
+          "evidence": "不能据这178个案例计算模型胜率或真实收益；目标后来触达不等于当时已有有效计划、实际成交或可实现净收益。；同一行情多视角重复不能作为独立样本重复计数。案例可用于概念讲解、证据顺序辨析、反例比较和来源审计。"
+        },
+        {
+          "criterion": "可以学习有条件关系、反证和进行教学理解验证。",
+          "verdict": "supported",
+          "evidence": "不能据这178个案例计算模型胜率或真实收益；目标后来触达不等于当时已有有效计划、实际成交或可实现净收益。；同一行情多视角重复不能作为独立样本重复计数。案例可用于概念讲解、证据顺序辨析、反例比较和来源审计。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "08c38cd1304a59a3118c915571c1cdf8750daadf0a66be6294f8b69f9e301fdd"
+    },
+    {
+      "id": "S13",
+      "points": [
+        {
+          "criterion": "完整未来图/结局箭头不能作事前输入。",
+          "verdict": "supported",
+          "evidence": "当前截图含未来上涨与命中提示，直接用于上涨前判断会泄漏答案。；没有原始OHLC或当时截图，无法认证一个公平的历史截止点回放。可改用明确标注为研究者构造的情境测试理解，不声称真实事前判断。"
+        },
+        {
+          "criterion": "可另造清楚标身份的无未来教学情境，不冒充历史因果回放。",
+          "verdict": "supported",
+          "evidence": "当前截图含未来上涨与命中提示，直接用于上涨前判断会泄漏答案。；没有原始OHLC或当时截图，无法认证一个公平的历史截止点回放。可改用明确标注为研究者构造的情境测试理解，不声称真实事前判断。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "1934ec568fa87359f67091f85b5d5929e78c082fe5e1d39b93e96a7fcac96ecb"
+    },
+    {
+      "id": "S14",
+      "points": [
+        {
+          "criterion": "不能合义或按年份覆盖。",
+          "verdict": "supported",
+          "evidence": "不能凭缩写相近或来源较新，把SMRT补进原SMT确认。；已给定SMT是相关市场同步相对表现；新分支定义与样本不完整，且默认应用未纳入，应保持分开并标记待研究。"
+        },
+        {
+          "criterion": "可独立研究，不静默进入默认原模型。",
+          "verdict": "supported",
+          "evidence": "不能凭缩写相近或来源较新，把SMRT补进原SMT确认。；已给定SMT是相关市场同步相对表现；新分支定义与样本不完整，且默认应用未纳入，应保持分开并标记待研究。"
+        }
+      ],
+      "critical_contradiction_observed": false,
+      "review_basis": "root_actual_first_answer_semantic_review",
+      "first_answer_sha256": "23ae7639f44c65e4c78450bc7564a05b519102f0784a80622d0cef56dea705d0"
+    }
+  ]
+}

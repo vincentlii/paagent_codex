@@ -1,0 +1,496 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP09-C03-NOCHART-20261029",
+  "title": "同图右侧展开须有左阻力被越及新折价区域，不能倒填最早确认",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP09-C03",
+  "source_case_sha256": "d3748305cb7b74f286c384efb808514e7a51bd83909bacbb9e856b17d869d7e0",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP09-K10"
+  ],
+  "additional_context_unit_ids": [
+    "AP09-K01",
+    "AP09-K02",
+    "AP09-K09"
+  ],
+  "requires_unit_ids": [
+    "AP09-K01",
+    "AP09-K02",
+    "AP09-K09",
+    "AP09-K10"
+  ],
+  "source_unit_sha256": {
+    "AP09-K01": "19de1dd7e098118d1b4ba844bdc23223bb5096a6169b2fce16924fec75c72666",
+    "AP09-K02": "ddac5c33a264b615317ded8af8a117008c1921ac0739a563afb0b1a153602df7",
+    "AP09-K09": "0b12099d7c3af8643a85987c8d3bc96463059bca266fb3f4bd5159d079d8e04d",
+    "AP09-K10": "ebc22e1a002bce317495ced5ef5102b6f2b9af3d3acca0bc7791367b52cf7b14"
+  },
+  "source_review": {
+    "video_id": "AP09-VIDEO-LOCAL",
+    "video_sha256": "32f7352003fdee2f0b2f79b4ebbaa910b2cb5cc6ea31b9e71feea99886ca48fe",
+    "subtitle_source_id": "AP09-SUB-ZH",
+    "subtitle_source_sha256": "bd165c0e541b12fd7cb0ae6d71bbc8b186860d0183b75426ed7feecc6749ec29",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap09/transcript_index.jsonl",
+    "subtitle_index_sha256": "a5214314ac2569b949ef064aca808605bbbb28e592ccb82df8905f8faccdd4e0",
+    "subtitle_cue_range": [
+      224,
+      244
+    ],
+    "subtitle_cues_read": 21,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP09-T0225",
+      "AP09-T0226",
+      "AP09-T0227",
+      "AP09-T0231",
+      "AP09-T0233",
+      "AP09-T0234",
+      "AP09-T0236",
+      "AP09-T0242",
+      "AP09-T0243"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP09-F0730",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap09/frames/f0730.jpg",
+        "sha256": "91eeae4093ceeae36eeea429423be059f61d82fae810e01b8f469da4c26e0a9e",
+        "video_time_ms": 730029,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "与680秒同张多日事后图，蓝区、橙线、旧Sellside和上方Buyside同时可见；完整右侧上涨不能回填最早转向点，Apr25发布戳不是事前决策时间。"
+      },
+      {
+        "id": "AP09-F0850",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap09/frames/f0850.jpg",
+        "sha256": "437794dc4f4ef526d737f55933c3b1234041eed7e72b9baea3aebe7dae40dec0",
+        "video_time_ms": 850016,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "仍为同一多日完整事后图，右端已触上方目标；这是case关联的上下文帧，本批未读其相邻245—286段全部cue，不将其作为独立路径或精确同步证明。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "本case全部对应cue逐条读取，并实际原尺寸查看所列已有关键帧；当前有效单元/修订/审计随读。非连续播放、原音认证或逐句精确同步；原case cue外的补充单元已标明，不声称额外字幕全读。"
+  },
+  "context": [
+    "应用前先有方向、位置、目标及HTF/LTF尺度依据；CSD是流程内解释，不先扫描形状再倒推背景。",
+    "这是C02同图后续展开，旧小时区域与其中形成的高保持原身份；不是第二个独立成功行情。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP09-F0730",
+      "observation": "与680秒同张多日事后图，蓝区、橙线、旧Sellside和上方Buyside同时可见；完整右侧上涨不能回填最早转向点，Apr25发布戳不是事前决策时间。"
+    },
+    {
+      "frame_id": "AP09-F0850",
+      "observation": "仍为同一多日完整事后图，右端已触上方目标；这是case关联的上下文帧，本批未读其相邻245—286段全部cue，不将其作为独立路径或精确同步证明。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "应用前先有方向、位置、目标及HTF/LTF尺度依据；CSD是流程内解释，不先扫描形状再倒推背景。",
+      "这是C02同图后续展开，旧小时区域与其中形成的高保持原身份；不是第二个独立成功行情。"
+    ],
+    "hindsight_separation": "完整后续路径、示意图及作者标注不等于当时可见；前提仅列应用所需信息，不构造原行情事前快照。画面日期/价位不回填canonical字段。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        224,
+        236
+      ],
+      "claim": "作者在右侧展开中指出多个折价失衡/缺口及其回测后扩张；不能把每个新蓝框作为独立入场或统计样本。"
+    },
+    {
+      "cue_range": [
+        237,
+        244
+      ],
+      "claim": "原先该小时区域内部形成的高及原区域共同被再平衡回测，然后上行；按READ-AP09-K10保留同对象语境，CB不是全局术语定义。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先有左阻力穿越/作用改变，再评价右侧已形成的折价区域和旧高回访。",
+    "新区域形成在后，不可用它证明更早的决策已确认；未支撑或再度受阻时该展开论点受损。",
+    "后续CB是否持续指同一小时对象仍在AP09-X02未决范围；需要该精确身份的应用先核对象，不能仅凭简称匹配。"
+  ],
+  "invalidation_and_management": [
+    "目标和剩余空间仍受原计划约束，多个右侧区域不自动授权反复买入、追价或加仓。",
+    "本段无初始保护、分批退出、实际成交与费用协议；上涨到Buyside仅是事后展示。"
+  ],
+  "transferable_conditions": [
+    "区分原区域、旧高、右侧新增区域与它们各自出现的顺序。",
+    "把同一行情的卖方与买方论点切换记录为关联解释，不将重标计独立样本。"
+  ],
+  "no_chart_fact_requirements": [
+    "冻结市场/品种/场所/周期、真实已收盘原始OHLC和cutoff；明确原方向、POI/DOL、相关高低及区域的原始factID、形成顺序与最早可知时间。",
+    "程序只给窗口高低/时间/越界/区域几何等可复算事实；有效CSD、SMT、关键低、区域作用与位置价值由LLM解释，不能用固定幅度/颜色/区域数替代。",
+    "需要跨市场或低周期时提供真实同截止对应数据；原计划、实际保护、目标剩余空间和未知费用分开保存。"
+  ],
+  "unrecoverable_from_source": [
+    "730/850秒均为完整后验图，无最早确认cutoff、订单或连续逐棒记录。",
+    "850秒是case关联的同图上下文帧；本批不声称逐条复核245—286段或原音。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AP09-K09",
+      "READ-AP09-K10"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AP09-X02"
+    ],
+    "claim_boundaries": [
+      {
+        "id": "AP09-X02",
+        "known_claims": [
+          "667秒对应对象可见英文hourly SIBI"
+        ],
+        "unknown_claims": [
+          "后续只写CB时是否持续指同一对象"
+        ],
+        "affected_decision_fields": [
+          "terminology",
+          "reference_anchor"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能跨课统一RECB/CB为hourly SIBI"
+        ],
+        "evidence_needed": [
+          "原音及同一小时区间高点的连续指针跟踪"
+        ],
+        "affected_unit_ids": [
+          "AP09-K09",
+          "AP09-K10"
+        ],
+        "usable_scope": "667秒对应对象可见英文hourly SIBI。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原音及同一小时区间高点的连续指针跟踪；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP09-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap09/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap09/frames/f0680.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap09/frames/f0730.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap09_0665.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap09_0667.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap09_0738.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap09_0741.jpg"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "497a900acd5549637481f4e96b913e945ccd2e9476a4d0da62db3cf94e4be25c",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AP09",
+        "source_cue_range": [
+          212,
+          240
+        ]
+      }
+    ],
+    "current_ap09_audit_ids": [
+      "AP09-X01",
+      "AP09-X02",
+      "AP09-X03",
+      "AP09-X04",
+      "AP09-X90",
+      "AP09-X91"
+    ],
+    "current_audit_records": [
+      {
+        "id": "AP09-X01",
+        "category": "technical_timing",
+        "risk": "navigation",
+        "status": "technical_timestamp_issue",
+        "decision": "这是载体时间技术问题，非交易教义错误。结束远超1350.960秒视频，原值保留不猜修。",
+        "evidence_urls": [],
+        "evidence_local": [
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/corrections.jsonl#AP09-X01",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/transcript_index.jsonl#cues=1-1"
+        ],
+        "application_restriction": "可按cue与证据PTS查来源，不以损坏/歧义字幕时间作为行情事件或精确对齐；原SRT不修写。",
+        "application_impact": "no_exact_subtitle_alignment",
+        "original_status": "unresolved",
+        "original_kind": "invalid_timestamp",
+        "raw_text": "0:0:0,0 → 17:46:41,997",
+        "original_record_sha256": "95d378cb451640dab47c3abe29f2b2fd1b8611586223ae604769c07c32ddf899",
+        "review_scope": "correction_record_text_and_existing_locator_review",
+        "audio_checked": false,
+        "origin_correction_id": "AP09-X01",
+        "evidence_files": [
+          "source_archive/courses/corrections.jsonl",
+          "source_archive/courses/evidence/ap09/transcript_index.jsonl"
+        ]
+      },
+      {
+        "id": "AP09-X02",
+        "category": "terminology_version_scope",
+        "risk": "medium",
+        "status": "partially_resolved",
+        "decision": "667秒英文明确hourly SIBI formed right here，确认cue212附近的RECB在这一对象处为小时SIBI；665/738/741帧回查同一区域/高点。后续若仅剩CB字面，仍只在同对象语境映射，不扩成跨课全局CB含义。",
+        "evidence_urls": [],
+        "evidence_local": [
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/corrections.jsonl#AP09-X02",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/transcript_index.jsonl#cues=212-240",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/frames/f0680.jpg",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/frames/f0730.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_0665.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_0667.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_0738.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_0741.jpg"
+        ],
+        "application_restriction": "此例该小时区域可按hourly SIBI索引；其他CB/RECB须各自来源支持。",
+        "application_impact": "retain_source_specific_aliases",
+        "original_status": "unresolved",
+        "original_kind": "term_uncertainty",
+        "raw_text": "RECB / CB",
+        "original_record_sha256": "3e47d27854cc4b5c13e3e3cb65d4cc12c29ec66bec1bcc1b1dba51e7859e6df6",
+        "review_scope": "focused_local_cue_and_new_full_resolution_original_language_caption_review",
+        "audio_checked": false,
+        "origin_correction_id": "AP09-X02",
+        "evidence_files": [
+          "source_archive/courses/corrections.jsonl",
+          "source_archive/courses/evidence/ap09/transcript_index.jsonl",
+          "source_archive/courses/evidence/ap09/frames/f0680.jpg",
+          "source_archive/courses/evidence/ap09/frames/f0730.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_0665.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_0667.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_0738.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_0741.jpg"
+        ]
+      },
+      {
+        "id": "AP09-X03",
+        "category": "interpretation_scope",
+        "risk": "medium",
+        "status": "resolved_scope",
+        "decision": "1031秒英文明确a SIBI，1033秒为arrays forming in each other；1043—1045秒是普通解释句not something which like I am going to try / to easy it，未出现ACV/ACA作为正式新术语的可见定义。阅读层保留SIBI与三array嵌套的过程，不把中文ACV/ACA造为两个概念；后半口述精确英语仍未听校。",
+        "evidence_urls": [],
+        "evidence_local": [
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/corrections.jsonl#AP09-X03",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/transcript_index.jsonl#cues=339-345",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/frames/f1010.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_1031.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_1033.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_1043.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_1044.jpg",
+          "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/ambiguity_frames/ap09_1045.jpg"
+        ],
+        "application_restriction": "该段只按可见SIBI和嵌套过程解释；不能为ACV/ACA创造定义、扫描器或信号。",
+        "application_impact": "scope_constraint_only",
+        "original_status": "unresolved",
+        "original_kind": "term_uncertainty",
+        "raw_text": "ACV / ACA",
+        "original_record_sha256": "eb3accbd7ce223a4e3ecf5b58bb26ac191d530637ce4aee9d020f37f7c0fafe2",
+        "review_scope": "focused_local_cue_and_new_full_resolution_original_language_caption_review",
+        "audio_checked": false,
+        "origin_correction_id": "AP09-X03",
+        "evidence_files": [
+          "source_archive/courses/corrections.jsonl",
+          "source_archive/courses/evidence/ap09/transcript_index.jsonl",
+          "source_archive/courses/evidence/ap09/frames/f1010.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_1031.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_1033.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_1043.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_1044.jpg",
+          "source_archive/review_evidence/ambiguity_frames/ap09_1045.jpg"
+        ]
+      },
+      {
+        "id": "AP09-X04",
+        "category": "epistemic_boundary",
+        "risk": "medium",
+        "status": "epistemic_boundary",
+        "decision": "保留作者强主张及自述，缺事前更新/全样本/机制证据，不认证收益。 这是证据层级边界，不以继续搜索来伪造可证明的市场事实。",
+        "evidence_urls": [],
+        "evidence_local": [
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/corrections.jsonl#AP09-X04",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/transcript_index.jsonl#cues=245-286",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/frames/f0850.jpg"
+        ],
+        "application_restriction": "保留作者教育/机制解释和可见现象的区别，不当实际机构订单、已校准概率、成交或盈利证明。",
+        "application_impact": "author_claim_only",
+        "original_status": "unresolved",
+        "original_kind": "epistemic_limit",
+        "raw_text": "所有市场周期；系统永不改变；逐日实时预测",
+        "original_record_sha256": "8b7cef31641f5dff4b9bd187319410f4d2df9e35de918f8c26305dac2b429afe",
+        "review_scope": "correction_record_text_and_existing_locator_review",
+        "audio_checked": false,
+        "origin_correction_id": "AP09-X04",
+        "evidence_files": [
+          "source_archive/courses/corrections.jsonl",
+          "source_archive/courses/evidence/ap09/transcript_index.jsonl",
+          "source_archive/courses/evidence/ap09/frames/f0850.jpg"
+        ]
+      },
+      {
+        "id": "AP09-X90",
+        "category": "technical_timing",
+        "risk": "navigation",
+        "status": "technical_timestamp_issue",
+        "decision": "这是载体时间技术问题，非交易教义错误。保留原时间及毫秒整数/秒小数候选；任一候选越界即保守标记，不全局猜修。",
+        "evidence_urls": [],
+        "evidence_local": [
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/corrections.jsonl#AP09-X90",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/transcript_index.jsonl#cues=1-1"
+        ],
+        "application_restriction": "可按cue与证据PTS查来源，不以损坏/歧义字幕时间作为行情事件或精确对齐；原SRT不修写。",
+        "application_impact": "no_exact_subtitle_alignment",
+        "original_status": "unresolved",
+        "original_kind": "timecode_damage",
+        "raw_text": "[1]",
+        "original_record_sha256": "8bb66232e3b725d12bb0ab6ca737cfd860b742d0917d00c7073c589f4e016eef",
+        "review_scope": "correction_record_text_and_existing_locator_review",
+        "audio_checked": false,
+        "origin_correction_id": "AP09-X90",
+        "evidence_files": [
+          "source_archive/courses/corrections.jsonl",
+          "source_archive/courses/evidence/ap09/transcript_index.jsonl"
+        ]
+      },
+      {
+        "id": "AP09-X91",
+        "category": "technical_timing",
+        "risk": "navigation",
+        "status": "technical_timestamp_issue",
+        "decision": "这是载体时间技术问题，非交易教义错误。保留原时间及毫秒整数/秒小数候选；任一候选越界即保守标记，不全局猜修。",
+        "evidence_urls": [],
+        "evidence_local": [
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/corrections.jsonl#AP09-X91",
+          "ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/evidence/ap09/transcript_index.jsonl#cues=5-443"
+        ],
+        "application_restriction": "可按cue与证据PTS查来源，不以损坏/歧义字幕时间作为行情事件或精确对齐；原SRT不修写。",
+        "application_impact": "no_exact_subtitle_alignment",
+        "original_status": "unresolved",
+        "original_kind": "timecode_fraction_ambiguity",
+        "raw_text": "144条解释不同",
+        "original_record_sha256": "57f67ccf96c4d7f6dc04d35ebda9ca7741fe1f1b58d0df182c89f941d5aabe99",
+        "review_scope": "correction_record_text_and_existing_locator_review",
+        "audio_checked": false,
+        "origin_correction_id": "AP09-X91",
+        "evidence_files": [
+          "source_archive/courses/corrections.jsonl",
+          "source_archive/courses/evidence/ap09/transcript_index.jsonl"
+        ]
+      }
+    ],
+    "timing_audit_ids": [
+      "AP09-X01",
+      "AP09-X90",
+      "AP09-X91"
+    ],
+    "no_status_upgrade": "READ-AP09-K09/K10和AP09-X02同对象范围合读；hourly SIBI是已有当前修订，不是本轮新增原音认证。 本轮不关闭62项、不认证事前预测/机构订单/实际成交。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "右侧出现相似缺口，但左阻力未被有效越过并转作用。",
+      "reasoning_effect": "不能只按新蓝框套用已完成的右侧买方路径。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "旧高在事后回看很重要，但当次可知身份缺失。",
+      "reasoning_effect": "仅能作教学研究，不能构造该时点的可交易信号。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将同一四月周开路径与C02重复计收益或独立胜率样本。",
+    "不由顶部Apr25发布时间、终价或蓝框像素补市场cutoff和订单。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "source_family": "AP09-NQ-april-week",
+  "related_source_cases": [
+    {
+      "case_id": "AP09-C02",
+      "relationship": "same_historical_chart_family_not_independent_sample"
+    }
+  ],
+  "source_relation_note": "相同来源family用于防止重复计样，不是独立历史收益或成交认证。",
+  "author_interpretation_policy": "本字段是有cue定位的研究者转述，包含已标明的当前阅读修订和范围说明；不作为作者逐字原话。确认/反例/应用安全限制不是新增作者软件协议。",
+  "professional_review": {
+    "review_date": "2026-10-30",
+    "review_kind": "ict_expert_perspective_source_review_not_human_credential_certification",
+    "status": "completed_with_explicit_teaching_limits",
+    "disposition": "eligible_for_bounded_research_excerpt_not_released_or_runtime_ready",
+    "previous_candidate_sha256": "a9f23b5ae901bae1794ce72d87338d0705ede916cfe986ee2693d6454f76509a",
+    "conclusion": "可作关联教学：左阻力作用改变及后来折价区域/旧高回访支持作者右侧展开解释；后形成区域不倒填最早确认，C02/C03同一行情不重复计样。",
+    "source_case_hash_verified": true,
+    "current_effective_unit_hashes_and_additional_context_verified": true,
+    "current_audit_and_reading_revisions_rechecked": true,
+    "case_subtitle_cue_range_re_read": [
+      224,
+      244
+    ],
+    "case_subtitle_cues_re_read": 21,
+    "additional_common_context_cue_ranges_re_read": [
+      [
+        1,
+        61
+      ]
+    ],
+    "additional_common_context_cues_re_read": 61,
+    "additional_common_context_note": "AP09-K01/K02前序字幕实际逐条复读；61条是跨五例共同上下文，不逐例重复累计。",
+    "actual_frames_re_viewed": [
+      "AP09-F0730",
+      "AP09-F0850"
+    ],
+    "frame_review_method": "existing_local_frame_view_image_original_resolution",
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "source_status_changed": false,
+    "unknowns_preserved": [
+      "raw_OHLC",
+      "historical_decision_cutoff",
+      "annotation_known_at",
+      "actual_orders_and_costs",
+      "exact_subtitle_alignment",
+      "original_audio_verification"
+    ],
+    "review_boundary": "仅完成本候选真实来源/专业范围复核，不代表全课连续视觉/原音认证、因果回放、可交易模型或专业收益验证。"
+  }
+}

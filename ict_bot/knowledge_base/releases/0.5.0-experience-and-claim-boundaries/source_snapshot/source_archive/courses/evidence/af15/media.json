@@ -1,0 +1,20 @@
+{
+  "episode": 15,
+  "video_name": "【宙斯2024】 15 · 算法基础 15 · 总结 [2025-11-20 VAmgBB-80o8].mp4",
+  "subtitle_name": "【宙斯2024】 15 · 算法基础 15 · 总结 [2025-11-20 VAmgBB-80o8].srt",
+  "video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+  "subtitle_sha256": "5d5431edb8d05b2a6a393c956d1b277c875445266e58650e296ca7cf469aff3a",
+  "video_bytes": 22794042,
+  "subtitle_bytes": 44272,
+  "duration_ms": 1644370,
+  "fps": 24.0,
+  "cue_count": 606,
+  "invalid_cues": [
+    2,
+    3
+  ],
+  "ambiguous_fraction_cues": 194,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

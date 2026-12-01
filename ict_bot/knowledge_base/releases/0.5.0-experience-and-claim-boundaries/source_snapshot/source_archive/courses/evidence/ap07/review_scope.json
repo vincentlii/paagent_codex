@@ -1,0 +1,26 @@
+{
+  "all_cues_read": true,
+  "cue_count": 420,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    225,
+    285,
+    410,
+    550,
+    620,
+    810,
+    1000,
+    1160
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音/未认证原片等价。",
+    "第二上午窗口cue141与幻灯片冲突保留；其他时码分数位不强修。",
+    "跨市场例无同步原始OHLC，周二低点精确触破未认证。",
+    "操纵/散户意图及谋生表述是作者主张，没有收益验证。",
+    "更细SMT/剖面专题待各课读取关联，不造后续ID。"
+  ]
+}

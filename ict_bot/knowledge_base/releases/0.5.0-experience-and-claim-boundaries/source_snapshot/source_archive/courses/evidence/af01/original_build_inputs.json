@@ -1,0 +1,16 @@
+{
+  "editorial_sha256": "8a8af78548cb0a06922ebe999cb732265d50e6d77a893a3a345748c52c40990a",
+  "builder_sha256": "7318dc4dc95261e675da9bf68271101390ca8f2ce191fd205253b0ab9982cc91",
+  "pts_verification_sha256": "77d3a01f072f1b90b6aaceceff5b2279cba4d7704babc83c68ce64c981ccb04f",
+  "survey_manifest_sha256": "2c26519a130bd460ac631773231313c62efb7f6bd61cb1e2ae9da8d89fe491b1",
+  "decoder_receipt": {
+    "source_url": "https://files.pythonhosted.org/packages/2c/c6/fa760e12a2483469e2bf5058c5faff664acf66cadb4df2ad6205b016a73d/imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl",
+    "wheel_sha256": "02fa47c83703c37df6bfe4896aab339013f62bf02c5ebf2dce6da56af04ffc0a",
+    "wheel_bytes": 31246824,
+    "member": "imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe",
+    "binary_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "purpose": "local source video decoding; no dependency installation"
+  },
+  "source_files_readonly": true,
+  "built_at": "2026-10-27T12:07:00.840661+00:00"
+}

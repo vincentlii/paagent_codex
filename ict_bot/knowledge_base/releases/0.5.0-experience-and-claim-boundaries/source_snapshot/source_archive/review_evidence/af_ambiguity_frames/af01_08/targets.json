@@ -1,0 +1,405 @@
+[
+  {
+    "id": "AF01-X05",
+    "lesson_id": "AF01",
+    "cues": [
+      201,
+      218
+    ],
+    "sampled_cue": 209,
+    "requested_seconds": 568,
+    "raw_text": "CB",
+    "sampled_text": "但这里发生了什么？",
+    "path": "af_ambiguity_frames/af01_08/AF01_00568.jpg"
+  },
+  {
+    "id": "AF01-X06",
+    "lesson_id": "AF01",
+    "cues": [
+      260,
+      262
+    ],
+    "sampled_cue": 261,
+    "requested_seconds": 706,
+    "raw_text": "BPR，对照英文ASR的CB/bearish FVG",
+    "sampled_text": "随后市场回撤进入那个BPR",
+    "path": "af_ambiguity_frames/af01_08/AF01_00706.jpg"
+  },
+  {
+    "id": "AF01-X07",
+    "lesson_id": "AF01",
+    "cues": [
+      348,
+      368
+    ],
+    "sampled_cue": 358,
+    "requested_seconds": 979,
+    "raw_text": "CE/CB",
+    "sampled_text": "如果我们更深入地看这张图",
+    "path": "af_ambiguity_frames/af01_08/AF01_00979.jpg"
+  },
+  {
+    "id": "AF01-X08",
+    "lesson_id": "AF01",
+    "cues": [
+      627,
+      638
+    ],
+    "sampled_cue": 632,
+    "requested_seconds": 1731,
+    "raw_text": "cue631 BISI，cue636开始SIBI",
+    "sampled_text": "市场在我们关注的时间",
+    "path": "af_ambiguity_frames/af01_08/AF01_01731.jpg"
+  },
+  {
+    "id": "AF01-X10",
+    "lesson_id": "AF01",
+    "cues": [
+      734,
+      737
+    ],
+    "sampled_cue": 735,
+    "requested_seconds": 2037,
+    "raw_text": "中文送低，英文ASR sent higher",
+    "sampled_text": "就应关注曲线左侧形成的BISI",
+    "path": "af_ambiguity_frames/af01_08/AF01_02037.jpg"
+  },
+  {
+    "id": "AF01-X11",
+    "lesson_id": "AF01",
+    "cues": [
+      564,
+      565
+    ],
+    "sampled_cue": 564,
+    "requested_seconds": 1557,
+    "raw_text": "聪明钱先行/随后得到确认；英文ASR universal",
+    "sampled_text": "就这样出现了，聪明钱先行",
+    "path": "af_ambiguity_frames/af01_08/AF01_01557.jpg"
+  },
+  {
+    "id": "AF02-X01",
+    "lesson_id": "AF02",
+    "cues": [
+      39,
+      40
+    ],
+    "sampled_cue": 39,
+    "requested_seconds": 109,
+    "raw_text": "S A P Y",
+    "sampled_text": "所以请做笔记，高时间框架溢价折价阵列",
+    "path": "af_ambiguity_frames/af01_08/AF02_00109.jpg"
+  },
+  {
+    "id": "AF02-X02",
+    "lesson_id": "AF02",
+    "cues": [
+      214,
+      236
+    ],
+    "sampled_cue": 225,
+    "requested_seconds": 635,
+    "raw_text": "ABC / BC",
+    "sampled_text": "进入我们的看跌破坏块价格水平",
+    "path": "af_ambiguity_frames/af01_08/AF02_00635.jpg"
+  },
+  {
+    "id": "AF02-X03",
+    "lesson_id": "AF02",
+    "cues": [
+      251,
+      268
+    ],
+    "sampled_cue": 259,
+    "requested_seconds": 727,
+    "raw_text": "CB",
+    "sampled_text": "所以这意味着我们在预期",
+    "path": "af_ambiguity_frames/af01_08/AF02_00727.jpg"
+  },
+  {
+    "id": "AF02-X04",
+    "lesson_id": "AF02",
+    "cues": [
+      237,
+      238
+    ],
+    "sampled_cue": 237,
+    "requested_seconds": 671,
+    "raw_text": "未创更高高点，反而形成更低低点",
+    "sampled_text": "但随后运行时未能创出更高高点",
+    "path": "af_ambiguity_frames/af01_08/AF02_00671.jpg"
+  },
+  {
+    "id": "AF03-X01",
+    "lesson_id": "AF03",
+    "cues": [
+      511,
+      511
+    ],
+    "sampled_cue": 511,
+    "requested_seconds": 1513,
+    "raw_text": "昨日高点",
+    "sampled_text": "我们希望看到市场交易到昨日高点上方",
+    "path": "af_ambiguity_frames/af01_08/AF03_01513.jpg"
+  },
+  {
+    "id": "AF03-X03",
+    "lesson_id": "AF03",
+    "cues": [
+      976,
+      977
+    ],
+    "sampled_cue": 976,
+    "requested_seconds": 2938,
+    "raw_text": "MULO",
+    "sampled_text": "那么现在，让我们从90分钟的视角",
+    "path": "af_ambiguity_frames/af01_08/AF03_02938.jpg"
+  },
+  {
+    "id": "AF03-X04",
+    "lesson_id": "AF03",
+    "cues": [
+      1050,
+      1066
+    ],
+    "sampled_cue": 1058,
+    "requested_seconds": 3163,
+    "raw_text": "PM双低图中AM1L/AM2L",
+    "sampled_text": "随后价格交付到卖方，构造出一个低点",
+    "path": "af_ambiguity_frames/af01_08/AF03_03163.jpg"
+  },
+  {
+    "id": "AF04-X01",
+    "lesson_id": "AF04",
+    "cues": [
+      78,
+      80
+    ],
+    "sampled_cue": 79,
+    "requested_seconds": 228,
+    "raw_text": "高点还是低点？更低低点",
+    "sampled_text": "高点还是低点？",
+    "path": "af_ambiguity_frames/af01_08/AF04_00228.jpg"
+  },
+  {
+    "id": "AF04-X02",
+    "lesson_id": "AF04",
+    "cues": [
+      132,
+      147
+    ],
+    "sampled_cue": 139,
+    "requested_seconds": 375,
+    "raw_text": "CB / 反转FVG",
+    "sampled_text": "其次，在这次交付中还有一点至关重要",
+    "path": "af_ambiguity_frames/af01_08/AF04_00375.jpg"
+  },
+  {
+    "id": "AF04-X03",
+    "lesson_id": "AF04",
+    "cues": [
+      287,
+      287
+    ],
+    "sampled_cue": 287,
+    "requested_seconds": 770,
+    "raw_text": "29日和30日开盘概况",
+    "sampled_text": "现在，想想我和你分享过的29日和30日开盘概况",
+    "path": "af_ambiguity_frames/af01_08/AF04_00770.jpg"
+  },
+  {
+    "id": "AF04-X04",
+    "lesson_id": "AF04",
+    "cues": [
+      360,
+      363
+    ],
+    "sampled_cue": 361,
+    "requested_seconds": 979,
+    "raw_text": "实体穿过...真正买盘尚未来",
+    "sampled_text": "这表明真正的买盘尚未到来",
+    "path": "af_ambiguity_frames/af01_08/AF04_00979.jpg"
+  },
+  {
+    "id": "AF04-X05",
+    "lesson_id": "AF04",
+    "cues": [
+      412,
+      415
+    ],
+    "sampled_cue": 413,
+    "requested_seconds": 1119,
+    "raw_text": "未达买方流动性，却说在其上分批",
+    "sampled_text": "没有买入那处买方流动性",
+    "path": "af_ambiguity_frames/af01_08/AF04_01119.jpg"
+  },
+  {
+    "id": "AF04-X06",
+    "lesson_id": "AF04",
+    "cues": [
+      769,
+      770
+    ],
+    "sampled_cue": 769,
+    "requested_seconds": 2156,
+    "raw_text": "等高...更多卖方流动性",
+    "sampled_text": "这样做会相对于午餐时段的流动性",
+    "path": "af_ambiguity_frames/af01_08/AF04_02156.jpg"
+  },
+  {
+    "id": "AF04-X07",
+    "lesson_id": "AF04",
+    "cues": [
+      847,
+      878
+    ],
+    "sampled_cue": 862,
+    "requested_seconds": 2408,
+    "raw_text": "道琼斯与NQ同步比较",
+    "sampled_text": "并加入额外工具，提高精准度",
+    "path": "af_ambiguity_frames/af01_08/AF04_02408.jpg"
+  },
+  {
+    "id": "AF05-X01",
+    "lesson_id": "AF05",
+    "cues": [
+      291,
+      320
+    ],
+    "sampled_cue": 305,
+    "requested_seconds": 899,
+    "raw_text": "CB及阶段称谓",
+    "sampled_text": "那么，同样，回撤到高点",
+    "path": "af_ambiguity_frames/af01_08/AF05_00899.jpg"
+  },
+  {
+    "id": "AF05-X02",
+    "lesson_id": "AF05",
+    "cues": [
+      443,
+      454
+    ],
+    "sampled_cue": 448,
+    "requested_seconds": 1321,
+    "raw_text": "ABC突破CB",
+    "sampled_text": "他们买入，不断买入，这就是高频交易算法所做的事",
+    "path": "af_ambiguity_frames/af01_08/AF05_01321.jpg"
+  },
+  {
+    "id": "AF05-X03",
+    "lesson_id": "AF05",
+    "cues": [
+      635,
+      635
+    ],
+    "sampled_cue": 635,
+    "requested_seconds": 1862,
+    "raw_text": "空头订单流出现",
+    "sampled_text": "随后，可以看到空头订单流出现",
+    "path": "af_ambiguity_frames/af01_08/AF05_01862.jpg"
+  },
+  {
+    "id": "AF05-X06",
+    "lesson_id": "AF05",
+    "cues": [
+      1095,
+      1099
+    ],
+    "sampled_cue": 1097,
+    "requested_seconds": 3321,
+    "raw_text": "13:45–15:15",
+    "sampled_text": "那么我们预期市场会在14:45到15:15之间扩张",
+    "path": "af_ambiguity_frames/af01_08/AF05_03321.jpg"
+  },
+  {
+    "id": "AF06-X03",
+    "lesson_id": "AF06",
+    "cues": [
+      81,
+      82
+    ],
+    "sampled_cue": 81,
+    "requested_seconds": 226,
+    "raw_text": "CB",
+    "sampled_text": "假设你认为，之前已经在那个CB处看到了位移",
+    "path": "af_ambiguity_frames/af01_08/AF06_00226.jpg"
+  },
+  {
+    "id": "AF06-X04",
+    "lesson_id": "AF06",
+    "cues": [
+      632,
+      634
+    ],
+    "sampled_cue": 633,
+    "requested_seconds": 1738,
+    "raw_text": "10:20，10:45到来",
+    "sampled_text": "市场启动买入程序，BISI形成后回撤",
+    "path": "af_ambiguity_frames/af01_08/AF06_01738.jpg"
+  },
+  {
+    "id": "AF06-X05",
+    "lesson_id": "AF06",
+    "cues": [
+      254,
+      255
+    ],
+    "sampled_cue": 254,
+    "requested_seconds": 705,
+    "raw_text": "道琼斯工业指数走低，指数期货走高",
+    "sampled_text": "比如，道琼斯工业指数在走低",
+    "path": "af_ambiguity_frames/af01_08/AF06_00705.jpg"
+  },
+  {
+    "id": "AF07-X01",
+    "lesson_id": "AF07",
+    "cues": [
+      78,
+      96
+    ],
+    "sampled_cue": 87,
+    "requested_seconds": 253,
+    "raw_text": "突破高点后，B点很可能会被触及",
+    "sampled_text": "而订单流正在确认，它很可能偏空",
+    "path": "af_ambiguity_frames/af01_08/AF07_00253.jpg"
+  },
+  {
+    "id": "AF08-X02",
+    "lesson_id": "AF08",
+    "cues": [
+      154,
+      163
+    ],
+    "sampled_cue": 158,
+    "requested_seconds": 471,
+    "raw_text": "阴线最高价／第一根阴线开盘价",
+    "sampled_text": "也就是我们的关注点",
+    "path": "af_ambiguity_frames/af01_08/AF08_00471.jpg"
+  },
+  {
+    "id": "AF08-X03",
+    "lesson_id": "AF08",
+    "cues": [
+      373,
+      379
+    ],
+    "sampled_cue": 376,
+    "requested_seconds": 1124,
+    "raw_text": "第三个上午周期低点，也就是04:00低点",
+    "sampled_text": "当价格跌破该水平后，它必须充当阻力",
+    "path": "af_ambiguity_frames/af01_08/AF08_01124.jpg"
+  },
+  {
+    "id": "AF08-X04",
+    "lesson_id": "AF08",
+    "cues": [
+      674,
+      733
+    ],
+    "sampled_cue": 703,
+    "requested_seconds": 2002,
+    "raw_text": "BC／CB／CE",
+    "sampled_text": "就在这里买入",
+    "path": "af_ambiguity_frames/af01_08/AF08_02002.jpg"
+  }
+]

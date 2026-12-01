@@ -1,0 +1,38 @@
+{
+  "all_cues_read": true,
+  "cue_count": 555,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    60,
+    130,
+    240,
+    310,
+    370,
+    460,
+    490,
+    570,
+    680,
+    775,
+    930,
+    1010,
+    1145,
+    1245,
+    1345,
+    1425,
+    1550,
+    1610,
+    1680
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "字幕名无ID，视频名候选ID仅本地载体关联，未认证官方原版等价或音轨。",
+    "首cue结束超界、小数分位未批量修；cue269、431术语仍需听校。",
+    "多张裁图缺品种/日期/周期，只有作者口述1分钟、1小时、日线处如实记录。",
+    "Trading a Consolidated Market拆解未核；本课不提供完整订单、成交或收益证据。",
+    "中性IOF未深入、确认还需更多条件的清单未完全展开。"
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP06-C04-NOCHART-20261030",
+  "title": "再上行到日线SIBI后的局部卖出须保留之前多方机会与未核CB对象",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP06-C04",
+  "source_case_sha256": "b95275b4059a0cb62c9d014f7e53cb4858ee608e0587945b09acb3fce8ba2b9d",
+  "source_family": "AP06-NQ-2025-04-01",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP06-K12",
+    "AP06-K14"
+  ],
+  "additional_context_unit_ids": [
+    "AP06-K02",
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP06-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP06-K02",
+    "AP06-K12",
+    "AP06-K14",
+    "AP06-K16"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP06-K02": "5d5884a5bc278a2bc7de464c09e23e9f50c9b2a324d60af3abaeef1cb945c1d0",
+    "AP06-K12": "289afce8e205446d165af1a00c567895260198e217b2083408d38c6d2fcbe709",
+    "AP06-K14": "1ed5cc9882b5e1113aeff4d19d31845e41921d8fa1a646531e1f3f961b0ab2e0",
+    "AP06-K16": "d168967e67d12e24d1a26a7a0669b3f285be038e389145426ea37910c132491e"
+  },
+  "source_review": {
+    "video_id": "AP06-VIDEO-LOCAL",
+    "video_sha256": "406f3c6cb72caa72963e1d263f79900f8b044ac3eac9722e1ff2742648997124",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP06-SUB-ZH",
+    "subtitle_source_sha256": "17c1c40678bb4c5d7dcbd673f8b8f41f605777d64ab9a82b1a0a2ce9f462e678",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap06/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap06/transcript_index.jsonl",
+    "subtitle_index_sha256": "06dc43bc59c6d16a15367e65e0255f7f76815b48b33b38035b4f3a9af501dbcf",
+    "subtitle_cue_range": [
+      412,
+      527
+    ],
+    "subtitle_cues_read": 116,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP06-T0414",
+      "AP06-T0416",
+      "AP06-T0417",
+      "AP06-T0422",
+      "AP06-T0423",
+      "AP06-T0424",
+      "AP06-T0433",
+      "AP06-T0434",
+      "AP06-T0436",
+      "AP06-T0438",
+      "AP06-T0439",
+      "AP06-T0443",
+      "AP06-T0444",
+      "AP06-T0449",
+      "AP06-T0459",
+      "AP06-T0466",
+      "AP06-T0467",
+      "AP06-T0468",
+      "AP06-T0469",
+      "AP06-T0473",
+      "AP06-T0476",
+      "AP06-T0477",
+      "AP06-T0478",
+      "AP06-T0479",
+      "AP06-T0486",
+      "AP06-T0487",
+      "AP06-T0488",
+      "AP06-T0489",
+      "AP06-T0493",
+      "AP06-T0494",
+      "AP06-T0495",
+      "AP06-T0496",
+      "AP06-T0500",
+      "AP06-T0501",
+      "AP06-T0502",
+      "AP06-T0506",
+      "AP06-T0507",
+      "AP06-T0525",
+      "AP06-T0526",
+      "AP06-T0527"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP06-F1210",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap06/frames/f1210.jpg",
+        "sha256": "05c2d45df583bc114d2cbd92cd0983f160211a213c116e6c71babd53d87a3a21",
+        "video_time_ms": 1210000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP06 all 581 translated cues (497 case cues and 84 shared cues), all 16 effective unit bodies/conditions/limits/misuse, six audits and one claim boundary; viewed all five original case frames. No new audio/continuous video or prior English correction-evidence certification."
+  },
+  "context_and_object_identity": [
+    "1210秒同一4月1日小时图伦敦高/日线蓝区、EQ19500/75%19750、M.O/W.O.各有身份。",
+    "本段明确daily SIBI按现有英文阅读修订；宽段其他CB不可全课同尺度替换。"
+  ],
+  "observed_source_sequence": [
+    "继伦敦回落后再上行",
+    "纽约上午越伦敦高点进入日线位置",
+    "内部卖出程序朝周一开盘参考回撤"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        412,
+        527
+      ],
+      "claim": "继London回落再上到日线位置/越London高，内部卖方向周一开盘及未补失衡回撤；本课暂未查新闻、未要求该日志例已核SMT。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "大背景偏空不删除前段上涨机会，不因最终向下就把全天都算卖方。",
+    "这里未填SMT是摆动研究范围，不能据此删除另一基础六步协议的SMT必需前提。",
+    "Asia个人偏好不是全市场禁入，局部array须按对象区别日线/小时/未核CB。"
+  ],
+  "invalidation_and_management": [
+    "到位只是研究内部程序的前提，保护/数量/总风险未给，不从日志空缺生成订单。"
+  ],
+  "transferable_conditions": [
+    "大背景偏空不删除前段上涨机会，不因最终向下就把全天都算卖方。",
+    "这里未填SMT是摆动研究范围，不能据此删除另一基础六步协议的SMT必需前提。",
+    "Asia个人偏好不是全市场禁入，局部array须按对象区别日线/小时/未核CB。",
+    "到位只是研究内部程序的前提，保护/数量/总风险未给，不从日志空缺生成订单。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实同日时段路径/伦敦高形成知晓时间、明确日线SIBI及其他未核区间分别的身份，当前目标和反向证据。"
+  ],
+  "unrecoverable_from_source": [
+    "本段daily SIBI和C05的hourly SIBI已有局部可见英文修订；宽段其他CB对象/原音仍未知，与C03/C05同日重标",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP06-X01",
+      "AP06-X02",
+      "AP06-X03",
+      "AP06-X04",
+      "AP06-X05",
+      "AP06-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AP06-X03"
+    ],
+    "reading_update_ids": [
+      "READ-AP06-K12"
+    ],
+    "no_status_upgrade": "AP06现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "reference_anchor"
+        ],
+        "affected_unit_ids": [
+          "AP06-K10",
+          "AP06-K11",
+          "AP06-K12"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "逐句原音并按每个CB对应日线/小时区间分别定位"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP06-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap06/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap06/frames/f1210.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap06_1160.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap06_1173.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能全课替换CB为daily SIBI"
+        ],
+        "further_review": "当前记录不升级状态。逐句原音并按每个CB对应日线/小时区间分别定位；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP06-X03",
+        "known_claims": [
+          "局部可见英文是daily SIBI，不能覆盖整段所有CB"
+        ],
+        "lesson_id": "AP06",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "5c77d992642a63bf57d391056dd6138ea069553a2e8a82eed1dd0153b5d2ff44",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          366,
+          445
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "宽cue区间内其他CB对象/尺度"
+        ],
+        "usable_scope": "局部可见英文是daily SIBI，不能覆盖整段所有CB。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "上涨到日线区域后仍持续向上交付，没有内部卖方转向。",
+      "reasoning_effect": "日线偏空或触POI不单独说明内部机会已成立；此前多方路径须保留。"
+    }
+  ],
+  "excluded_inferences": [
+    "不批量把CB改daily SIBI，不补新闻none或SMTconfirmed。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_daily_background_scoped_time_and_explicit_not_yet_entry_stage",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 581,
+    "actual_case_cue_range": [
+      412,
+      527
+    ],
+    "actual_case_cue_count": 116,
+    "actual_viewed_frame_ids": [
+      "AP06-F1210"
+    ],
+    "scope": "independent_full_lesson_cues_16_effective_units_selected_complete_dependencies_current_audits_and_all_5_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

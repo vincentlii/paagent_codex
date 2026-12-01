@@ -1,0 +1,349 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF03-C05-NOCHART-20261030",
+  "title": "AM跨时段模型：London、Asia、昨日及扩张回撤不得混用",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF03-C05",
+  "source_case_sha256": "1315f36241d8d1a92a343948e8b2e98b9c195338163057803edda6eba2f586b7",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF03-K17",
+    "AF03-K18",
+    "AF03-K19",
+    "AF03-K20",
+    "AF03-K21",
+    "AF03-K22",
+    "AF03-K23",
+    "AF03-K24"
+  ],
+  "additional_context_unit_ids": [
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K33",
+    "AF03-K34",
+    "AF02-K13"
+  ],
+  "additional_context_basis": "explicit_time_profile_background_progress_and_timezone_context_not_new_market_gate",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF02-K02",
+    "AF02-K13",
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K17",
+    "AF03-K18",
+    "AF03-K19",
+    "AF03-K20",
+    "AF03-K21",
+    "AF03-K22",
+    "AF03-K23",
+    "AF03-K24",
+    "AF03-K33",
+    "AF03-K34"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K01": "838a0b2cb35a5948b1d68186a65dafd7dc6f40f28c058536ebf3290a252f6814",
+    "AF03-K04": "c4ab166f73e9b30b27971ce42c733184e1e49a0b1be2b585510bf12e0e878ae1",
+    "AF03-K17": "bf171fd9b9e2dad5d9444315405a8c0416aacd8bb0918997234863b4c0d38ca1",
+    "AF03-K18": "9bea4aa843739411d9732ce37fdd765f86ef9fb43d297b0cbd384847ce7e4e09",
+    "AF03-K19": "60dee4b109cdbeb509978870baffa9d18afef17df3361a71e50ba9b4d048aad6",
+    "AF03-K20": "0178b10a1609fdcf919fee63577839eb500e448387d9ba5cf710b4ff3fe0529b",
+    "AF03-K21": "e630ab5837a42a317d93bc7767c1649855a3269af336cb3091d648798c196f9c",
+    "AF03-K22": "9507e2d2967d10cbcac940f6c32db6f7112a6f9f5847289235894c406ff97488",
+    "AF03-K23": "8d131714a447e433c881d052f73001fb87ea1e8b3756aa1c7bb1053178470706",
+    "AF03-K24": "416b1063ea02d9d79afae6e184a626b06a439ad1b158712007bf15dab92b6f75",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF03-K34": "6e894abf084f92e1be23450fc581d3303e5be3ec24c4b2be8bed5d4e8a5da1c0"
+  },
+  "source_review": {
+    "video_id": "AF03-VIDEO-LOCAL",
+    "video_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF03-SUB-ZH",
+    "subtitle_source_sha256": "6e926bb279b42eb12e47f46048f1dfb9b229516b4a4f43ad4cb0dc2f07ec782b",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af03/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af03/transcript_index.jsonl",
+    "subtitle_index_sha256": "f485d69f3b45f6e761c8e5af27639fdc88c2788fe38cd00928e03b1e746a705f",
+    "subtitle_cue_range": [
+      474,
+      614
+    ],
+    "subtitle_cues_read": 141,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF03-T0483",
+      "AF03-T0504",
+      "AF03-T0505",
+      "AF03-T0506",
+      "AF03-T0520",
+      "AF03-T0521",
+      "AF03-T0522",
+      "AF03-T0527",
+      "AF03-T0528",
+      "AF03-T0534",
+      "AF03-T0537",
+      "AF03-T0549",
+      "AF03-T0565",
+      "AF03-T0566",
+      "AF03-T0568",
+      "AF03-T0569",
+      "AF03-T0570",
+      "AF03-T0582",
+      "AF03-T0597",
+      "AF03-T0598",
+      "AF03-T0601",
+      "AF03-T0605",
+      "AF03-T0606",
+      "AF03-T0608",
+      "AF03-T0609"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF03-F1560",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f1560.jpg",
+        "sha256": "38ae1194a4d74fa0b18e934eba98aeaf02efa1844f9b5c971c1a6badec09ef81",
+        "video_time_ms": 1560000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "标题Asia High Purge，Asia框在左上，London框较低，08:30虚线后09:30–10:30黄色区扫Asia高再下行。"
+      },
+      {
+        "id": "AF03-F1800",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f1800.jpg",
+        "sha256": "993afeed488a0b31d31b5ddbb7f3aec8e4533f6cf50fe8eadca6e096f44d7e01",
+        "video_time_ms": 1800000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "London Expansion Model Longs，08:30后回撤蓝色失衡带，黄色09:30–10:30区后上行。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 1211,
+    "counting_policy": "All 1211 translated cues actually read once for nine cases; full current effective dependencies and audits read, no audio certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF03-F1560",
+      "AF03-F1800"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本课是纽约时间语境的外汇/指数日内教学；不默认适用于24/7资产、固定UTC偏移或当前5m/1m系统。",
+    "先有清楚方向/目标、对应前时段行为和POI，时间提供观察范围；概况可不出现，不把模板强套每日。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF03-F1560",
+      "observation": "标题Asia High Purge，Asia框在左上，London框较低，08:30虚线后09:30–10:30黄色区扫Asia高再下行。"
+    },
+    {
+      "frame_id": "AF03-F1800",
+      "observation": "London Expansion Model Longs，08:30后回撤蓝色失衡带，黄色09:30–10:30区后上行。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "折线同时展示全部后续，最终日高/低及目标到达不属于原先可知事实；无真实决策cutoff。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        474,
+        517
+      ],
+      "claim": "London盘整后08:30上冲，09:30–10:30在London高附近等待SMR；cue511突然称昨日高，依AF03-X01保留未决。"
+    },
+    {
+      "cue_range": [
+        518,
+        562
+      ],
+      "claim": "Asia高、昨日高及London SIBI回撤各自依赖不同前史；下方目标与伦敦低是相应路径，不是同名替换。"
+    },
+    {
+      "cue_range": [
+        563,
+        601
+      ],
+      "claim": "多头London低、Asia低和昨日低各有恢复特征及上方目标；cue574原BISI目标用语不擅自改成SIBI。"
+    },
+    {
+      "cue_range": [
+        602,
+        614
+      ],
+      "claim": "London扩张多头08:30–10:00描述回撤开始，09:30–10:30描述BISI触达/SMR，两种时间对象不能抹平。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先比较Asia/London盘整、双侧清扫或单向扩张，再选择对应旧高低或失衡。",
+    "London/Asia/昨日参考保持不同身份；08:30新闻只在实际日历有事件时可作事实。"
+  ],
+  "invalidation_and_management": [
+    "09:30–10:30无SMR，作者基础偏好离开而非把之后任何反转并入；目标已完成不照套延续。",
+    "本课未给各变体完整仓位/SL/退出和成本协议，不从钟点、黄框或后续箭头造自动订单。"
+  ],
+  "transferable_conditions": [
+    "跨时段前史、参考点身份、POI触达时与反转确认时可结构化给LLM选择对应变体。"
+  ],
+  "no_chart_fact_requirements": [
+    "同源多周期闭盘OHLC及每个参考高低/失衡/POI的稳定fact ID、所属交易日/时段、形成/确认/known_at及截止时是否已扫。",
+    "交易所日历/真实时区DST/常规时段及已确认新闻日历；时段内盘整/位移属于待解释序列，方向和目标由LLM根据完整背景判断。",
+    "当时保护、订单/账户状态及可执行数据另行提供；模板未给订单就保留未知，不用图的右侧补事实。"
+  ],
+  "unrecoverable_from_source": [
+    "AF03-X01口述昨日高未核；cue574的BISI原词仍限来源；两帧仅覆盖Asia高与London扩张多头而非每个变体的独立视觉认证。",
+    "未取得原始市场身份/OHLC、事前cutoff、逐笔路径、实际订单/成交/费用；不能认证因果回放、胜率或净收益。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF03-X01"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "reference_anchor",
+          "time_context"
+        ],
+        "affected_unit_ids": [
+          "AF03-K17"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音此句及前日/伦敦标线均可见的原图"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF03-X01"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF03_01513.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能用昨日高代替London高进而改目标身份"
+        ],
+        "further_review": "当前记录不升级状态。原音此句及前日/伦敦标线均可见的原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF03-X01",
+        "known_claims": [
+          "原图题为London High Purge And Revert，图内London高明确"
+        ],
+        "lesson_id": "AF03",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "f242e35abdc1997a550d376616e0d5f68b8e2cc7257e51b386d7f80df64786b3",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          511,
+          511
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "口述昨日高点是否真实发音及指代"
+        ],
+        "usable_scope": "原图题为London High Purge And Revert，图内London高明确。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "保留整课及跨课当前审计和完整修订；不关闭62未决，不擅修原字幕或AM/PM身份。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "保留相同钟点及局部V形，但HTF方向/DOL不清或目标已经完成。",
+      "reasoning_effect": "不能强行承认该概况或照后续箭头参与。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "当前只扫了London高，却用昨日高已扫作确认。",
+      "reasoning_effect": "对象身份不同，不能用一条事实补另一个变体；保留X01口述未决。"
+    }
+  ],
+  "excluded_inferences": [
+    "时间到/触前高低/出现大棒不直接授权入场。",
+    "A/M/D名称不证明机构持仓；示意目标不是实际成交收益。",
+    "不将不同变体合成同时必要规则，不把基础窗口与较晚变体静默统一，不补等高误差、位移强度或固定退出秒数。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      474,
+      614
+    ],
+    "actual_case_cue_count": 141,
+    "actual_viewed_frame_ids": [
+      "AF03-F1560",
+      "AF03-F1800"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

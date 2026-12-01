@@ -1,0 +1,200 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP02-C08-NOCHART-20261030",
+  "title": "AM第三周期内反转可回第一30高，不抹去更大下行背景",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP02-C08",
+  "source_case_sha256": "682dd4909b7bc4420100cd1240fa1b7c65ff7755123acdec59b310b073e6f9da",
+  "source_family": "AP02-am-pm-reversal-day",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AP02-K19"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K02",
+    "AP02-K03",
+    "AP02-K04",
+    "AP02-K12",
+    "AP02-K22",
+    "AP02-K18"
+  ],
+  "additional_context_basis": "complete_price_time_program_context_and_local_exceptions_not_every_array_or_clock_window_is_mandatory",
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K02",
+    "AP02-K03",
+    "AP02-K04",
+    "AP02-K12",
+    "AP02-K18",
+    "AP02-K19",
+    "AP02-K22"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K02": "c680eafb4ec7a6da3ff58de032bb806722677974a80e01cfa3915bff358b36ca",
+    "AP02-K03": "03186b4db0492e082148a5678adb8a06a2aa2ce194c97510f07f528ef43bb135",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP02-K18": "c1ee9216352d5598583a45a4ad19d07e2e65626a77a7ba2c4f5d4b213eb6653e",
+    "AP02-K19": "d24b2295905ad5a6517cb61ddbe5be0f1659f0d4c72d6f662a714bef4f1731dc",
+    "AP02-K22": "72faa7fba41283212b65317a0c559e952ae4e39dd891723d507c8d696483d1da"
+  },
+  "source_review": {
+    "video_id": "AP02-VIDEO-LOCAL",
+    "video_sha256": "4081a6cc8e1acf9dc790af0f00ffe5bd2bdef6517676ffafa4c5e79e513f9517",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AP02-SUB-ZH",
+    "subtitle_source_sha256": "ee2c344cc04edcf9875cb152854469af948539d79188bcc3b38d201b06227156",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap02/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap02/transcript_index.jsonl",
+    "subtitle_index_sha256": "58237702f9f7ea6bf3b86fe3a2a9b3379e01f95d4b450942d85093c0fa6ceef7",
+    "subtitle_cue_range": [
+      550,
+      573
+    ],
+    "subtitle_cues_read": 24,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP02-T0550",
+      "AP02-T0551",
+      "AP02-T0565",
+      "AP02-T0566",
+      "AP02-T0567",
+      "AP02-T0568",
+      "AP02-T0573"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP02-F1710",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap02/frames/f1710.jpg",
+        "sha256": "1249794a74d6a4404ded147be1447fb6df5a3ce3f56550cfaf0ea12f586f59dc",
+        "video_time_ms": 1710000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "左侧已有明显下跌，AM3绿色大框及首30高低线，第二30扫低反转，第三30回旧高；右侧Lunch只是后续背景。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 640,
+    "counting_policy": "Actually read all 640 translated lesson cues and all current lesson effective units/selected recursive prerequisites/audits; original-resolution case frames actually viewed. Shared context is not extra trade samples."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AP02-F1710"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "价格A→B与前周期交付为本课时间分析前提；固定窗口边界与实际AMD功能分开。",
+    "教学纽约时表、作者偏好与示例年份保留适用范围；DST/24小时市场不可直接移植。",
+    "AM3首30高低、第二30扫低、第三30交付分别指定；与后续PM例属同一日来源家族。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP02-F1710",
+      "observation": "左侧已有明显下跌，AM3绿色大框及首30高低线，第二30扫低反转，第三30回旧高；右侧Lunch只是后续背景。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "源图已显示后续；当时可用仅是截止前已确认的端点/区域/序列。图后续不倒填事前方向、触发或持仓效果。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/高概率措辞不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        550,
+        573
+      ],
+      "claim": "AM3为10—11:30：先30分钟下行，10:30后再扫低向上，11—11:30回到首30高。更早的大跌仍是背景，局部反转不自动意味着HTF转多。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "新窗继承此前状态，A/M/D功能按实际变化解释；不能把所有30分钟硬命名同一角色。"
+  ],
+  "invalidation_and_management": [
+    "首30高是本例观察对象，抵达后需独立管理，不认证无限上行或自动反手。"
+  ],
+  "transferable_conditions": [
+    "可迁移嵌套周期、局部反转与更大背景共存；不能把同一日AM与PM算独立历史交易样本。"
+  ],
+  "no_chart_fact_requirements": [
+    "10时以前已知背景、AM3已闭盘首30范围、10:30后位移及目标/失效判断。",
+    "必须以真实市场、venue、timeframe、分析截止、同源闭盘OHLC与稳定fact ID表达；程序给事实/known_at，LLM解释参照和反证。",
+    "当前保护/订单/费用另行真实读取；教材图不能为当前5m/1m bot发放交易资格。"
+  ],
+  "unrecoverable_from_source": [
+    "本例没有同源原始OHLC/事前cutoff/annotation_known_at和完整成交、费用及逐笔路径；不补SL、TP、仓位或净收益。",
+    "字幕时间有损坏/小数歧义，cue身份与图像PTS仅用于回源，不声称逐秒原音或原版等价。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "沿当前有效阅读修订及整课已有审计使用，保留原字幕/旧case记录不改；不关闭62项或晋级运行。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "局部回升仅到首30高而HTF仍偏空。",
+      "reasoning_effect": "局部完成不能升级为全日/高周期看涨。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将作者机制、偏好、高概率或图后续当真实委托行为/收益/校准概率。",
+    "不把单一时钟、50%、回补、影线或某个阵列做全部行情的全局Gate。",
+    "不从裁图像素猜真实tick/市场身份或把同源不同截图算独立样本。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_lesson_translated_cues_effective_units_selected_recursive_prerequisites_current_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      550,
+      573
+    ],
+    "actual_case_cue_count": 24,
+    "actual_whole_lesson_cue_count": 640,
+    "actual_viewed_frame_ids": [
+      "AP02-F1710"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

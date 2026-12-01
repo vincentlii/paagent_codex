@@ -1,0 +1,1097 @@
+{
+  "schema_version": "ict_af_visual_ambiguity_supplement_v1",
+  "audit_date": "2026-10-28",
+  "source_release": "0.3.0-ict-domain-knowledge",
+  "target_lessons": [
+    "AF01",
+    "AF02",
+    "AF03",
+    "AF04",
+    "AF05",
+    "AF06",
+    "AF07",
+    "AF08"
+  ],
+  "target_selection": "previous status open_needs_original_audio or partially_resolved; terminology/direction/reference only",
+  "counts": {
+    "targets": 31,
+    "new_frames_viewed": 34,
+    "status": {
+      "partially_resolved": 9,
+      "open_needs_original_audio": 21,
+      "resolved_by_visible_original_language_text": 1
+    }
+  },
+  "audio_checked": false,
+  "original_records_modified": false,
+  "resolutions": [
+    {
+      "id": "AF01-X05",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "548/568秒图内明确Breaker Block、Full Swing，局部图例身份可定；未写CB，不能由大类标签展开口述缩写。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "f0de53b90e303ef6224fd4d29e759258cc9eb7efdca80734c64daec685e667e6",
+      "cue_range": [
+        201,
+        218
+      ],
+      "sampled_cue": 209,
+      "frames": [
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 568,
+          "actual_pts_seconds": 568.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_00568.jpg",
+          "sha256": "93246e729ae4a450c7de5484254da126539e5792c3d36a20f71b731371aef436",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        },
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 548,
+          "actual_pts_seconds": 548.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_00548.jpg",
+          "sha256": "b253b46cd79f4f9a01b804d765ef9356f00a5bf12d390f7e7383bbc20fab6fe9",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_00568.jpg",
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_00548.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF01-X06",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "706秒只写Mitigation Block、Failure Swing，未标BPR/CB；无法据此裁定局部范围名称。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "b39e568670d940082aecd798760db8d930d3501f7c539e9a905ed0d0aa8630b0",
+      "cue_range": [
+        260,
+        262
+      ],
+      "sampled_cue": 261,
+      "frames": [
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 706,
+          "actual_pts_seconds": 706.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_00706.jpg",
+          "sha256": "42cb35f312656e9b7fa6a0cf07931bb1726a4e4b10223f30ac5ab9699656872c",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_00706.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF01-X07",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "979秒行情图有蓝红区域和虚线，无CE/CB文字；虚线不证明原词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "c5ac9bc319fe28eb2a3a2c21112049d6e101cde3c8ad18bd3fd1aa28fc543bac",
+      "cue_range": [
+        348,
+        368
+      ],
+      "sampled_cue": 358,
+      "frames": [
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 979,
+          "actual_pts_seconds": 979.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_00979.jpg",
+          "sha256": "b647ce242b8f03939dba0b9df1a095f5ba582c901d74b8c34f28a5a2de6f60e3",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_00979.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF01-X08",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "1731秒标Bullish Orderflow(MMBM)，左下行蓝带无BISI/SIBI；总背景不裁定左阵列原词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "1aa14991f3718f8f4ba7583e623d39ca58c12184505fce526fb97966f4ef1fd9",
+      "cue_range": [
+        627,
+        638
+      ],
+      "sampled_cue": 632,
+      "frames": [
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 1731,
+          "actual_pts_seconds": 1731.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_01731.jpg",
+          "sha256": "942e959dc17a00b7ea9b2d10c3a98afa1495e8adbd4df9fea81d0dbf5a499505",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_01731.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF01-X10",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "2037秒已到Homework，与cue734—737不精确对齐；1965秒案例仍无sent higher/lower原句，不能认证方向词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "c6f457f56a4429a3c0c2134c4698d202368428d98a19e265c6f15c3863ee1ddb",
+      "cue_range": [
+        734,
+        737
+      ],
+      "sampled_cue": 735,
+      "frames": [
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 2037,
+          "actual_pts_seconds": 2037.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_02037.jpg",
+          "sha256": "1d9f84f7f674895ecb7c3036bd8130dedd9bddb75a028f33d039a385f607d2af",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        },
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 1965,
+          "actual_pts_seconds": 1965.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_01965.jpg",
+          "sha256": "c1e6f36142d089eff5577809a7930871c1498ac100c78cbc0f6fd1ffeb41714b",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_02037.jpg",
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_01965.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。",
+      "exact_subtitle_visual_alignment_verified": false,
+      "alignment_issue_observed": true
+    },
+    {
+      "id": "AF01-X11",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "1557秒图中文字要求等待signatures确认SMR，支持局部SMR指代；不认证ASR universal的口述原词。图上higher prices与下箭头张力不擅改。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "1c67bff722820de0d8e3b1c7117e4051fe9f7f37782f41c35a63dd0835439334",
+      "cue_range": [
+        564,
+        565
+      ],
+      "sampled_cue": 564,
+      "frames": [
+        {
+          "lesson_id": "AF01",
+          "requested_seconds": 1557,
+          "actual_pts_seconds": 1557.0,
+          "path": "af_ambiguity_frames/af01_08/AF01_01557.jpg",
+          "sha256": "b25e5bb8b35a3a0a836c5cd214b993f158fed513b43b2428636e4149794d6682",
+          "source_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF01_01557.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF02-X01",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "109秒HTF PD Array as a POI列BPR、Breakers、Mitigation Blocks和Imbalances，未出现S A P Y，不任选替代。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "721b69303d408b60dcbbdeb7fbe641016906fa401027596b943885773686411e",
+      "cue_range": [
+        39,
+        40
+      ],
+      "sampled_cue": 39,
+      "frames": [
+        {
+          "lesson_id": "AF02",
+          "requested_seconds": 109,
+          "actual_pts_seconds": 109.0,
+          "path": "af_ambiguity_frames/af01_08/AF02_00109.jpg",
+          "sha256": "5192809f4a5876a3adc5238401c8885e3880264ceb61c6d9faf7d43b9ee66095",
+          "source_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF02_00109.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF02-X02",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "635秒写Breaker Block、Buyside Purged，无ABC/BC；图例大类不能裁定局部失衡缩写。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "8866211a98f123f3d0e52aa48f40ca1a5a5d48677340b48a25cc6a3642a51cd2",
+      "cue_range": [
+        214,
+        236
+      ],
+      "sampled_cue": 225,
+      "frames": [
+        {
+          "lesson_id": "AF02",
+          "requested_seconds": 635,
+          "actual_pts_seconds": 635.0,
+          "path": "af_ambiguity_frames/af01_08/AF02_00635.jpg",
+          "sha256": "fb2e9864ea74fc35f162f36e346ca9cb8cf6b1fc3b2e337d7099a9bbb9abd1cb",
+          "source_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF02_00635.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF02-X03",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "727秒下行蓝色区域没有CB文本，不以几何替换SIBI或BPR。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "5e33967bfeddb771d8a1dba5e07794f112aa566ac74581b69be03659e48e744c",
+      "cue_range": [
+        251,
+        268
+      ],
+      "sampled_cue": 259,
+      "frames": [
+        {
+          "lesson_id": "AF02",
+          "requested_seconds": 727,
+          "actual_pts_seconds": 727.0,
+          "path": "af_ambiguity_frames/af01_08/AF02_00727.jpg",
+          "sha256": "a14c554d11bb9f85f8e38f0ad6f83eb7fa18273b67d36879696c2fd396c7a417",
+          "source_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF02_00727.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF02-X04",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "671秒标Mitigation Block，第二高低于第一高，图例可描述失败创新高；更低低点的口述/翻译责任仍待核。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "cabe8432e67d35a55c39c9905be4fbd51dab72c39f4cd55aba4c8a0b08e92d2f",
+      "cue_range": [
+        237,
+        238
+      ],
+      "sampled_cue": 237,
+      "frames": [
+        {
+          "lesson_id": "AF02",
+          "requested_seconds": 671,
+          "actual_pts_seconds": 671.0,
+          "path": "af_ambiguity_frames/af01_08/AF02_00671.jpg",
+          "sha256": "c83a32fb66189fd5203f7fc44929c1e673349b242ceff59e8f7eac87dd33a91a",
+          "source_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF02_00671.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF03-X01",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "1513秒标题London High Purge And Revert Model，图内为London高；图例对象可定，不证明口述是否误说昨日高。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "d02faaebab9c1abcd93370867d89093d11c24ac019cfea0fe9c3dde028f5ca46",
+      "cue_range": [
+        511,
+        511
+      ],
+      "sampled_cue": 511,
+      "frames": [
+        {
+          "lesson_id": "AF03",
+          "requested_seconds": 1513,
+          "actual_pts_seconds": 1513.0,
+          "path": "af_ambiguity_frames/af01_08/AF03_01513.jpg",
+          "sha256": "2826b2a6d78d25c92bbd4ff419b85b65c4a6cce733a47c8fa4797bb7c8e1d2b2",
+          "source_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF03_01513.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF03-X03",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "2938秒90 Minutes清单列PM1H/L、PM2H/L、LUNCH，未出现MULO；不引入新术语。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "c3534ae5ab9c7db2cad63ee67292a5855ae90cf7abaccf65ee48a91313ffd59b",
+      "cue_range": [
+        976,
+        977
+      ],
+      "sampled_cue": 976,
+      "frames": [
+        {
+          "lesson_id": "AF03",
+          "requested_seconds": 2938,
+          "actual_pts_seconds": 2938.0,
+          "path": "af_ambiguity_frames/af01_08/AF03_02938.jpg",
+          "sha256": "5d03c610f4ee9615a7b28b2787ed3a3beb50370588acdae8b383402264fcfa63",
+          "source_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF03_02938.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF03-X04",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "3163秒标题确写AM1L/AM2L，横轴却11:30、13:00、14:30、16:00。确定源内标签/时段张力，不擅改AM为PM。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "7ab2263e22d3d111beeabc846a4c8eb26f39f660c8e205d96fd33c1a399992d3",
+      "cue_range": [
+        1050,
+        1066
+      ],
+      "sampled_cue": 1058,
+      "frames": [
+        {
+          "lesson_id": "AF03",
+          "requested_seconds": 3163,
+          "actual_pts_seconds": 3163.0,
+          "path": "af_ambiguity_frames/af01_08/AF03_03163.jpg",
+          "sha256": "58dc8235d6556a01657a468ef2ca2bcf90c126f5970d9d8e2a13157e34636bc8",
+          "source_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF03_03163.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。",
+      "recommended_ledger_status": "open_source_conflict",
+      "source_conflict_detected": true
+    },
+    {
+      "id": "AF04-X01",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "228秒London下行图和局部紫区，没有被问及摆动的英文高/低标签；指针一帧不足认证指代。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "30a1f655971f32b4806a6c945abcd96a1357928622046322cd133552ad85f743",
+      "cue_range": [
+        78,
+        80
+      ],
+      "sampled_cue": 79,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 228,
+          "actual_pts_seconds": 228.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_00228.jpg",
+          "sha256": "c961cfca5f6c8a709c9a5fe695426de8f6bd8b9e0f6e79960ad2aad88605d0e3",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_00228.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF04-X02",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "375秒London/Asia Sellside图内紫区未命名CB或IFVG，过程可保留，原词不能统一。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "c0c02776f9c9547407e3f92d3348556c4dc54d2cb6678b23ee82b0897feb7059",
+      "cue_range": [
+        132,
+        147
+      ],
+      "sampled_cue": 139,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 375,
+          "actual_pts_seconds": 375.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_00375.jpg",
+          "sha256": "3481ff7f8c38db399c07505b371c9e7bda803d768c079ffe117ca60680eb93fd",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_00375.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF04-X03",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "770秒仅见09:30—10:30和AM2 BSL，没有29/30日或口述英文；不自动改为9:30。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "90cd5685c605c18b75ebc21e3b9668372752bb76af50933176fa27e20010b707",
+      "cue_range": [
+        287,
+        287
+      ],
+      "sampled_cue": 287,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 770,
+          "actual_pts_seconds": 770.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_00770.jpg",
+          "sha256": "f3d6fe7000f192ada206c53398b83f9d4dad6c93765ee2fd415cc8b61a1456b3",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_00770.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF04-X04",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "979秒只有AM2 BSL/SSL、London Buyside行情标签，无买盘尚未到来的英文否定句；未来路径不证原词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "acc11acc855a829cd5be23e34379927e8488139b7457f4c748188b286d35f5d0",
+      "cue_range": [
+        360,
+        363
+      ],
+      "sampled_cue": 361,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 979,
+          "actual_pts_seconds": 979.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_00979.jpg",
+          "sha256": "dc4516407df79eaecedf6916548fd4ee70ff4f46840ec598c280b458f8b4553e",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_00979.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF04-X05",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "1119秒London Buyside线在显示的价格高点之上，可说明图上未达该线；无在其上分批原句或执行记录。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "7bb13877a410d5855c075bdf10ca6736b00aac429f3f25525c2f20f689b20c2c",
+      "cue_range": [
+        412,
+        415
+      ],
+      "sampled_cue": 413,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 1119,
+          "actual_pts_seconds": 1119.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_01119.jpg",
+          "sha256": "a5132b862b6bd50ec5e804ce2efe4e5ba2efcc4a5716c05805f1ab5fa901b52c",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_01119.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF04-X06",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "2156秒上方写Lunch Buyside、下方写Lunch Sellside，可确定线身份；口述等高后哪个流动性词仍未决。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "0bda648520c543ca09dcc2095f79d03cae9dad81ad956b3b77081afc61471f5a",
+      "cue_range": [
+        769,
+        770
+      ],
+      "sampled_cue": 769,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 2156,
+          "actual_pts_seconds": 2156.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_02156.jpg",
+          "sha256": "ef2ebb20bfdb303145738cf8480b2e132810281db418b71190b88bfd453d004d",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_02156.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF04-X07",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "2408秒本图角标NQH2024/15M，当前图可定NQ；未显示比较对象ticker，不能认证Dow或DXY。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "e311eb37bd461cd61e9752ec3aa8b8ee9388a836ed788bb951761a4dfdc1202c",
+      "cue_range": [
+        847,
+        878
+      ],
+      "sampled_cue": 862,
+      "frames": [
+        {
+          "lesson_id": "AF04",
+          "requested_seconds": 2408,
+          "actual_pts_seconds": 2408.0,
+          "path": "af_ambiguity_frames/af01_08/AF04_02408.jpg",
+          "sha256": "5ee61821d50ac20d1efcd197fdc732a39e4e4b0926f540228ffcf9cc7f6bbd18",
+          "source_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF04_02408.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF05-X01",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "899秒只标Buy Program(Bullish Orderflow)及范围，没有CB或完整阶段词，不展开口述缩写。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "bbc8882d6b2c649c88788420ebb2604c8e5721c14a82ed44e07dedb7540ec7e3",
+      "cue_range": [
+        291,
+        320
+      ],
+      "sampled_cue": 305,
+      "frames": [
+        {
+          "lesson_id": "AF05",
+          "requested_seconds": 899,
+          "actual_pts_seconds": 899.0,
+          "path": "af_ambiguity_frames/af01_08/AF05_00899.jpg",
+          "sha256": "ec44ecb11867b321f3b7aa8dbd2bfae4aa5ebd1cfcb709aeb2cedb38879809f6",
+          "source_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF05_00899.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF05-X02",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "1321秒图写SM BOUGHT、Resistance is support、+OB，未写ABC/CB；买方叙事不认证原词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "079104a92ae1d9776fc279a0e984c62d57eee54a038c8cfdcc1394e24751f7f9",
+      "cue_range": [
+        443,
+        454
+      ],
+      "sampled_cue": 448,
+      "frames": [
+        {
+          "lesson_id": "AF05",
+          "requested_seconds": 1321,
+          "actual_pts_seconds": 1321.0,
+          "path": "af_ambiguity_frames/af01_08/AF05_01321.jpg",
+          "sha256": "1ce3e6d329b009d1f6256f87fef8a7195824e8a24ede64aa6122f3f1da2fe0ea",
+          "source_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF05_01321.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF05-X03",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "1862秒反弹K线和订单标记没有bullish/bearish orderflow原句，后续路径不裁定方向词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "629589537a2363a4cc03048fe165ab5c2dd1a40304b31f4fcaa9c0130e14d461",
+      "cue_range": [
+        635,
+        635
+      ],
+      "sampled_cue": 635,
+      "frames": [
+        {
+          "lesson_id": "AF05",
+          "requested_seconds": 1862,
+          "actual_pts_seconds": 1862.0,
+          "path": "af_ambiguity_frames/af01_08/AF05_01862.jpg",
+          "sha256": "b1a4d7305610df58d8d2ee1d64b44fdd51de728e6384195aae0933e1fd08ebae",
+          "source_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF05_01862.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF05-X06",
+      "previous_status": "open_needs_original_audio",
+      "status": "resolved_by_visible_original_language_text",
+      "decision": "3321秒Buy Program图底部清楚写14:45—15:15，可有限校正视觉模型窗口；原cue13:45保留，音频未认证。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "136b262143fd32e6b158ab1c437cf87fbb6c7c64e96a64b2e3b1f7bd23fb5019",
+      "cue_range": [
+        1095,
+        1099
+      ],
+      "sampled_cue": 1097,
+      "frames": [
+        {
+          "lesson_id": "AF05",
+          "requested_seconds": 3321,
+          "actual_pts_seconds": 3321.0,
+          "path": "af_ambiguity_frames/af01_08/AF05_03321.jpg",
+          "sha256": "7d17a3df6c8f6794908bf6231b3619ba355b7383b0460135e00e1c5bc426b541",
+          "source_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF05_03321.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。",
+      "resolution_scope": "visual_model_window_only",
+      "remaining_uncertainty": "音频原词未认证；不得全局改13:45或复制为跨市场固定Gate。"
+    },
+    {
+      "id": "AF06-X03",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "226秒Economic Calendar—General Rules未写CB，无口述英文字幕，不展开缩写。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "35a81bcd4c91b2065a5e2c5f42301cf87ad29cb64b30fe7a6bcafb3254978f11",
+      "cue_range": [
+        81,
+        82
+      ],
+      "sampled_cue": 81,
+      "frames": [
+        {
+          "lesson_id": "AF06",
+          "requested_seconds": 226,
+          "actual_pts_seconds": 226.0,
+          "path": "af_ambiguity_frames/af01_08/AF06_00226.jpg",
+          "sha256": "b3a97cb32753a24701d920ce04edfdf5a680a637262e2d0babd80e657e387183",
+          "source_sha256": "2a51db437d5cb8758dedfe646e64bd1fefd3f31f29b1cd45b4f59a8ef13cc81f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF06_00226.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF06-X04",
+      "previous_status": "open_needs_original_audio",
+      "status": "partially_resolved",
+      "decision": "1738秒图示09:45—10:15、10:45—11:15、11:45—12:15；图上10:45窗口可定，不把口述10:20作新固定规则。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "d2e22733786afc2773a5af3d13fef4470cf037dea7626dd4039785f9bb31a299",
+      "cue_range": [
+        632,
+        634
+      ],
+      "sampled_cue": 633,
+      "frames": [
+        {
+          "lesson_id": "AF06",
+          "requested_seconds": 1738,
+          "actual_pts_seconds": 1738.0,
+          "path": "af_ambiguity_frames/af01_08/AF06_01738.jpg",
+          "sha256": "d86924794c074e9e3dcd7ff2e58d986f7c04c458fdf203c1908ebe3c9d566ddf",
+          "source_sha256": "2a51db437d5cb8758dedfe646e64bd1fefd3f31f29b1cd45b4f59a8ef13cc81f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF06_01738.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF06-X05",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "705秒只写Intermarket Relationship Not Supporting One Sided IOF，无DXY/Dow ticker，不跨集替换标的。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "f0df9b11da3867f16495a72b9dbf710f754b6086542c86c62b918a7154555528",
+      "cue_range": [
+        254,
+        255
+      ],
+      "sampled_cue": 254,
+      "frames": [
+        {
+          "lesson_id": "AF06",
+          "requested_seconds": 705,
+          "actual_pts_seconds": 705.0,
+          "path": "af_ambiguity_frames/af01_08/AF06_00705.jpg",
+          "sha256": "b2e2faa881f5d9c530b783d8355e6caae1c97ab5b2e9820e38c1799614ee907a",
+          "source_sha256": "2a51db437d5cb8758dedfe646e64bd1fefd3f31f29b1cd45b4f59a8ef13cc81f",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF06_00705.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF07-X01",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "231/253秒标题IOF Confirming Being Drawn To One Level及A至B示意，无break high后的likely/not likely条件句，不能倒推否定词。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "732738d31231e7f29aedec8672bdaca30f55dd5f8508585a89c6cfb7d9d35326",
+      "cue_range": [
+        78,
+        96
+      ],
+      "sampled_cue": 87,
+      "frames": [
+        {
+          "lesson_id": "AF07",
+          "requested_seconds": 253,
+          "actual_pts_seconds": 253.0,
+          "path": "af_ambiguity_frames/af01_08/AF07_00253.jpg",
+          "sha256": "5d928710998928be26a3effbe2142d534a3ea348d52fa2a420ba945ead3320ab",
+          "source_sha256": "3ce9930d5d59bcb64e0984e92e71ea93d95ef5269c366bb46a5e5c3d34e2a686",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        },
+        {
+          "lesson_id": "AF07",
+          "requested_seconds": 231,
+          "actual_pts_seconds": 231.0,
+          "path": "af_ambiguity_frames/af01_08/AF07_00231.jpg",
+          "sha256": "e2aadd6596e959ec08182373e510d7ae25c69dc05988c74a7a4cc69e3b7869ae",
+          "source_sha256": "3ce9930d5d59bcb64e0984e92e71ea93d95ef5269c366bb46a5e5c3d34e2a686",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF07_00253.jpg",
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF07_00231.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF08-X02",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "471秒Intermediate Method只有范围高低/百分位示意，没有阴线high/open锚定义，初句冲突不能由图裁决。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "09409598c473e887a2220623c2cb2b66da00493e1b20d818a5f147251d4695d0",
+      "cue_range": [
+        154,
+        163
+      ],
+      "sampled_cue": 158,
+      "frames": [
+        {
+          "lesson_id": "AF08",
+          "requested_seconds": 471,
+          "actual_pts_seconds": 471.0,
+          "path": "af_ambiguity_frames/af01_08/AF08_00471.jpg",
+          "sha256": "c8e2cee4d730f50cd7244b04dfae510e875c86f71cf1f4e90a425043384bb964",
+          "source_sha256": "7cf01a22bbe80f8a077321bc84b60710a9454eff82320ed3293f30b344f1d5da",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF08_00471.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF08-X03",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "1124秒横轴为10:30至午后，无04:00指代标签；不自行补14:00等精确参照。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "232f9e313be4e89e0d6fb0e6d46f3f1e6a0be9e750bc64cc5165a977f3c3c835",
+      "cue_range": [
+        373,
+        379
+      ],
+      "sampled_cue": 376,
+      "frames": [
+        {
+          "lesson_id": "AF08",
+          "requested_seconds": 1124,
+          "actual_pts_seconds": 1124.0,
+          "path": "af_ambiguity_frames/af01_08/AF08_01124.jpg",
+          "sha256": "0ffc5db453b234cfe363b23ec44360f6f6f42d7c6d1dbdf4ba5798d8f0851b82",
+          "source_sha256": "7cf01a22bbe80f8a077321bc84b60710a9454eff82320ed3293f30b344f1d5da",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF08_01124.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    },
+    {
+      "id": "AF08-X04",
+      "previous_status": "open_needs_original_audio",
+      "status": "open_needs_original_audio",
+      "decision": "2002秒色区/中线没有BC、CB、CE英文；不因同图统一词形。",
+      "review_scope": "new_source_hash_verified_actual_PTS_full_resolution_visual_review_no_audio",
+      "original_record_sha256": "b3470e7953d014fb48e25449fb1f6c9db960555ea1320564188a7d4f5a8db0ef",
+      "cue_range": [
+        674,
+        733
+      ],
+      "sampled_cue": 703,
+      "frames": [
+        {
+          "lesson_id": "AF08",
+          "requested_seconds": 2002,
+          "actual_pts_seconds": 2002.0,
+          "path": "af_ambiguity_frames/af01_08/AF08_02002.jpg",
+          "sha256": "8e74319c5fbcab994973d570c7ae216f8c6c4b4db1ea2623e8ddee7f38b31308",
+          "source_sha256": "7cf01a22bbe80f8a077321bc84b60710a9454eff82320ed3293f30b344f1d5da",
+          "method": "accurate_input_seek_copyts_showinfo",
+          "visual_reviewed": true,
+          "audio_checked": false,
+          "reviewer": "zeussy_text_synthesis"
+        }
+      ],
+      "evidence_local": [
+        "ict_bot/knowledge_base/work/three_layer_enrichment_20261028/af_ambiguity_frames/af01_08/AF08_02002.jpg"
+      ],
+      "audio_checked": false,
+      "original_records_modified": false,
+      "application_restriction": "仅使用明确可见范围；未决口述/缩写/指代不作精确规则或订单条件。"
+    }
+  ]
+}

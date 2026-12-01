@@ -1,0 +1,84 @@
+{
+  "parent_manifest_sha256": "334050f5a83165227f8611586ba0dbb8b2655288c4577ad9c2289c84aff581e7",
+  "builder_sha256": "c7398a5d96ba4a632d0e22b35f624aa57f6ac44473716700c5aeffc29a1b07f7",
+  "inputs": [
+    {
+      "path": "cards_structure.json",
+      "sha256": "7b4dfe25a60f280986ecd7bdd417eb43a9c9b124620a1df670192af3ec0f34b5"
+    },
+    {
+      "path": "cards_management.json",
+      "sha256": "51ceaf3da9c25abc875651ed5cef4465e826549707fe7c6dfb2ed01d68558ed8"
+    },
+    {
+      "path": "ambiguity_actions.json",
+      "sha256": "90a6149becde1c3ab6c53423b5fe271895508765bfcf20d2c8627aa9b47b9781"
+    },
+    {
+      "path": "ambiguity_review.md",
+      "sha256": "664990a61e107898c87d8fa32a21cbec0182f2cf996345e208847f40bf9faaa5"
+    },
+    {
+      "path": "cards_structure_review.md",
+      "sha256": "fdb87e384cd7593979870ab9093cb136b5633e47a8ab7dcd514081913c4137da"
+    },
+    {
+      "path": "cards_management_review.md",
+      "sha256": "8634b968365d02a92ac99ac123d239efc16368eaf246a61a9bb2e131fcf0da00"
+    },
+    {
+      "path": "experience_tool.py",
+      "sha256": "e574115c64d54d1c887ee8d44ddb522d31d218605f15b7a8bc53fd7fc1fb8ff6"
+    },
+    {
+      "path": "public_scenarios.json",
+      "sha256": "6a70debc40b801c82559e8259b5a943d30ce097f424f193f0038cd14368c478d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "50507f634f9b3a6efc50740d360b6c95fa2f6745e56411ca3ab664b7d48c3ebc"
+    },
+    {
+      "path": "QUALITY.md",
+      "sha256": "c1cf4be88816bb66ac9a703efaf833392e540f8ec355c301a0230dc4eda18c70"
+    },
+    {
+      "path": "APPLICATION.md",
+      "sha256": "2827aa22773e5368438d669213a1ff9b5459bc6445fa58e15b17884fea6c984e"
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "da38252b12bf7186e24be073c90d29d3efce3ee19a80fe12f7d717f0e34a68b6"
+    },
+    {
+      "path": "baseline.json",
+      "sha256": "adee399cc4252e35e21ff3703c527d8a3ea5bb8309a3381ca70ff06d241f079a"
+    },
+    {
+      "path": "reader_a_answers.json",
+      "sha256": "efd2f2a4fd55b324651d982cea97d26859bd5acadfec897bb01fcbf22ece8814"
+    },
+    {
+      "path": "reader_b_answers.json",
+      "sha256": "2763a6c905d5ac5ca1e9c34acf8d6d11541dd3055a6c44662e91cc0563789938"
+    },
+    {
+      "path": "reader_a_receipt.json",
+      "sha256": "3b49226d26f7e9555eb3121616d8619962d2063cc0c213296346b2a1e188254f"
+    },
+    {
+      "path": "reader_b_receipt.json",
+      "sha256": "bddb7f329fb99ea4967f9fb19e8f49049b3a0566e2dae7844cc8d8e71fc46c55"
+    },
+    {
+      "path": "teaching_review_scores.json",
+      "sha256": "7ffe19436e6ec2ac6181f53e80976aec033281099d14370e339712d25c4825d9"
+    },
+    {
+      "path": "teaching_review.md",
+      "sha256": "d55f4a758a48e5ece558b1dfdec008e77db17709d0ad68c93c447aabf779968a"
+    }
+  ],
+  "old_release_rewritten": false,
+  "trading_code_changed": false
+}

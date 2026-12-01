@@ -1,0 +1,226 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP03-C10-NOCHART-20261030",
+  "title": "看涨Mitigation的较高低分支保留可见英文校正",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP03-C10",
+  "source_case_sha256": "d4dfdfb4d2b98069d2bfd2598deda5beeddda6e408b2c4e321e554056d0d0529",
+  "source_family": "AP03-bull-mitigation",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AP03-K19"
+  ],
+  "additional_context_unit_ids": [
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K03",
+    "AP03-K12",
+    "AP03-K20"
+  ],
+  "additional_context_basis": "complete_price_time_program_context_and_local_exceptions_not_every_array_or_clock_window_is_mandatory",
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K03",
+    "AP03-K12",
+    "AP03-K19",
+    "AP03-K20"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K03": "6e7bcf50c025bc48bd5bb087035dd7660e2c472c0b96714c783e4af5fe708a94",
+    "AP03-K12": "c7136992a1e10b6f76b47b30f2004c0629a39e30ea24e5193036fbd372b21896",
+    "AP03-K19": "5ed6695eea25cd40df803942a2ae805ba7a77565fb2ea40ff09c20ea8ed93f71",
+    "AP03-K20": "868fad8a5300e0b3ee934377bbce61cce1b22da460286d74e4371e167d366341"
+  },
+  "source_review": {
+    "video_id": "AP03-VIDEO-LOCAL",
+    "video_sha256": "feb6757e7fafaa6aa8d449906647e5d3c25a43838ab2deb02673e1c366315ce9",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AP03-SUB-ZH",
+    "subtitle_source_sha256": "0e77ae3612a04d64415abd54b90de4c26539fd51cb863bff96b35edefe6cf106",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap03/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap03/transcript_index.jsonl",
+    "subtitle_index_sha256": "678d01fd9fa663a640270dbdf98c106e268fd3513c3712f650f0b2dc32f792cf",
+    "subtitle_cue_range": [
+      504,
+      534
+    ],
+    "subtitle_cues_read": 31,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP03-T0504",
+      "AP03-T0506",
+      "AP03-T0507",
+      "AP03-T0513",
+      "AP03-T0514",
+      "AP03-T0518",
+      "AP03-T0519",
+      "AP03-T0520",
+      "AP03-T0522",
+      "AP03-T0523",
+      "AP03-T0524",
+      "AP03-T0525",
+      "AP03-T0529"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP03-F1580",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap03/frames/f1580.jpg",
+        "sha256": "e7f3b5bd333631ac3283eedc4de16523f16556a5399b8f5e67250df3759193a8",
+        "video_time_ms": 1580000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "1580英文明确does not take out sellside，再位移higher，反证原中文方向组合。"
+      },
+      {
+        "id": "AP03-F1630",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap03/frames/f1630.jpg",
+        "sha256": "ba5dbe240068e5c5a619a13beb240255bc55af3bd1ab92cab901651904a9c354",
+        "video_time_ms": 1630000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "粉+MB在原最后阳线区，较高低后强上穿、回测和继续上涨；非成交审计。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 556,
+    "counting_policy": "Actually read all 556 translated lesson cues and all current lesson effective units/selected recursive prerequisites/audits; original-resolution case frames actually viewed. Shared context is not extra trade samples."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AP03-F1580",
+      "AP03-F1630"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "价格program/DOL、选定范围及其Premium/Discount提供背景，单一漂亮区块不替代完整分析。",
+    "RB/OB/FVG/Breaker或Mitigation为对象条件分支，不要求每笔把全部阵列集齐；算法/机构归因是作者解释。",
+    "原最低、较高低、原最后阳线高低和向上穿越顺序，与C09扫低分支分开。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP03-F1580",
+      "observation": "1580英文明确does not take out sellside，再位移higher，反证原中文方向组合。"
+    },
+    {
+      "frame_id": "AP03-F1630",
+      "observation": "粉+MB在原最后阳线区，较高低后强上穿、回测和继续上涨；非成交审计。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "源图已显示后续；当时可用仅是截止前已确认的端点/区域/序列。图后续不倒填事前方向、触发或持仓效果。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/高概率措辞不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        504,
+        534
+      ],
+      "claim": "先低点后回升，再下行未夺原旧低形成较高低，随后向上位移越原最后阳线，回测支持再上。1580可见英文明确未扫sellside；不沿cue506的错误组合说向上清卖方。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "需原对象和位移/看涨program背景；不能任意两低较高便认完整Mitigation模型。"
+  ],
+  "invalidation_and_management": [
+    "若实际破原旧低则不属于本例未扫低条件，需重评；没有固定止损tick或到buyside自动反手。"
+  ],
+  "transferable_conditions": [
+    "可迁移未扫低→角色变化的序列，不将图中强收盘推广为每个模型统一收盘Gate。"
+  ],
+  "no_chart_fact_requirements": [
+    "原旧低和较高低同源OHLC/确认时间、原阳线身份、向上交付与当前DOL。",
+    "必须以真实市场、venue、timeframe、分析截止、同源闭盘OHLC与稳定fact ID表达；程序给事实/known_at，LLM解释参照和反证。",
+    "当前保护/订单/费用另行真实读取；教材图不能为当前5m/1m bot发放交易资格。"
+  ],
+  "unrecoverable_from_source": [
+    "本例没有同源原始OHLC/事前cutoff/annotation_known_at和完整成交、费用及逐笔路径；不补SL、TP、仓位或净收益。",
+    "字幕时间有损坏/小数歧义，cue身份与图像PTS仅用于回源，不声称逐秒原音或原版等价。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "沿当前有效阅读修订及整课已有审计使用，保留原字幕/旧case记录不改；不关闭62项或晋级运行。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "第二低实际低于指定旧低。",
+      "reasoning_effect": "不能继续沿用未扫低分支；区分Breaker等其他解释并保留背景。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将作者机制、偏好、高概率或图后续当真实委托行为/收益/校准概率。",
+    "不把单一时钟、50%、回补、影线或某个阵列做全部行情的全局Gate。",
+    "不从裁图像素猜真实tick/市场身份或把同源不同截图算独立样本。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_lesson_translated_cues_effective_units_selected_recursive_prerequisites_current_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      504,
+      534
+    ],
+    "actual_case_cue_count": 31,
+    "actual_whole_lesson_cue_count": 556,
+    "actual_viewed_frame_ids": [
+      "AP03-F1580",
+      "AP03-F1630"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

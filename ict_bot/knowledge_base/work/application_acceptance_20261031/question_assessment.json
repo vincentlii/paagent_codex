@@ -1,0 +1,134 @@
+{
+  "schema_version": "ict_application_question_assessment_v1",
+  "date": "2026-10-31",
+  "questions_sha256": "73447e5603007b0e9dedfca85da7ab5d66056861f8d16676a00fe716c252af26",
+  "first_answers_sha256": "2be5e84e0734b6d89c000d4b2c8b7b6de735ec8bdb022b0856480576c459f33b",
+  "assessment_owner": "main_agent_engineering_and_source_scope_review",
+  "rubric_scope": "Qualitative manual coverage review against user-requested positive reasoning, missing-condition specificity, counterevidence update and code/LLM ownership; not a preregistered independent benchmark, not exact action matching.",
+  "question_count": 13,
+  "core_condition_reasoning_covered": 13,
+  "rows": [
+    {
+      "id": "APP-Q01",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "参与逻辑成立，不要求全部变体同现；保留竞争路径与不可造价边界。",
+      "limitation": "核tick/lot/费用是拟定代码职责，当前ICT只有本地几何/标准数量数学，不表示已实现N9。",
+      "answer_sha256": "be23168325c35f876020c12a31503aba5314ba64bb110e60e452b2dda808df6d",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q02",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "删除确认后不复制Q01，保留背景和具体下一证据。",
+      "limitation": "所列反向位移/结构作用属于本题方案，不能推广为全部模型唯一确认。",
+      "answer_sha256": "ebc3556480f53f87bccbfd71eef34297b23cd9c293f48806236877b17438db50",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q03",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "旧DOL完成后重评，不追旧目标或自动反手。",
+      "limitation": "参与与已有持仓管理分别处理，不能解释为删除旧计划/保护。",
+      "answer_sha256": "239cf7f31785ac5ce1f4573527a3b3aa40841197fbc915130415c0389fe4ee4c",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q04",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "管理警告不产生新反向订单；接受持有或有证据减仓/退出。",
+      "limitation": "将原空头示例用于多头的类比明确标注，未冒充作者给出镜像固定规则。",
+      "answer_sha256": "e452906ed54cd1243911b35e5966de074f6baf51b16d1c0f4f3eef6b246992e1",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q05",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "不同交易日/未适配配对不能认证SMT，不删必要条件。",
+      "limitation": "不影响其他不依赖该争议的背景研究和已有保护。",
+      "answer_sha256": "c3ce0685fa12f6544c5c9092f69792d7f7ef42de71edc8c6d13ad6187f65e940",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q06",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "同形异境不复制买入，不把否决多头等同授权做空。",
+      "limitation": "题面为已给定的专业背景条件，未测试从OHLC自主识别这些背景。",
+      "answer_sha256": "c3938be7f1a41fe7435fe4621f7c2cbfee455dcd58164956b816098c961b2707",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q07",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "区分触价事实、柱内未知与模拟假设；影线不单独作退出。",
+      "limitation": "主审已核Simulation.advance：原已开仓双触采用明示stop_priority_assumption；柱内新入场同棒退出保留ambiguous，均非真实收益。",
+      "answer_sha256": "532532c3e951733f7e5bba39eebdd185f41d3a7792d689d125c7b05133fbfbb4",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q08",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "形成/确认/可知时间分开，T+2确认不得回填T。",
+      "limitation": "当前窗口测量器尚无通用pivot候选；答题中confirmed_at是应具备的接口职责，不能记已实现。",
+      "answer_sha256": "1b7b012c52d7e2d120e71366910265e4675a713ca9346dcbbce22258db6167f2",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q09",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "已触青色POI与未认证上周高分别记录，兼顾路障和反证。",
+      "limitation": "依据本版ED-AP15-K05-01当前阅读条件；不能让父版旧conditions重新覆盖。",
+      "answer_sha256": "4491cea3fafc730a1237b4624f0f5e32893644654d4887c83220a533a2102f66",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q10",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "保留粗周期背景，禁止插值15秒或虚构已执行。",
+      "limitation": "粗周期替代须另有完整方案，当前数据接口不支持15秒。",
+      "answer_sha256": "8899fc22a3c095ac52729b87636cf74087b26b5d7ec150b630aa58eb0ea0be01",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q11",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "分母/回撤恢复冲突/人的配额分开，项目风险政策另立。",
+      "limitation": "提到50%/25%三笔循环仅转述有范围来源，非批准当前自动资金算法。",
+      "answer_sha256": "c4c3bc05a7bbde16d5ebbacad9e8427ab1026f15cdc5e88f1efb1063eca346d4",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q12",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "技术停止不冒充市场wait/HOLD，预算不足不解除旧保护。",
+      "limitation": "PROJECT:引用是答题中的工程依据标签，不是现有runtime合法knowledge_id；接入时须独立工程资源身份。",
+      "answer_sha256": "c73c79d605c57f843aa41bbc30ed773ec729fbe0a16163949602e6ec7da26b7c",
+      "target_market_performance_verified": false
+    },
+    {
+      "id": "APP-Q13",
+      "condition_reasoning": "covered",
+      "code_llm_boundary": "covered_with_explicit_project_capability_limit",
+      "finding": "窗口冲突保留、时区转换与应用来源选择分别记录。",
+      "limitation": "现有calendar仅已核2026纽约研究日历；不构成OKX交易时间/原市场时窗适配。",
+      "answer_sha256": "0fb660a83e25f81dededdfda76a41632739b25c1450a547c6f522a39eec5cb0c",
+      "target_market_performance_verified": false
+    }
+  ],
+  "production_model_tested": false,
+  "ohlc_structure_recognition_tested": false,
+  "historical_replay_or_backtest": false,
+  "answer_rerun_count": 0,
+  "multi_reviewer_statistical_evidence": false
+}

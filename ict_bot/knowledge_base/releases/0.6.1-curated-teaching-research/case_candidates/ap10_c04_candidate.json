@@ -1,0 +1,219 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP10-C04-NOCHART-20261029",
+  "title": "看涨镜像工具保留背景、SMT和位移，绿棒示意不是FVG普遍颜色条件",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP10-C04",
+  "source_case_sha256": "336ec48844542a40bd9600c8c8b5fae871d9e7063dfc31e91f147e5191a38b1e",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP10-K12",
+    "AP10-K13",
+    "AP10-K14"
+  ],
+  "requires_unit_ids": [
+    "AP09-K01",
+    "AP10-K01",
+    "AP10-K12",
+    "AP10-K13",
+    "AP10-K14"
+  ],
+  "source_unit_sha256": {
+    "AP09-K01": "19de1dd7e098118d1b4ba844bdc23223bb5096a6169b2fce16924fec75c72666",
+    "AP10-K01": "e3ff507785fb393d2528e1674702d3f63c80a2ad08f95e068dd0baac7aa13bef",
+    "AP10-K12": "2b23c843832a601c96bcf56d173255cc48fb06efb0a64cb2ca249409f6746f0d",
+    "AP10-K13": "bf2c13dc85aa143137f4a9666b1cee98498cfd28a57b9fc52770552ae67e4a99",
+    "AP10-K14": "2f8b9f861d21f9e18ea34c5d427db9d8709c455967b78ad173d8eac2045a11f1"
+  },
+  "source_review": {
+    "video_id": "AP10-VIDEO-LOCAL",
+    "video_sha256": "09893a4d9e5fa76a9a19d9d85fb789623ced858b9a066f97e4b253d8ca9d8f06",
+    "subtitle_source_id": "AP10-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap10/transcript_index.jsonl",
+    "subtitle_index_sha256": "c14df570f4252288beae51d2111bbfbbd1016aa6eae9d793dfae3f46f0ff8a47",
+    "subtitle_cue_range": [
+      257,
+      326
+    ],
+    "subtitle_cues_read": 70,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP10-T0258",
+      "AP10-T0259",
+      "AP10-T0261",
+      "AP10-T0264",
+      "AP10-T0265",
+      "AP10-T0271",
+      "AP10-T0272",
+      "AP10-T0279",
+      "AP10-T0284",
+      "AP10-T0285",
+      "AP10-T0291",
+      "AP10-T0292",
+      "AP10-T0296",
+      "AP10-T0297",
+      "AP10-T0298",
+      "AP10-T0320",
+      "AP10-T0321"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP10-F0820",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0820.jpg",
+        "sha256": "0cecc4d53d11949c3caf6bef5fd2fe3f8269226a6927defcd4ed0e36dbe122c2",
+        "video_time_ms": 820019,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "看涨Breaker示意先破红色旧低，后大绿棒上穿相关旧高并回测；风险灰框在下、蓝框在上，无行情身份或精确价格。"
+      },
+      {
+        "id": "AP10-F0870",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0870.jpg",
+        "sha256": "81a29257c4088d6c03253d8988c13c52b3f321299419785befc4be92690c2e93",
+        "video_time_ms": 870002,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "看涨Mitigation示意更高低后上行，红色前低未再被跌破；没有配对市场画面，不能独立认证SMT。"
+      },
+      {
+        "id": "AP10-F0940",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0940.jpg",
+        "sha256": "95916812bcaf55cef7a4ba05ee0505faa28bf7f2bccf4b7098b150a97da412a1",
+        "video_time_ms": 940006,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "FVG示意构成区间的三根为绿棒，之后红棒回撤；图只能支持该对象几何，不证明所有FVG必须三阳或真实卖方缺席。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "本case完整cue逐条读取，实际看所列原尺寸既有关键帧；非连续播放、原音认证或逐句精确同步。"
+  },
+  "context": [
+    "先有下方A到上方B的完整论点，再研究Breaker、Mitigation或BISI参与；不是将看跌图翻转即成交易。",
+    "较低低与更高低区分结构，但相关市场/TOI/位移依赖不由单图满足。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP10-F0820",
+      "observation": "看涨Breaker示意先破红色旧低，后大绿棒上穿相关旧高并回测；风险灰框在下、蓝框在上，无行情身份或精确价格。"
+    },
+    {
+      "frame_id": "AP10-F0870",
+      "observation": "看涨Mitigation示意更高低后上行，红色前低未再被跌破；没有配对市场画面，不能独立认证SMT。"
+    },
+    {
+      "frame_id": "AP10-F0940",
+      "observation": "FVG示意构成区间的三根为绿棒，之后红棒回撤；图只能支持该对象几何，不证明所有FVG必须三阳或真实卖方缺席。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "先有下方A到上方B的完整论点，再研究Breaker、Mitigation或BISI参与；不是将看跌图翻转即成交易。",
+      "较低低与更高低区分结构，但相关市场/TOI/位移依赖不由单图满足。"
+    ],
+    "hindsight_separation": "教学示意/事后图完整路径与当前事实分开；没有原始OHLC或标注时点，不能由右侧结果生成事前参与。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        257,
+        277
+      ],
+      "claim": "Breaker更低低之后越过促成下行的旧高/阳线，再回测为潜在买点；反转低下SL是该示意结构选择，不是所有策略统一最优。"
+    },
+    {
+      "cue_range": [
+        278,
+        299
+      ],
+      "claim": "Mitigation更高低，与相关市场Breaker可形成作者SMT解释；SMT只是确认，仍在TOI内等待上位移，不能跳过POI/原论点。"
+    },
+    {
+      "cue_range": [
+        300,
+        326
+      ],
+      "claim": "看涨三棒边界为第一根高至第三根低，回测BISI为候选；多相关失衡存在时看完整层级，最低失衡选择和Breakaway/BPR继续依完整后续知识。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "反转序列、相关旧高和失衡边界均须有原始事实与形成时间；三棒未完成不可预知其几何。",
+    "TOI、适用配对及后续位移继续核查，不用示意局部形状替代。"
+  ],
+  "invalidation_and_management": [
+    "POI/方向/时间或确认缺失时镜像外形不构成完整计划。",
+    "相关区未按预期支撑或原结构被反向位移损害时重评，不能因BISI存在就持有。",
+    "源中的反转低/第一棒低/最低相关失衡是不同语境的参考，不统一成程序自动SL。",
+    "没有实际跳空/成交/费用或最优性保证，不能用更宽层级无限放宽已定风险。"
+  ],
+  "transferable_conditions": [
+    "从同一证据顺序解释看涨工具，保留各自形成原因和依赖。",
+    "将客观三棒几何与专业位置价值、订单机制和执行安全分别处理。"
+  ],
+  "no_chart_fact_requirements": [
+    "原市场/周期/来源、cutoff、原POI/DOL及相关结构形成的原始factID和最早可知时间。",
+    "三棒几何在完成后可复算，但关键性、位置价值、回测确认和失效层级归LLM，不由程序命名。",
+    "相同论点多个相关区间的上下层级、配对同尺度同步数据、剩余空间与实际保护/费用状态分别提供。"
+  ],
+  "unrecoverable_from_source": [
+    "示意无市场OHLC、配对同步数据、事前标注或订单；不认证三阳为普遍条件。",
+    "相关最低失衡选择、Breakaway/BPR与激进失效未由本段闭合。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_ap10_audit_ids": [
+      "AP10-X01",
+      "AP10-X02",
+      "AP10-X03",
+      "AP10-X04",
+      "AP10-X05",
+      "AP10-X90",
+      "AP10-X91"
+    ],
+    "scope_audit_ids": [
+      "AP10-X01",
+      "AP10-X02",
+      "AP10-X03",
+      "AP10-X04",
+      "AP10-X05"
+    ],
+    "timing_audit_ids": [
+      "AP10-X90",
+      "AP10-X91"
+    ],
+    "no_status_upgrade": "AP10-X01只校522/536秒C02具体SIBI对象，不全库CB替换；本批不恢复旧误词、不补BPR算法。X02保留绿棒示意非普遍必要条件；X03/X04分别保留具体跨周期与非唯一锚语境，不混入本例阈值。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "三根绿棒形成相似区间，但缺背景/POI和目标。",
+      "reasoning_effect": "不能由颜色及几何单独买入。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "相关市场确认出现，却没有原TOI/所需上位移。",
+      "reasoning_effect": "不能只因SMT就提前参与。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把所有绿棒序列判BISI，不以任何破低/破高直接抄底。",
+    "不把FVG视必回补或结构重合当机械加分；不跳过SMT/时间/位移前提。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

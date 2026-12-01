@@ -1,0 +1,41 @@
+{
+  "all_cues_read": true,
+  "cue_count": 556,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    95,
+    270,
+    325,
+    455,
+    615,
+    710,
+    755,
+    835,
+    885,
+    965,
+    990,
+    1100,
+    1145,
+    1185,
+    1255,
+    1340,
+    1385,
+    1430,
+    1520,
+    1580,
+    1630,
+    1670
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "首cue超界、小数分位不明；未听原音，不认证原片等价。",
+    "字幕名无YouTube ID，视频名ID只为本地关联。",
+    "所有裁图缺完整市场/日期/周期，不能作成交或回测样本。",
+    "PD arrays必按序、必须回补与机构行为是作者强主张；保留突破缺口开启及Breaker无需再回测的例外。",
+    "CSD穿开盘与保守越高低分层，不补统一收盘规则；巨大OB大小阈值、BPR、突破缺口待后课。"
+  ]
+}

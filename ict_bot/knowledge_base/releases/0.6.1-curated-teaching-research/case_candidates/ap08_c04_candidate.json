@@ -1,0 +1,205 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP08-C04-NOCHART-20261030",
+  "title": "同一小周期的连续高点分歧不算多份独立空头机会",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP08-C04",
+  "source_case_sha256": "708e55bb8832d687a56cdfcfa28088cddc62b124cc83d14b083c29d6052d00c4",
+  "source_family": "AP08-bear-ltf",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP08-K08"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP08-K02",
+    "AP07-K02"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP07-K02",
+    "AP08-K02",
+    "AP08-K08"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP07-K02": "a6054d9d83560d40c87c3f402de514cf9fc699ce26c9fda3d60b21f017356c9f",
+    "AP08-K02": "ffb9dedf65ffe3aa2e32e3170ead89ac4058aba6329b4ca33ba3c0dcc8825953",
+    "AP08-K08": "84b492f6e097c087721ae5ce056bf0a2f5d75b5bfbc3e9328d9062fe860d1f02"
+  },
+  "source_review": {
+    "video_id": "AP08-VIDEO-LOCAL",
+    "video_sha256": "66ecb809279e719f4f0d26ddc8aa91eaf653c53ebb662dd3827bb0e0a54fb791",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP08-SUB-ZH",
+    "subtitle_source_sha256": "ead46e405ea6e88416e187e078edc9bb6f3938abef209cf178ab9c1bbf93d245",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap08/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap08/transcript_index.jsonl",
+    "subtitle_index_sha256": "a2557555f0c23aa06acc95a92643f48a063b901b1f134d599a7581601b7b2395",
+    "subtitle_cue_range": [
+      124,
+      137
+    ],
+    "subtitle_cues_read": 14,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP08-T0135",
+      "AP08-T0136"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP08-F0360",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap08/frames/f0360.jpg",
+        "sha256": "b6cb9747e0dbd2cf81cd15cadc930107546563c08a8b0f4bbae80517b3bfb586",
+        "video_time_ms": 360026,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP08 all 297 translated cues, all 15 current effective unit bodies/conditions/limits/misuse and six audits; viewed nine original frames of the six new cases. Published C03 context retained but its frames not newly reviewed in this round. No original audio/continuous video or prior correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "360秒NQ红线高点多次上越、ES相应红线未越；同段高点共有窗口/背景。"
+  ],
+  "observed_source_sequence": [
+    "先形成局部高点",
+    "NQ多次越高而ES保持线下",
+    "之后下行，作者作为既有高点预期确认"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        124,
+        137
+      ],
+      "claim": "作者在已预期摆动高点的前提下，用NQ多次更高高和ES未越高支持买向卖的变化。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "已有摆动高/POI预期才使差异有用，不是detector找到背离再倒造背景。",
+    "多次高点来自同一序列，不把次数加成独立概率或多笔入场。"
+  ],
+  "invalidation_and_management": [
+    "分歧不补全部转向确认/失效，后续相反结构出现仍需更新。"
+  ],
+  "transferable_conditions": [
+    "已有摆动高/POI预期才使差异有用，不是detector找到背离再倒造背景。",
+    "多次高点来自同一序列，不把次数加成独立概率或多笔入场。",
+    "分歧不补全部转向确认/失效，后续相反结构出现仍需更新。"
+  ],
+  "no_chart_fact_requirements": [
+    "对应窗口和两个高点对象、真实同步已收盘事实/最早可知时间、当前转向及目标/保护依据。"
+  ],
+  "unrecoverable_from_source": [
+    "同一序列多高点不重复作独立交易样本。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP07-X01",
+      "AP07-X02",
+      "AP07-X03",
+      "AP07-X04",
+      "AP07-X91",
+      "AP08-X01",
+      "AP08-X02",
+      "AP08-X03",
+      "AP08-X04",
+      "AP08-X90",
+      "AP08-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP08现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把同一小周期内NQ连续新高/ES未越计成多次独立确认和多笔交易。",
+      "reasoning_effect": "共享序列不成为独立概率；仍要原高点预期和后续结构。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将任何NQ新高ES未新高写成自动卖出，不虚构统计权重。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "existing_program_time_target_background_and_confirmation_only_scope",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 297,
+    "actual_case_cue_range": [
+      124,
+      137
+    ],
+    "actual_case_cue_count": 14,
+    "actual_viewed_frame_ids": [
+      "AP08-F0360"
+    ],
+    "scope": "independent_full_lesson_cues_15_effective_units_selected_complete_dependencies_current_audits_and_9_assigned_case_original_frames_C03_released_case_frames_not_reread",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

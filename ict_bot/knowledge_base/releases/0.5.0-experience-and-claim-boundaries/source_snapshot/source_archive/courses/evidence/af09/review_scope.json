@@ -1,0 +1,125 @@
+{
+  "all_cues_read": true,
+  "cue_count": 795,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    175,
+    240,
+    300,
+    620,
+    720,
+    850,
+    1030,
+    1200,
+    1260,
+    1380,
+    1500,
+    1620,
+    1730,
+    1980,
+    2100,
+    2240,
+    2460,
+    2520,
+    2700
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音；部分时间无字幕的执行录像只核概览和选取帧，未逐帧认证每次操作。",
+    "图中NQ/ES及作者星期存在日期不一致，保留为教学SMT主张，不升级为同步市场事实。",
+    "影片没有可审计订单账、完整入出场成交、账户规模、费用、所有亏损及收益分布。",
+    "cue795时间超片长；毫秒与剪辑空档不猜改。",
+    "音乐字幕487—513与课程教学分开，未作交易知识提取；模型细节后续可关联但不造未来ID。",
+    "无字幕执行片段已按范围和中段另记；不等于该范围全部教学或音频已核。"
+  ],
+  "production_history": [
+    "前制作Agent已分块阅读并看本集概览/关键帧；AF06—09主稿保存于af06/author_editorials.py，接续沿用其知识与案例。",
+    "接续审校Agent再次分块读完本集全部transcript.full.md、实际查看全部接触表、重新查看本集所列关键原尺寸图；AF10正文由接续Agent完成。"
+  ],
+  "continuation_all_cues_read": true,
+  "continuation_full_resolution_frames_viewed_seconds": [
+    175,
+    240,
+    300,
+    620,
+    720,
+    850,
+    1030,
+    1200,
+    1260,
+    1380,
+    1500,
+    1620,
+    1730,
+    1980,
+    2100,
+    2240,
+    2460,
+    2520,
+    2700
+  ],
+  "original_equivalence_certified": false,
+  "subtitle_gap_review": [
+    {
+      "start_seconds": 133.64,
+      "end_seconds": 217.592,
+      "bracketing_cues": [
+        51,
+        52
+      ],
+      "frames": [
+        175
+      ],
+      "visible": "NQM2024 1M标25/3/2024；Breakaway Gap、Leave Unfilled、IOFED、Buyside及订单样式标记。",
+      "audio_checked": false,
+      "limitation": "仅核概览及选取中段，未听音，不能把字幕空档认证为静默，亦未逐帧审计交易。"
+    },
+    {
+      "start_seconds": 724.184,
+      "end_seconds": 976.988,
+      "bracketing_cues": [
+        225,
+        226
+      ],
+      "frames": [
+        850
+      ],
+      "visible": "NQM2024 1M标26/3/2024；10:04/10:20高点、灰色比例框、09:30与Midnight开盘线、空头订单样式标记。",
+      "audio_checked": false,
+      "limitation": "仅核概览及选取中段，未听音，不能把字幕空档认证为静默，亦未逐帧审计交易。"
+    },
+    {
+      "start_seconds": 1701.612,
+      "end_seconds": 1760.043,
+      "bracketing_cues": [
+        486,
+        487
+      ],
+      "frames": [
+        1730
+      ],
+      "visible": "NQM2024 1M标27/3/2024；14:30附近转下、Sellside、蓝色水平与空头订单样式标记。",
+      "audio_checked": false,
+      "limitation": "仅核概览及选取中段，未听音，不能把字幕空档认证为静默，亦未逐帧审计交易。"
+    },
+    {
+      "start_seconds": 2139.537,
+      "end_seconds": 2337.217,
+      "bracketing_cues": [
+        617,
+        618
+      ],
+      "frames": [
+        2240
+      ],
+      "visible": "NQM2024 1M标28/3/2024；14:45后上行、IOFED、午夜/09:30开盘线及目标标记。",
+      "audio_checked": false,
+      "limitation": "仅核概览及选取中段，未听音，不能把字幕空档认证为静默，亦未逐帧审计交易。"
+    }
+  ]
+}

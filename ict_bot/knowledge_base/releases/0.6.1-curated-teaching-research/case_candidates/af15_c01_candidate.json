@@ -1,0 +1,239 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF15-C01-NOCHART-20261029",
+  "title": "记录转折事实与解释分开，时段序列是假设而不是每日时间信号",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF15-C01",
+  "source_case_sha256": "eb8c2ca2739047f594755cd6bc984b42a8cef12438217ba7da495acba6c36eda",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF15-K01",
+    "AF15-K02",
+    "AF15-K03",
+    "AF15-K04",
+    "AF15-K05",
+    "AF15-K06"
+  ],
+  "requires_unit_ids": [
+    "AF15-K01",
+    "AF15-K02",
+    "AF15-K03",
+    "AF15-K04",
+    "AF15-K05",
+    "AF15-K06"
+  ],
+  "source_unit_sha256": {
+    "AF15-K01": "73bed701a0d2275ab2856b98e7a6018022d287b5f7b078f097de2bbc24632fe9",
+    "AF15-K02": "f517fe0480512ed7540df088064e77212a7bcc08748e9a865f2b96678257b127",
+    "AF15-K03": "553e9ead5931268ae90c488c69d826fe2b513409bd7e84a864960347862c1339",
+    "AF15-K04": "a2dffbba7c619cffacf0b7a1f96e3e89ae75e536b63b1ea7f9e1d97301d99fb1",
+    "AF15-K05": "f0a072a91c0b1fad8304f23b51bb6e70f2d909a004413c7f6c6370f8947af299",
+    "AF15-K06": "4d1dea2dd928ed1bc185a32fdb4c3784fa170c9a56ca2edb21ee5491e422a94b"
+  },
+  "source_review": {
+    "video_id": "AF15-VIDEO-LOCAL",
+    "video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+    "subtitle_source_id": "AF15-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af15/transcript_index.jsonl",
+    "subtitle_index_sha256": "6ae50275a7da7a45a1f057fb06bf424406028567bea43937bfeedd4c38a7fadb",
+    "subtitle_cue_range": [
+      12,
+      148
+    ],
+    "subtitle_cues_read": 137,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF15-T0012",
+      "AF15-T0022",
+      "AF15-T0023",
+      "AF15-T0027",
+      "AF15-T0030",
+      "AF15-T0031",
+      "AF15-T0038",
+      "AF15-T0050",
+      "AF15-T0054",
+      "AF15-T0059",
+      "AF15-T0060",
+      "AF15-T0061",
+      "AF15-T0062",
+      "AF15-T0063",
+      "AF15-T0065",
+      "AF15-T0066",
+      "AF15-T0069",
+      "AF15-T0070",
+      "AF15-T0074",
+      "AF15-T0075",
+      "AF15-T0083",
+      "AF15-T0084",
+      "AF15-T0087",
+      "AF15-T0088",
+      "AF15-T0090",
+      "AF15-T0091",
+      "AF15-T0092",
+      "AF15-T0100",
+      "AF15-T0101",
+      "AF15-T0104",
+      "AF15-T0105",
+      "AF15-T0111",
+      "AF15-T0115",
+      "AF15-T0120",
+      "AF15-T0121",
+      "AF15-T0126",
+      "AF15-T0127",
+      "AF15-T0137",
+      "AF15-T0138",
+      "AF15-T0143",
+      "AF15-T0147",
+      "AF15-T0148"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF15-F0060",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f0060.jpg",
+        "sha256": "7a466ca4a5542d1a7d345dab1c353c56f2012a372a2e4bf6386d10778d59ea0f",
+        "video_time_ms": 60000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "实际可读完整论坛问题，比较数据驱动与ICT裁量、询问有用data points；属于提问，不是已核交易数据。"
+      },
+      {
+        "id": "AF15-F0300",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f0300.jpg",
+        "sha256": "aaab537a2b8d075d155f93bac3ed45c3f0bd9056b20cf101ba50ea3425cb7bc7",
+        "video_time_ms": 300000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Logging Data横轴展示Morning 7—8:30/8:30—10/10—11:30、Afternoon含Lunch11:30—13、13—14:30、14:30—16；图未给完整时区/DST政策，没有价格路径。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读取本case全部cue并查看所列原尺寸关键帧；不是连续播放、原音核验或逐句精确同步。"
+  },
+  "context": [
+    "论坛提问者询问裁量模型如何客观采集数据；提问内容和作者回答分别保存，不把DR/Capt Matt等比较当作者证明。",
+    "记录前时段如何交付及当前如何反应，属于研究素材组织；不是已有统计优势或自动极值算法。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF15-F0060",
+      "observation": "实际可读完整论坛问题，比较数据驱动与ICT裁量、询问有用data points；属于提问，不是已核交易数据。"
+    },
+    {
+      "frame_id": "AF15-F0300",
+      "observation": "Logging Data横轴展示Morning 7—8:30/8:30—10/10—11:30、Afternoon含Lunch11:30—13、13—14:30、14:30—16；图未给完整时区/DST政策，没有价格路径。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "论坛提问者询问裁量模型如何客观采集数据；提问内容和作者回答分别保存，不把DR/Capt Matt等比较当作者证明。",
+      "记录前时段如何交付及当前如何反应，属于研究素材组织；不是已有统计优势或自动极值算法。"
+    ],
+    "hindsight_separation": "本批为教学问答/线图/清单，完整路径或未来阶段仅供解释；没有原始行情及标注时点，不能变事前市场事实。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        12,
+        27
+      ],
+      "claim": "论坛问题请求可记录数据而不只是常见图形；问答不是已证明完整的软件定义。"
+    },
+    {
+      "cue_range": [
+        28,
+        91
+      ],
+      "claim": "可记录精确转折价、触及哪些HTF POI和当时因素，再记录前时段与本时段的扩张、回撤或延续关系；事实和为什么转折的解释分开。"
+    },
+    {
+      "cue_range": [
+        92,
+        132
+      ],
+      "claim": "三周期盘整/扩张/反转及AM3扫AM2低再向AM2高、PM2扫午餐低为有背景的条件示例；不是日历自动给方向。"
+    },
+    {
+      "cue_range": [
+        133,
+        148
+      ],
+      "claim": "记录转折时间以研究分布；课中未提供完整样本和已校准高概率窗口。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "保存市场/数据源、时间、所选参照及转折观察事实，之后另写原因假设。",
+    "比较前时段与当前反应，记录条件未出现和没有反转的情况。",
+    "有TOI但没有触达相关POI或确认，不从时间表制造交易。"
+  ],
+  "invalidation_and_management": [
+    "缺少相关POI触达、HTF背景或随后反转证据时，示例交易假设未成立。",
+    "不同市场/时区/日历的相同钟点不能直接视为同一条件。",
+    "本例是研究记录方法，不生成持仓管理、风险比例或交易次数规则。",
+    "不从仅收集成功转折的时间推出运行调度或概率。"
+  ],
+  "transferable_conditions": [
+    "把可复算价格/时间、形成过程、模型解释和事后结果分别存储。",
+    "阶段及相关性判断仍由LLM结合背景，程序不因90分钟编号自动贴AMD。"
+  ],
+  "no_chart_fact_requirements": [
+    "来源/市场/尺度/时区和实际cutoff明确；前周期与当前周期已知窗口分别可查。",
+    "所选POI/DOL/重要高低的原始事实ID、形成原因及最早可知时间，不由程序自动命名。",
+    "有关结构/阶段的LLM解释、竞争假设、反证、未知及后续结果分开；代码只测时间、几何和引用。"
+  ],
+  "unrecoverable_from_source": [
+    "无真实市场、OHLC、独立样本数、账户或订单；没有唯一转折确认算法。",
+    "课程时间表的完整时区/DST未给，不能直接外推OKX观察窗口。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_af15_audit_ids": [
+      "AF15-X01",
+      "AF15-X02",
+      "AF15-X03",
+      "AF15-X04",
+      "AF15-X05",
+      "AF15-X06",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "timing_audit_ids": [
+      "AF15-X01",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "no_status_upgrade": "图无精确轴或原词时不补定义；当前修订与依赖争议保持，新候选不关闭未决。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只有时间进入AM3，缺少预期背景/POI触达和反转。",
+      "reasoning_effect": "不能按时段编号自动参与。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只保存成功反转时刻、删除无反转日。",
+      "reasoning_effect": "这种记录不足以支持未来高概率窗口。"
+    }
+  ],
+  "excluded_inferences": [
+    "不能把第1/2/3周期硬编码为盘整/扩张/反转。",
+    "不把提问或作者举例当统计证据，不以成功图估计总体概率。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

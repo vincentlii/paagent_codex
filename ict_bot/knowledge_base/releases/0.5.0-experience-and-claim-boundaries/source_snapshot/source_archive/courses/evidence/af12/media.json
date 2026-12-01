@@ -1,0 +1,21 @@
+{
+  "episode": 12,
+  "video_name": "【宙斯2024】 12 · 算法基础 12 · 交易管理 [2025-11-19 mPCAuq5yy1E].mp4",
+  "subtitle_name": "【宙斯2024】 12 · 算法基础 12 · 交易管理 [2025-11-19 mPCAuq5yy1E].srt",
+  "video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+  "subtitle_sha256": "0dc2c6225ad5af980460b8b139968b6d627e0ccc928f74471aa40fbcdb12fe8e",
+  "video_bytes": 30463386,
+  "subtitle_bytes": 43422,
+  "duration_ms": 1709340,
+  "fps": 24.0,
+  "cue_count": 608,
+  "invalid_cues": [
+    2,
+    3,
+    5
+  ],
+  "ambiguous_fraction_cues": 217,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF14-C03-NOCHART-20261030",
+  "title": "假设连赢风险递增有上下限，利润回吐修辞不替代原表",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "hypothetical_capital_policy_not_empirical_trade",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF14-C03",
+  "source_case_sha256": "f5de754ed783ad62c04577ca461677c0592f4fde175c1e9e36dbd27da811a864",
+  "source_family": "AF14-AGGRESSIVE-HYPOTHETICAL",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF14-K14",
+    "AF14-K15"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF14-K01",
+    "AF14-K08",
+    "AF14-K14",
+    "AF14-K15"
+  ],
+  "source_unit_sha256": {
+    "AF14-K01": "c0e735c917298a5eed97ac1ffaf2ea62a5facf9e97a2e8ae05c9ac9918593942",
+    "AF14-K08": "b85ddd7164e78625fdde7d48cd2fcaa5800d909bca808201bf2bdd25242d2b14",
+    "AF14-K14": "ae2a617b2d0ecd0c5115bb271d63a9c61024ce59460b45d97761a5ecb86c93b0",
+    "AF14-K15": "5f95420c5f75776f1fbae49a454b2757a0b75204a9568c24bf47d721f5f73cf6"
+  },
+  "source_review": {
+    "video_id": "AF14-VIDEO-LOCAL",
+    "video_sha256": "5b9a6006ed3584b3e915b4202c832c014689ac87306bbffc5d4e0e253dbcfa9f",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF14-SUB-ZH",
+    "subtitle_source_sha256": "2a61387cc29086f65bc482a3f1f7d8782abd95ac4678e76b304a436b665312cb",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af14/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af14/transcript_index.jsonl",
+    "subtitle_index_sha256": "40ce10c4446256f5f0fb731cbd06b45aff4c1417162cfa9cd2f29d3f4df21a74",
+    "subtitle_cue_range": [
+      342,
+      400
+    ],
+    "subtitle_cues_read": 59,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF14-T0344",
+      "AF14-T0345",
+      "AF14-T0364",
+      "AF14-T0365",
+      "AF14-T0366",
+      "AF14-T0378",
+      "AF14-T0379",
+      "AF14-T0389",
+      "AF14-T0391",
+      "AF14-T0392",
+      "AF14-T0399",
+      "AF14-T0400"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF14-F0960",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af14/frames/f0960.jpg",
+        "sha256": "c71cd70c1a03c81a2edecf7c2c8cf21c404837525d62dbbd17984da47a41ece4",
+        "video_time_ms": 960000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF14-F1020",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af14/frames/f1020.jpg",
+        "sha256": "cc0ad971de3c51d712b027383494b7884aab4d521c1277a7eb0f6c71b72d5cf1",
+        "video_time_ms": 1020000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF14 case cues342–400 and full current prerequisite units/audits, and viewed AF14-F0960/F1020 original-resolution. Independent review is recorded separately; no claim of whole AF14 lesson or original-audio review."
+  },
+  "context_and_object_identity": [
+    "960秒原表十笔风险为0.5/1/1.5/1/0.5/1/1.5/1.5/1/1.5%，结果W/W/L/L/W/W/W/L/W/L。",
+    "1020秒Return依次+1/+2/-1.5/-1/+1/+2/+3/-1.5/+2/-1.5%，曲线注明Hypothetical example。"
+  ],
+  "observed_source_sequence": [
+    "两赢后提高到1.5%，随后两亏逐级降低。",
+    "连续三赢使曲线上升，仍受1.5%上限。",
+    "后续亏后及时降低，不把风险永久留最高。"
+  ],
+  "author_interpretation_basis": "研究者按cue定位转述，不冒充逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        342,
+        375
+      ],
+      "claim": "研究者转述：此例赢后提高下一笔风险、亏后降低，并在0.5—1.5%示范上下限内；第七笔赢后仍不超过1.5。"
+    },
+    {
+      "cue_range": [
+        376,
+        400
+      ],
+      "claim": "研究者转述：作者以所选连胜说明顺利期可能放大增长，并强调亏后降风险；口述全部回吐与图示残余并存，只面向有经验者考虑。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "这十笔是人为假设，固定1:2演算用于解释风格，不是策略实测、账户收益或胜率。",
+    "示例的赢/亏序列事后已给定；连赢并不自动证明下一笔与市场同步或可提高风险。",
+    "AF14的档位法与AP12回撤修复、Prop额度及利润循环分别保存，不拼成唯一作者资金算法。"
+  ],
+  "invalidation_and_management": [
+    "图表上下限与步长只对本示例成立，不作为bot默认风险/杠杆或自动加仓规则。",
+    "真实风险政策需另有分母、账本、费用和恢复口径；资金数学不能移动原结构失效以凑收益。",
+    "利润不是免费风险，连续亏损后继续保留最大档同样放大损失；不由好看曲线证明更安全。",
+    "提高的是假设下一笔风险，不授权向已有亏损/盈利持仓加仓；不由作者与市场同步的自述创造概率。"
+  ],
+  "transferable_conditions": [
+    "这十笔是人为假设，固定1:2演算用于解释风格，不是策略实测、账户收益或胜率。",
+    "示例的赢/亏序列事后已给定；连赢并不自动证明下一笔与市场同步或可提高风险。",
+    "AF14的档位法与AP12回撤修复、Prop额度及利润循环分别保存，不拼成唯一作者资金算法。"
+  ],
+  "no_chart_fact_requirements": [
+    "明确原计划、所选A/B或资金政策对象、形成与最早可知时间；实际保护与状态版本另列。",
+    "当前事实、专业意见、作者教育和项目应用政策分层，不靠寻找相似图表产生交易。",
+    "代码只计算指定价格/资金关系和执行安全，LLM解释市场意义；人类心理内容不伪装成程序测量。"
+  ],
+  "unrecoverable_from_source": [
+    "本课未给复利权益基准、真实费用或样本外数据，各方案也不是同结果序列对照。",
+    "AF14-X05保留全部/大部分利润回吐修辞与图示仍为正的差别；不改原表或据此评策略收益。",
+    "无真实账户/订单/成本与事前cutoff/annotation_known_at，不作因果交易或收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF14-X01",
+      "AF14-X02",
+      "AF14-X03",
+      "AF14-X04",
+      "AF14-X05",
+      "AF14-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF14-X05"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "全部既有审计和未决保持，本轮没有原音补证或关闭主张。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "在风险已提升到1.5%后没有继续三连赢，而是连续亏损。",
+      "reasoning_effect": "损失会放大；该表不能提供连胜概率或优越性证明。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把第七笔盈利继续加到2%。",
+      "reasoning_effect": "违反该例明确最高1.5的范围，不能叫原方案。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把教学建议/假设序列变已启用执行政策。",
+    "不由事后结果证明原退出对错或校准盈利概率。",
+    "不新增代码专业判断、固定风险或自动仓位/加仓。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "4f3128db17b1647770e3ab427ea302adba0f1b463b60ad4e2a3ff3f30242b248",
+    "actual_case_cue_range": [
+      342,
+      400
+    ],
+    "actual_case_cue_count": 59,
+    "actual_viewed_frame_ids": [
+      "AF14-F0960",
+      "AF14-F1020"
+    ],
+    "actual_scope": "independent_full_case_caption_current_effective_dependency_and_audit_review_all_case_original_resolution_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "十笔固定1:2是人为演算，0.5—1.5%及0.5个百分点步长限本例，下一笔风险非对已持仓自动加仓。",
+      "X05口述回吐与第4笔后残余正值并列，不能与AP12恢复/利润循环拼成算法；不作实测业绩。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "非真实市场/账户事前样本；完整图路或预设十笔结果不能倒填较早信息或认证真实收益。"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "date": "2026-10-31",
+  "findings_fixed": [
+    {
+      "id": "APP-PROFILE-01",
+      "problem": "Main-thread initial manually authored concept navigation used several mismatched numeric IDs.",
+      "scope": "Only new audit profile concept discovery, never old teaching or a market gate.",
+      "cause": "Concept numbers were not checked against actual titles when initial profile was authored.",
+      "fix": "Read actual20concept definitions and map exact topic-specific references; ICT reviewer to recheck final mapping.",
+      "prior_profile_file_sha256": "ba87148b51112e1b290f3007ae1819c6a9f3ac683286a64ec6774f8958b2b4af",
+      "changes": [
+        {
+          "profile_id": "background",
+          "prior_concept_discovery_ids": [
+            "ICT-C01",
+            "ICT-C02",
+            "ICT-C03"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C01",
+            "ICT-C02",
+            "ICT-C03",
+            "ICT-C19"
+          ]
+        },
+        {
+          "profile_id": "orderflow_dol",
+          "prior_concept_discovery_ids": [
+            "ICT-C01",
+            "ICT-C03",
+            "ICT-C11"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C01",
+            "ICT-C02",
+            "ICT-C06",
+            "ICT-C16"
+          ]
+        },
+        {
+          "profile_id": "poi",
+          "prior_concept_discovery_ids": [
+            "ICT-C04",
+            "ICT-C05",
+            "ICT-C06"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C05",
+            "ICT-C06",
+            "ICT-C07",
+            "ICT-C08"
+          ]
+        },
+        {
+          "profile_id": "structure_confirmation",
+          "prior_concept_discovery_ids": [
+            "ICT-C07",
+            "ICT-C08",
+            "ICT-C09",
+            "ICT-C10"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C07",
+            "ICT-C08",
+            "ICT-C09",
+            "ICT-C10",
+            "ICT-C17"
+          ]
+        },
+        {
+          "profile_id": "time_cycles",
+          "prior_concept_discovery_ids": [
+            "ICT-C02",
+            "ICT-C04",
+            "ICT-C16"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C01",
+            "ICT-C03",
+            "ICT-C04"
+          ]
+        },
+        {
+          "profile_id": "range",
+          "prior_concept_discovery_ids": [
+            "ICT-C11",
+            "ICT-C12",
+            "ICT-C15"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C03",
+            "ICT-C05",
+            "ICT-C06"
+          ]
+        },
+        {
+          "profile_id": "entry",
+          "prior_concept_discovery_ids": [
+            "ICT-C07",
+            "ICT-C08",
+            "ICT-C09",
+            "ICT-C10",
+            "ICT-C13",
+            "ICT-C17"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C02",
+            "ICT-C06",
+            "ICT-C09",
+            "ICT-C10",
+            "ICT-C11",
+            "ICT-C12",
+            "ICT-C13",
+            "ICT-C17"
+          ]
+        },
+        {
+          "profile_id": "invalidation",
+          "prior_concept_discovery_ids": [
+            "ICT-C13",
+            "ICT-C14"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C07",
+            "ICT-C10",
+            "ICT-C12",
+            "ICT-C15"
+          ]
+        },
+        {
+          "profile_id": "management",
+          "prior_concept_discovery_ids": [
+            "ICT-C13",
+            "ICT-C14",
+            "ICT-C17"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C12",
+            "ICT-C13",
+            "ICT-C14",
+            "ICT-C15",
+            "ICT-C16"
+          ]
+        },
+        {
+          "profile_id": "risk",
+          "prior_concept_discovery_ids": [
+            "ICT-C13",
+            "ICT-C14",
+            "ICT-C18"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C11",
+            "ICT-C12",
+            "ICT-C13",
+            "ICT-C14"
+          ]
+        },
+        {
+          "profile_id": "capital",
+          "prior_concept_discovery_ids": [
+            "ICT-C18",
+            "ICT-C19"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C13",
+            "ICT-C14"
+          ]
+        },
+        {
+          "profile_id": "psychology",
+          "prior_concept_discovery_ids": [
+            "ICT-C19",
+            "ICT-C20"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C18",
+            "ICT-C19",
+            "ICT-C20"
+          ]
+        },
+        {
+          "profile_id": "process",
+          "prior_concept_discovery_ids": [
+            "ICT-C19",
+            "ICT-C20"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C17",
+            "ICT-C18",
+            "ICT-C19",
+            "ICT-C20"
+          ]
+        },
+        {
+          "profile_id": "evidence_limits",
+          "prior_concept_discovery_ids": [
+            "ICT-C20"
+          ],
+          "corrected_concept_discovery_ids": [
+            "ICT-C19",
+            "ICT-C20"
+          ]
+        }
+      ]
+    }
+  ],
+  "old_sources_modified": false,
+  "first_answers_repeated": false
+}

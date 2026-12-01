@@ -1,0 +1,23 @@
+{
+  "all_cues_read": true,
+  "cue_count": 581,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    260,
+    510,
+    870,
+    1210,
+    1510
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音，未认证本地转载与官方完整原片等价。",
+    "分数位宽度不规范保留原cue，不全局修时码。",
+    "CB/ROECB及亚洲结束时点仍未决。",
+    "事前回顾、新闻历史、Notion/指标资源未外查；无真实成交、统计收益或完整入场协议。"
+  ]
+}

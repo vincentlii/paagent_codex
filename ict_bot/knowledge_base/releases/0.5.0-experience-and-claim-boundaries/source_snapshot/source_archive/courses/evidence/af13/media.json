@@ -1,0 +1,19 @@
+{
+  "episode": 13,
+  "video_name": "【宙斯2024】 13 · 算法基础 13 · 心理学 [2025-11-20 JmUK4JQ1FqA].mp4",
+  "subtitle_name": "【宙斯2024】 13 · 算法基础 13 · 心理学 [2025-11-20 JmUK4JQ1FqA].srt",
+  "video_sha256": "869b3180b38f97443ed14c273c7722ba392844b572733318e6f777a5db407817",
+  "subtitle_sha256": "98f414170f0a8f7e85202aa080a83158c4482ec050ac47f43d01d9695fbf0405",
+  "video_bytes": 67162846,
+  "subtitle_bytes": 56633,
+  "duration_ms": 2019710,
+  "fps": 24.0,
+  "cue_count": 783,
+  "invalid_cues": [
+    783
+  ],
+  "ambiguous_fraction_cues": 258,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

@@ -1,0 +1,19 @@
+{
+  "episode": 9,
+  "video_name": "【宙斯2024】 9 · 算法基础 9 · 实盘执行 [2025-11-18 aRtSlL6goQs].mp4",
+  "subtitle_name": "【宙斯2024】 9 · 算法基础 9 · 实盘执行 [2025-11-18 aRtSlL6goQs].srt",
+  "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+  "subtitle_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+  "video_bytes": 66010881,
+  "subtitle_bytes": 56878,
+  "duration_ms": 2857210,
+  "fps": 24.0,
+  "cue_count": 795,
+  "invalid_cues": [
+    795
+  ],
+  "ambiguous_fraction_cues": 281,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

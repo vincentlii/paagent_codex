@@ -1,0 +1,214 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP07-C06-NOCHART-20261030",
+  "title": "下午先下后反的多方位置须有POI和配对事实，当前90高不能换任意远高",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP07-C06",
+  "source_case_sha256": "b4be02423701683215b89d3b14b00e5e492eb5308f6b62fea280632ad8e786e7",
+  "source_family": "AP07-pm-bull",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP07-K16"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP07-K01",
+    "AP07-K02",
+    "AP03-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K16",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP07-K01",
+    "AP07-K02",
+    "AP07-K16"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP07-K01": "0f69e6cdc30e3bf48541932eb576bb9a31aa7d6caa3203f83b418ad18670ee64",
+    "AP07-K02": "a6054d9d83560d40c87c3f402de514cf9fc699ce26c9fda3d60b21f017356c9f",
+    "AP07-K16": "eb3beeddc9b56b53e02e86db99e384e4c9fa091eef5e94250979743b075246b7"
+  },
+  "source_review": {
+    "video_id": "AP07-VIDEO-LOCAL",
+    "video_sha256": "be3549d935a443fe6b3402e605612f6e3cc9d9eeb87ac9f55a447c4571458be5",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP07-SUB-ZH",
+    "subtitle_source_sha256": "5257e08d48c1d3bef932342387273a6e28dcbcd60e2b2f77c048d5952a2cb9a3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap07/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap07/transcript_index.jsonl",
+    "subtitle_index_sha256": "0e67894de78708cfe59ba9e3a6f7fa118721d8972f89e7794c32efdf74508efb",
+    "subtitle_cue_range": [
+      342,
+      372
+    ],
+    "subtitle_cues_read": 31,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP07-T0342",
+      "AP07-T0345",
+      "AP07-T0346",
+      "AP07-T0347",
+      "AP07-T0348",
+      "AP07-T0354",
+      "AP07-T0355",
+      "AP07-T0359",
+      "AP07-T0360",
+      "AP07-T0361",
+      "AP07-T0362",
+      "AP07-T0363",
+      "AP07-T0364",
+      "AP07-T0365"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP07-F1000",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap07/frames/f1000.jpg",
+        "sha256": "16394ea8b2768eea232977ef5f849887bf66cd70ab1afde6a543433f42e986e6",
+        "video_time_ms": 1000032,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP07 all 420 translated cues, all 18 effective unit bodies/conditions/limits/misuse, five audits and one unresolved claim; viewed all eight original case frames. Case C07 declared cue246-399 overlaps C06 and shared teaching; counts are not independent samples. No new audio/continuous video certification."
+  },
+  "context_and_object_identity": [
+    "1000秒13:00 PM M框、13:45—14:15、10M SMT YMH/30M SMT ESH标注及新折价区。"
+  ],
+  "observed_source_sequence": [
+    "13:00开后向下",
+    "宏窗口内形成低点并有YM分歧标注",
+    "强上扩张后以当前90分钟高点为目标"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        342,
+        372
+      ],
+      "claim": "13点先下到POI，宏窗形成低，回调有YM分歧标注，后强上扩成潜在多方参与区，目标当前90分钟高。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "到13:45不单独有效，先有POI/反转/配对及后续交付；detector文字不认证其算法/同步OHLC。"
+  ],
+  "invalidation_and_management": [
+    "当前90高须判断时已形成且尚有空间，不能为高RR换任意远高；没给入场/SL/数量。"
+  ],
+  "transferable_conditions": [
+    "到13:45不单独有效，先有POI/反转/配对及后续交付；detector文字不认证其算法/同步OHLC。",
+    "当前90高须判断时已形成且尚有空间，不能为高RR换任意远高；没给入场/SL/数量。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实POI/当前90边界与高点已可知状态、YM/NQ配对同截止10分钟关系、新折价区/回访事实。"
+  ],
+  "unrecoverable_from_source": [
+    "原稿下午1:45按可见13:45解释，不核detector内部。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP07-X01",
+      "AP07-X02",
+      "AP07-X03",
+      "AP07-X04",
+      "AP07-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP07现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "13:45到时仅触POI，尚无反转/实际向上交付与可核配对，却改选更远高点提高RR。",
+      "reasoning_effect": "原链不完整，且目标对象被换，潜在区不等已执行交易。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把潜在机会写成已执行，不以散户思维故事当事实目录。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "full_scoped_direction_target_and_time_background_with_selected_array_definition_not_uniform_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 420,
+    "actual_case_cue_range": [
+      342,
+      372
+    ],
+    "actual_case_cue_count": 31,
+    "actual_viewed_frame_ids": [
+      "AP07-F1000"
+    ],
+    "scope": "independent_full_lesson_cues_18_effective_units_selected_complete_dependencies_current_audits_and_all_8_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

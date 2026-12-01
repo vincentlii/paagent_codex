@@ -1,0 +1,271 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF01-C05-NOCHART-20261030",
+  "title": "从HTF IRB到重要高点形成及破高序列：不按最近高点机械确认",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF01-C05",
+  "source_case_sha256": "845729187a9b775398bcc4e5e7cc2217f37a1ba976e3e99b779435b80e65d21f",
+  "source_family": "same-market-episode-bull-A",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF01-K15",
+    "AF01-K16",
+    "AF01-K17",
+    "AF01-K18"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K15",
+    "AF01-K16",
+    "AF01-K17",
+    "AF01-K18"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K15": "c9e410c2109b5ab7ed28fc5ee050e5d5b7b87a969a922e34b023873e7cd45f8d",
+    "AF01-K16": "02ff6a2b89b4c40733d3d8220608df10984be0f1907968f2df2eebe32569fb1e",
+    "AF01-K17": "f074f490205ab0d5e3be5124cc187abd48bb946566eeb80107b33306b0db3002",
+    "AF01-K18": "1ad7f04261964f2352ac81dcfc498a0c71f7ba8eb685b7a1489184dd71171896"
+  },
+  "source_review": {
+    "video_id": "AF01-VIDEO-LOCAL",
+    "video_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF01-SUB-ZH",
+    "subtitle_source_sha256": "3365ef0b5ccf4f5d7e3b2ab0b18590c679cd4f8d279cca1d719df82f6c666699",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af01/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af01/transcript_index.jsonl",
+    "subtitle_index_sha256": "fa515859c60c9058777ff4e0bcb076d9673664b8bc08ecc5c876ce9f10697c7e",
+    "subtitle_cue_range": [
+      301,
+      391
+    ],
+    "subtitle_cues_read": 91,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF01-T0305",
+      "AF01-T0306",
+      "AF01-T0308",
+      "AF01-T0311",
+      "AF01-T0312",
+      "AF01-T0317",
+      "AF01-T0318",
+      "AF01-T0325",
+      "AF01-T0326",
+      "AF01-T0328",
+      "AF01-T0329",
+      "AF01-T0332",
+      "AF01-T0333",
+      "AF01-T0340",
+      "AF01-T0345",
+      "AF01-T0352",
+      "AF01-T0353",
+      "AF01-T0354",
+      "AF01-T0363",
+      "AF01-T0364",
+      "AF01-T0368",
+      "AF01-T0369",
+      "AF01-T0370",
+      "AF01-T0374",
+      "AF01-T0377",
+      "AF01-T0378",
+      "AF01-T0382",
+      "AF01-T0385",
+      "AF01-T0386"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF01-F0840",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f0840.jpg",
+        "sha256": "4c67c33f34a79fb919c04f6d9233d1529ce7518428a818bbfd645c1731666f39",
+        "video_time_ms": 840000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F0885",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f0885.jpg",
+        "sha256": "1b563d7ccdf94bc614a1c90aca5463a1bc3d78b7dd1e306d4adc7778eb6465ed",
+        "video_time_ms": 885000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F0945",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f0945.jpg",
+        "sha256": "d5a5d1fcd2e0d0586646fb1f50685ac420224009ea721decb4b1f795e5481da0",
+        "video_time_ms": 945000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F0990",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f0990.jpg",
+        "sha256": "be9b4c6880b50a85a28cc9f805f9672bcb54046b797516a2758813313cbd3e77",
+        "video_time_ms": 990000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1015",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1015.jpg",
+        "sha256": "400baf6af09b497f7e348c27ebc9fa8a5f5671edde488dca24a9b454ad48fb8d",
+        "video_time_ms": 1015000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1055",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1055.jpg",
+        "sha256": "0745552bee7f4732d00ee2482ebddf601241edba29a56d1ce83466683ae65cff",
+        "video_time_ms": 1055000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_context_read": "Parent actually read all 748 Chinese cues and all 30 effective AF01 units once; case counts do not duplicate this shared context."
+  },
+  "context_and_object_identity": [
+    "840秒灰区标Fractal MMBM/IRB；885秒粗虚线对应讲者所指前HTF棒高，后续细图标13:22。",
+    "945/990/1015/1055秒是同一买入图的不同放大与标注；symbol、venue与完整周期栏不全。"
+  ],
+  "observed_source_sequence": [
+    "先展示较粗周期，讲者称前棒高点回访为IRB。",
+    "切换细图，观察先下行到粗虚线附近，再向上到Buyside。",
+    "继续放大中间高点、失衡、突破及回访，说明MSS还需突破序列内失衡。"
+  ],
+  "author_interpretation_basis": "以下按case cue定位的研究者转述，非逐字原话；其他前置单元按各自cue可追溯。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        301,
+        391
+      ],
+      "claim": "cue301—338把较粗回撤和扩张与细图左右交付联系起来；13:22只定位本图。"
+    },
+    {
+      "cue_range": [
+        301,
+        391
+      ],
+      "claim": "cue339—379通过失衡内形成的重要高点、再下行、随后突破解释选择依据。"
+    },
+    {
+      "cue_range": [
+        301,
+        391
+      ],
+      "claim": "cue380—388要求突破所选高点的蜡烛序列中有失衡，但不要求其整体位于旧高点之上。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "HTF参照必须已形成且当时可知；不能借未来完整HTF棒倒填早期观点。",
+    "重要摆动需能说明形成位置和顺序，不选择最近N棒极值代替。",
+    "合读READ-AF01-K17：CE/CB原词未核，本句不推出中点条件。"
+  ],
+  "invalidation_and_management": [
+    "后续Buyside和上行路径是教学展示；没有原计划和执行账，不能计算已得R或假设持有全程。",
+    "本课此处未给完整保护更新规则，不由后续每个区间自动追踪。"
+  ],
+  "transferable_conditions": [
+    "HTF参照必须已形成且当时可知；不能借未来完整HTF棒倒填早期观点。",
+    "重要摆动需能说明形成位置和顺序，不选择最近N棒极值代替。",
+    "合读READ-AF01-K17：CE/CB原词未核，本句不推出中点条件。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前选择的尺度、POI/DOL和结构锚的原始fact ID及形成/最早可知时间；LLM解释专业意义。",
+    "若使用跨市场论点，须有真实同步配对；若管理既有交易，须有当前计划、实际保护和状态版本。",
+    "原图用于离线来源核查，不要求运行时匹配图片或抄图中价格。"
+  ],
+  "unrecoverable_from_source": [
+    "所有截图已见未来，cutoff/annotation时点与原始OHLC未知；C08为同一来源family，不能重复计成功样本。",
+    "无原始OHLC、真实cutoff/annotation_known_at、完整订单/成本和账户账本；不作为事前交易或因果收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X07"
+    ],
+    "reading_update_ids": [
+      "READ-AF01-K17"
+    ],
+    "no_status_upgrade": "保留当前已知/未知与对象范围，本轮没有原音补证或未决关闭。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "破的是附近任意高点，未说明其为何重要。",
+      "reasoning_effect": "不能保持原MSS理由。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "有破高，但所讨论突破序列没有所需失衡。",
+      "reasoning_effect": "本课的特定确认仍未完整；不从其他课程借标签补齐。"
+    }
+  ],
+  "excluded_inferences": [
+    "不能把同一行情重标/尺度切换计为独立成功样本。",
+    "不能把作者机制、必然性或图后路径升级为已验证市场事实、概率或成交。",
+    "不补造时间、价格、保护规则或作者未给出的完整交易契约。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "independent_professional_scope_review_against_current_full_effective_units_audits_source_case_cues_and_selected_original_resolution_frames",
+    "status": "completed_with_explicit_source_limits_not_runtime_acceptance",
+    "previous_candidate_sha256": "8791cdc604ab0bf34df96132a3cef7d52f89a34de71faf764138611f4fac4800",
+    "actual_case_cue_range": [
+      301,
+      391
+    ],
+    "actual_case_cue_count": 91,
+    "actual_viewed_frame_ids": [
+      "AF01-F0840",
+      "AF01-F0990",
+      "AF01-F1055"
+    ],
+    "selected_frames_only": "Independent reviewer viewed only these listed frames; parent source review separately records all original frames. Do not sum repeated views as new evidence.",
+    "source_text_scope": "All nine case cue ranges fully reread, 583 unique case cues; additional 168—175 context makes 591 distinct cues. Not a new full 748-cue or original-audio certification.",
+    "findings": [
+      "重要高点须有失衡内形成/再下行/随后突破的理由，不按最近极值选。",
+      "该课所需突破序列内失衡不必整体在旧高之上，不能与所有版本CSD等同。"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  }
+}

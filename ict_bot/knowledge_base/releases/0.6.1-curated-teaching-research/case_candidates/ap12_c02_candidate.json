@@ -1,0 +1,250 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP12-C02-NOCHART-20261030",
+  "title": "Prop名义权益不等于可损资本；考核和Funded的风险目的分开",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP12-C02",
+  "source_case_sha256": "c1d8c8667697c1fba3f593013735f3e8f4cfbcbceca5a599a80e3b908b7a0f79",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP12-K05",
+    "AP12-K06",
+    "AP12-K07"
+  ],
+  "additional_context_unit_ids": [
+    "AP12-K12"
+  ],
+  "requires_unit_ids": [
+    "AP12-K01",
+    "AP12-K05",
+    "AP12-K06",
+    "AP12-K07",
+    "AP12-K12"
+  ],
+  "source_unit_sha256": {
+    "AP12-K01": "d4b25a939df3d37ae1043e07f46bb46d74570070a37bb8ed89aa9403bb7ef5dd",
+    "AP12-K05": "97b1af8232be9327a31607dd3501e6a2a796b3b21ecb75a2c58d76dc2f3e5d77",
+    "AP12-K06": "bac40f6c2a6a135b87a715619f32b655dc321a64128c7650223aa54c0c73f08e",
+    "AP12-K07": "7ffb248b670e91aaafa62ffe896d49842aaaac0e072db66226e126e5808e32b5",
+    "AP12-K12": "b6710c35b6af6e9b78957c32a5dd8b4d26f0d66fca0e8c1bd3cabbbf903b8ba3"
+  },
+  "source_review": {
+    "video_id": "AP12-VIDEO-LOCAL",
+    "video_sha256": "bf2818aea77a5cdd0a260331136b55204e12c87d4027b4e336e7575f12b25c84",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AP12-SUB-ZH",
+    "subtitle_source_sha256": "be0403c7ae093646a41c9cebd8ff0af6ef0e45811953ba55dbf3973ac9cf0e84",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap12/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap12/transcript_index.jsonl",
+    "subtitle_index_sha256": "4fc3a841ff41b1260a4a4a6866c8d4ca03dc44df75d851ac2763b1f390faefc5",
+    "subtitle_cue_range": [
+      99,
+      174
+    ],
+    "subtitle_cues_read": 76,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP12-T0099",
+      "AP12-T0107",
+      "AP12-T0108",
+      "AP12-T0112",
+      "AP12-T0113",
+      "AP12-T0115",
+      "AP12-T0116",
+      "AP12-T0126",
+      "AP12-T0139",
+      "AP12-T0140",
+      "AP12-T0141",
+      "AP12-T0147",
+      "AP12-T0148",
+      "AP12-T0152",
+      "AP12-T0153",
+      "AP12-T0155",
+      "AP12-T0156",
+      "AP12-T0157",
+      "AP12-T0158",
+      "AP12-T0159",
+      "AP12-T0160",
+      "AP12-T0161",
+      "AP12-T0162",
+      "AP12-T0164",
+      "AP12-T0165",
+      "AP12-T0168",
+      "AP12-T0169",
+      "AP12-T0170",
+      "AP12-T0171",
+      "AP12-T0172",
+      "AP12-T0173"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP12-F0360",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap12/frames/f0360.jpg",
+        "sha256": "3efecd376f2d79feacf62dc01b5d6a0edfaae06a1e052bb3ebac82b3a964c56b",
+        "video_time_ms": 360026,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Challenge页明确20% of Total Allowed Drawdown及Be Aggressive、Risk Stays The Same，百分比分母为允许总回撤，不是名义账户规模。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AP12-F0445",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap12/frames/f0445.jpg",
+        "sha256": "6ef735d46cdd60553a1bd9c602be926229e456f6636aa1c1d7c0d8b9b7a2f4be",
+        "video_time_ms": 445011,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Funded页明确初始10% of Total Allowed Drawdown，赢后Keep Risk Equal（Unless You Have a Big Buffer），亏后5%直到回撤修复；大缓冲没有数值定义。",
+        "role": "case_frame"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "shared_batch_context": {
+      "whole_lesson_cues_actually_read": [
+        1,
+        285
+      ],
+      "unique_whole_lesson_cue_count": 285,
+      "case_cues_across_three_cases": 208,
+      "additional_noncase_context_cues": 77,
+      "counting_policy": "Whole-lesson/context counts are shared once across this three-case batch, never sum them per candidate."
+    },
+    "review_note": "完整阅读本case全部cue及本批整课285条，实际看所列原尺寸帧；case范围与共享上下文分列。未连续播放/核原音，不修写载体时间。"
+  },
+  "context": [
+    "这是作者历史课堂对Prop两阶段的建议；作者并不鼓励参加考核，且明确不了解当时全部现行规则。",
+    "Challenge较激进固定风险与Funded保守/亏后降风险分别保存；不能把结语所有方案都降风险概括成同一算法。",
+    "100000名义账户、3000允许总回撤是本例假设，不是所有机构规格。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP12-F0360",
+      "observation": "Challenge页明确20% of Total Allowed Drawdown及Be Aggressive、Risk Stays The Same，百分比分母为允许总回撤，不是名义账户规模。"
+    },
+    {
+      "frame_id": "AP12-F0445",
+      "observation": "Funded页明确初始10% of Total Allowed Drawdown，赢后Keep Risk Equal（Unless You Have a Big Buffer），亏后5%直到回撤修复；大缓冲没有数值定义。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "仅为假设流程/账表示例，不是当时行情交易；实际账户政策、账本与执行权限另行确定。"
+    ],
+    "hindsight_separation": "预设赢亏与流程图用于说明建议，不是历史交易标签、利润记录或可执行政策选择。"
+  },
+  "author_interpretation_basis": "研究者按cue定位转述，非逐字原话；图示和口述差异保留，不自行裁决。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        99,
+        136
+      ],
+      "claim": "考核阶段作者建议参考允许总回撤20%，例如3000除5为600，保持风险不变以缩短考核时间；这是其取舍，不证明更优、更安全或现行机构允许。"
+    },
+    {
+      "cue_range": [
+        137,
+        158
+      ],
+      "claim": "Funded初始参考允许总回撤10%，获利通常不变，较大缓冲另议但未定义；亏后5%直到回撤修复。分母不是总权益。"
+    },
+    {
+      "cue_range": [
+        159,
+        174
+      ],
+      "claim": "100000名义账户的1%是1000，占3000可损额度三分之一，说明常规权益比例不能原样搬入；三次耗尽是忽略成本/动态条款的示意，不是通用精确失效计数。"
+    },
+    {
+      "cue_range": [
+        258,
+        277
+      ],
+      "claim": "共享结语的回撤降风险原则须保留考核例外，Micro/E-mini学习建议不证明小合约无风险或构成实盘授权。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "日损、追踪/静态总回撤、浮盈计入、提款和一致性限制不同，可在未到三笔或未耗尽名义3000前触发违规。",
+    "较大缓冲没有精确条件，不能自行选一个金额就增加风险；考核加速也可能更快失败。"
+  ],
+  "invalidation_and_management": [
+    "先分账户类型和阶段，再保存允许损失额度及其规则身份/有效时间；风险百分比不能脱离分母显示。",
+    "当前可用额度、追踪高水位和静态初始额度不自动当同一个分母；源未给动态更新算法，不能自行选择并标为作者协议。",
+    "考核与Funded不相互继承风险档；本项目尚无对应Prop规则/账户适配，不输出该模式执行数量。"
+  ],
+  "transferable_conditions": [
+    "风控中的账户规模、允许总回撤、日内限制及可用剩余额度是不同对象，保留其定义和来源。",
+    "同样一个10%或20%只有分母明确才有数学意义；讲者建议与平台合同、执行保护各自独立。"
+  ],
+  "no_chart_fact_requirements": [
+    "账户阶段、有效机构规则、静态/追踪回撤定义、日损/浮盈/提款等约束与实时账本。",
+    "订单风险和所有并存风险、佣金/滑点及当前剩余额度；源假设数字不能代替这些事实。"
+  ],
+  "unrecoverable_from_source": [
+    "未核任何当前机构合同、账户资格或规则版本，不用本课陈述现行Prop政策。",
+    "没有静态/追踪分母更新、日损、big buffer门槛和恢复精确算法；教学选择不能变可执行全协议。",
+    "没有证明激进考核更快成功或长期收益更高；600/300/150只是本假设3000分母的算术结果。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "claim_scope": "case_and_explicit_additional_context_dependency_closure",
+    "current_closure_audit_ids": [
+      "AP12-X01",
+      "AP12-X02",
+      "AP12-X03",
+      "AP12-X90",
+      "AP12-X91"
+    ],
+    "no_status_upgrade": "AP12-X02仍源内冲突；所有整课审计保留。实际看到图示不认证原音、现行机构条款、业绩或完整算法。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "名义仍100000、总回撤仍写3000，但另有更紧日损或追踪规则。",
+      "reasoning_effect": "不能以未亏满三笔1000就认为安全；该规则必须独立核实。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "账户从考核转Funded，原来维持20%风险。",
+      "reasoning_effect": "不能沿用阶段目标和比例；源明确区分，但当前项目也未获此账户执行授权。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把20%/10%/5%当总权益风险，也不把3000当所有机构额度。",
+    "不把考核无回报等历史课堂说法当现行合同事实或鼓励开户。",
+    "不把总括回撤减风险覆盖考核固定风险例外，不补big buffer阈值。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "scope": "assigned_ICT_source_teaching_review_after_actual_full_cue_and_selected_original_resolution_frame_reading",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      99,
+      174
+    ],
+    "actual_case_cue_count": 76,
+    "actual_viewed_frame_ids": [
+      "AP12-F0360",
+      "AP12-F0445"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

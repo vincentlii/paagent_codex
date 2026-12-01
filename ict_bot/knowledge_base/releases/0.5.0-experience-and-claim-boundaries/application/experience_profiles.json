@@ -1,0 +1,49 @@
+{
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "basis": "reviewed_research_reading_profiles_not_market_gate",
+  "profiles": {
+    "context": [
+      "EXP01",
+      "EXP02",
+      "EXP03",
+      "EXP08"
+    ],
+    "planning": [
+      "EXP04",
+      "EXP05",
+      "EXP06",
+      "EXP07",
+      "EXP10",
+      "EXP12",
+      "EXP14"
+    ],
+    "management": [
+      "EXP08",
+      "EXP09",
+      "EXP11",
+      "EXP13"
+    ],
+    "study_all": [
+      "EXP01",
+      "EXP02",
+      "EXP03",
+      "EXP04",
+      "EXP05",
+      "EXP06",
+      "EXP07",
+      "EXP08",
+      "EXP09",
+      "EXP10",
+      "EXP11",
+      "EXP12",
+      "EXP13",
+      "EXP14"
+    ]
+  },
+  "ambiguity_usage_policy": [
+    "原作者语义冲突不能靠平均数、模型投票、第三方指标或更好回测收益裁决。",
+    "若项目另选一种可执行解释，须单独标为项目应用选择及其版本，不回写成作者唯一原义。",
+    "只限制确实依赖未决主张的判断；已经有出处的背景与过程仍保留，核心必要前提不能静默跳过。"
+  ]
+}

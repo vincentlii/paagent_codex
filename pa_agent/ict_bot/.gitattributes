@@ -1,0 +1,2 @@
+# Source bytes are included in the frozen playbook runtime identity.
+*.py -text

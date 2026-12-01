@@ -1,0 +1,217 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF11-C04-NOCHART-20261030",
+  "title": "周五择弱ES及时间array连续阻力，是完整下行论点而非任一缺口做空",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF11-C04",
+  "source_case_sha256": "171d27ee7009755a9a51bc84ee68aab4aedd576fbb15880662ce5b02730280b1",
+  "source_family": "AF11-APR2024-CPI-WEEK",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF11-K19",
+    "AF11-K20"
+  ],
+  "additional_context_unit_ids": [
+    "AF11-K01",
+    "AF10-K06",
+    "AF10-K07"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF11-K01",
+    "AF11-K19",
+    "AF11-K20"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF11-K01": "ee3413acf93306b1cc5d4fe9f046ca22ef6a1231c47d177ef38b077be95e2b28",
+    "AF11-K19": "13eed418b2270624a1d950eafa17e5c82d7d2cd9da056934bdd3ce1ccdf7e48d",
+    "AF11-K20": "4e019f681a4492f219b96f5c72282e97634b3f0b5790b848cceebf150d2c626a"
+  },
+  "source_review": {
+    "video_id": "AF11-VIDEO-LOCAL",
+    "video_sha256": "23d07a610c6fc085499028637204904ca69ae6fc9d5bac621006ceb7729f4a87",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF11-SUB-ZH",
+    "subtitle_source_sha256": "77a4ce0cb8bcf4d210657c1d3527560ebf5106ef83a34532fe6ea1ffc8a81830",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af11/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af11/transcript_index.jsonl",
+    "subtitle_index_sha256": "9cb58a0d00e54c467097560f646f5e5c49f01d5c83a721f43793f8bea562b0c7",
+    "subtitle_cue_range": [
+      531,
+      605
+    ],
+    "subtitle_cues_read": 75,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF11-T0538",
+      "AF11-T0540",
+      "AF11-T0541",
+      "AF11-T0545",
+      "AF11-T0546",
+      "AF11-T0548",
+      "AF11-T0549",
+      "AF11-T0553",
+      "AF11-T0554",
+      "AF11-T0557",
+      "AF11-T0559",
+      "AF11-T0564",
+      "AF11-T0565",
+      "AF11-T0567",
+      "AF11-T0575",
+      "AF11-T0576",
+      "AF11-T0577",
+      "AF11-T0580",
+      "AF11-T0581",
+      "AF11-T0583",
+      "AF11-T0584",
+      "AF11-T0591",
+      "AF11-T0592",
+      "AF11-T0594",
+      "AF11-T0597",
+      "AF11-T0598"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF11-F1500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f1500.jpg",
+        "sha256": "cc651036939e90e07cc9b86b9980829b8555acd667168ddc0e6ca48b58f06447",
+        "video_time_ms": 1500000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF11-F1560",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f1560.jpg",
+        "sha256": "422338fe7074182b5957b1e817d6e687dcbcebc44466c5cb008d438a25be128c",
+        "video_time_ms": 1560000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF11 all 605 translated cues, all 20 effective units, all 6 current lesson audits and four claim boundaries; viewed all 10 original case frames. No original audio or continuous video review."
+  },
+  "context_and_object_identity": [
+    "1500秒ESM2024 60M的IFVG与SMT w/NQ，1560秒ESM2024 5M连续红区及目标5167.75是回顾标注。"
+  ],
+  "observed_source_sequence": [
+    "ES未越CPI高并先形成更低高低。",
+    "BISI失守转IFVG，回撤受阻。",
+    "低周期每次下移后回相应前周期低点棒，继续下行至目标。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        531,
+        556
+      ],
+      "claim": "ES未取CPI高而NQ已取，ES先形成更低高低；作者择弱ES，在下方DOL背景等溢价POI，BISI失守转IFVG及立即再平衡。"
+    },
+    {
+      "cue_range": [
+        557,
+        605
+      ],
+      "claim": "每次下位移回前周期低点棒的时间array受阻，结合30分钟TOI和配对SMT，至目标被取；演练对象仍是模拟账户。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "强弱须有对应市场同尺度/同截止背景与实际持续交付，不能任意单次不同步选空。",
+    "旧BISI形成、向下失守及回访阻力顺序须保留，未来整图不提前证明支持。"
+  ],
+  "invalidation_and_management": [
+    "若关键阻力不再有效或反向位移出现须更新；目标已取不延长旧理由。",
+    "图示5167.75不是可复制订单，未给entry/SL/数量/成本。"
+  ],
+  "transferable_conditions": [
+    "强弱须有对应市场同尺度/同截止背景与实际持续交付，不能任意单次不同步选空。",
+    "旧BISI形成、向下失守及回访阻力顺序须保留，未来整图不提前证明支持。",
+    "若关键阻力不再有效或反向位移出现须更新；目标已取不延长旧理由。",
+    "图示5167.75不是可复制订单，未给entry/SL/数量/成本。"
+  ],
+  "no_chart_fact_requirements": [
+    "ES/NQ同步HTF/LTF、前周期低点棒明确身份与形成最早可知时间、原目标及后续支持/反证。",
+    "保留数据市场/合约/日期/时区，实际持仓需当前账本及保护。"
+  ],
+  "unrecoverable_from_source": [
+    "目标约5167.75为图示参考，未据此造entry/SL；时间标记并非独立成交证据。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91",
+      "AF11-X01",
+      "AF11-X02",
+      "AF11-X03",
+      "AF11-X04",
+      "AF11-X05",
+      "AF11-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF11现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "ES并未相对NQ更弱，或下位移后原时间array不再阻力、反而向上位移穿过。",
+      "reasoning_effect": "择弱与持续下行前提不成立，不能只因一处IFVG或后来目标继续沿用空头。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把完美尊重的回顾当未来保证或真实账户盈利，不以单幅图认证SMT。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_prerequisite_model_context_not_assertion_each_historical_example_has_certified_all_conditions_or_identical_clock_window",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 605,
+    "actual_case_cue_range": [
+      531,
+      605
+    ],
+    "actual_case_cue_count": 75,
+    "actual_viewed_frame_ids": [
+      "AF11-F1500",
+      "AF11-F1560"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

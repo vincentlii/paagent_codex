@@ -1,0 +1,74 @@
+{
+  "all_cues_read": true,
+  "cue_count": 1182,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg",
+    "sheet_04.jpg",
+    "sheet_05.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    240,
+    300,
+    430,
+    460,
+    900,
+    1080,
+    1320,
+    1560,
+    1800,
+    1860,
+    2100,
+    2280,
+    2460,
+    2500,
+    2640,
+    2760,
+    3060,
+    3300
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "本地译制、录屏及示意的来源研究；未听原音、未认证官方全片等价。",
+    "379条cue时间小数位歧义，首cue无效未改。",
+    "CB/BC/ABC、阶段词、cue635方向、cue1095时间及London晚窗措辞待原音核验。",
+    "SMT每次必有、HFT买每次回撤、区间必交付等强论断归作者，没有独立数据/收益证明。",
+    "执行段包含Twitter播放中断；只核关键抽样帧，无逐帧实际执行与订单账单审计。",
+    "心理保本与真实改单区分；金字塔加仓未给总风险预算；无通用固定tick、仓位百分比、费用或净PnL。",
+    "本课30分钟新增窗口与AF03首选20分钟宏窗口分别保留；进阶晚窗不取消初学者原TOI。"
+  ],
+  "review_scope_note": "all_cues_read、overview_sheets_viewed与full_resolution_frames_viewed_seconds保留前制作Agent的通读/观看记录；接续审校并未重新全读全部集、全看概览，实际范围另列followup_review及review.md。",
+  "followup_review": {
+    "all_editorial_sections_and_units_read": true,
+    "continuous_cue_ranges_read": [
+      [
+        27,
+        77
+      ],
+      [
+        321,
+        386
+      ],
+      [
+        501,
+        642
+      ],
+      [
+        777,
+        1130
+      ]
+    ],
+    "additional_cue_sampling": "每个unit的首2条与末2条cue，与连续范围取并集；不足处去重。",
+    "distinct_cues_read": 673,
+    "full_resolution_frames_viewed_seconds": [
+      1800,
+      1860,
+      3060,
+      3300
+    ],
+    "overview_sheets_repeated": false,
+    "audio_checked": false,
+    "source_subtitles_modified": false
+  }
+}

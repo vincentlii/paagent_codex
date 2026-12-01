@@ -1,0 +1,323 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF09-C01-NOCHART-20261030",
+  "title": "买方背景下等待后一个BISI；保留过早追踪出局而非补成全程获利",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF09-C01",
+  "source_case_sha256": "be70223e9c19f14f28e6c5d58a8827221349b9e54c930e188d419a32d808253a",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF09-K02",
+    "AF09-K03",
+    "AF09-K04"
+  ],
+  "additional_context_unit_ids": [
+    "AF09-K01"
+  ],
+  "requires_unit_ids": [
+    "AF09-K01",
+    "AF09-K02",
+    "AF09-K03",
+    "AF09-K04"
+  ],
+  "source_unit_sha256": {
+    "AF09-K01": "b1d0bf0d47fa38d08f76b0f867f50f07bd61040f7913855f3f8f4f707199529a",
+    "AF09-K02": "28a437882e8525942abea68fcd6a58c8657880697a19179c22e946b8c01b0242",
+    "AF09-K03": "6e60a2e8c880bc8b264a143ade4ac7d2b928d7280968221926d39740df7fe930",
+    "AF09-K04": "eb6e6ec643eb2e2c88f57bde842c493103e6e218aed5ebab1d8bdf697cde1650"
+  },
+  "source_review": {
+    "video_id": "AF09-VIDEO-LOCAL",
+    "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AF09-SUB-ZH",
+    "subtitle_source_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af09/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af09/transcript_index.jsonl",
+    "subtitle_index_sha256": "0d351bdcc2c7d0385070a69280a51e7ee84f3f9bfcfe85beb40f2ed169e9ccf3",
+    "subtitle_cue_range": [
+      52,
+      118
+    ],
+    "subtitle_cues_read": 67,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF09-T0055",
+      "AF09-T0056",
+      "AF09-T0058",
+      "AF09-T0059",
+      "AF09-T0065",
+      "AF09-T0066",
+      "AF09-T0067",
+      "AF09-T0068",
+      "AF09-T0069",
+      "AF09-T0076",
+      "AF09-T0077",
+      "AF09-T0078",
+      "AF09-T0079",
+      "AF09-T0090",
+      "AF09-T0093",
+      "AF09-T0094",
+      "AF09-T0097",
+      "AF09-T0098",
+      "AF09-T0099",
+      "AF09-T0100",
+      "AF09-T0101",
+      "AF09-T0102",
+      "AF09-T0106",
+      "AF09-T0109",
+      "AF09-T0117",
+      "AF09-T0118"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF09-F0240",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f0240.jpg",
+        "sha256": "2c371a254b7cadfd7f5c0d4674b10317bdd756ac7a0e551825243bc6e6eb8434",
+        "video_time_ms": 240000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "NQ/ES双60分钟图，左下日期25/3/2024、右下28/3/2024，并画不同低点连线；日期冲突不能用形态相近或上方发布戳消除。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AF09-F0300",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f0300.jpg",
+        "sha256": "41296486e681904c2f690b4864b9a2f3dc834d5db8b8350d1e79224181817bc9",
+        "video_time_ms": 300000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "单NQ一分钟静态复盘图左下标26/3/2024，蓝区IOFED、红区Breakaway Gap、上方Buyside和90分钟灰框可见，后续上涨/下跌已展开。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AF09-F0175",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f0175.jpg",
+        "sha256": "413442e130a048bbfc5841f9045a016d50a4b3f2cbc1f0a0a809dd10a85f3fe4",
+        "video_time_ms": 175000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "字幕空隙中的NQM2024一分钟执行样式图显示25/3/2024，Breakaway Gap、Leave Unfilled、Buyside及订单样式数量/ticks可见；画面不是经认证真实账户或精确成交账本，不补缺失旁白。",
+        "role": "actual_viewed_subtitle_gap_context_frame"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "shared_batch_context": {
+      "actual_cue_range_read": [
+        1,
+        386
+      ],
+      "unique_cues_read": 386,
+      "three_case_cue_count": 335,
+      "shared_opening_context_cues": 51,
+      "shared_context_counted_once": true
+    },
+    "review_note": "完整读本case所有cue及共享开场；本批共实际看8case帧＋2字幕空隙帧。字幕空隙没有旁白核验，不据静帧补发言，不称整课已完整审阅。跨课前置只复读当前完整有效文字/审计，不声称本轮重看全部原图/原音。"
+  },
+  "context": [
+    "作者所称周一的一组教学复盘，先比较午夜下方/盘整及两层低点配对，再研究午后买方参与；周一标签与图面日期冲突同时保留。",
+    "开场强调特殊一周高交易数不是常态，新手不抓每段；3000/4000/5000金额是假设，没有账户规模和风险，不是周盈利目标。",
+    "C01和C02属同一来源family的不同交易/管理阶段，不计为两份独立市场数据样本。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF09-F0240",
+      "observation": "NQ/ES双60分钟图，左下日期25/3/2024、右下28/3/2024，并画不同低点连线；日期冲突不能用形态相近或上方发布戳消除。"
+    },
+    {
+      "frame_id": "AF09-F0300",
+      "observation": "单NQ一分钟静态复盘图左下标26/3/2024，蓝区IOFED、红区Breakaway Gap、上方Buyside和90分钟灰框可见，后续上涨/下跌已展开。"
+    },
+    {
+      "frame_id": "AF09-F0175",
+      "observation": "字幕空隙中的NQM2024一分钟执行样式图显示25/3/2024，Breakaway Gap、Leave Unfilled、Buyside及订单样式数量/ticks可见；画面不是经认证真实账户或精确成交账本，不补缺失旁白。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "仅保存课堂条件推理及作者自述行为；具体当时事实、配对身份与真实执行另行核查。"
+    ],
+    "hindsight_separation": "原图含事后路径/标注，发布戳和末价不作为计划cutoff、标注可知时点或真实订单回执。"
+  },
+  "author_interpretation_basis": "研究者按cue定位转述，非逐字原话；歧义与作者机制解释并列保留。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        52,
+        74
+      ],
+      "claim": "午夜开盘下方及盘整背景中，作者分开HTF低点NQ更低/ES更高与午餐时段另一组低点NQ更高/ES更低；指定12:45—13:15所形成锚点不能与更早低点混同。图日期未认证同步。"
+    },
+    {
+      "cue_range": [
+        75,
+        96
+      ],
+      "claim": "SMT后上行、低高更低低更高高及相关阳线被解释为看涨Breaker；最早缺口称Breakaway，作者未立即参与，等后一个BISI多次触及并拒绝后的IOFED。课堂实时录像自述不等于本库认证成交。"
+    },
+    {
+      "cue_range": [
+        97,
+        118
+      ],
+      "claim": "13:00—14:30阶段参照11:30—13:00高点和买方；任何回撤潜在机会的措辞仍依原背景。作者承认移动止损后过早被扫出，后续上涨不能补成全程持有成功。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "没有原背景、指定时间/配对或后续拒绝时，类似Breaker/BISI几何不能单独许可买入。",
+    "最早Breakaway和之后BISI是不同阶段；错把最早缺口算实际入场，会改变原源等待/管理含义。",
+    "作者称追踪过早是事后自评，仍不能只因后来涨就断言任何提前退出都错；当时依据与实际风险没有完整账本。"
+  ],
+  "invalidation_and_management": [
+    "保留原计划目标、当前结构失效和后来保护更新的理由/时点；本例不提供可直接执行的追踪距离或每棒保本规则。",
+    "不删除过早止损叙述、不将最终Buyside计为作者已实现收益，也不据此放宽原硬保护。",
+    "同一原计划内折价/回撤只是继续观察可能性，不是每次缺口都加仓或无限容错。"
+  ],
+  "transferable_conditions": [
+    "区分最初结构提示、等待后续参与证据、实际作者自述行为及后来路径；每段有独立对象/形成时点。",
+    "管理复盘既保留成功方向，也保留错过或过早保护的限制，不从最终方向直接反推好坏。"
+  ],
+  "no_chart_fact_requirements": [
+    "同截止多周期OHLC、午夜/90分钟窗口及指定锚点的真实时区/形成/可知时点；论点依赖SMT时必须另有同源同步配对。",
+    "后一个BISI与最早缺口的独立对象、原目标/实际持仓和保护变更回执；没有这些不能按截图复现追踪。"
+  ],
+  "unrecoverable_from_source": [
+    "240秒NQ25/3、ES28/3，300秒NQ26/3，与作者周一标签并存；175秒执行样式又标25/3。不能自行挑日期或认证同步配对。",
+    "133.64—217.592秒字幕空隙仍无旁白核验；175帧只承载实际看见的画面，不标静默或音频完整。",
+    "没有实际entry/SL/退出/数量/费用账本、原始OHLC、事前cutoff及标注known_at，无法验证盈亏或重放。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [
+      "AF09-X01"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "market_pair_identity",
+          "time_context",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF09-K02"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原始TradingView双图带ticker/date/timezone/时轴，必要时同源历史数据独立重放"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF09-X01"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f0240.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f0300.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能计作同步SMT或研究配对收益样本"
+        ],
+        "further_review": "当前记录不升级状态。原始TradingView双图带ticker/date/timezone/时轴，必要时同源历史数据独立重放；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF09-X01",
+        "known_claims": [
+          "配对截图可见日期不同且课程将其作SMT教学比较"
+        ],
+        "lesson_id": "AF09",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "bf533d436c53a2a1faf3212912bf1a55fa60ca40147be427cb17c95d6ff581a7",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          52,
+          74
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "两个市场真实同一时点/截图日期标注责任"
+        ],
+        "usable_scope": "配对截图可见日期不同且课程将其作SMT教学比较。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "claim_scope": "case_and_explicit_additional_context_dependency_closure",
+    "current_closure_audit_ids": [
+      "AF09-X01",
+      "AF09-X02",
+      "AF09-X03",
+      "AF09-X04",
+      "AF09-X05",
+      "AF09-X06",
+      "AF09-X07",
+      "AF09-X08",
+      "AF09-X09",
+      "AF09-X10",
+      "AF09-X90",
+      "AF09-X91"
+    ],
+    "no_status_upgrade": "原日期/同步与字幕缺口未闭合；整课审计和跨课前置修订继续同行。看过图形不认证配对、原音或收益，62未决关闭0。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样局部上行Breaker，但没有午夜/较大背景或指定低点配对。",
+      "reasoning_effect": "不能只按低高几何复制本例买方参与；先查缺失条件。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样后续价格到目标，但原单在此前保护触发。",
+      "reasoning_effect": "保留已退出的原行为，不把后来目标视作原单收益或允许撤销保护。"
+    }
+  ],
+  "excluded_inferences": [
+    "不从图形补真实SMT同步、原单价格、校准胜率或净收益。",
+    "不把最早缺口当作者入场，不把任意回撤/每根新BISI变无限加仓。",
+    "本例不包含后续AF09-K16的假Breaker否决，不把该反例强塞进本case。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "scope": "assigned_ICT_source_teaching_review_after_actual_full_case_cue_and_selected_original_resolution_frame_reading",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      52,
+      118
+    ],
+    "actual_case_cue_count": 67,
+    "actual_viewed_frame_ids": [
+      "AF09-F0240",
+      "AF09-F0300",
+      "AF09-F0175"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

@@ -1,0 +1,42 @@
+{
+  "all_cues_read": true,
+  "cue_count": 605,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    300,
+    420,
+    480,
+    600,
+    780,
+    1020,
+    1260,
+    1440,
+    1500,
+    1560
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音；译文术语、否定与指代仍可能有误。",
+    "已通读605 cue；通用小数位时间歧义未批量修复。",
+    "每周交易拆解及高级区间完整起讫未纳入，后续与第2—10集POI/时间/区间单元待主Agent关联。",
+    "静态帧和回顾图不能认证实际成交、柱内路径、胜率或因果机制。"
+  ],
+  "preparation_scope": "前制作Agent已通读全部cue、查看全部概览接触表及所列原尺寸帧；本续接依据该交接保留制作范围，不声称独立重复完成全课阅读。",
+  "continuation_verification": {
+    "cues_rechecked": [
+      [
+        1,
+        30
+      ]
+    ],
+    "full_resolution_frames_rechecked_seconds": [
+      300
+    ],
+    "audio_checked": false,
+    "scope": "检查生成稿、关键cue/画面、全cue结构覆盖、非空边界字段、引用及本地图像hash；未重复通看全视频或听原音。"
+  }
+}

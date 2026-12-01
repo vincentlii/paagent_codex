@@ -1,0 +1,226 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP04-C05-NOCHART-20261030",
+  "title": "HTF看跌中的LTF首次支撑和后来失败需完整保留，缺口不必先补",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP04-C05",
+  "source_case_sha256": "9697612e98027d63cc70e698b416eaaaa387476b29887ad6fab6313fe021cb59",
+  "source_family": "AP04-bear-daily-ltf",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP04-K16",
+    "AP04-K17"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K12",
+    "AP03-K08",
+    "AP03-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP03-K16",
+    "AP04-K01",
+    "AP04-K02",
+    "AP04-K16",
+    "AP04-K17"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP04-K16": "38a0634bf67980dd8bbef65e9fb0f3fcb79278c5759ac3feb1a79c3cef58fdb7",
+    "AP04-K17": "1d41769a894771d6f910919dd0eec5fb2c1e1d9fd7ed62ef24c0b2b02d6eaab2"
+  },
+  "source_review": {
+    "video_id": "AP04-VIDEO-LOCAL",
+    "video_sha256": "57f34d8b2c72b8ef08ad5c889ec0eccee30231888579a4ec55c07e7a6f7e4700",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP04-SUB-ZH",
+    "subtitle_source_sha256": "8a9dd673f675bac054afc8f9f17c3394ff60d349dec4049bf0561e2e6262d420",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap04/transcript_index.jsonl",
+    "subtitle_index_sha256": "0bd03087c7ce2f1016524afeda5d99dc6d05a140eb62241e8d1afe856ce93b07",
+    "subtitle_cue_range": [
+      381,
+      438
+    ],
+    "subtitle_cues_read": 58,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP04-T0382",
+      "AP04-T0383",
+      "AP04-T0386",
+      "AP04-T0387",
+      "AP04-T0388",
+      "AP04-T0393",
+      "AP04-T0395",
+      "AP04-T0396",
+      "AP04-T0405",
+      "AP04-T0406",
+      "AP04-T0407",
+      "AP04-T0411",
+      "AP04-T0415",
+      "AP04-T0416",
+      "AP04-T0419",
+      "AP04-T0420",
+      "AP04-T0422",
+      "AP04-T0423",
+      "AP04-T0424",
+      "AP04-T0428",
+      "AP04-T0429",
+      "AP04-T0430",
+      "AP04-T0431",
+      "AP04-T0432",
+      "AP04-T0433",
+      "AP04-T0434"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP04-F1245",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f1245.jpg",
+        "sha256": "b378695a29c4c2a84003112ad346ffcdcd23bebff258b69ae186565f7895ff28",
+        "video_time_ms": 1245000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F1345",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f1345.jpg",
+        "sha256": "0f3a8610b5d508dc8dffb72519a31564674cb4046f85ad9cacec6dd518bcb378",
+        "video_time_ms": 1345000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP04 all 555 translated cues, all 21 effective unit bodies/conditions/limits/misuse and recursive prerequisites, all current closure audits/reading updates; viewed all 17 original case frames. No new original audio/continuous video or correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "1245秒日线为口述，裁图缺完整坐标；1345秒蓝区首次支持、反弹未取新高后失守。",
+    "当前已确认阅读修订用blue shaded box，不由中文OB词形宣布OB=FVG；本轮未重核该专项英文证据。"
+  ],
+  "observed_source_sequence": [
+    "慢涨扫高后下跌，未补缺口保留为突破缺口。",
+    "日线SIBI之后仍作阻力。",
+    "LTF入上方区扫高再下，BISI初支撑产生上回。",
+    "上回未取新高，最终BISI被下穿，向卖方。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        381,
+        407
+      ],
+      "claim": "扫高后下行留下未补突破缺口与日线SIBI，未被上位移越过时作者维持看低。"
+    },
+    {
+      "cue_range": [
+        408,
+        438
+      ],
+      "claim": "LTF入上方区域扫高后先在BISI支持，上回未交付高侧，再下位移失守蓝区并向卖方。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "首次支撑是真实竞争路径，不能因后跌而删；局部支持不单独推翻原HTF看跌。",
+    "未补缺口是该背景动能线索，不是必须回补或独立卖单。"
+  ],
+  "invalidation_and_management": [
+    "上位移越日线SIBI或下方目标已耗尽会要求重评，不能无限看空。"
+  ],
+  "transferable_conditions": [
+    "可迁移首次支撑→反弹未交付高侧→失守的竞争路径，未补缺口允许保持开启；不把中性蓝区边界擅定OB=FVG。"
+  ],
+  "no_chart_fact_requirements": [
+    "HTF口述对象须用实际数据核身份；LTF首次支持/反弹/失守顺序与各自可知时间完整保留。"
+  ],
+  "unrecoverable_from_source": [
+    "未补缺口不是独立卖单；缺完整OHLC和订单。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [
+      "READ-AP04-K17"
+    ],
+    "no_status_upgrade": "AP04现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "蓝区首次支撑后持续向上交付并突破指定日线SIBI，未出现原例后续支撑失败。",
+      "reasoning_effect": "不能因预设HTF空头就删支持证据；原条件受反证，重评而非执着未来下跌。"
+    }
+  ],
+  "excluded_inferences": [
+    "不合并OB/FVG边界，不把后来下跌当当时必然。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 555,
+    "actual_case_cue_range": [
+      381,
+      438
+    ],
+    "actual_case_cue_count": 58,
+    "actual_viewed_frame_ids": [
+      "AP04-F1245",
+      "AP04-F1345"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

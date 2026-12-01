@@ -1,0 +1,20 @@
+{
+  "local_lessons_included": 30,
+  "new_precision_lessons": 15,
+  "subtitle_cues_read": 18810,
+  "local_media_duration_ms": 55130600,
+  "evidence_frames_included": 375,
+  "audio_checked": false,
+  "all_frames_watched": false,
+  "original_media_equivalence_certified": false,
+  "all_zeussy_knowledge_complete": false,
+  "runtime_ready": false,
+  "model_understanding_evaluated": false,
+  "remaining_gaps": [
+    "未听校官方原音、未认证本地转载与原版完整等价。",
+    "缩写、价格数字、时间/方向及部分图例内冲突按课保留，不猜改。",
+    "历史截图无完整原始OHLC/事前计划/成交账，不能用作真实PnL标签。",
+    "其他公开系列/文字/未公开部分仍未穷尽。",
+    "主题体系与读取工具未进行实际LLM理解、视觉、行情、成本和收益验收。"
+  ]
+}

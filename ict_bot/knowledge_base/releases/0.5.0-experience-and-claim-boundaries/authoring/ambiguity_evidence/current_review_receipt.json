@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-28",
+  "source_release": "0.4.0-three-layer-research",
+  "audio_checked": false,
+  "new_frames_extracted": 0,
+  "existing_frames_actually_reviewed": [
+    {
+      "path": "source_archive/courses/evidence/af09/frames/f1200.jpg",
+      "sha256": "5f0790ae2b3ae2da234ba099580379b775f2861e66fc90c2b1b7f35f424c9303",
+      "review": "full_resolution_viewed_in_current_agent"
+    },
+    {
+      "path": "source_archive/courses/evidence/af10/frames/f1078.jpg",
+      "sha256": "9e4faca89e6b77e40606860aef837bb82bde30badbb1b5c5442eb182f112f493",
+      "review": "full_resolution_viewed_in_current_agent"
+    },
+    {
+      "path": "source_archive/courses/evidence/af14/frames/f0660.jpg",
+      "sha256": "cf38bb4f495dde685824d9694cef775cfa9bd7f3aeb174ea735e4b5acbada743",
+      "review": "full_resolution_viewed_in_current_agent"
+    },
+    {
+      "path": "source_archive/courses/evidence/ap12/frames/f0120.jpg",
+      "sha256": "399a5de706b2217c6837212b2044b4f9af7299035ca1b128281996ed8d958dbf",
+      "review": "full_resolution_viewed_in_current_agent"
+    }
+  ],
+  "full_cue_contexts_read": [
+    "AF04-X04:357-367",
+    "AF07-X01:75-100",
+    "AF08-X02:151-167",
+    "AF14-X03:231-261",
+    "AF15-X03:191-219",
+    "AP12-X02:37-49"
+  ],
+  "all_62_parent_decisions_and_intersecting_unit_bodies_read": true,
+  "audio_tool_inventory_match_count": 0,
+  "exposed_transcription_or_audio_understanding_tool_count": 0,
+  "local_transcription_packages_checked": {
+    "whisper": false,
+    "faster_whisper": false,
+    "vosk": false,
+    "speech_recognition": false,
+    "torch": true,
+    "torchaudio": false
+  },
+  "audio_boundary": "本轮未听校原音；不安装新依赖/下载模型；更多ASR文本不能自动认证发音。"
+}

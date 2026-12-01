@@ -1,0 +1,246 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF03-C04-NOCHART-20261030",
+  "title": "09:30先顺叙事再逆行：首波方向不能替代确认",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF03-C04",
+  "source_case_sha256": "49fbdcd3e2f7133451d1bf828f1bb5f5c2bdbdb2476cd4745b2eab01ee73c323",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF03-K16"
+  ],
+  "additional_context_unit_ids": [
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K14",
+    "AF03-K25",
+    "AF03-K34",
+    "AF02-K13"
+  ],
+  "additional_context_basis": "explicit_time_profile_background_progress_and_timezone_context_not_new_market_gate",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF02-K02",
+    "AF02-K13",
+    "AF03-K01",
+    "AF03-K04",
+    "AF03-K14",
+    "AF03-K16",
+    "AF03-K25",
+    "AF03-K33",
+    "AF03-K34"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K01": "838a0b2cb35a5948b1d68186a65dafd7dc6f40f28c058536ebf3290a252f6814",
+    "AF03-K04": "c4ab166f73e9b30b27971ce42c733184e1e49a0b1be2b585510bf12e0e878ae1",
+    "AF03-K14": "b0dd78294da92a776dc487b6a03a99392acb3f62d326517b4a717906a09625bc",
+    "AF03-K16": "f434f4ce7998564c2d6a6c20e6c39041b2aa186ce5fd65071ad06231c379f324",
+    "AF03-K25": "dc7f6199dc81a8d900f935117e87051790e65bf567994a0055347e0f4eb6e24f",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF03-K34": "6e894abf084f92e1be23450fc581d3303e5be3ec24c4b2be8bed5d4e8a5da1c0"
+  },
+  "source_review": {
+    "video_id": "AF03-VIDEO-LOCAL",
+    "video_sha256": "5836da350259c5e6a6a91fc049ec4886d96a4cc52ab525b9739deac80d1deb4c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF03-SUB-ZH",
+    "subtitle_source_sha256": "6e926bb279b42eb12e47f46048f1dfb9b229516b4a4f43ad4cb0dc2f07ec782b",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af03/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af03/transcript_index.jsonl",
+    "subtitle_index_sha256": "f485d69f3b45f6e761c8e5af27639fdc88c2788fe38cd00928e03b1e746a705f",
+    "subtitle_cue_range": [
+      414,
+      473
+    ],
+    "subtitle_cues_read": 60,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF03-T0421",
+      "AF03-T0424",
+      "AF03-T0432",
+      "AF03-T0433",
+      "AF03-T0434",
+      "AF03-T0435",
+      "AF03-T0438",
+      "AF03-T0444",
+      "AF03-T0445",
+      "AF03-T0454",
+      "AF03-T0455",
+      "AF03-T0456",
+      "AF03-T0459",
+      "AF03-T0460",
+      "AF03-T0461",
+      "AF03-T0462",
+      "AF03-T0465"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF03-F1380",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af03/frames/f1380.jpg",
+        "sha256": "b0b3d7837288930de3db701b99f10012c2e7f3541dfc7fdd585e44f519beab39",
+        "video_time_ms": 1380000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "左右09:30后灰框先顺叙事，继而反向创新低/高，最后返回原叙事；灰区不是唯一操纵段的全局定义。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 1211,
+    "counting_policy": "All 1211 translated cues actually read once for nine cases; full current effective dependencies and audits read, no audio certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF03-F1380"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本课是纽约时间语境的外汇/指数日内教学；不默认适用于24/7资产、固定UTC偏移或当前5m/1m系统。",
+    "先有清楚方向/目标、对应前时段行为和POI，时间提供观察范围；概况可不出现，不把模板强套每日。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF03-F1380",
+      "observation": "左右09:30后灰框先顺叙事，继而反向创新低/高，最后返回原叙事；灰区不是唯一操纵段的全局定义。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "折线同时展示全部后续，最终日高/低及目标到达不属于原先可知事实；无真实决策cutoff。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        414,
+        437
+      ],
+      "claim": "看涨例先上涨制造假高，随后下探新建卖方参考至POI形成SMR，才是后面的真实买方交付。"
+    },
+    {
+      "cue_range": [
+        438,
+        473
+      ],
+      "claim": "看跌镜像有多段操纵，作者允许不同分段解释，同时明确不能保证盈利；不能把所有波动必有逻辑当验证。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "开盘同向与反向两种概况是替代路径，不能要求两图同时发生。",
+    "初波同向不足以追单；需要后续逆向段、相关POI与SMR共同更新解释。"
+  ],
+  "invalidation_and_management": [
+    "前两波尚未结束时，最后反转/终点仍未知；没有统一“第二波结束即进”的规则。",
+    "本课未给各变体完整仓位/SL/退出和成本协议，不从钟点、黄框或后续箭头造自动订单。"
+  ],
+  "transferable_conditions": [
+    "已形成的临时高低及之后扫取的对象要保留时序；操纵标签属于解释，不能代替确认。"
+  ],
+  "no_chart_fact_requirements": [
+    "同源多周期闭盘OHLC及每个参考高低/失衡/POI的稳定fact ID、所属交易日/时段、形成/确认/known_at及截止时是否已扫。",
+    "交易所日历/真实时区DST/常规时段及已确认新闻日历；时段内盘整/位移属于待解释序列，方向和目标由LLM根据完整背景判断。",
+    "当时保护、订单/账户状态及可执行数据另行提供；模板未给订单就保留未知，不用图的右侧补事实。"
+  ],
+  "unrecoverable_from_source": [
+    "各段操纵的唯一边界未规定；无实际止损或账户盈利证据。",
+    "未取得原始市场身份/OHLC、事前cutoff、逐笔路径、实际订单/成交/费用；不能认证因果回放、胜率或净收益。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "保留整课及跨课当前审计和完整修订；不关闭62未决，不擅修原字幕或AM/PM身份。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "保留相同钟点及局部V形，但HTF方向/DOL不清或目标已经完成。",
+      "reasoning_effect": "不能强行承认该概况或照后续箭头参与。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "09:30第一波与HTF叙事同向，后续逆行和SMR尚未发生。",
+      "reasoning_effect": "先顺方向仍可属于该图假波，不能依首波追价。"
+    }
+  ],
+  "excluded_inferences": [
+    "时间到/触前高低/出现大棒不直接授权入场。",
+    "A/M/D名称不证明机构持仓；示意目标不是实际成交收益。",
+    "不将不同变体合成同时必要规则，不把基础窗口与较晚变体静默统一，不补等高误差、位移强度或固定退出秒数。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      414,
+      473
+    ],
+    "actual_case_cue_count": 60,
+    "actual_viewed_frame_ids": [
+      "AF03-F1380"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

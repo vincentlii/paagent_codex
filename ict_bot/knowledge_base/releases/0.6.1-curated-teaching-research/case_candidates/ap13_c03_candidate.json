@@ -1,0 +1,234 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP13-C03-NOCHART-20261030",
+  "title": "拒绝块长下影只提供POI，配对背景与盘整后的位移仍须确认",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP13-C03",
+  "source_case_sha256": "7b4a5a0e199486ec561d451f2a18e2a5e8844c92adb93043b35557e1e74ed2fe",
+  "source_family": "AP13-RB-BULL-PAIR",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP13-K06",
+    "AP13-K07"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP08-K02",
+    "AP03-K13"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K13",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP08-K02",
+    "AP13-K06",
+    "AP13-K07"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K13": "351a8f8f4ab161478ee6eaf24310f319ada014cbbb33412e869f6ca48c66a28e",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP08-K02": "ffb9dedf65ffe3aa2e32e3170ead89ac4058aba6329b4ca33ba3c0dcc8825953",
+    "AP13-K06": "3e8db6f3fb31a4883d16ca7d6acd6c362dbf6bb233c8858d47fd4a14a47cd3dc",
+    "AP13-K07": "48eabbff15859e47ef9109a1bec35db8c5c230d174e9fa06682a27e9cea862cc"
+  },
+  "source_review": {
+    "video_id": "AP13-VIDEO-LOCAL",
+    "video_sha256": "8b7b73bf99cc2bbb0148ea16f2849d3e0f15cb6f922df32b9ed0ba72ac1f999b",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP13-SUB-ZH",
+    "subtitle_source_sha256": "dfaee995d8ba8a07083e0bb0f22be5acf80b80d2637c11a156f26599a211d44e",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap13/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap13/transcript_index.jsonl",
+    "subtitle_index_sha256": "83e8b16e5c87f58b85f802b7b716d495b6886450479299275ef8901eae38f4c2",
+    "subtitle_cue_range": [
+      190,
+      252
+    ],
+    "subtitle_cues_read": 63,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP13-T0194",
+      "AP13-T0201",
+      "AP13-T0202",
+      "AP13-T0203",
+      "AP13-T0204",
+      "AP13-T0205",
+      "AP13-T0206",
+      "AP13-T0207",
+      "AP13-T0212",
+      "AP13-T0213",
+      "AP13-T0215",
+      "AP13-T0216",
+      "AP13-T0217",
+      "AP13-T0219",
+      "AP13-T0220",
+      "AP13-T0222",
+      "AP13-T0223",
+      "AP13-T0227",
+      "AP13-T0238",
+      "AP13-T0239",
+      "AP13-T0240",
+      "AP13-T0241",
+      "AP13-T0242",
+      "AP13-T0243",
+      "AP13-T0252"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP13-F0700",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap13/frames/f0700.jpg",
+        "sha256": "39f3d0459f47117f10329a4f09473ff136bcdd9a242d94638d2890427c04a5dd",
+        "video_time_ms": 700033,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP13 all 838 translated cues (567 in ten case ranges, 271 shared context), all 24 current effective unit bodies/conditions/limits/misuse, all five lesson audits; viewed all ten original case frames. Existing reading corrections retained without new original audio or continuous video certification."
+  },
+  "context_and_object_identity": [
+    "700秒左阴线close到low为本例拒绝块，右先盘整再上破/新BISI与绿目标。"
+  ],
+  "observed_source_sequence": [
+    "HTF形成长影、先上行。",
+    "回落拒绝块并清低。",
+    "LTF横盘等待，上破高点后IOFED回访再上扩。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        190,
+        252
+      ],
+      "claim": "长下影区域形成后回访清低，LTF横盘再跌，最后上破促成下行的高并生成失衡，回访IOFED再上扩；作者强调跨市场关系。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "本例阴线用close到low，不概括所有蜡烛边界；拒绝块不保证未来必回访。",
+    "盘整可继续，单图未完整展示配对，不能把配对确认填满足。"
+  ],
+  "invalidation_and_management": [
+    "没有上位移或持续下破区时须保留失败路径；不把等待称自动完成SMR。"
+  ],
+  "transferable_conditions": [
+    "本例阴线用close到low，不概括所有蜡烛边界；拒绝块不保证未来必回访。",
+    "盘整可继续，单图未完整展示配对，不能把配对确认填满足。",
+    "没有上位移或持续下破区时须保留失败路径；不把等待称自动完成SMR。"
+  ],
+  "no_chart_fact_requirements": [
+    "阴线OHLC/影线对象、上层背景、真实配对同截止关系、关键高/位移/新失衡/回访的可知时间。"
+  ],
+  "unrecoverable_from_source": [
+    "教学事后并排图；没有实际成交审计。",
+    "未显示的品种、日期、精确周期、时区和订单价格保持unknown。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP08-X01",
+      "AP08-X02",
+      "AP08-X03",
+      "AP08-X04",
+      "AP08-X90",
+      "AP08-X91",
+      "AP13-X01",
+      "AP13-X02",
+      "AP13-X03",
+      "AP13-X04",
+      "AP13-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP13现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "长下影已存在，但回访后继续盘整/下行，未越促成末跌的高且无可核配对。",
+      "reasoning_effect": "拒绝块POI不是入场，时间扭曲不等已确认SMR。"
+    }
+  ],
+  "excluded_inferences": [
+    "不补IOFED算法或固定盘整超时，长下影不是独立买入。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_higher_lower_program_time_and_confirmation_scope_plus_specific_array_definition_not_source_completed_entry_system",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 838,
+    "actual_case_cue_range": [
+      190,
+      252
+    ],
+    "actual_case_cue_count": 63,
+    "actual_viewed_frame_ids": [
+      "AP13-F0700"
+    ],
+    "scope": "independent_full_lesson_cues_24_effective_units_selected_complete_dependencies_current_audits_and_all_10_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

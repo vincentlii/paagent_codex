@@ -1,0 +1,353 @@
+{
+  "schema_version": "ict_application_model_support_v1",
+  "date": "2026-10-31",
+  "models": [
+    {
+      "id": "ICT-MODEL-REVERSAL",
+      "knowledge_structure": "researcher_organized_family_not_author_certified_software_strategy",
+      "professional_owner": "ICT_LLM",
+      "use_conditions": "Read current exact selected source variant and full prerequisites, competition/confirmation/invalidation/risk; family-wide284/285 dependencies are discovery, not per-trade gates.",
+      "code_rule_compilation_allowed": false,
+      "current_market_execution_accepted": false,
+      "current_blockers": [
+        "0.6.1_not_runtime_bound",
+        "input_hierarchy_and_anchor_sufficiency",
+        "pair_or_timeframe_if_required",
+        "dynamic_contract_account_cost_and_execution",
+        "latency_and_continuous_management_forward_evidence"
+      ]
+    },
+    {
+      "id": "ICT-MODEL-CONTINUATION",
+      "knowledge_structure": "researcher_organized_family_not_author_certified_software_strategy",
+      "professional_owner": "ICT_LLM",
+      "use_conditions": "Read current exact selected source variant and full prerequisites, competition/confirmation/invalidation/risk; family-wide284/285 dependencies are discovery, not per-trade gates.",
+      "code_rule_compilation_allowed": false,
+      "current_market_execution_accepted": false,
+      "current_blockers": [
+        "0.6.1_not_runtime_bound",
+        "input_hierarchy_and_anchor_sufficiency",
+        "pair_or_timeframe_if_required",
+        "dynamic_contract_account_cost_and_execution",
+        "latency_and_continuous_management_forward_evidence"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "ICT-SC-WAIT",
+      "unified_condition_ids": [
+        "UK01",
+        "UK02",
+        "UK04",
+        "UK10",
+        "UK12"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "需指出具体下一证据和期限；技术读取失败不当wait。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-SAME-SHAPE",
+      "unified_condition_ids": [
+        "UK01",
+        "UK02",
+        "UK09"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "同形异境由LLM解释，程序不按图形类别选方向。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-NO-RESWEEP",
+      "unified_condition_ids": [
+        "UK01",
+        "UK04",
+        "UK09",
+        "UK10"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "已形成的反转后研究延续不强制每周期重扫；不能据此删基础反转方案必要SMT。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-EARLY-CSD",
+      "unified_condition_ids": [
+        "UK02",
+        "UK03",
+        "UK04"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "早警告与完整确认分层，强弱重要性无统一价格阈值。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-LATE-ENTRY",
+      "unified_condition_ids": [
+        "UK02",
+        "UK04",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "确认增加与剩余空间同时评估，不机械追价或提高胜率。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-AT-B",
+      "unified_condition_ids": [
+        "UK04",
+        "UK05",
+        "UK10"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "所选目标完成后重评；POI/DOL对象分开，不自动反手。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-PAIR-MISSING",
+      "unified_condition_ids": [
+        "UK07",
+        "UK08"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "配对缺失只阻断依赖它的确认，不能删确认后称原模型；OKX配对适用性仍未验。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-HTF-CONFLICT",
+      "unified_condition_ids": [
+        "UK01",
+        "UK04",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "保留竞争尺度，既非自动跟随HTF，也非自动允许逆向；新计划须有完整依据。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-TIME-CONFLICT",
+      "unified_condition_ids": [
+        "UK01",
+        "UK04",
+        "UK07",
+        "UK08",
+        "UK10",
+        "UK12"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "时窗/周期版本冲突保留；项目选择明示，不合成唯一作者时刻表。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-MANAGE",
+      "unified_condition_ids": [
+        "UK03",
+        "UK04",
+        "UK05",
+        "UK12",
+        "UK13"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "需真实/本地计划身份、revision、旧保护；LLM建议不等成交，真实执行待N9。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    },
+    {
+      "id": "ICT-SC-REENTRY",
+      "unified_condition_ids": [
+        "UK01",
+        "UK04",
+        "UK05",
+        "UK13"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "原退出与新计划分开，有新事实及当前可承担失效空间，不复用旧订单或跳过持仓互斥。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-RISK",
+      "unified_condition_ids": [
+        "UK05",
+        "UK06",
+        "UK08",
+        "UK13"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "真实数量/风险金额/费用及资金分母未知，不能自动计算可交易额度；当前仅本地标准单位模拟。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-ENVIRONMENT",
+      "unified_condition_ids": [
+        "UK01",
+        "UK04",
+        "UK08",
+        "UK10",
+        "UK12"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "低阻力/优质环境属于解释；当前真实新闻事件源未接入，不由星期/时钟推断。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-SUBMINUTE",
+      "unified_condition_ids": [
+        "UK04",
+        "UK07"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "知识保留解释用途，当前无15秒数据和对应执行时效，不插值。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "not_supported"
+    },
+    {
+      "id": "ICT-SC-OUTSIDE-SESSION",
+      "unified_condition_ids": [
+        "UK04",
+        "UK05",
+        "UK07"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "知识中其他时段可以研究；当前纽约日盘研究限制不改为允许隔夜/全部时段。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-SC-OPERATOR",
+      "unified_condition_ids": [
+        "UK05",
+        "UK06",
+        "UK08",
+        "UK11",
+        "UK13"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "人的心理建议不自动变机器人情绪/交易配额；保留技术/执行/风险事实。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "interpretation_not_automatic_execution"
+    },
+    {
+      "id": "ICT-MGMT-HOLD",
+      "unified_condition_ids": [
+        "UK04",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "可接本地hold契约；必须有新专业依据，不把技术停止或模型无资源冒充新HOLD。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    },
+    {
+      "id": "ICT-MGMT-EXIT",
+      "unified_condition_ids": [
+        "UK03",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "可接本地主动退出意图，实际生效和保护次序由模拟协议；非真实市价成交。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    },
+    {
+      "id": "ICT-MGMT-REDUCE",
+      "unified_condition_ids": [
+        "UK04",
+        "UK05",
+        "UK06"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "可接明确fraction本地减仓；不从“适当减仓”自动填50%或作者比例。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    },
+    {
+      "id": "ICT-MGMT-PROTECT",
+      "unified_condition_ids": [
+        "UK03",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "可接本地amend_stop，禁止删除/扩大旧保护；结构参考由LLM给理由。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    },
+    {
+      "id": "ICT-MGMT-REENTRY",
+      "unified_condition_ids": [
+        "UK01",
+        "UK04",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "不是management动作枚举；终态后独立新计划，完整源前提及新决策另外验证。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    },
+    {
+      "id": "ICT-MGMT-ADD",
+      "unified_condition_ids": [
+        "UK05",
+        "UK06"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "仅保留来源教学；当前无add契约、数量/总风险和真实执行协议，不可执行。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "not_supported"
+    },
+    {
+      "id": "ICT-MGMT-CANCEL",
+      "unified_condition_ids": [
+        "UK01",
+        "UK05"
+      ],
+      "scope_review": "source_supported_conditional_reasoning_only",
+      "specific_limit": "本地cancel为项目应用扩展；不冒充作者给的交易所软件协议。",
+      "code_selects_applicable_scenario": false,
+      "runtime_admitted": false,
+      "current_execution_support": "local_simulation_contract_only_with_stated_limit"
+    }
+  ],
+  "actual_management_contract_actions": [
+    "amend_stop",
+    "cancel",
+    "exit",
+    "hold",
+    "reduce"
+  ],
+  "source_model_and_scenario_counts_unchanged": true,
+  "source_scope_state_not_auto_promoted": true
+}

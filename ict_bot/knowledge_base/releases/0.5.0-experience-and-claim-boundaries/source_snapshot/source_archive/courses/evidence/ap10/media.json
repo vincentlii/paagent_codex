@@ -1,0 +1,20 @@
+{
+  "episode": 10,
+  "video_name": "【Frank369二创】宙斯2025 010 精准算法 10 入场模式 [2025-11-30 W_QwfVxSy8w].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 010 精准算法 10 入场模式 [2025-11-30 W_QwfVxSy8w].srt",
+  "video_sha256": "09893a4d9e5fa76a9a19d9d85fb789623ced858b9a066f97e4b253d8ca9d8f06",
+  "subtitle_sha256": "b7f410153dd224a392f3410ee1726b78d2e47a1042e587f07d8c5506be78141d",
+  "video_bytes": 24379999,
+  "subtitle_bytes": 38523,
+  "duration_ms": 1510120,
+  "fps": 29.97,
+  "cue_count": 500,
+  "invalid_cues": [
+    1,
+    500
+  ],
+  "ambiguous_fraction_cues": 159,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

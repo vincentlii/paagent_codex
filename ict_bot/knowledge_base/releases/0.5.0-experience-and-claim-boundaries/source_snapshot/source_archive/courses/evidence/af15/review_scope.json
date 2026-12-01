@@ -1,0 +1,42 @@
+{
+  "all_cues_read": true,
+  "cue_count": 606,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    60,
+    300,
+    420,
+    540,
+    630,
+    780,
+    1320,
+    1440,
+    1500
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音；cue2/3时间损坏及其余小数格式歧义保留。",
+    "四分位基准、75%与第一四分位方向、CB及新系列名称未决。",
+    "高级价格区间完整选取、精确TOI及第2—10集相关ID待主Agent关联。",
+    "下午做空到前周期低的例子与第12课逆HTF均衡减仓须按HTF语境区分，不能从缺失背景强行裁决。",
+    "波段只方法概述；价格周期确切事件序列尚未明示，部分内容作者明确不教授，不能宣称全系列足够闭合可执行。"
+  ],
+  "preparation_scope": "前制作Agent已通读全部cue、查看全部概览接触表及所列原尺寸帧；本续接依据该交接保留制作范围，不声称独立重复完成全课阅读。",
+  "continuation_verification": {
+    "cues_rechecked": [
+      [
+        189,
+        218
+      ]
+    ],
+    "full_resolution_frames_rechecked_seconds": [
+      540
+    ],
+    "audio_checked": false,
+    "scope": "检查生成稿、关键cue/画面、全cue结构覆盖、非空边界字段、引用及本地图像hash；未重复通看全视频或听原音。"
+  }
+}

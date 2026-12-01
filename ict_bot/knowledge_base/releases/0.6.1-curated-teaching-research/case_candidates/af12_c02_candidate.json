@@ -1,0 +1,338 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF12-C02-NOCHART-20261029",
+  "title": "有利扩张后的结构失效参考与原硬保护分别管理",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF12-C02",
+  "source_case_sha256": "21318a7fdb72779cf4452e87097640c484cd72837a856ebd9d2dc05f979a2cee",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF12-K06",
+    "AF12-K07",
+    "AF12-K08",
+    "AF12-K09",
+    "AF12-K10"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF06-K01",
+    "AF07-K01",
+    "AF12-K01",
+    "AF12-K02",
+    "AF12-K06",
+    "AF12-K07",
+    "AF12-K08",
+    "AF12-K09",
+    "AF12-K10"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF12-K01": "63a4b7c9c57fb99b2f82eb82c7ef68c16025fa903f83e1cc3a2fd08c89da8802",
+    "AF12-K02": "79cf12947b9444895c526a85916d065f8246fee227f87bbf4e118d8ba0866819",
+    "AF12-K06": "72854c90491607a3fb7e67230def26c20931a20f8a82cee2659f08a217eb1ebb",
+    "AF12-K07": "282fcff41ea5d9dddbc9795e9f301d9b32eec46fc3cb0a5014dad4d24b7b83ea",
+    "AF12-K08": "e5b3fa2cc259567b3978674b52daf63325d7e59f9bb38f3e7a312a75dc2c3a1a",
+    "AF12-K09": "5e650da5b61a193ce5f39a767b48e2be011c2bb6e73d25a66f28bc137dd99c5a",
+    "AF12-K10": "f76190885b9163e797d6ecb52335e02540f22fc9d31d8b6a2e82b0ce1c87c31f"
+  },
+  "source_review": {
+    "video_id": "AF12-VIDEO-LOCAL",
+    "video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "subtitle_source_id": "AF12-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af12/transcript_index.jsonl",
+    "subtitle_index_sha256": "8b039c7f5f6d3c1065f477dc3fb48fed73ab170dbf283bf76a85ce1f6bad00c2",
+    "subtitle_cue_range": [
+      142,
+      302
+    ],
+    "subtitle_cues_read": 161,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF12-T0142",
+      "AF12-T0144",
+      "AF12-T0151",
+      "AF12-T0152",
+      "AF12-T0158",
+      "AF12-T0159",
+      "AF12-T0160",
+      "AF12-T0161",
+      "AF12-T0162",
+      "AF12-T0163",
+      "AF12-T0164",
+      "AF12-T0171",
+      "AF12-T0173",
+      "AF12-T0174",
+      "AF12-T0175",
+      "AF12-T0176",
+      "AF12-T0177",
+      "AF12-T0179",
+      "AF12-T0180",
+      "AF12-T0182",
+      "AF12-T0184",
+      "AF12-T0185",
+      "AF12-T0189",
+      "AF12-T0192",
+      "AF12-T0193",
+      "AF12-T0194",
+      "AF12-T0199",
+      "AF12-T0200",
+      "AF12-T0203",
+      "AF12-T0204",
+      "AF12-T0206",
+      "AF12-T0208",
+      "AF12-T0235",
+      "AF12-T0237",
+      "AF12-T0238",
+      "AF12-T0239",
+      "AF12-T0242",
+      "AF12-T0243",
+      "AF12-T0247",
+      "AF12-T0248",
+      "AF12-T0249",
+      "AF12-T0251",
+      "AF12-T0263",
+      "AF12-T0264",
+      "AF12-T0266",
+      "AF12-T0267",
+      "AF12-T0268",
+      "AF12-T0270",
+      "AF12-T0271",
+      "AF12-T0272",
+      "AF12-T0273",
+      "AF12-T0276",
+      "AF12-T0277",
+      "AF12-T0283",
+      "AF12-T0291",
+      "AF12-T0292",
+      "AF12-T0293",
+      "AF12-T0294",
+      "AF12-T0295",
+      "AF12-T0300",
+      "AF12-T0301"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF12-F0540",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f0540.jpg",
+        "sha256": "ff4821a19c78a9b51967946162628432bc83352ec0dd8456a86821e1ece50b63",
+        "video_time_ms": 540000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Invalidation Levels示意，A在上、B在下；下行后回撤高处有向右箭头，反向上行路径及警灯。只有线图，没有精确价或C/CB全称。"
+      },
+      {
+        "id": "AF12-F0720",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f0720.jpg",
+        "sha256": "d9724edb6a0eb223217e02d3b82042f7b461a59802b76afc07424e81beb41a8b",
+        "video_time_ms": 720000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同主题多头示意，A在下、B在上；扩张回撤后的低点附近有箭头及反向下行警示。该图展示完整假设路径，不是实盘逐棒快照。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读本案例完整cue范围，原尺寸查看所列关键帧；未连续播放、未听原音，不以歧义时间作逐句精确同步。"
+  },
+  "context": [
+    "已有有依据的A到B计划，价格先出现有利位移，再在相关失衡内形成回撤极值；不是任意最近高低。",
+    "空头原溢价区应继续阻力，多头新BISI内低点的判断还需明确HTF关系。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF12-F0540",
+      "observation": "Invalidation Levels示意，A在上、B在下；下行后回撤高处有向右箭头，反向上行路径及警灯。只有线图，没有精确价或C/CB全称。"
+    },
+    {
+      "frame_id": "AF12-F0720",
+      "observation": "同主题多头示意，A在下、B在上；扩张回撤后的低点附近有箭头及反向下行警示。该图展示完整假设路径，不是实盘逐棒快照。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "已有有依据的A到B计划，价格先出现有利位移，再在相关失衡内形成回撤极值；不是任意最近高低。",
+      "空头原溢价区应继续阻力，多头新BISI内低点的判断还需明确HTF关系。"
+    ],
+    "hindsight_separation": "所看图像来自完整教学示意/执行回放，可能已有事后标注；后续路径和叙述与真实当时可知事实分开。没有原始行情及标注时间，不重建逐棒历史。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        142,
+        173
+      ],
+      "claim": "空头先有利位移、在相关区内形成高并再下扩，之后明显反向越所选高并向上位移时，作者研究大幅减仓或退出；不是每个小波动。"
+    },
+    {
+      "cue_range": [
+        174,
+        245
+      ],
+      "claim": "预期阻力不成立及反向位移是警告；原目标未达不能替代新证据，区间均衡/折价与是否继续有力交付需结合，不能到50%自动平。"
+    },
+    {
+      "cue_range": [
+        246,
+        278
+      ],
+      "claim": "多头的LTF低点可能对应HTF失衡上沿，简单扫低不等同明确位移失效；原实际止损与手动判断分开，不能把更宽保护解释为事后扩大风险。"
+    },
+    {
+      "cue_range": [
+        279,
+        302
+      ],
+      "claim": "新的有利扩张及其失衡内新低可以形成下一管理参照；不是每根棒自动抬保护，人的流程教育不等于软件状态机。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "确认所选极值的形成于哪段位移/哪个相关区域，再研究它的后续作用。",
+    "均衡位置、结构及反向位移共同评价；源内未给位移数值阈值。"
+  ],
+  "invalidation_and_management": [
+    "预期阵列不再按原方向发挥作用，且所选结构被明确反向位移损害，可能需要减仓/退出。",
+    "简单影线越界可属于更大尺度回撤，不自动等同整套论点失效；缺HTF资料则不能无条件容忍。",
+    "保留原硬保护，LLM另外给出主动管理意见；从来源不能推导扩大已定风险。",
+    "新结构参考须在有利扩张已发生后形成，不能使用未来极值或任意噪声点。"
+  ],
+  "transferable_conditions": [
+    "同一高低越界事实要放回其形成位置、尺度和原计划判断。",
+    "期待的区域作用与反向证据优先于对最终B的结果依附。"
+  ],
+  "no_chart_fact_requirements": [
+    "绑定当前计划及版本、原结构/目标/位置和形成顺序的事实ID、明确尺度与最早可知时间。",
+    "给定区间/水平的OHLC关系、完整窗口与跨周期对应及缺失状态；程序只测量，不能直接命名有效确认。",
+    "实际保护/仓位状态和模型管理意见分别保存，保留实际交付时间及执行/成本unknown。"
+  ],
+  "unrecoverable_from_source": [
+    "没有OHLC、真实订单、结构精确边界、位移阈值或跳空/主动退出成交保证。",
+    "C到B/CB原词未核原音；不生成C点或用缩写决定保护线。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [
+      "AF12-X02"
+    ],
+    "claim_boundaries": [
+      {
+        "id": "AF12-X02",
+        "known_claims": [
+          "看跌持仓反向位移越所选回撤高时减仓/退出，非每个小波动"
+        ],
+        "unknown_claims": [
+          "C到B/CB词义及其所在区域"
+        ],
+        "affected_decision_fields": [
+          "terminology",
+          "stop_invalidation",
+          "management"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能以缩写不清另造C点或固定止损线"
+        ],
+        "evidence_needed": [
+          "Invalidation Levels完整原音及标注A/B/回撤高的原图"
+        ],
+        "affected_unit_ids": [
+          "AF12-K06",
+          "AF12-K07",
+          "AF12-K08"
+        ],
+        "usable_scope": "看跌持仓反向位移越所选回撤高时减仓/退出，非每个小波动。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。Invalidation Levels完整原音及标注A/B/回撤高的原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "open_needs_original_audio",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF12-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af12/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af12/frames/f0540.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af12/frames/f0540.jpg"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "cf03f3c39688a8d6824f83e6219d2da6fce6777482c3066cd452a0ffb2734a89",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF12",
+        "source_cue_range": [
+          161,
+          206
+        ]
+      }
+    ],
+    "current_af12_audit_ids": [
+      "AF12-X01",
+      "AF12-X02",
+      "AF12-X03",
+      "AF12-X04",
+      "AF12-X05",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "timing_audit_ids": [
+      "AF12-X01",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "no_status_upgrade": "本次候选不改旧主张状态；没有原音/实际成交/因果重建认证。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "保留同样扫低影线，但没有反向位移且该处位于HTF已知区域。",
+      "reasoning_effect": "不能仅按影线触发退出；仍要按当前完整结构解释，实际保护不取消。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "有相同微小逆波动，但原结构及区域作用未受损。",
+      "reasoning_effect": "原警告推断不自动成立，不把所有波动当失效。"
+    }
+  ],
+  "excluded_inferences": [
+    "不从单一收盘/影线、50%或固定ATR派生自动退出。",
+    "不用作者“尽可能机械化”措辞制造未给出的完整规则引擎。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

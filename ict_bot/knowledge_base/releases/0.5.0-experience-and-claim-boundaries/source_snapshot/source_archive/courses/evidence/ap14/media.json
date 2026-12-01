@@ -1,0 +1,20 @@
+{
+  "episode": 14,
+  "video_name": "【Frank369二创】宙斯2025 014 精准算法 14 协议开发 [2025-12-05 OajYPajpF6o].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 014 精准算法 14 协议开发 [2025-12-05 OajYPajpF6o].srt",
+  "video_sha256": "d71631ea386cf5533443e05a901608d04278b4f14a22164a50f50c5bd2654392",
+  "subtitle_sha256": "2cb1e2fe67756ec30282eecff303a55fa5b91cd38ac732c245ac396d9cbd2ce6",
+  "video_bytes": 31484582,
+  "subtitle_bytes": 44606,
+  "duration_ms": 1695030,
+  "fps": 29.97,
+  "cue_count": 587,
+  "invalid_cues": [
+    4,
+    5
+  ],
+  "ambiguous_fraction_cues": 200,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

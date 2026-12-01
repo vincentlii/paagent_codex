@@ -1,0 +1,26 @@
+{
+  "all_cues_read": true,
+  "cue_count": 587,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    135,
+    550,
+    800,
+    1150,
+    1250,
+    1400,
+    1570
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音或认证官方原版。",
+    "cue4/5时间无效；200条fraction歧义保留。",
+    "哪些变量可删与哪些核心依赖始终不可删未明确，保持未决。",
+    "叙事、位移、操纵等未量化，不补机器人规则。",
+    "个人协议还需账户风险、执行与行为验证，本课示意不能证明盈利。"
+  ]
+}

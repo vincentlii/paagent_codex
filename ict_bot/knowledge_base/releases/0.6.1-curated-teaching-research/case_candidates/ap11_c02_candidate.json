@@ -1,0 +1,464 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP11-C02-NOCHART-20261030",
+  "title": "空头管理区分结构失效、主动退出与硬保护；完成目标后不追逐后续全部跌幅",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP11-C02",
+  "source_case_sha256": "85fe8e58504f32976dae6bd03be000111232dd7f7f8a6398b5b60212265808fd",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP11-K10",
+    "AP11-K11",
+    "AP11-K12",
+    "AP11-K13",
+    "AP11-K14",
+    "AP11-K15"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF06-K01",
+    "AF07-K01",
+    "AF12-K01",
+    "AF12-K02",
+    "AF12-K09",
+    "AP11-K10",
+    "AP11-K11",
+    "AP11-K12",
+    "AP11-K13",
+    "AP11-K14",
+    "AP11-K15"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF12-K01": "63a4b7c9c57fb99b2f82eb82c7ef68c16025fa903f83e1cc3a2fd08c89da8802",
+    "AF12-K02": "79cf12947b9444895c526a85916d065f8246fee227f87bbf4e118d8ba0866819",
+    "AF12-K09": "5e650da5b61a193ce5f39a767b48e2be011c2bb6e73d25a66f28bc137dd99c5a",
+    "AP11-K10": "d6c3202c863af6e9d514eae541cd5440fd689461a5c62a36914fbe41f204acdc",
+    "AP11-K11": "6103ed5366ff834d1037d98d51c181566e6a691e4f33066832a8c2c40b49dfac",
+    "AP11-K12": "a5f440322e2dec5fd9031b34aae5dbf7fe06356e6ba80d25df576a4b5b760b75",
+    "AP11-K13": "d324bd96e1558a02c1766b514b5687ae5193538d2ea2254c72971ed054918452",
+    "AP11-K14": "292237bd2761fa82fee8baf0303ee73ab0e178e244c78ea841ecaad5588d1947",
+    "AP11-K15": "ffd287a0cd67515d6afef6a9717e9ca18159f8ea5432f8189f51fc2c6b4d215a"
+  },
+  "source_review": {
+    "video_id": "AP11-VIDEO-LOCAL",
+    "video_sha256": "d07811d67eb9745114ad52f2c008c66e805237cb6c501f04fa3ed410ecf58556",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_watched_whole_video",
+    "subtitle_source_id": "AP11-SUB-ZH",
+    "subtitle_source_sha256": "de0369b904d254ec6e21d55090a63241a885c41504d64a718f77d76af70fd3dd",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap11/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap11/transcript_index.jsonl",
+    "subtitle_index_sha256": "8ec4924d2f58122b38b680799d8256605278eb38fcde14fafa690a1879cad097",
+    "subtitle_cue_range": [
+      344,
+      588
+    ],
+    "subtitle_cues_read": 245,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP11-T0345",
+      "AP11-T0346",
+      "AP11-T0350",
+      "AP11-T0351",
+      "AP11-T0355",
+      "AP11-T0356",
+      "AP11-T0361",
+      "AP11-T0363",
+      "AP11-T0364",
+      "AP11-T0366",
+      "AP11-T0367",
+      "AP11-T0368",
+      "AP11-T0369",
+      "AP11-T0370",
+      "AP11-T0373",
+      "AP11-T0374",
+      "AP11-T0376",
+      "AP11-T0377",
+      "AP11-T0378",
+      "AP11-T0379",
+      "AP11-T0382",
+      "AP11-T0383",
+      "AP11-T0386",
+      "AP11-T0388",
+      "AP11-T0390",
+      "AP11-T0397",
+      "AP11-T0398",
+      "AP11-T0400",
+      "AP11-T0401",
+      "AP11-T0412",
+      "AP11-T0413",
+      "AP11-T0414",
+      "AP11-T0415",
+      "AP11-T0418",
+      "AP11-T0419",
+      "AP11-T0420",
+      "AP11-T0423",
+      "AP11-T0424",
+      "AP11-T0431",
+      "AP11-T0432",
+      "AP11-T0438",
+      "AP11-T0439",
+      "AP11-T0441",
+      "AP11-T0443",
+      "AP11-T0444",
+      "AP11-T0448",
+      "AP11-T0451",
+      "AP11-T0452",
+      "AP11-T0453",
+      "AP11-T0454",
+      "AP11-T0459",
+      "AP11-T0460",
+      "AP11-T0463",
+      "AP11-T0464",
+      "AP11-T0467",
+      "AP11-T0468",
+      "AP11-T0469",
+      "AP11-T0470",
+      "AP11-T0471",
+      "AP11-T0472",
+      "AP11-T0473",
+      "AP11-T0474",
+      "AP11-T0475",
+      "AP11-T0478",
+      "AP11-T0479",
+      "AP11-T0483",
+      "AP11-T0484",
+      "AP11-T0495",
+      "AP11-T0497",
+      "AP11-T0498",
+      "AP11-T0500",
+      "AP11-T0501",
+      "AP11-T0502",
+      "AP11-T0503",
+      "AP11-T0504",
+      "AP11-T0505",
+      "AP11-T0506",
+      "AP11-T0507",
+      "AP11-T0508",
+      "AP11-T0509",
+      "AP11-T0514",
+      "AP11-T0515",
+      "AP11-T0526",
+      "AP11-T0527",
+      "AP11-T0530",
+      "AP11-T0531",
+      "AP11-T0532",
+      "AP11-T0539",
+      "AP11-T0540",
+      "AP11-T0542",
+      "AP11-T0543",
+      "AP11-T0545",
+      "AP11-T0546",
+      "AP11-T0547",
+      "AP11-T0549",
+      "AP11-T0550",
+      "AP11-T0551",
+      "AP11-T0552",
+      "AP11-T0561",
+      "AP11-T0562",
+      "AP11-T0568",
+      "AP11-T0569",
+      "AP11-T0572",
+      "AP11-T0573",
+      "AP11-T0582",
+      "AP11-T0583"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP11-F1230",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap11/frames/f1230.jpg",
+        "sha256": "d11135035902fa3cf1d555782e12f089e114de9bb252a4dbe8a724f1c6f53765",
+        "video_time_ms": 1230029,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "NQ一分钟事后图显示Tue08Apr25，18250紫线、Sellside水平、18000红线、上方SIBI及下方蓝区可见；图已包括其后下行，框内风险工具及末价18004不是实际成交证明。"
+      },
+      {
+        "id": "AP11-F1500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap11/frames/f1500.jpg",
+        "sha256": "ec83eb55ed7d7f153265312e7a3911809ca0a74e5ec46573a0b90a00a1b7ea4b",
+        "video_time_ms": 1500032,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同一NQ图有上方两根向右管理箭头，下方蓝区附近出现回撤和影线；英语字幕谈aggressively above this box。下方可见11:01十字线/播放器状态，不把它认证为11:02棒的原始OHLC或当时标注时间。"
+      },
+      {
+        "id": "AP11-F1650",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap11/frames/f1650.jpg",
+        "sha256": "9526a61767808064ffde761287c9c4bfac16d2054e8af4f44be1b360d7f97feb",
+        "video_time_ms": 1650015,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同图新增较低向右管理箭头、Sellside附近红色区间，右侧后续价格到18000附近；阴线区间与旧低的阻力解释须结合cue560—572，不由最终路径反推实际持有。"
+      },
+      {
+        "id": "AP11-AUDIT-1089",
+        "library_path": "source_snapshot/source_archive/review_evidence/ambiguity_frames/ap11_1089.jpg",
+        "sha256": "058f5794678957b91be22552232ce834963a9e7e588861d30014db896a28c72d",
+        "video_time_ms": 1089000,
+        "video_time_basis": "requested_second_only_not_new_PTS_measurement",
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "英文字幕可见should function as resistance on price，支持本例该低点的阻力阅读修订。"
+      },
+      {
+        "id": "AP11-AUDIT-1439",
+        "library_path": "source_snapshot/source_archive/review_evidence/ambiguity_frames/ap11_1439.jpg",
+        "sha256": "971d534c5e772d6d7c10dc50a1dd6040f081fd27bc69f95fe186bd8f9cfc14bb",
+        "video_time_ms": 1439000,
+        "video_time_basis": "requested_second_only_not_new_PTS_measurement",
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "英文字幕可见could take place及not should、could对照，不构成scoot/skoot新术语。"
+      },
+      {
+        "id": "AP11-AUDIT-1444",
+        "library_path": "source_snapshot/source_archive/review_evidence/ambiguity_frames/ap11_1444.jpg",
+        "sha256": "9b9bdf500051694eb9ef53d12eb41bda3f63e404cde307c8f145e645f2a87f6a",
+        "video_time_ms": 1444000,
+        "video_time_basis": "requested_second_only_not_new_PTS_measurement",
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "英文字幕开始定义price distortion并提及IPDA；机制仍是作者解释，不能证明真实订单或容忍距离。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "完整阅读245条case cue，实际看3张原尺寸case帧及3张现有修订证据帧；仅按cue和已存载体定位阅读，不修写字幕时间，不声称逐棒原始数据/原音。跨课前置仅复读当前有效知识与审计，不声称本轮又看其全部图像/字幕。"
+  },
+  "context": [
+    "本例课堂以2025-04-08 NQ一分钟事后图，讲解先上取买方、再出现较大反转及其中较小反转的空头管理；并未在本段重建所有HTF背景。",
+    "18250、18000、10:28/10:31/10:45/10:53/11:02均是本例对象；日期/一分钟可见不等于认证合约、账户或事前cutoff。",
+    "初始风险、随后结构参照、主动退出和实际硬保护分别有依据；不是每见一个SIBI就选最近高点或按RR倒推SL。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP11-F1230",
+      "observation": "NQ一分钟事后图显示Tue08Apr25，18250紫线、Sellside水平、18000红线、上方SIBI及下方蓝区可见；图已包括其后下行，框内风险工具及末价18004不是实际成交证明。"
+    },
+    {
+      "frame_id": "AP11-F1500",
+      "observation": "同一NQ图有上方两根向右管理箭头，下方蓝区附近出现回撤和影线；英语字幕谈aggressively above this box。下方可见11:01十字线/播放器状态，不把它认证为11:02棒的原始OHLC或当时标注时间。"
+    },
+    {
+      "frame_id": "AP11-F1650",
+      "observation": "同图新增较低向右管理箭头、Sellside附近红色区间，右侧后续价格到18000附近；阴线区间与旧低的阻力解释须结合cue560—572，不由最终路径反推实际持有。"
+    },
+    {
+      "frame_id": "AP11-AUDIT-1089",
+      "observation": "英文字幕可见should function as resistance on price，支持本例该低点的阻力阅读修订。"
+    },
+    {
+      "frame_id": "AP11-AUDIT-1439",
+      "observation": "英文字幕可见could take place及not should、could对照，不构成scoot/skoot新术语。"
+    },
+    {
+      "frame_id": "AP11-AUDIT-1444",
+      "observation": "英文字幕开始定义price distortion并提及IPDA；机制仍是作者解释，不能证明真实订单或容忍距离。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "原模型、HTF到LTF背景、DOL及相关周期/阵列形成和先后须在当次判断可知；不得仅凭完整事后截图补齐。"
+    ],
+    "hindsight_separation": "三张case帧都含事后完整路径，当前交叉光标/末价/绘图风险工具不是各管理判断时的可知时间或认证订单。"
+  },
+  "author_interpretation_basis": "研究者按下列cue定位转述，非逐字原话；已核阅读修订按相同对象合读。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        344,
+        403
+      ],
+      "claim": "先说明盘整、越18250/上取买方后的强下行，再于大反转内找较小的高低序列；相关10分钟周期、原低和10:45 SIBI回访一起提供本例参与背景。cue371支撑按现有READ-AP11-K10/X03限于该处改读阻力，不推广所有低点。"
+    },
+    {
+      "cue_range": [
+        404,
+        460
+      ],
+      "claim": "相关SIBI第一棒高和更宽高点是本例不同结构层级；比较40/76点与200—300点预期空间，强调结构、波动及仓位，不能仅按最大点数定SL。最安全/绝不可能是作者条件预期和教学修辞，不是零风险或收益保证。"
+    },
+    {
+      "cue_range": [
+        461,
+        487
+      ],
+      "claim": "先下破引发回撤的低，再看SIBI内高点是否保留；强上行位移尤其产生BISI是反向警告。第二扩张后原回撤段应起阻力，未入场者仍等适当回撤，不由已下跌路径追空。cue471上行一词须与紧接的反向卖方语境合读，不认证新多头信号。"
+    },
+    {
+      "cue_range": [
+        488,
+        515
+      ],
+      "claim": "相关蓝框上方的影线与强阳实体收回不同；11:02影线穿过但实体守在所选区内是作者的看跌解释，强势收于其上则可主动切掉原头寸。READ-AP11-K13/X04把shoot/scoot解释回should/could模态对照，不建立新术语。"
+    },
+    {
+      "cue_range": [
+        516,
+        559
+      ],
+      "claim": "下扩前相关高点如10:53可用于下移固定失效，以应对干预/公告；仍须硬止损。另在阻力未生效或作者判断卖转买时主动退出/提取利润，课内没有唯一数量或自动位移阈值。所谓预判每摆动是作者陈述，非已验证能力。"
+    },
+    {
+      "cue_range": [
+        560,
+        588
+      ],
+      "claim": "Sellside完成后重新看缺口、09:30—10:00低点及新高的阻力是否仍有效；18000是本例满意离场位置，后面继续跌不倒推必须续持。约275点是图示空间，不是净利润或所有市场的固定目标。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "同一SIBI或10:45时刻，若缺乏较大背景、相关低的穿越和目标空间，不能独立生成做空计划。",
+    "继续下行须以所指回撤结构/失衡的阻力反应支持；强阳实体收回或向上位移可能削弱原论点，不能用后来再跌取消当时反证。",
+    "影线越框可能在本例与原看跌论点共存，也可能伴随不同尺度变化；不把一根影线普遍当继续持有或失效的充分条件。"
+  ],
+  "invalidation_and_management": [
+    "初始保护锚点由相关结构含义确定；40/76点只描述本图选择，不从目标RR或固定点数代替失效判断，也不在亏损后改为更宽高点。",
+    "只有相应扩张/回撤和新结构已发生后才讨论下移空头失效；10:53不能在该高尚未形成/可知时提前成为新保护锚。",
+    "主动退出是对阻力失效/反向交付的专业重评，实际硬保护持续有效；课内的人工监控建议不授权机器人删保护、等待LLM才处理已触及的硬止损或放宽既定风险。",
+    "切掉/提取利润在源中没有完整统一的减仓比例、数量、订单类型和执行协议；不把自然语言直接编成平半仓或每棒追踪。",
+    "首次Sellside目标完成后重新观察延续条件；不把延伸蓝框或原低自动当新空单，也不因触达18000自动反手。"
+  ],
+  "transferable_conditions": [
+    "同一持仓中保存原目标、初始保护、当前专业失效参照、实际已确认保护及其各自形成/可知时间。",
+    "把触区/影线穿越、实体收回、位移及相关高形成等可测事实与阻力是否有效/是否转向的LLM解释分开。",
+    "条件失效应触发有界重评或专业管理建议；已有保护和成交对账独立推进，不要求每根K线调用LLM。",
+    "已完成一次预定流动性运行后，下一段交付重新以新证据衡量；最终全部走势不是评价原退出决定的唯一标准。"
+  ],
+  "no_chart_fact_requirements": [
+    "同截止已收盘多周期OHLC、来源/报价/时区、原始计划与目标锚、相关SIBI/低点/高点的明确fact ID、窗口和形成先后。",
+    "所选区域边界及原始棒ID、回访时影线/实体与边界的可复算关系；若用11:02一分钟细节管理，须有该一分钟已收盘事实和相应唤醒，不能由5m聚合或插值推回。",
+    "原挂单/持仓数量、实际成交、实际硬保护、管理revision、先前目标是否已到；新结构锚须有最早可知时点，建议派发时再次对账。",
+    "若研究目标空间/仓位，须有实际tick/合约规格、风险额度与已知费用/滑点范围；课内点数不转换为US100/US500通用阈值。"
+  ],
+  "unrecoverable_from_source": [
+    "没有原始多周期OHLC、事前冻结cutoff、annotation_known_at或逐笔路径，无法认证11:02精确越界幅度/顺序或重放各决策。",
+    "三帧可见NQ图及日期/一分钟，具体完整合约/交易所和账户执行身份仍未认证；不能据画面UI补canonical市场字段。",
+    "位移强度、强阳/快速、容忍距离和新高确认并无全市场数值定义；原语音未听校，载体/译文不认证官方原片等价。",
+    "绘图RR、约275点及最终18004末价不证明实际入场/管理/成交/净收益；费用、滑点、资金费、精确仓位与切仓比例未知。",
+    "本例主动的一分钟日内管理节奏不能直接认证当前5m决策＋1m模拟链能及时复现；需明确可知数据、事件触发和保护边界，不能改成每棒LLM分析。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AP11-K10",
+      "READ-AP11-K13"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91",
+      "AF12-X01",
+      "AF12-X02",
+      "AF12-X03",
+      "AF12-X04",
+      "AF12-X05",
+      "AF12-X90",
+      "AF12-X91",
+      "AP11-X01",
+      "AP11-X02",
+      "AP11-X03",
+      "AP11-X04",
+      "AP11-X90",
+      "AP11-X91"
+    ],
+    "current_ap11_audit_ids": [
+      "AP11-X01",
+      "AP11-X02",
+      "AP11-X03",
+      "AP11-X04",
+      "AP11-X90",
+      "AP11-X91"
+    ],
+    "no_status_upgrade": "本例直接闭包未命中62claim不等于其他跨课术语都已解决；整课fallback审计保留。已有READ-AP11-K10/K13只在原对象范围有效。本次重看1089/1439/1444英语字幕图并核字节，不新增原音认证或关闭任何未决。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样出现SIBI及10:45，但没有相应周期低的下破、较大反转背景或清楚卖方目标。",
+      "reasoning_effect": "不能从形态或时间独立定义有效做空，先明确缺少的条件。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样上影线越过蓝框，随后强阳实体收于区上并出现反向交付依据。",
+      "reasoning_effect": "不能套用本例影线容忍而忽略已变化的阻力/方向；已有保护不放宽。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样到达原Sellside目标，但新回撤未继续受阻或后续数据缺失。",
+      "reasoning_effect": "不能因本例最终到18000或更低就要求无限续持，也不能自动生成反手。"
+    }
+  ],
+  "excluded_inferences": [
+    "不以固定40/76点止损、200—300/275点目标、18000价位或10:45时刻作为通用规则。",
+    "不把影线越界即失效/必续持、每根最新阳线即失效锚、任何低点都成阻力写成程序专业判断。",
+    "不以IPDA/价格扭曲解释证明真实机构订单、无滑点、必达目标或无限放宽风险。",
+    "不以作者最安全/绝对不可能/每摆动可预见等修辞生成胜率，也不从最终路径倒填可交易性。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "scope": "assigned_ICT_content_review_after_actual_cue_and_selected_original_resolution_frame_reading",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      344,
+      588
+    ],
+    "actual_case_cue_count": 245,
+    "actual_viewed_frame_ids": [
+      "AP11-F1230",
+      "AP11-F1500",
+      "AP11-F1650",
+      "AP11-AUDIT-1089",
+      "AP11-AUDIT-1439",
+      "AP11-AUDIT-1444"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

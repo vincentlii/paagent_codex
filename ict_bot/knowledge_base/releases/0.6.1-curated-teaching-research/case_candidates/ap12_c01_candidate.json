@@ -1,0 +1,296 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP12-C01-NOCHART-20261030",
+  "title": "常规风险以权益与回撤为语境；假设L/W/W不能裁决所有恢复分支",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP12-C01",
+  "source_case_sha256": "d8d160205e944ad329adcfeb47df53ed34e7ab4058d4a5d5b9fcc846c8580973",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP12-K02",
+    "AP12-K03",
+    "AP12-K04"
+  ],
+  "additional_context_unit_ids": [
+    "AP12-K12"
+  ],
+  "requires_unit_ids": [
+    "AP12-K01",
+    "AP12-K02",
+    "AP12-K03",
+    "AP12-K04",
+    "AP12-K12"
+  ],
+  "source_unit_sha256": {
+    "AP12-K01": "d4b25a939df3d37ae1043e07f46bb46d74570070a37bb8ed89aa9403bb7ef5dd",
+    "AP12-K02": "d5096b5dd0b81dc2aa66a14c195bb566408bff95e215209de40119ecd438a638",
+    "AP12-K03": "198c0a79d507669f97a7149575d0575824158992e3bb55fafdbe63ee704aecf0",
+    "AP12-K04": "a7ff57c0554a2d00f8e5fcd21fb747179925c6db3bd69d4999498b3a0f969c41",
+    "AP12-K12": "b6710c35b6af6e9b78957c32a5dd8b4d26f0d66fca0e8c1bd3cabbbf903b8ba3"
+  },
+  "source_review": {
+    "video_id": "AP12-VIDEO-LOCAL",
+    "video_sha256": "bf2818aea77a5cdd0a260331136b55204e12c87d4027b4e336e7575f12b25c84",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AP12-SUB-ZH",
+    "subtitle_source_sha256": "be0403c7ae093646a41c9cebd8ff0af6ef0e45811953ba55dbf3973ac9cf0e84",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap12/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap12/transcript_index.jsonl",
+    "subtitle_index_sha256": "4fc3a841ff41b1260a4a4a6866c8d4ca03dc44df75d851ac2763b1f390faefc5",
+    "subtitle_cue_range": [
+      50,
+      98
+    ],
+    "subtitle_cues_read": 49,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP12-T0052",
+      "AP12-T0053",
+      "AP12-T0054",
+      "AP12-T0056",
+      "AP12-T0057",
+      "AP12-T0064",
+      "AP12-T0065",
+      "AP12-T0068",
+      "AP12-T0070",
+      "AP12-T0071",
+      "AP12-T0072",
+      "AP12-T0073",
+      "AP12-T0082",
+      "AP12-T0083",
+      "AP12-T0084",
+      "AP12-T0085",
+      "AP12-T0094",
+      "AP12-T0095",
+      "AP12-T0096",
+      "AP12-T0097",
+      "AP12-T0098"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP12-F0120",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap12/frames/f0120.jpg",
+        "sha256": "399a5de706b2217c6837212b2044b4f9af7299035ca1b128281996ed8d958dbf",
+        "video_time_ms": 120020,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Regular Risk Management流程显示首笔1%、亏后0.5%直到drawdown recovered；右侧Win又直接连回1% next trade。两种表述同时可见，不能用简化Win箭头裁决亏损尚未修复时恢复条件。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AP12-F0210",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap12/frames/f0210.jpg",
+        "sha256": "00b938b0bcbe0fbe38f5e83af78e7a0b8e9aeab53d7eae976b51bd8c701a1a98",
+        "video_time_ms": 210010,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Fixed 1:3 Risk To Reward假设表列100K/99K/100.5/103.5K及1%/0.5%/1%/1%，结果L/W/W/X，结果栏标近似；第四笔X未知，100.5原字样不静默修写成真实金额。",
+        "role": "case_frame"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "shared_batch_context": {
+      "whole_lesson_cues_actually_read": [
+        1,
+        285
+      ],
+      "unique_whole_lesson_cue_count": 285,
+      "case_cues_across_three_cases": 208,
+      "additional_noncase_context_cues": 77,
+      "counting_policy": "Whole-lesson/context counts are shared once across this three-case batch, never sum them per candidate."
+    },
+    "review_note": "完整阅读本case全部cue及本批整课285条，实际看所列原尺寸帧；case范围与共享上下文分列。未连续播放/核原音，不修写载体时间。"
+  },
+  "context": [
+    "自有资金常规方案是作者并列建议之一，并非要求所有人采用；先有入场依据、可承受亏损及回撤状态。",
+    "首笔1%/亏后0.5%只是示例；作者同时允许0.5%/0.25%等按舒适度选择，要求逻辑一致。",
+    "三种方案有不同目的和分母；本例不能混入Prop考核20%或利润再冒险50%的路径。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP12-F0120",
+      "observation": "Regular Risk Management流程显示首笔1%、亏后0.5%直到drawdown recovered；右侧Win又直接连回1% next trade。两种表述同时可见，不能用简化Win箭头裁决亏损尚未修复时恢复条件。"
+    },
+    {
+      "frame_id": "AP12-F0210",
+      "observation": "Fixed 1:3 Risk To Reward假设表列100K/99K/100.5/103.5K及1%/0.5%/1%/1%，结果L/W/W/X，结果栏标近似；第四笔X未知，100.5原字样不静默修写成真实金额。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "仅为假设流程/账表示例，不是当时行情交易；实际账户政策、账本与执行权限另行确定。"
+    ],
+    "hindsight_separation": "预设赢亏与流程图用于说明建议，不是历史交易标签、利润记录或可执行政策选择。"
+  },
+  "author_interpretation_basis": "研究者按cue定位转述，非逐字原话；图示和口述差异保留，不自行裁决。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        23,
+        49
+      ],
+      "claim": "共享上下文：赢后维持，亏后减半；继续亏并非无限再次减半，而是维持降低档直到回撤修复。图/口述又有下一赢恢复1%的简化，未完全修复时如何处理仍按AP12-X02并列未知。"
+    },
+    {
+      "cue_range": [
+        50,
+        84
+      ],
+      "claim": "假设100000权益、固定1:3仅为演算；亏1000后99000，下笔0.5%风险盈利约1500并超过初始权益，再恢复1%及约3000盈利。表中100.5/103.5K保留原显示；第四笔结果X不能补成盈利。"
+    },
+    {
+      "cue_range": [
+        85,
+        98
+      ],
+      "claim": "本例强调亏损期缩风险而非连赢加码；降低风险可改变损失尺度，但源中防止深回撤的措辞不是保证不破产或正收益。"
+    },
+    {
+      "cue_range": [
+        258,
+        277
+      ],
+      "claim": "共享结语强调纪律、不要急于追回亏损和学习尺度；对三种方案的概括不能覆盖考核固定风险的明确例外。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "连续亏损后一次盈利仍未修复全部回撤，流程图和文字不足以唯一确定恢复档；保留冲突，不由代码/通用资金管理替作者选。",
+    "费用、滑点和按当前权益复算使结果不同于表格近似值；不能把假设L/W/W当实际增长或固定RR有效性证据。"
+  ],
+  "invalidation_and_management": [
+    "保存风险分母、原基础档、当前权益/回撤状态及当时所选方法；没有明确恢复口径时不自动生成档位切换。",
+    "不把每次亏损无限减半，也不把任意一次小盈利等同回撤已修复；不把胜率/期望收益从三笔示例推算。",
+    "风险金额的教学方案不替代原交易结构失效；不能为让固定风险金额/1:3成立去移动原SL或目标。"
+  ],
+  "transferable_conditions": [
+    "交易风险必须标明权益、允许亏损额度或利润等分母，不能只存一个百分比。",
+    "把真实账本、已选择的应用风险协议与来源教学近似分开；恢复条件有冲突就保留可用范围和缺失。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实账户类型、权益/余额/已实现损益、费用及回撤基准和观察时点；不能用幻灯片100K建立账户状态。",
+    "应用明确选择的风险政策版本与恢复定义、结构SL/合约规格/仓位数学；原文争议不能由市场行情数据补齐。"
+  ],
+  "unrecoverable_from_source": [
+    "源未唯一规定高水位、权益分母/复利口径、连续亏后小赢但尚未修复时的自动恢复条件；AP12-X02仍open_source_conflict。",
+    "99000的0.5%是495，3R是1485；本课约1500仅为教学近似，未计成本。此算术核对不回写原表、不转真实收益。",
+    "没有账户账本、胜率、风险分布、实际交易或费用证据；图不支持盈利保证。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [
+      "AP12-X02"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "risk_sizing"
+        ],
+        "affected_unit_ids": [
+          "AP12-K02"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "作者完整亏损序列/更正，明确高水位、权益分母及恢复条件"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP12-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap12/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap12/frames/f0120.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把任意一赢等同回撤已修复或自动恢复基础风险"
+        ],
+        "further_review": "当前记录不升级状态。作者完整亏损序列/更正，明确高水位、权益分母及恢复条件；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP12-X02",
+        "known_claims": [
+          "亏后降风险直至回撤修复的文字明确，图另有Win直接回基础风险分支"
+        ],
+        "lesson_id": "AP12",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "6ad978d3175fa90051db4bb04ee43f21d2d6352096c01a5686e186376c4eb6cf",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          40,
+          45
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "连续亏损后一次获利但仍有回撤时应走哪支、回撤基准/复利口径"
+        ],
+        "usable_scope": "亏后降风险直至回撤修复的文字明确，图另有Win直接回基础风险分支。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "claim_scope": "case_and_explicit_additional_context_dependency_closure",
+    "current_closure_audit_ids": [
+      "AP12-X01",
+      "AP12-X02",
+      "AP12-X03",
+      "AP12-X90",
+      "AP12-X91"
+    ],
+    "no_status_upgrade": "AP12-X02仍源内冲突；所有整课审计保留。实际看到图示不认证原音、现行机构条款、业绩或完整算法。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "连亏多笔后一次小赢，权益仍低于约定回撤基准。",
+      "reasoning_effect": "不能仅沿Win箭头恢复风险；源冲突与恢复定义缺失须显式保留。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "相同L/W/W标签，但结构RR可变且费用显著。",
+      "reasoning_effect": "不能照抄表格1500/3000或宣称103.5K结果必然出现。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把1%/0.5%、固定1:3、三笔盈亏或100K示例设为bot默认风险/概率。",
+    "不由本表定义无限减半、任意一赢恢复或保证不会深回撤。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "scope": "assigned_ICT_source_teaching_review_after_actual_full_cue_and_selected_original_resolution_frame_reading",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      50,
+      98
+    ],
+    "actual_case_cue_count": 49,
+    "actual_viewed_frame_ids": [
+      "AP12-F0120",
+      "AP12-F0210"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

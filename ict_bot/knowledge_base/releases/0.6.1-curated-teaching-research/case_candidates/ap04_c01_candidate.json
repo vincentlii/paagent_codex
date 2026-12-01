@@ -1,0 +1,265 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP04-C01-NOCHART-20261030",
+  "title": "先有HTF论点，再分辨首线索、重要高及带失衡越高后的支持",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP04-C01",
+  "source_case_sha256": "5fa56938dc016be1af5497e0c360ebbf354ad7f4feaf8e9a4f5a393661c2b389",
+  "source_family": "AP04-bull-schematic",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP04-K03",
+    "AP04-K04",
+    "AP04-K05",
+    "AP04-K06",
+    "AP04-K07"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K12",
+    "AP03-K16",
+    "AP03-K17"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K16",
+    "AP03-K17",
+    "AP04-K01",
+    "AP04-K02",
+    "AP04-K03",
+    "AP04-K04",
+    "AP04-K05",
+    "AP04-K06",
+    "AP04-K07"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP03-K17": "3bd261156f7aed3d9f5cdb4172aef4446dc075a440e08aabeb5a3a258f57aeea",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP04-K03": "6b8372c6c02b7741cd6e0698b5e1904c78b006f5d01ab76bb10a951438ffb193",
+    "AP04-K04": "3305252266a95dc14655cdd7f886836e8788cdc92c41c4e3cb85ce2e8cb1e47f",
+    "AP04-K05": "3851acf5928732fd882c89589413d919ee69e4c98d8d49a75866a5ed00583e9c",
+    "AP04-K06": "b49320612a05b8906575977866975a971a9f4203dcb62227a934d2e7182390aa",
+    "AP04-K07": "a449fb96364ccc783df787711265af523988b8457e60e3e16a26095b4f6dad00"
+  },
+  "source_review": {
+    "video_id": "AP04-VIDEO-LOCAL",
+    "video_sha256": "57f34d8b2c72b8ef08ad5c889ec0eccee30231888579a4ec55c07e7a6f7e4700",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP04-SUB-ZH",
+    "subtitle_source_sha256": "8a9dd673f675bac054afc8f9f17c3394ff60d349dec4049bf0561e2e6262d420",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap04/transcript_index.jsonl",
+    "subtitle_index_sha256": "0bd03087c7ce2f1016524afeda5d99dc6d05a140eb62241e8d1afe856ce93b07",
+    "subtitle_cue_range": [
+      27,
+      143
+    ],
+    "subtitle_cues_read": 117,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP04-T0029",
+      "AP04-T0032",
+      "AP04-T0034",
+      "AP04-T0038",
+      "AP04-T0039",
+      "AP04-T0058",
+      "AP04-T0059",
+      "AP04-T0066",
+      "AP04-T0067",
+      "AP04-T0068",
+      "AP04-T0075",
+      "AP04-T0079",
+      "AP04-T0080",
+      "AP04-T0083",
+      "AP04-T0090",
+      "AP04-T0091",
+      "AP04-T0095",
+      "AP04-T0096",
+      "AP04-T0097",
+      "AP04-T0100",
+      "AP04-T0108",
+      "AP04-T0120",
+      "AP04-T0124",
+      "AP04-T0125",
+      "AP04-T0133",
+      "AP04-T0134",
+      "AP04-T0140"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP04-F0130",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0130.jpg",
+        "sha256": "d539636a52d7cbf15e601b84e660c0c89a3e943d5aa6cd09e0c5cfb95c879a54",
+        "video_time_ms": 130000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F0240",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0240.jpg",
+        "sha256": "30003e1ea8f82413e28490ea77291599e7fc9c554d8e4630bc51cb4c6b0c3759",
+        "video_time_ms": 240000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F0310",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0310.jpg",
+        "sha256": "16467a1a0e648836848aaa7f03b7f812b8f895a6e974f621a1a2c832dc64ca08",
+        "video_time_ms": 310000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F0370",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0370.jpg",
+        "sha256": "35c6074d11c1cc0b11e1b2e4e731809e9bb3dd1dc2664aad6ef39cd9ae4b673c",
+        "video_time_ms": 370000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP04-F0460",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0460.jpg",
+        "sha256": "75c4d0dc677fb3b214e8e4b4b8d57ab6cd1dc87615867352f08b5f360c47f210",
+        "video_time_ms": 460000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP04 all 555 translated cues, all 21 effective unit bodies/conditions/limits/misuse and recursive prerequisites, all current closure audits/reading updates; viewed all 17 original case frames. No new original audio/continuous video or correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "130—460秒五帧为同一无坐标折线逐次加标；上DOL/下POI、左SIBI、红Breaker、新BISI和灯泡高必须区分。"
+  ],
+  "observed_source_sequence": [
+    "等高盘整后下行到POI。",
+    "最后SIBI失效并作支撑，向上又遇左侧失衡。",
+    "重要高形成于左SIBI，再扫低入POI，带新BISI上破高。",
+    "回Breaker/BISI支撑后继续朝DOL，内部是分形MMBM。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        27,
+        60
+      ],
+      "claim": "大背景看涨中的内部卖方A—B到POI，反转迹象后原B可成为新买方A。"
+    },
+    {
+      "cue_range": [
+        61,
+        103
+      ],
+      "claim": "最后入POI的SIBI先失效/作支撑只是首线索；再扫低、越相关高及脉冲新失衡共同解释变化。"
+    },
+    {
+      "cue_range": [
+        104,
+        143
+      ],
+      "claim": "重要高先形成于左SIBI，再带失衡越高，Breaker/新BISI回测支撑；HTF回撤内部可嵌套LTF模型。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "具体高/旧低/最后阳线需同结构身份，首线索不等于完整入场确认。",
+    "不平衡可在突破价稍上或稍下，但应属于同一脉冲，不能借任意远处缺口凑齐。",
+    "换尺度是核实同一结构，不是无限换图直到找到想要形态。"
+  ],
+  "invalidation_and_management": [
+    "原溢价阻力继续生效或新折价不能支撑时重评；没有统一SL/entry。"
+  ],
+  "transferable_conditions": [
+    "可迁移最后入POI的失衡首线索、重要高来源及带新失衡越高后的支撑检验；不把多个同示意帧当独立经验。"
+  ],
+  "no_chart_fact_requirements": [
+    "HTF所选POI/DOL、范围与尺度、左失衡/相关高和新低的形成/可知时间、突破脉冲与回测顺序。"
+  ],
+  "unrecoverable_from_source": [
+    "无真实行情坐标；全部阶段同一示意，不计多个样本。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP04现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "越过任意最近高并找到远处缺口，却没有该高先在左SIBI形成、随后促成最后下行的结构身份。",
+      "reasoning_effect": "不符合源理想MSS的对象链，单一上穿不能替全部确认。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将任何V底、任意高突破或单次SIBI失效自动命名有效MSS，不从示意计算收益。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 555,
+    "actual_case_cue_range": [
+      27,
+      143
+    ],
+    "actual_case_cue_count": 117,
+    "actual_viewed_frame_ids": [
+      "AP04-F0130",
+      "AP04-F0240",
+      "AP04-F0310",
+      "AP04-F0370",
+      "AP04-F0460"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

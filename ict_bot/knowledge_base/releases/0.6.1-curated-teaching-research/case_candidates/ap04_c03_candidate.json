@@ -1,0 +1,192 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP04-C03-NOCHART-20261030",
+  "title": "区间中的局部买方程序不撤销先HTF原则，箭头不认证成交",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP04-C03",
+  "source_case_sha256": "5847cdf8782281394d5417ff70967948596249b2cb01606a5d596cadc1a8b85c",
+  "source_family": "AP04-consolidation-trade-excerpt",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP04-K10",
+    "AP04-K11"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K12",
+    "AP03-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K16",
+    "AP04-K01",
+    "AP04-K02",
+    "AP04-K10",
+    "AP04-K11"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP04-K10": "75c716a655e03c68e6933b9e9fb7a8d7a89407656852162d7327aabca4e7d200",
+    "AP04-K11": "e882a6a12182ebea504d78c598e1ddb666e675b6d3e846a84b90544a3b95a251"
+  },
+  "source_review": {
+    "video_id": "AP04-VIDEO-LOCAL",
+    "video_sha256": "57f34d8b2c72b8ef08ad5c889ec0eccee30231888579a4ec55c07e7a6f7e4700",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP04-SUB-ZH",
+    "subtitle_source_sha256": "8a9dd673f675bac054afc8f9f17c3394ff60d349dec4049bf0561e2e6262d420",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap04/transcript_index.jsonl",
+    "subtitle_index_sha256": "0bd03087c7ce2f1016524afeda5d99dc6d05a140eb62241e8d1afe856ce93b07",
+    "subtitle_cue_range": [
+      227,
+      261
+    ],
+    "subtitle_cues_read": 35,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP04-T0230",
+      "AP04-T0231",
+      "AP04-T0235",
+      "AP04-T0236",
+      "AP04-T0240",
+      "AP04-T0248",
+      "AP04-T0249",
+      "AP04-T0252",
+      "AP04-T0253",
+      "AP04-T0258",
+      "AP04-T0259",
+      "AP04-T0260",
+      "AP04-T0261"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP04-F0775",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap04/frames/f0775.jpg",
+        "sha256": "593b0d9fa61c3cd86024b2e76d18a8263da7f61d69d99789f356a0625c80eda7",
+        "video_time_ms": 775000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP04 all 555 translated cues, all 21 effective unit bodies/conditions/limits/misuse and recursive prerequisites, all current closure audits/reading updates; viewed all 17 original case frames. No new original audio/continuous video or correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "775秒1M引图含19250/19500、IFVG、13:45—14:15及箭头；原Trading a Consolidated Market完整拆解未取得。"
+  ],
+  "observed_source_sequence": [
+    "下行SIBI后回测形成高。",
+    "带新失衡越高及原SIBI。",
+    "监测新失衡支撑，作者称曾区间买入后卖出。",
+    "紧接提醒局部程序仍需HTF叙事和更多确认。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        227,
+        261
+      ],
+      "claim": "下行SIBI回访形成高，带新失衡越高及旧SIBI后监测新失衡支持；作者立刻强调还需HTF和更多确认。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "局部新失衡支持是观察，不替未知HTF方向或完整入场条件。",
+    "区间内买卖自述不是本课给出两笔已核交易，后续反向箭头不支持自动反手。"
+  ],
+  "invalidation_and_management": [
+    "已有局部目标到达后须新论点；图未给完整保护/数量/费用。"
+  ],
+  "transferable_conditions": [
+    "可迁移局部区域失败后新区域支持的观察，不能拿此引图撤销先HTF或补成完整盘整双向策略。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前HTF范围/方向或中性论点、所选局部目标/POI/相关高、失衡形成与后续支持顺序；实际持仓状态另读。"
+  ],
+  "unrecoverable_from_source": [
+    "箭头不认证实盘成交；原拆解未看；数字是图示水平。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP04现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只保留1分钟SIBI上穿及新缺口，HTF叙事/位置与进一步确认未知。",
+      "reasoning_effect": "局部买方程序观察不能直接授权交易；作者立即重申的HTF前提必须同行。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将19250、19500或宏时间作全品种固定信号。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 555,
+    "actual_case_cue_range": [
+      227,
+      261
+    ],
+    "actual_case_cue_count": 35,
+    "actual_viewed_frame_ids": [
+      "AP04-F0775"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

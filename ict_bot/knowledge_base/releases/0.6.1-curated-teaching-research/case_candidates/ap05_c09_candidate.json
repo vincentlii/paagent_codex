@@ -1,0 +1,298 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP05-C09-NOCHART-20261030",
+  "title": "5875拒绝到5775的程序切换要保留先支持后反转，强跌缺口可以不回补",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP05-C09",
+  "source_case_sha256": "80909ec0f16e92c1e25df4ab53d97686414cdf0804d482037ee3dc5c3ec50a0d",
+  "source_family": "ap05-es5875",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP05-K25",
+    "AP05-K26"
+  ],
+  "additional_context_unit_ids": [
+    "AP05-K11",
+    "AP02-K12",
+    "AP03-K08",
+    "AP03-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP03-K16",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K03",
+    "AP05-K04",
+    "AP05-K11",
+    "AP05-K14",
+    "AP05-K15",
+    "AP05-K23",
+    "AP05-K25",
+    "AP05-K26"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K03": "2aaa3c290f1a138039bb2ee9763300ea4b7a90e77d5aaa9cea296d496fda255e",
+    "AP05-K04": "a7cf96ab4c0c14f0a4d7346a6655bfb928fb6553e04603973cfd8de5e894ff32",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP05-K14": "6a81cc1ab8f8553a635e12d518bb21aaa2e1fae8c0b664b0831e6bf8a4921649",
+    "AP05-K15": "61937e987572a595c69072e41a341bd9ebbc05aeef262522577f9f4c6acac494",
+    "AP05-K23": "b35eca0255461de9919b0eecdd74ca4406af965ae36682f66aae6eb56b10f540",
+    "AP05-K25": "fa498fb47297cfd68cd7e81fc3e38f7a104074ed5ebe63bebee2613ddf8111c8",
+    "AP05-K26": "f5d5244be9bbfb13c6c27fbfe3f7e9d364adf85d036f3944135ac2764ecb32cb"
+  },
+  "source_review": {
+    "video_id": "AP05-VIDEO-LOCAL",
+    "video_sha256": "33108a39e0fdc8ebbb3d21a337709790dfb2e8731c3382050eec35a4f2a9dc64",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP05-SUB-ZH",
+    "subtitle_source_sha256": "38bb90160df6852b1fea0a486df03b4392b5a80625c222dad4e4bc1688d88e92",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap05/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap05/transcript_index.jsonl",
+    "subtitle_index_sha256": "3aa17a9ecacdcd3846f42c36e7eeb575f059ee6f1bc9b20d96c33a79deb703eb",
+    "subtitle_cue_range": [
+      718,
+      773
+    ],
+    "subtitle_cues_read": 56,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP05-T0721",
+      "AP05-T0722",
+      "AP05-T0732",
+      "AP05-T0734",
+      "AP05-T0735",
+      "AP05-T0741",
+      "AP05-T0742",
+      "AP05-T0743",
+      "AP05-T0748",
+      "AP05-T0749",
+      "AP05-T0751",
+      "AP05-T0752",
+      "AP05-T0753",
+      "AP05-T0754",
+      "AP05-T0757",
+      "AP05-T0761",
+      "AP05-T0762",
+      "AP05-T0763",
+      "AP05-T0764",
+      "AP05-T0766",
+      "AP05-T0767",
+      "AP05-T0768",
+      "AP05-T0769"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP05-F2170",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f2170.jpg",
+        "sha256": "5ee535e9ef3aa5b82548b997c04507833dec0b1f5a1706b3ae08481f2116d29a",
+        "video_time_ms": 2170000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP05-F2280",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f2280.jpg",
+        "sha256": "8fc4a7bac69f6856670c8a694f17948816a0196348c7f068a156db09ce507609",
+        "video_time_ms": 2280000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP05 all 807 translated cues (410 in six new case ranges, 397 shared/previously published case context), all 28 current effective units and recursive prerequisite bodies/conditions/limits/misuse, six lesson audits and two claim boundaries; viewed 12 original frames for these six new candidates. No new audio/continuous video or prior correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "2170/2280秒同一E-mini标普期货例，5875/5850/5825/5800/5775和PM2 High/Low、蓝区分开，月份日期/完整时轴未知。"
+  ],
+  "observed_source_sequence": [
+    "PM2上行造失衡并支撑，进一步至5875。",
+    "上破5875即拒绝，急下越5850，向30分钟低与5825。",
+    "越5825后影线回测蓝失衡再下行至5775后回撤。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        718,
+        755
+      ],
+      "claim": "PM2上行留失衡先支持，随后到5875稍越即拒绝，急下穿5850向30分钟低/5825，部分新失衡未回补。"
+    },
+    {
+      "cue_range": [
+        756,
+        773
+      ],
+      "claim": "再下破5825形成新低，影线上回越5825入蓝失衡后继续下行，关键水平与前周期低共同为目标，最后5775才回撤。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "原上涨支持与后来高侧拒绝/下位移是不同阶段，不能因最终下跌删原支持。",
+    "目标判断由已变化程序和实际阻力承接，不从刚触5875或任意缺口直接空。",
+    "强跌缺口可保持开启，不为等待每次全回补而假造入场机会。"
+  ],
+  "invalidation_and_management": [
+    "5775目标到达后需重评，不自动反手也不无条件延长原空理由；无完整entry/SL/成本。"
+  ],
+  "transferable_conditions": [
+    "可迁移原支持→高侧拒绝→下位移→新阻力及目标进度，不强求每缺口先回补，不复制具体价位。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实合约/日期/周期边界、PM2高低及30分钟低形成知晓时间、多个范围/array和拒绝/失守/回访序列。"
+  ],
+  "unrecoverable_from_source": [
+    "合约月份日期时间轴缺失，无模拟成交与收益。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AP05-X04"
+    ],
+    "reading_update_ids": [
+      "READ-AP05-K23"
+    ],
+    "no_status_upgrade": "AP05现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "direction",
+          "evidence_integrity"
+        ],
+        "affected_unit_ids": [
+          "AP05-K23"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版音频及未裁剪示意动画，或作者更正方向"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP05-X04"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap05/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap05/frames/f1980.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap05_1957.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把lower冲突句作为当前卖方或多方信号"
+        ],
+        "further_review": "当前记录不升级状态。原版音频及未裁剪示意动画，或作者更正方向；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP05-X04",
+        "known_claims": [
+          "图左曲线缓慢从低到高，英文该句却lower"
+        ],
+        "lesson_id": "AP05",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "7d0b4d72dd03dc44f69ba0b90fe03b45ea78f2bc527d0ab928f638c6e06d581e",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          656,
+          658
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "哪句方向词是口误/字幕错转"
+        ],
+        "usable_scope": "图左曲线缓慢从低到高，英文该句却lower。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "价格稍越5875后仍保持原上行支持，没有急下越5850及后来array阻力。",
+      "reasoning_effect": "范围高触价不能建立本例卖方切换，后续5775终点不可倒填；原支持是竞争解释。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将历史5875/5775报价迁移新行情，不反算MFE/收益或把图例当审计成交。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 807,
+    "actual_case_cue_range": [
+      718,
+      773
+    ],
+    "actual_case_cue_count": 56,
+    "actual_viewed_frame_ids": [
+      "AP05-F2170",
+      "AP05-F2280"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

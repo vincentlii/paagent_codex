@@ -1,0 +1,424 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF09-C03-NOCHART-20261030",
+  "title": "错过IOFED后等IRB；未按预期向远目标扩张时保留退出及周期身份",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF09-C03",
+  "source_case_sha256": "3783359c5f85958dbb23b3d24a810835954476019ecf503bd1949374c81cbf09",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF09-K09",
+    "AF09-K10",
+    "AF09-K11",
+    "AF09-K12",
+    "AF09-K13",
+    "AF09-K14"
+  ],
+  "additional_context_unit_ids": [
+    "AF09-K01"
+  ],
+  "requires_unit_ids": [
+    "AF08-K16",
+    "AF08-K17",
+    "AF09-K01",
+    "AF09-K09",
+    "AF09-K10",
+    "AF09-K11",
+    "AF09-K12",
+    "AF09-K13",
+    "AF09-K14"
+  ],
+  "source_unit_sha256": {
+    "AF08-K16": "504dc18eca28414a4cb78f4233dff067ead2e87a4152bf07e8c380933535f0ec",
+    "AF08-K17": "89b91b1bc680d4ad64cc0ed933f64f83506e13c099c6aaf93a30bbe11bf2d9fd",
+    "AF09-K01": "b1d0bf0d47fa38d08f76b0f867f50f07bd61040f7913855f3f8f4f707199529a",
+    "AF09-K09": "11fc89545c3fa6530b1268136a57e1d4a31b18aeb1e8b9f7e7c6f4a11ea92fbd",
+    "AF09-K10": "7236c8332cdae908e527485252b87146865b43ffa3b90161cfce57ffac2bc2e9",
+    "AF09-K11": "2c4fec261a0f692254dcce36c323f107d4be81729ac951807da3a6299403d00e",
+    "AF09-K12": "18d0486c99c26d7667980385106a10700f0f42294c75c4dcc066d23f45ab9b86",
+    "AF09-K13": "6dcf1551ee9d522cde1ca3ee1c5702a44baff9f5378db826415a8fcf0314efd5",
+    "AF09-K14": "72d835c84e7b2112e0849ea8b3a199198bef12ea4d1bd5643502b63e357c3b3c"
+  },
+  "source_review": {
+    "video_id": "AF09-VIDEO-LOCAL",
+    "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AF09-SUB-ZH",
+    "subtitle_source_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af09/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af09/transcript_index.jsonl",
+    "subtitle_index_sha256": "0d351bdcc2c7d0385070a69280a51e7ee84f3f9bfcfe85beb40f2ed169e9ccf3",
+    "subtitle_cue_range": [
+      226,
+      386
+    ],
+    "subtitle_cues_read": 161,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF09-T0236",
+      "AF09-T0237",
+      "AF09-T0240",
+      "AF09-T0241",
+      "AF09-T0244",
+      "AF09-T0245",
+      "AF09-T0254",
+      "AF09-T0259",
+      "AF09-T0260",
+      "AF09-T0263",
+      "AF09-T0265",
+      "AF09-T0266",
+      "AF09-T0280",
+      "AF09-T0281",
+      "AF09-T0284",
+      "AF09-T0285",
+      "AF09-T0290",
+      "AF09-T0291",
+      "AF09-T0295",
+      "AF09-T0305",
+      "AF09-T0313",
+      "AF09-T0314",
+      "AF09-T0317",
+      "AF09-T0318",
+      "AF09-T0322",
+      "AF09-T0323",
+      "AF09-T0324",
+      "AF09-T0325",
+      "AF09-T0328",
+      "AF09-T0329",
+      "AF09-T0339",
+      "AF09-T0341",
+      "AF09-T0348",
+      "AF09-T0349",
+      "AF09-T0351",
+      "AF09-T0354",
+      "AF09-T0355",
+      "AF09-T0356",
+      "AF09-T0357",
+      "AF09-T0360",
+      "AF09-T0361",
+      "AF09-T0362",
+      "AF09-T0365",
+      "AF09-T0366",
+      "AF09-T0367",
+      "AF09-T0368",
+      "AF09-T0374",
+      "AF09-T0375",
+      "AF09-T0376",
+      "AF09-T0383"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF09-F1030",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1030.jpg",
+        "sha256": "14d4fdc34ed9f7d4b8c0637acf8a2c806f67201919eb24a27c06b1e5a8656b65",
+        "video_time_ms": 1030000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "NQM2024十五分钟图显示Monday/Tuesday、26/3/2024、Midnight Opening Price和右侧蓝区，较完整后续可见；发布时间戳不是认证交易cutoff。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AF09-F1200",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1200.jpg",
+        "sha256": "5f0790ae2b3ae2da234ba099580379b775f2861e66fc90c2b1b7f35f424c9303",
+        "video_time_ms": 1200000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "NQ/ES双一分钟图有红线和黑线两组高点比较，左26/3/2024、右28/3/2024；线条形态支持作者讲解对象，不能认证同源同步SMT。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AF09-F1260",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1260.jpg",
+        "sha256": "4c2eb7852593027a76930c3dfaa107389f13a7962469e43fc84927572ce29de5",
+        "video_time_ms": 1260000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "NQ一分钟复盘显示10:04/10:18、SMT w/ ES、IOFED、IRB、Sellside及Failures to displace signal potential (short term) CSD；存在未达Midnight后反弹的完整路径，不把标注当当时已知。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AF09-F1380",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1380.jpg",
+        "sha256": "81e9fb706167c380172125d770fc5593fc62935be4acbd532a199550b6a11a15",
+        "video_time_ms": 1380000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同NQ一分钟图画18600红线与18550黄线；反向穿18550后的价格可见，但仅这两线不构成“18550是18600与18550两端的中点”的数学定义。",
+        "role": "case_frame"
+      },
+      {
+        "id": "AF09-F0850",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f0850.jpg",
+        "sha256": "5b40f7fe708255371a8b263dbad2629fbea156b8bd434c17d975ea3f17931dac",
+        "video_time_ms": 850000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "字幕长空隙内NQM2024一分钟执行样式图标26/3/2024、10:04/10:20高及09:30/Midnight开盘线、Sellside、灰色比例区和订单样式标记；10:20与后复盘10:18并列保留，不推精确同步或收益。",
+        "role": "actual_viewed_subtitle_gap_context_frame"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "shared_batch_context": {
+      "actual_cue_range_read": [
+        1,
+        386
+      ],
+      "unique_cues_read": 386,
+      "three_case_cue_count": 335,
+      "shared_opening_context_cues": 51,
+      "shared_context_counted_once": true
+    },
+    "review_note": "完整读本case所有cue及共享开场；本批共实际看8case帧＋2字幕空隙帧。字幕空隙没有旁白核验，不据静帧补发言，不称整课已完整审阅。跨课前置只复读当前完整有效文字/审计，不声称本轮重看全部原图/原音。"
+  },
+  "context": [
+    "作者称周二上午，午夜后上行与下方卖方/午夜目标为背景假设；“所有人看涨/最大流动性在卖方”是作者解释，不是订单统计，也不单独许可逆势空。",
+    "90分钟参照、两组不同高点对比与细化参与/退出按先后保存；周期起点不是预知周期最高点。",
+    "作者称15秒执行、1分钟另一屏观察IRB，本批只有1m/15m和双图选帧，15秒过程未完整提供，不能以当前5m事实/1m模拟替代。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF09-F1030",
+      "observation": "NQM2024十五分钟图显示Monday/Tuesday、26/3/2024、Midnight Opening Price和右侧蓝区，较完整后续可见；发布时间戳不是认证交易cutoff。"
+    },
+    {
+      "frame_id": "AF09-F1200",
+      "observation": "NQ/ES双一分钟图有红线和黑线两组高点比较，左26/3/2024、右28/3/2024；线条形态支持作者讲解对象，不能认证同源同步SMT。"
+    },
+    {
+      "frame_id": "AF09-F1260",
+      "observation": "NQ一分钟复盘显示10:04/10:18、SMT w/ ES、IOFED、IRB、Sellside及Failures to displace signal potential (short term) CSD；存在未达Midnight后反弹的完整路径，不把标注当当时已知。"
+    },
+    {
+      "frame_id": "AF09-F1380",
+      "observation": "同NQ一分钟图画18600红线与18550黄线；反向穿18550后的价格可见，但仅这两线不构成“18550是18600与18550两端的中点”的数学定义。"
+    },
+    {
+      "frame_id": "AF09-F0850",
+      "observation": "字幕长空隙内NQM2024一分钟执行样式图标26/3/2024、10:04/10:20高及09:30/Midnight开盘线、Sellside、灰色比例区和订单样式标记；10:20与后复盘10:18并列保留，不推精确同步或收益。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "仅保存课堂条件推理及作者自述行为；具体当时事实、配对身份与真实执行另行核查。"
+    ],
+    "hindsight_separation": "原图含事后路径/标注，发布戳和末价不作为计划cutoff、标注可知时点或真实订单回执。"
+  },
+  "author_interpretation_basis": "研究者按cue定位转述，非逐字原话；歧义与作者机制解释并列保留。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        226,
+        248
+      ],
+      "claim": "先看到所述带SIBI阴线失守和适时回访才自述做空，下方卖方及午夜为目标；上午差一点没到，下午才交付，时间差不能删。"
+    },
+    {
+      "cue_range": [
+        249,
+        285
+      ],
+      "claim": "8:30—10:00高点及10:00后越高、初回撤未位移、后高再形成是本例时序；8:30首棒恰为周期高是事后描述，不是周期开盘即可知道的事实。"
+    },
+    {
+      "cue_range": [
+        286,
+        304
+      ],
+      "claim": "前周期高之间的红线与后续黑线对比分开，显著SMT是作者解释；NQ26/3和ES28/3日期冲突未解决，不能堆成两份独立确认。"
+    },
+    {
+      "cue_range": [
+        305,
+        321
+      ],
+      "claim": "作者错过快速IOFED，等反弹进所指蜡烛实体作IRB，止损参考该棒高，目标前周期低下；未给可复算真实entry/SL，不抄像素补订单。"
+    },
+    {
+      "cue_range": [
+        322,
+        359
+      ],
+      "claim": "9:30上方长期偏多印象不等于直接空，仍等时间和卖出确认。到近卖方后回相关区，预期应强下派午夜却盘整并越关键高，作者退出；下午才下行不倒推上午必须续持。"
+    },
+    {
+      "cue_range": [
+        360,
+        386
+      ],
+      "claim": "18600附近反转、18550作为所讨论EQ及特定时间反向上位移一起提供管理解释；不能仅两条画线定义完整区间，或把18550固定设为强平。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "早一次越高后的回撤可能尚未完成反转，不能把后高/后SMT确认提前给首次提示。",
+    "错过IOFED后IRB是另一段参与条件，不等于追价或自动把原机会视为已交易。",
+    "目标仍未到但扩张失败/关键高变化可提示短期状态改变；原大目标可能稍后才到，也可能不再到，不由后续路径决定当时必然性。"
+  ],
+  "invalidation_and_management": [
+    "原保护、预期向午夜扩张的阶段性论点和关键高的技术参照分开；源没有统一“多久不位移就退出”的秒数/棒数。",
+    "部分退出需要时间与价格周期的具体依据，不能由图上的IRB/高点箭头补一个固定减仓比例。",
+    "18600/18550为历史所指参考，若要计算中点必须另有两端fact ID；不将18600与18550当两端又说18550为其中点。",
+    "15秒参与/主动管理缺数据和延迟协议，现有5m/1m链不声称能复现；保护和对账无需等LLM，亦不改成每棒调用。"
+  ],
+  "transferable_conditions": [
+    "给最早提示、进一步确认、错过、替代参与和管理变化分别保存对象、周期和可知时点。",
+    "分析的专业价值包括发现进度与原解释不符，不要求每次等最远目标或预测全部后续路径。"
+  ],
+  "no_chart_fact_requirements": [
+    "同截止多周期原始棒、指定高点/范围/开盘参照的形成和可知时间、所选窗口及跨市场真实同步身份。",
+    "要复现15秒参与必须独立具备可靠15秒事实，不能从1m/5m插值；需实际持仓/保护、原计划revision与管理派发时间。",
+    "要计算EQ须有完整区间两端及价格制度；单图两条标签不足以构成通用格点表。"
+  ],
+  "unrecoverable_from_source": [
+    "1200秒左NQ26/3、右ES28/3，配对真实同步锚不明；红黑两条比较线不成为双重已验证确认。",
+    "850秒执行样式图标10:20，1260复盘标10:18；同时保留，不猜哪一处应修写，也不把发布戳当交易时点。",
+    "724.184—976.988秒没有cue；850秒仅实际看画面，未听旁白、未认证15秒图或原片等价。",
+    "没有原始OHLC、事前cutoff/标注known_at、entry/SL/仓位/费用/成交账本；源作者所称已执行和获利均未审计。",
+    "K14原条件中的18600—18550不能独立定义18550为中点；候选只保留所讨论EQ，完整范围端点与格点选择仍需来源核查。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [
+      "AF09-X02"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "market_pair_identity",
+          "time_context",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF09-K11"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原始双图完整时间戳与作者对每条比较线的逐点说明"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF09-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af09/frames/f1200.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把不同日期两图归为双重确认"
+        ],
+        "further_review": "当前记录不升级状态。原始双图完整时间戳与作者对每条比较线的逐点说明；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF09-X02",
+        "known_claims": [
+          "图为NQ 26/3和ES 28/3，并列红黑比较线"
+        ],
+        "lesson_id": "AF09",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "5781a890e313d42cc0822bb193d8c0d83d6f441de6d28fafed154a6cb2ee0b4c",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          286,
+          304
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "两组高点的真实同步锚与日期"
+        ],
+        "usable_scope": "图为NQ 26/3和ES 28/3，并列红黑比较线。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "claim_scope": "case_and_explicit_additional_context_dependency_closure",
+    "current_closure_audit_ids": [
+      "AF08-X01",
+      "AF08-X02",
+      "AF08-X03",
+      "AF08-X04",
+      "AF08-X05",
+      "AF08-X90",
+      "AF08-X91",
+      "AF09-X01",
+      "AF09-X02",
+      "AF09-X03",
+      "AF09-X04",
+      "AF09-X05",
+      "AF09-X06",
+      "AF09-X07",
+      "AF09-X08",
+      "AF09-X09",
+      "AF09-X10",
+      "AF09-X90",
+      "AF09-X91"
+    ],
+    "no_status_upgrade": "原日期/同步与字幕缺口未闭合；整课审计和跨课前置修订继续同行。看过图形不认证配对、原音或收益，62未决关闭0。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样10:00后首次越高回撤，但后高/所需确认尚未出现。",
+      "reasoning_effect": "不能用最终空头路径提前确认第一处反转或用固定时间入场。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样午夜远目标后来下午到达，但上午已出现扩张失败和关键高变化。",
+      "reasoning_effect": "保留上午退出时的证据，不倒填全天持有的利润或否定合理重评。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "当前只有5m/1m数据，想复现源中15秒IRB细节。",
+      "reasoning_effect": "信息不足不能插值确认，源例保留教学用途而不冒充当前执行支持。"
+    }
+  ],
+  "excluded_inferences": [
+    "不因上午持续上涨或散户看涨就直接做空，不从OHLC证明最大真实止损数量。",
+    "不把10:04/10:18/10:20、18600/18550或8:30起点设为通用交易阈值。",
+    "不把错过IOFED或下午最终目标记成上午原单成交收益。",
+    "后续AF09-K16假Breaker反例不属本case，未在本批强行套入。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "scope": "assigned_ICT_source_teaching_review_after_actual_full_case_cue_and_selected_original_resolution_frame_reading",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      226,
+      386
+    ],
+    "actual_case_cue_count": 161,
+    "actual_viewed_frame_ids": [
+      "AF09-F1030",
+      "AF09-F1200",
+      "AF09-F1260",
+      "AF09-F1380",
+      "AF09-F0850"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

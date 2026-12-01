@@ -1,0 +1,274 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF02-C04-NOCHART-20261030",
+  "title": "已有Breaker后BISI与强势纯BISI是替代情形，不要求同时成立",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF02-C04",
+  "source_case_sha256": "7e9264ba47156e76b71a9f1fa0d54791f9e9bf9b23298861228a1e6ad1fac690",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF02-K08",
+    "AF02-K09"
+  ],
+  "additional_context_unit_ids": [
+    "AF02-K02",
+    "AF02-K03",
+    "AF02-K20",
+    "AF02-K21"
+  ],
+  "additional_context_basis": "explicit_source_framework_and_target_context_not_new_market_gate",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K15",
+    "AF02-K02",
+    "AF02-K03",
+    "AF02-K08",
+    "AF02-K09",
+    "AF02-K20",
+    "AF02-K21"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K15": "c9e410c2109b5ab7ed28fc5ee050e5d5b7b87a969a922e34b023873e7cd45f8d",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K03": "c172154b1ada3fd7ed16630f9e86f037d42afcef1731c96b028d2ef901af35d3",
+    "AF02-K08": "11a584412c74a40220f6a3eb0648250e062b3f31410bfffd66f8b23de6265580",
+    "AF02-K09": "8464bfeeec58d71306ab8042ffa21c69addeae5147826d05612923f6dbeb4b46",
+    "AF02-K20": "cc7c3a0fc042783480da308abcdb2d36c730c36dc6c53535ecfe81ea09cb04b4",
+    "AF02-K21": "7355b7c3cf06d99c840a0252841aa69dfa12ace25093e2ba08cfe48b64b84100"
+  },
+  "source_review": {
+    "video_id": "AF02-VIDEO-LOCAL",
+    "video_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF02-SUB-ZH",
+    "subtitle_source_sha256": "19c954fbaf173195575e6256c8e046a83a7373d11c5bb354ed291bdd5f155a6f",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af02/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af02/transcript_index.jsonl",
+    "subtitle_index_sha256": "4549c0463c65b32177be73ffedf1f88c1e39bcc00a24ffd022e585a83d29773b",
+    "subtitle_cue_range": [
+      171,
+      210
+    ],
+    "subtitle_cues_read": 40,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF02-T0171",
+      "AF02-T0172",
+      "AF02-T0173",
+      "AF02-T0174",
+      "AF02-T0184",
+      "AF02-T0185",
+      "AF02-T0195",
+      "AF02-T0203",
+      "AF02-T0204"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF02-F0480",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af02/frames/f0480.jpg",
+        "sha256": "d3755e82eeb12b89181bf47772e0049d46ff67dedfc418705f7a77d02d1d8c59",
+        "video_time_ms": 480000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "左已有Breaker式完整摆动后形成蓝色BISI区，右回访POI后走高；后文纯BISI替代情形来自cue196—210，本张不声称独立展示全部替代图。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 540,
+    "counting_policy": "All 540 existing translated cues actually read once across five candidates; case ranges and shared context reported separately. Cross-lesson prerequisites reread as full current text, not original-audio certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF02-F0480"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "前半完整Breaker后选择新BISI，后半明确另讲不包含整个Breaker的纯BISI。",
+    "共同关注强势背景、未到HTF目标及回撤内LTF变化，不把所有FVG升级POI。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF02-F0480",
+      "observation": "左已有Breaker式完整摆动后形成蓝色BISI区，右回访POI后走高；后文纯BISI替代情形来自cue196—210，本张不声称独立展示全部替代图。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "纯示意同时展示完整路径，不是事前原始数据/订单；HTF最终棒和目标不倒填较早时刻。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        171,
+        195
+      ],
+      "claim": "先破低再上移的路径里不只看Breaker，新BISI是所选回撤POI，原盘整高是目标；散户趋势线心理是作者解释。"
+    },
+    {
+      "cue_range": [
+        196,
+        210
+      ],
+      "claim": "另讲速度动能较强、连续阳线间BISI且HTF目标未到，回撤内LTF模型再研究上行。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "没有完整Breaker的纯BISI情形不能被前半条件误删。",
+    "目标已到或回撤无支持时，即使新BISI也不自动续买；强势没有可直接硬编码的阈值。"
+  ],
+  "invalidation_and_management": [
+    "不能从连续阳线或图中回撤框补SL/仓位，回撤参与仍有专业失效与目标空间。"
+  ],
+  "transferable_conditions": [
+    "固定HTF方向/目标、相关POI与较低尺度变化的对象及知情时点，同一过程的尺度展开不算独立确认。",
+    "SMR确认后的目标与初学者所选范围50%只是不同研究层级，不把50%当胜率/仓位或每次必达。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时同源多周期OHLC、已形成HTF区域/目标及LTF锚的fact ID、时间/窗口和known_at；依赖配对时另有真实同步数据。",
+    "当前原计划、结构失效与实际保护/账户状态；只凭教材示意不能生成订单数学。"
+  ],
+  "unrecoverable_from_source": [
+    "强势/速度及回补多少未量化；所列关键帧仅涵盖前半，不伪报两图逐帧已认证。",
+    "无原始市场身份/OHLC、事前cutoff/annotation_known_at、账户/成交/成本，不能因果回放或认证收益。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF02-X01"
+    ],
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AF02-K03"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "官方原音POI分类列举段及原幻灯片文字"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF02-X01"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF02_00109.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能任选一个熟悉缩写替代"
+        ],
+        "further_review": "当前记录不升级状态。官方原音POI分类列举段及原幻灯片文字；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF02-X01",
+        "known_claims": [
+          "幻灯片把BPR、Breaker、Mitigation、Imbalance列作HTF POI候选"
+        ],
+        "lesson_id": "AF02",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "4b63866f08164166c97cee25cb8def8fce06d4887d767db0af7bb065d1464090",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          39,
+          40
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "S A P Y的原词"
+        ],
+        "usable_scope": "幻灯片把BPR、Breaker、Mitigation、Imbalance列作HTF POI候选。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "全课审计与跨课前置当前修订保留，未核原音不扩张术语或参数；62未决关闭0。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "相同POI外观，但HTF目标已到或背景不再支持原方向。",
+      "reasoning_effect": "不能照成功示意生成同样参与结论。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "没有完整Breaker的纯BISI情形不能被前半条件误删。",
+      "reasoning_effect": "保留对应缺失/竞争解释，不以最终箭头代替确认。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把POI触达、固定时间/50%、相同颜色或单一蜡烛形状变自动入场。",
+    "不合并替代模型为一组同时必要条件，不以每次波动都有模型证明优势。",
+    "不补原始数据、订单、概率或收益，不把纽约时钟当全年固定UTC偏移。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      171,
+      210
+    ],
+    "actual_case_cue_count": 40,
+    "actual_viewed_frame_ids": [
+      "AF02-F0480"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

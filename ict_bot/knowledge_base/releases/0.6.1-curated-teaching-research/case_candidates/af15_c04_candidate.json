@@ -1,0 +1,351 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF15-C04-NOCHART-20261029",
+  "title": "高周期应用改变观察尺度，不删除时间背景与SMT前提",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF15-C04",
+  "source_case_sha256": "c6ce85b77d0b4daf3ab1eebb5a81e301ea35f910708da50f16e66a9c2b890d68",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF15-K15",
+    "AF15-K16",
+    "AF15-K17"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K12",
+    "AF01-K13",
+    "AF15-K15",
+    "AF15-K16",
+    "AF15-K17"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K12": "f8eebe2a1e8ff3e12490a42fada8e206357464b030dab5323aaf9e226f1858e7",
+    "AF01-K13": "87b4158b14b1ba2d2a3f1c6ad1bd1150f70f671ee0eae3c383a6b689f0371be9",
+    "AF15-K15": "2fea55e6b337e3b839ae81bd5317c56afc6a7ac35fc7746a1aee32b76ce3c465",
+    "AF15-K16": "1b9ed46b3b82f944d0ab23d2053ac89fd3248d333c8223f496f5370ad39f36d1",
+    "AF15-K17": "9eea8ddc8ab4e818d2ca1c3c972b8737c7b9a32a976fb70199cd6faab0ba6150"
+  },
+  "source_review": {
+    "video_id": "AF15-VIDEO-LOCAL",
+    "video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+    "subtitle_source_id": "AF15-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af15/transcript_index.jsonl",
+    "subtitle_index_sha256": "6ae50275a7da7a45a1f057fb06bf424406028567bea43937bfeedd4c38a7fadb",
+    "subtitle_cue_range": [
+      417,
+      523
+    ],
+    "subtitle_cues_read": 107,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF15-T0417",
+      "AF15-T0418",
+      "AF15-T0428",
+      "AF15-T0429",
+      "AF15-T0436",
+      "AF15-T0437",
+      "AF15-T0443",
+      "AF15-T0444",
+      "AF15-T0449",
+      "AF15-T0450",
+      "AF15-T0451",
+      "AF15-T0453",
+      "AF15-T0454",
+      "AF15-T0455",
+      "AF15-T0457",
+      "AF15-T0458",
+      "AF15-T0464",
+      "AF15-T0465",
+      "AF15-T0468",
+      "AF15-T0469",
+      "AF15-T0472",
+      "AF15-T0479",
+      "AF15-T0481",
+      "AF15-T0482",
+      "AF15-T0483",
+      "AF15-T0485",
+      "AF15-T0486",
+      "AF15-T0487",
+      "AF15-T0501",
+      "AF15-T0502",
+      "AF15-T0506",
+      "AF15-T0514",
+      "AF15-T0515",
+      "AF15-T0516",
+      "AF15-T0519",
+      "AF15-T0520",
+      "AF15-T0523"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF15-F1320",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f1320.jpg",
+        "sha256": "6a2c316172ad5d5005063f96babdc3b406b174eff0d2901c500f21b0a70079f1",
+        "video_time_ms": 1320000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Swing Trading Approach Based On This Series英文页两条：移除session内细TOI执念，关注整体session相对日内交付；识别HTF POI、其中SMT、随后entry patterns。页无真实K线、订单、隔夜风险协议。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读取本case全部cue并查看所列原尺寸关键帧；不是连续播放、原音核验或逐句精确同步。"
+  },
+  "context": [
+    "录课时作者认为指数/美元关系与HTF交付不理想而偏日内；个人准确自评没有独立业绩证明。",
+    "该页是波段方法概述，不是后来完整波段系列已取得或可运行策略。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF15-F1320",
+      "observation": "Swing Trading Approach Based On This Series英文页两条：移除session内细TOI执念，关注整体session相对日内交付；识别HTF POI、其中SMT、随后entry patterns。页无真实K线、订单、隔夜风险协议。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "录课时作者认为指数/美元关系与HTF交付不理想而偏日内；个人准确自评没有独立业绩证明。",
+      "该页是波段方法概述，不是后来完整波段系列已取得或可运行策略。"
+    ],
+    "hindsight_separation": "本批为教学问答/线图/清单，完整路径或未来阶段仅供解释；没有原始行情及标注时点，不能变事前市场事实。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        417,
+        448
+      ],
+      "claim": "价格层面仍用分形MMXM/entry/SMR概念，录课时环境及个人选择不能作为当前相关性事实。"
+    },
+    {
+      "cue_range": [
+        449,
+        487
+      ],
+      "claim": "尺度扩展至周/月/季/年，参考整体时段、较高周期DOL及低周期回撤，移除精细TOI执念不是所有时间信息作废。"
+    },
+    {
+      "cue_range": [
+        488,
+        523
+      ],
+      "claim": "英文页明确HTF POI、其内SMT、再入场形态；月度低点关注那一周，不要求某30分钟精确点，未来波段系列和收益言论不是现有规则/证据。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先说明交易尺度和适用市场/配对及较高周期背景。",
+    "将整体时段交付与当前回撤放入高层目标，再读对应POI/SMT/入场前提。",
+    "数据或持仓协议不足的波段分支保持不支持，不借概述扩展当前日内bot权限。"
+  ],
+  "invalidation_and_management": [
+    "跨市场关系不适用、HTF交付不清或缺所需POI/SMT时，概述不产生完整波段计划。",
+    "精准方向自评不能覆盖路径、执行与隔夜成本缺口。",
+    "本段未给完整波段SL、隔夜/周末、资金费或保护/减仓方案，不能仅放大日内TTL运行。",
+    "人的持仓偏好不是机器人自动风险参数，也不授权当前只读5m研究bot做波段。"
+  ],
+  "transferable_conditions": [
+    "调整时间与目标尺度必须保留完整前提，不能把细时点放宽理解成免确认。",
+    "方法概述与可执行模型、录课时观点与当前事实分别存储。"
+  ],
+  "no_chart_fact_requirements": [
+    "来源/市场/尺度/时区和实际cutoff明确；前周期与当前周期已知窗口分别可查。",
+    "所选POI/DOL/重要高低的原始事实ID、形成原因及最早可知时间，不由程序自动命名。",
+    "有关结构/阶段的LLM解释、竞争假设、反证、未知及后续结果分开；代码只测时间、几何和引用。"
+  ],
+  "unrecoverable_from_source": [
+    "完整波段入场、失效、持仓及隔夜执行协议未给；缺真实数据、独立收益/准确率证据。",
+    "未来承诺的系列正文未由本页取得；不保证指数与美元当前或未来完全反向。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AF01-K12"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X06"
+    ],
+    "claim_boundaries": [
+      {
+        "id": "AF01-X05",
+        "known_claims": [
+          "本段比较同一范围内买卖交付及回访顺序"
+        ],
+        "unknown_claims": [
+          "CB的可靠完整原词"
+        ],
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "priority": "lexical",
+        "excluded_inferences": [
+          "不能把本句CB全局替换为SIBI或BPR"
+        ],
+        "evidence_needed": [
+          "原版同段清晰音频及讲者指向的具体区域"
+        ],
+        "affected_unit_ids": [
+          "AF01-K10"
+        ],
+        "usable_scope": "本段比较同一范围内买卖交付及回访顺序。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原版同段清晰音频及讲者指向的具体区域；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0515.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0620.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "c4e0c61b97ab9342e478ad287a2befe6998b2c8da57fdf12dbff50271fd76237",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF01",
+        "source_cue_range": [
+          201,
+          218
+        ]
+      },
+      {
+        "id": "AF01-X06",
+        "known_claims": [
+          "图标Failure Swing且过程为看涨Mitigation",
+          "对应ASR另有bearish FVG语境"
+        ],
+        "unknown_claims": [
+          "中文BPR和英文CB所对应的确切原词"
+        ],
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能以本句把BPR定义为任何单一失衡"
+        ],
+        "evidence_needed": [
+          "原音此句和前后解释，确认指针对象及原词而非只重跑ASR"
+        ],
+        "affected_unit_ids": [
+          "AF01-K12"
+        ],
+        "usable_scope": "图标Failure Swing且过程为看涨Mitigation；对应ASR另有bearish FVG语境。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原音此句和前后解释，确认指针对象及原词而非只重跑ASR；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X06"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "06578aa0606771820deffbae556d80e5f47bd32c44b19572eab758dc6c6f1349",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF01",
+        "source_cue_range": [
+          260,
+          262
+        ]
+      }
+    ],
+    "current_af15_audit_ids": [
+      "AF15-X01",
+      "AF15-X02",
+      "AF15-X03",
+      "AF15-X04",
+      "AF15-X05",
+      "AF15-X06",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "timing_audit_ids": [
+      "AF15-X01",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "no_status_upgrade": "图无精确轴或原词时不补定义；当前修订与依赖争议保持，新候选不关闭未决。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "HTF POI相同但缺适用配对数据/SMT。",
+      "reasoning_effect": "不能以波段精细时间放宽为理由忽略SMT。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "已知高周期方向却缺隔夜持仓与执行费用数据。",
+      "reasoning_effect": "不能宣称完整波段模型可运行或净收益。"
+    }
+  ],
+  "excluded_inferences": [
+    "不删除SMT，不把日内窗口机械放大成月度分钟精度。",
+    "不把可赚很多钱的愿景当收益证据或波段上线许可。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

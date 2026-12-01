@@ -1,0 +1,268 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF01-C07-NOCHART-20261030",
+  "title": "新闻、位置和事后叙事分开：可归档作者观点，不生成反向新闻策略",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF01-C07",
+  "source_case_sha256": "30ebac2ddfdb847775f6559d549c3ad7a45e2eb951541f3e9bc39b289a433a06",
+  "source_family": "same-market-episode-dollar-B",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF01-K23",
+    "AF01-K24",
+    "AF01-K25"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF01-K23",
+    "AF01-K24",
+    "AF01-K25"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF01-K23": "4b649b3c8a35206f9bfec505c6a00472c34afabbbacf7921f8e7d360f2521d68",
+    "AF01-K24": "a64f19ddf89abfc16dc48f5a6f6140a29da47aa21f12b004ef0c42cfec6589dc",
+    "AF01-K25": "e3c0493c2aa48768efd4e410b5104b48b72f2c0c7dc15eeda1c2752bbc992006"
+  },
+  "source_review": {
+    "video_id": "AF01-VIDEO-LOCAL",
+    "video_sha256": "90faeaf3812a1baedbf208792b534f70700ea39df9699d9349a02bb60e5e4cf2",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF01-SUB-ZH",
+    "subtitle_source_sha256": "3365ef0b5ccf4f5d7e3b2ab0b18590c679cd4f8d279cca1d719df82f6c666699",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af01/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af01/transcript_index.jsonl",
+    "subtitle_index_sha256": "fa515859c60c9058777ff4e0bcb076d9673664b8bc08ecc5c876ce9f10697c7e",
+    "subtitle_cue_range": [
+      499,
+      622
+    ],
+    "subtitle_cues_read": 124,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF01-T0500",
+      "AF01-T0502",
+      "AF01-T0503",
+      "AF01-T0506",
+      "AF01-T0507",
+      "AF01-T0508",
+      "AF01-T0509",
+      "AF01-T0510",
+      "AF01-T0524",
+      "AF01-T0525",
+      "AF01-T0531",
+      "AF01-T0532",
+      "AF01-T0533",
+      "AF01-T0534",
+      "AF01-T0536",
+      "AF01-T0539",
+      "AF01-T0541",
+      "AF01-T0542",
+      "AF01-T0546",
+      "AF01-T0547",
+      "AF01-T0549",
+      "AF01-T0550",
+      "AF01-T0553",
+      "AF01-T0554",
+      "AF01-T0557",
+      "AF01-T0558",
+      "AF01-T0560",
+      "AF01-T0561",
+      "AF01-T0566",
+      "AF01-T0571",
+      "AF01-T0572",
+      "AF01-T0574",
+      "AF01-T0575",
+      "AF01-T0577",
+      "AF01-T0578",
+      "AF01-T0579",
+      "AF01-T0582",
+      "AF01-T0583",
+      "AF01-T0584",
+      "AF01-T0585",
+      "AF01-T0594",
+      "AF01-T0600",
+      "AF01-T0601",
+      "AF01-T0608",
+      "AF01-T0609",
+      "AF01-T0610",
+      "AF01-T0611",
+      "AF01-T0613",
+      "AF01-T0614",
+      "AF01-T0615",
+      "AF01-T0620"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF01-F1470",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1470.jpg",
+        "sha256": "a42ae7522990a18bdeeca795e2bf4b6416f2698b7b61816fd109c04ae5e329b5",
+        "video_time_ms": 1470000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1540",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1540.jpg",
+        "sha256": "e2d887c3c55cf56b5c0850757cd1c924860cc2165d87fb116f0d43d4bf5a2897",
+        "video_time_ms": 1540000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1595",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1595.jpg",
+        "sha256": "09447d29496aa6e96f1b0afd6c138e23efe4394a60da5730031beecd62307c87",
+        "video_time_ms": 1595000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF01-F1625",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af01/frames/f1625.jpg",
+        "sha256": "0a5d5bc653c001a9026b53287a30cdc008224e772f8e5cb848bac64fce4fe02a",
+        "video_time_ms": 1625000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_context_read": "Parent actually read all 748 Chinese cues and all 30 effective AF01 units once; case counts do not duplicate this shared context."
+  },
+  "context_and_object_identity": [
+    "1470/1540秒是加News线的示意；1540看跌箭头与higher prices英文模板并存。",
+    "1595秒新闻截图写Dollar index/Bank of America及2023-09-20；1625秒图为事后Reuters Article竖线，并不等于原站正文已独立取证。"
+  ],
+  "observed_source_sequence": [
+    "讲者先以新闻配合时间/价格位置解释预期路径。",
+    "展示一张Dollar Index黄金交叉新闻截图，再展示带文章时间标记的后续图。",
+    "随后扩展到新闻与宏观的机制论述。"
+  ],
+  "author_interpretation_basis": "以下按case cue定位的研究者转述，非逐字原话；其他前置单元按各自cue可追溯。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        499,
+        565
+      ],
+      "claim": "研究者转述：本段将背景、价格位置、时间与反转特征连接，新闻不是单因素方向器；模板与路径冲突仍保留。"
+    },
+    {
+      "cue_range": [
+        566,
+        590
+      ],
+      "claim": "研究者转述：展示新闻截图及事后文章时间标记；可见英文Dollar index支持现有阅读校正，不认证原站完整正文或新闻导致后续路径。"
+    },
+    {
+      "cue_range": [
+        591,
+        622
+      ],
+      "claim": "研究者转述：机构利用新闻、宏观被设计与图表预知新闻等强论述只归作者观点，不是OHLC可验证的事实。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "按具体来源对象保留模板方向冲突，不静默改higher为lower。",
+    "正文用有画面依据的Dollar Index，保留原译Dow冲突；不要把新闻发布时间线与真实可交易事前结论混淆。"
+  ],
+  "invalidation_and_management": [
+    "本例没有完整订单/保护/退出或成本，不以新闻后路径给净收益、胜率或必须反向交易规则。"
+  ],
+  "transferable_conditions": [
+    "按具体来源对象保留模板方向冲突，不静默改higher为lower。",
+    "正文用有画面依据的Dollar Index，保留原译Dow冲突；不要把新闻发布时间线与真实可交易事前结论混淆。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前选择的尺度、POI/DOL和结构锚的原始fact ID及形成/最早可知时间；LLM解释专业意义。",
+    "若使用跨市场论点，须有真实同步配对；若管理既有交易，须有当前计划、实际保护和状态版本。",
+    "原图用于离线来源核查，不要求运行时匹配图片或抄图中价格。"
+  ],
+  "unrecoverable_from_source": [
+    "AF01-X09源内方向冲突仍在，X11原音词形未知；宏观机制不进市场事实或训练真值。",
+    "无原始OHLC、真实cutoff/annotation_known_at、完整订单/成本和账户账本；不作为事前交易或因果收益样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X09",
+      "AF01-X11"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "保留当前已知/未知与对象范围，本轮没有原音补证或未决关闭。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "利好出现，但没有相应HTF/POI/TOI与确认。",
+      "reasoning_effect": "不能只因“新闻常被利用”做空。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "新闻和事后路径配得上。",
+      "reasoning_effect": "不证明操纵、预知新闻或因果机制。"
+    }
+  ],
+  "excluded_inferences": [
+    "不能把同一行情重标/尺度切换计为独立成功样本。",
+    "不能把作者机制、必然性或图后路径升级为已验证市场事实、概率或成交。",
+    "不补造时间、价格、保护规则或作者未给出的完整交易契约。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "independent_professional_scope_review_against_current_full_effective_units_audits_source_case_cues_and_selected_original_resolution_frames",
+    "status": "completed_with_explicit_source_limits_not_runtime_acceptance",
+    "previous_candidate_sha256": "b79ab2eb7b12164ac21381045802517e005b2c817f27181efaccd6994d73769d",
+    "actual_case_cue_range": [
+      499,
+      622
+    ],
+    "actual_case_cue_count": 124,
+    "actual_viewed_frame_ids": [
+      "AF01-F1540",
+      "AF01-F1595",
+      "AF01-F1625"
+    ],
+    "selected_frames_only": "Independent reviewer viewed only these listed frames; parent source review separately records all original frames. Do not sum repeated views as new evidence.",
+    "source_text_scope": "All nine case cue ranges fully reread, 583 unique case cues; additional 168—175 context makes 591 distinct cues. Not a new full 748-cue or original-audio certification.",
+    "findings": [
+      "1540图higher模板与向下箭头保持冲突；不改方向句或用新闻情绪反向交易。",
+      "1595图明确Dollar index，原译Dow不覆盖画面；文章截图不证明已独立核原站。",
+      "作者新闻/政府及宏观机制不作为事实或因果真值。"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  }
+}

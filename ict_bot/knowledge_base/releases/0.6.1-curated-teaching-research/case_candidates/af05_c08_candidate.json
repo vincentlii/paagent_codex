@@ -1,0 +1,291 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF05-C08-NOCHART-20261030",
+  "title": "空头执行二：旧路障、第二目标与剩余仓警告",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF05-C08",
+  "source_case_sha256": "0ae934521b648fadfa1517f65c935e13b90a6ac033f52e2bec94abbbd0fbf6d2",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF05-K23",
+    "AF05-K24"
+  ],
+  "additional_context_unit_ids": [
+    "AF05-K01",
+    "AF05-K34",
+    "AF02-K13",
+    "AF05-K02",
+    "AF05-K06",
+    "AF05-K07",
+    "AF05-K30"
+  ],
+  "additional_context_basis": "explicit_full_model_SMT_management_and_scoped_time_context_not_assertion_every_recording_meets_every_preferred_window",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF02-K13",
+    "AF03-K33",
+    "AF03-K43",
+    "AF04-K23",
+    "AF05-K01",
+    "AF05-K02",
+    "AF05-K06",
+    "AF05-K07",
+    "AF05-K23",
+    "AF05-K24",
+    "AF05-K30",
+    "AF05-K34"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF03-K43": "0ed5255570a679fbb930597c2d1846f2def68463d29865a742f11a982a5eb01b",
+    "AF04-K23": "6316d4d739be6cd2e8e00db9d6493629351d37dc987fbace5da338357658ce91",
+    "AF05-K01": "7978cbe1ce5ba5ad91587c560ff2f3d9f921e2a8f3a59bda791d9b645ce85618",
+    "AF05-K02": "900b7bc722e7d61b12137805bf5c5dc9cf03d221bffe9340e7d2807928efbd30",
+    "AF05-K06": "350fb3d62aac2f6939caffaf56fddeb3a8035d811eee6f977da1eba5247bae9e",
+    "AF05-K07": "84a175c0b767da6a077b6c41352aba5f3f08d2ca0f18d26a83b821a0d3294f37",
+    "AF05-K23": "b4d7bf6652c20d01d4c6bea52a59491d5d8de33edc267fbe430b5d9c8ab8fdef",
+    "AF05-K24": "a5c9825712149febab3bbaa263139f4b933eaf606d4d0205ee321b649f7724eb",
+    "AF05-K30": "655a0af624d4b312bb58702f3a806597df05a5c55e69e38e00ed44811c5fcca7",
+    "AF05-K34": "99321e5de218fde1b472880c5ec34a97f889d8426eb2c12d1d5bbca9579ecada"
+  },
+  "source_review": {
+    "video_id": "AF05-VIDEO-LOCAL",
+    "video_sha256": "0f896184b2d274602f1207e60f1e78b3630c68f8e5b0342afcf35b3761f5daf3",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF05-SUB-ZH",
+    "subtitle_source_sha256": "096af77af0c4590d06016e6658a7a5f5ba9b503d4c6fd23e9efec67a2c39d5ae",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af05/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af05/transcript_index.jsonl",
+    "subtitle_index_sha256": "1ed35daedd69e822078b411567325ee2f773f2c667869b5d67d33ed56d58607f",
+    "subtitle_cue_range": [
+      777,
+      845
+    ],
+    "subtitle_cues_read": 69,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF05-T0777",
+      "AF05-T0778",
+      "AF05-T0797",
+      "AF05-T0804",
+      "AF05-T0807",
+      "AF05-T0808",
+      "AF05-T0813",
+      "AF05-T0819",
+      "AF05-T0820",
+      "AF05-T0821",
+      "AF05-T0822",
+      "AF05-T0825",
+      "AF05-T0826",
+      "AF05-T0835",
+      "AF05-T0836",
+      "AF05-T0839",
+      "AF05-T0840",
+      "AF05-T0841",
+      "AF05-T0842",
+      "AF05-T0845"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF05-F2460",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af05/frames/f2460.jpg",
+        "sha256": "9369a581d2d7d2f06adb58abe1d4d43b1b5531fbe40d6bc8b3341c2db600fca7",
+        "video_time_ms": 2460000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "高点12:52、蓝色小区域及Inversion once broken线，TARGET1附近盘整，TARGET2更低；本帧不认证首选PM TOI满足。"
+      },
+      {
+        "id": "AF05-F2500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af05/frames/f2500.jpg",
+        "sha256": "06afc8ea9a082030bb92b412f09adf0e3b621ef09e25994f2607699f84abdd35",
+        "video_time_ms": 2500000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同执行后段跌到TARGET2下有长影线反弹，原低区域上方收回、留有剩余仓显示；不能由标价恢复净损益。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 1182,
+    "counting_policy": "All1182 translated cues actually read across9 cases,34 effective lesson units and complete current dependencies/audits read;17 distinct original-resolution case frames viewed. No original audio/continuous execution certification."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF05-F2460",
+      "AF05-F2500"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "本讲补充前四讲，所选完整反转方案保留HTF方向/DOL、POI/TOI、相关或反相关SMT及CSD和入后管理，不单一形态化。",
+    "执行录屏为作者事后讲解/抽样，完整实际TOI/HTF/配对与账户数据未认证；后文偏好时表不自动证明每段旧录屏已满足。",
+    "已发生SMR后新时间窗可看扩张，不强求每周期重新扫取或重新反转；进阶晚窗与原首选并列。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF05-F2460",
+      "observation": "高点12:52、蓝色小区域及Inversion once broken线，TARGET1附近盘整，TARGET2更低；本帧不认证首选PM TOI满足。"
+    },
+    {
+      "frame_id": "AF05-F2500",
+      "observation": "同执行后段跌到TARGET2下有长影线反弹，原低区域上方收回、留有剩余仓显示；不能由标价恢复净损益。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "示意/历史执行回看与当前可知事实分开；播放条、标注tick和订单显示不构成完整成交/因果审计。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        777,
+        813
+      ],
+      "claim": "POI深溢价、HTF偏空，BISI失守反转阻力，小区实体内影线外只是本图语境，回测阳线做空，两个SL候选未给统一选择器。"
+    },
+    {
+      "cue_range": [
+        814,
+        845
+      ],
+      "claim": "首目标后旧BISI先支撑/扭曲再续跌；第二目标后长影线收回并在BISI上支撑，作者警告剩仓可能止损。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "目标前暂时路障与目标后有力反证应分时理解，不能所有反应都自动转多/一律诱多。",
+    "图高点12:52，抽样录屏不证明AF03首选PM反转窗满足；后文时间教材不倒填该例。"
+  ],
+  "invalidation_and_management": [
+    "保留目标后逆向变化及剩仓风险，不补剩仓比例、成交价或净收益。",
+    "影线外伸容忍仅该小区域，不全局忽略影线或暂停硬保护。"
+  ],
+  "transferable_conditions": [
+    "原目标/第一第二目标各自到达状态、阵列失效和后续恢复事实区分后可供管理重评。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时同源已闭盘多周期OHLC、所选高低/区域稳定fact ID、形成/确认/known_at及截止时点，LLM说明参照意义。",
+    "交易日、真实venue/symbol/timeframe、纽约时区/DST及目标身份分别核实；需要SMT时提供真实同步配对，不用发布日期代替。",
+    "现有计划/订单/保护/账户状态与专业意见分层，代码只复算几何及执行安全，不从图片像素猜tick/成交。"
+  ],
+  "unrecoverable_from_source": [
+    "剩仓可能止损未有实际回执；录屏具体时段资格与完整高周期/同步数据未核。",
+    "无同源原始OHLC、逐笔路径、事前cutoff/annotation_known_at、完整成交/费用，不补净收益/胜率或运行资格。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91",
+      "AF04-X01",
+      "AF04-X02",
+      "AF04-X03",
+      "AF04-X04",
+      "AF04-X05",
+      "AF04-X06",
+      "AF04-X07",
+      "AF04-X08",
+      "AF04-X90",
+      "AF04-X91",
+      "AF05-X01",
+      "AF05-X02",
+      "AF05-X03",
+      "AF05-X04",
+      "AF05-X05",
+      "AF05-X06",
+      "AF05-X07",
+      "AF05-X90",
+      "AF05-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "阶段、缩写、cue635方向及时间原词按当前审计限定同行；不关闭62，不合并基础/进阶时间窗。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "第二目标已到且BISI上方收盘获支撑，仍把大影线收回说成必继续跌。",
+      "reasoning_effect": "不可用前段路障解释抹掉后来的实质管理警告。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "首个SMR已在前窗完成，下一个窗口只出现原方向扩张，没有重新扫旧极值。",
+      "reasoning_effect": "不能因没有新Purge否决已有反转的延续；仍逐项核原论点、目标/保护和当前反证。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把SMT普遍性、HFT加仓或预设价格故事当实测机制/概率。",
+    "不将图示三机会当三单/自动加仓，既有保护、结构管理和净保本分开。",
+    "不每周期强求resweep，不平均基础20分与进阶30分macro，不把晚窗/无动能警告写成统一TTL/平半仓。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      777,
+      845
+    ],
+    "actual_case_cue_count": 69,
+    "actual_viewed_frame_ids": [
+      "AF05-F2460",
+      "AF05-F2500"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "source_family": "AF05-teaching-08"
+}

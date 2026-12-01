@@ -1,0 +1,31 @@
+{
+  "schema_version": "ict_replay_input_v1",
+  "basis": "constructed_engineering_fixture",
+  "plan": {
+    "id": "p1",
+    "symbol": "US100-USDT-SWAP",
+    "side": "buy",
+    "entry": "100",
+    "stop": "95",
+    "target": "110",
+    "available_ms": 1793194501000,
+    "expires_ms": 1793195100000
+  },
+  "events": [
+    {
+      "kind": "bar",
+      "value": {
+        "symbol": "US100-USDT-SWAP",
+        "timeframe": "1m",
+        "open_ms": 1793194560000,
+        "close_ms": 1793194620000,
+        "known_at_ms": 1793194620000,
+        "open": "100",
+        "high": "111",
+        "low": "99",
+        "close": "110",
+        "confirmed": true
+      }
+    }
+  ]
+}

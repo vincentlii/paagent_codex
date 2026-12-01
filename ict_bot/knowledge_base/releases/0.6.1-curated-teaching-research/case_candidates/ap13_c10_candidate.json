@@ -1,0 +1,281 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP13-C10-NOCHART-20261030",
+  "title": "前PM目标与当前London交付分开，跨时段对象不能被孤句归成当前下午",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP13-C10",
+  "source_case_sha256": "2b074a0ac9c45263be0b665456857b4bede2aeb8fd561d89fe6447c75da4fa2a",
+  "source_family": "AP13-PREVPM-ASIA-LONDON",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP13-K15"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP08-K02"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP08-K02",
+    "AP13-K15"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP08-K02": "ffb9dedf65ffe3aa2e32e3170ead89ac4058aba6329b4ca33ba3c0dcc8825953",
+    "AP13-K15": "2fdab124bfed0910171afad61e747a88a6c2ff968c04655ede530d11a75fb962"
+  },
+  "source_review": {
+    "video_id": "AP13-VIDEO-LOCAL",
+    "video_sha256": "8b7b73bf99cc2bbb0148ea16f2849d3e0f15cb6f922df32b9ed0ba72ac1f999b",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP13-SUB-ZH",
+    "subtitle_source_sha256": "dfaee995d8ba8a07083e0bb0f22be5acf80b80d2637c11a156f26599a211d44e",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap13/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap13/transcript_index.jsonl",
+    "subtitle_index_sha256": "83e8b16e5c87f58b85f802b7b716d495b6886450479299275ef8901eae38f4c2",
+    "subtitle_cue_range": [
+      507,
+      529
+    ],
+    "subtitle_cues_read": 23,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP13-T0507",
+      "AP13-T0508",
+      "AP13-T0509",
+      "AP13-T0510",
+      "AP13-T0511",
+      "AP13-T0512",
+      "AP13-T0514",
+      "AP13-T0515",
+      "AP13-T0516",
+      "AP13-T0517",
+      "AP13-T0518",
+      "AP13-T0519",
+      "AP13-T0520",
+      "AP13-T0521",
+      "AP13-T0522",
+      "AP13-T0523",
+      "AP13-T0526",
+      "AP13-T0527",
+      "AP13-T0528",
+      "AP13-T0529"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP13-F1560",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap13/frames/f1560.jpg",
+        "sha256": "73edf908b68e0373c1a25605b1caad103f6d30a26e81c896e7d893359caf1728",
+        "video_time_ms": 1560025,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP13 all 838 translated cues (567 in ten case ranges, 271 shared context), all 24 current effective unit bodies/conditions/limits/misuse, all five lesson audits; viewed all ten original case frames. Existing reading corrections retained without new original audio or continuous video certification."
+  },
+  "context_and_object_identity": [
+    "1560秒明确Previous PM Session High/Low、Asia、LO A/M/D，当前London与上一PM分别有身份。"
+  ],
+  "observed_source_sequence": [
+    "前PM上行，Asia盘整。",
+    "London未取Asia高后下破Asia低与前PM低。",
+    "低点反转后先看Asia/London高BSL，再看前PM高。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        507,
+        529
+      ],
+      "claim": "前PM上行、Asia盘整，London未取Asia高后下破Asia低/前PM低，再反转向高侧，先看Asia/London高，再前PM高；尾句下午措辞未决。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "完整两层低点及上位移支持反转，没有反向交付可继续下行。",
+    "跨日参照不必最近相邻框，但每个起止/日期/时区须明确，不能把所有PM词视为当前下午。"
+  ],
+  "invalidation_and_management": [
+    "先近再远目标是可研究路径不是保证全到，目标已取/反向位移需重评。"
+  ],
+  "transferable_conditions": [
+    "完整两层低点及上位移支持反转，没有反向交付可继续下行。",
+    "跨日参照不必最近相邻框，但每个起止/日期/时区须明确，不能把所有PM词视为当前下午。",
+    "先近再远目标是可研究路径不是保证全到，目标已取/反向位移需重评。"
+  ],
+  "no_chart_fact_requirements": [
+    "前PM/Asia/当前London实际边界与日期，已完成极点可知时间、两层越低/反转/上方目标。"
+  ],
+  "unrecoverable_from_source": [
+    "日期品种与具体时区未显示；cue尾部下午措辞与图中London标记不同，保留未决。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP08-X01",
+      "AP08-X02",
+      "AP08-X03",
+      "AP08-X04",
+      "AP08-X90",
+      "AP08-X91",
+      "AP13-X01",
+      "AP13-X02",
+      "AP13-X03",
+      "AP13-X04",
+      "AP13-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AP13-X01"
+    ],
+    "reading_update_ids": [
+      "READ-AP13-K15"
+    ],
+    "no_status_upgrade": "AP13现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "time_context",
+          "reference_anchor",
+          "target"
+        ],
+        "affected_unit_ids": [
+          "AP13-K15"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音断句及原图完整跨日日期/时段身份"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP13-X01"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap13/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap13_1571.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把所有PM词当当前下午开盘"
+        ],
+        "further_review": "当前记录不升级状态。原音断句及原图完整跨日日期/时段身份；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP13-X01",
+        "known_claims": [
+          "当前图标London A/M/D，目标线为前PM高低"
+        ],
+        "lesson_id": "AP13",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "739b5fb0fecd2c4a285b4c155cd56df55fb4a7afbddeaacc0c9fef6154487a48",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          524,
+          529
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "opened low句的时间断句及所指当前/前PM对象"
+        ],
+        "usable_scope": "当前图标London A/M/D，目标线为前PM高低。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把Current London框与Previous PM线一并标当前下午，并删Asia低/前PM低的分层扫取。",
+      "reasoning_effect": "时段与对象均改变，不能据孤句覆写可见标注或承诺全部远目标。"
+    }
+  ],
+  "excluded_inferences": [
+    "不按孤句下午开盘编码当前边界，不补精确原音/断句。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_higher_lower_program_time_and_confirmation_scope_plus_specific_array_definition_not_source_completed_entry_system",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 838,
+    "actual_case_cue_range": [
+      507,
+      529
+    ],
+    "actual_case_cue_count": 23,
+    "actual_viewed_frame_ids": [
+      "AP13-F1560"
+    ],
+    "scope": "independent_full_lesson_cues_24_effective_units_selected_complete_dependencies_current_audits_and_all_10_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

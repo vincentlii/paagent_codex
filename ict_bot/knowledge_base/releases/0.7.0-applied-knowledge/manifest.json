@@ -1,0 +1,20 @@
+{
+  "schema_version": "ict_applied_manifest_v1",
+  "release_id": "0.7.0-applied-knowledge",
+  "base_manifest_sha256": "9cd7c01f315413b0071a03bd1ddc2e52064e4ddafd49c4e0f919bf4dbd5049db",
+  "canonical_content_sha256": "1f482a7f8ccc99bb2bd2778a8f4d7a0096998a93d098e8b91fa9da7a63f80150",
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "members": [
+    {
+      "path": "knowledge.json",
+      "bytes": 236088,
+      "sha256": "09cc4ad10420f53799ccec406464e7727ffee6fe75335410f5a3745e65427729"
+    },
+    {
+      "path": "README.md",
+      "bytes": 62884,
+      "sha256": "8f5100b77d7f363439dd95295012a9d20f60edf6b05da662a1f4e2439ac2769a"
+    }
+  ]
+}

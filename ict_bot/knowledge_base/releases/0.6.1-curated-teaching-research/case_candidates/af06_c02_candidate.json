@@ -1,0 +1,326 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF06-C02-NOCHART-20261030",
+  "title": "CPI前周一最终大跌，不证明灰框内已具备偏好执行环境",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF06-C02",
+  "source_case_sha256": "ac21c3bf7081675527d88ead9cf251e0f0f2d48898c2cb16a3e5253f27135a40",
+  "source_family": "AF06-cpi-eve-monday",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF06-K09"
+  ],
+  "additional_context_unit_ids": [
+    "AF06-K01",
+    "AF06-K02",
+    "AF06-K06",
+    "AF06-K07",
+    "AF06-K12",
+    "AF06-K03",
+    "AF02-K13"
+  ],
+  "requires_unit_ids": [
+    "AF02-K13",
+    "AF06-K01",
+    "AF06-K02",
+    "AF06-K03",
+    "AF06-K06",
+    "AF06-K07",
+    "AF06-K09",
+    "AF06-K12"
+  ],
+  "source_unit_sha256": {
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF06-K02": "be82ab0cd608b89514c5da209a25db734a61731429fdc6f912331631031d4169",
+    "AF06-K03": "c8ff9c7f1c07a8beea2ac04c1da229cd9b943846c15d336f3b8dd11af62d9cdb",
+    "AF06-K06": "9f9d04a160414e718c70ee579076d801d4031c2c0eb57a2e520c593e60cdab02",
+    "AF06-K07": "37288ea72fd1d01cc9cf5084f169cacf23b349080c2ded7d686617211b2d8eda",
+    "AF06-K09": "03b831a97a184c4eddff6599d4bbf68243daacc6069b5fa409a26a34a925a6ae",
+    "AF06-K12": "9a44917bb0cf98d00bd8951cd2af8cc7eb30cf9e8d54941842e3dd6f2478ae86"
+  },
+  "source_review": {
+    "video_id": "AF06-VIDEO-LOCAL",
+    "video_sha256": "2a51db437d5cb8758dedfe646e64bd1fefd3f31f29b1cd45b4f59a8ef13cc81f",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF06-SUB-ZH",
+    "subtitle_source_sha256": "49bcbce50d757e02510ab2c1a7c94e13706694b45c2b3255be365d806e2b13c2",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af06/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af06/transcript_index.jsonl",
+    "subtitle_index_sha256": "9b7831019064923ba78c356208da909ba95419874f52d8e71b2d5b97d4198da9",
+    "subtitle_cue_range": [
+      316,
+      391
+    ],
+    "subtitle_cues_read": 76,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF06-T0316",
+      "AF06-T0317",
+      "AF06-T0322",
+      "AF06-T0323",
+      "AF06-T0324",
+      "AF06-T0325",
+      "AF06-T0334",
+      "AF06-T0335",
+      "AF06-T0336",
+      "AF06-T0337",
+      "AF06-T0339",
+      "AF06-T0340",
+      "AF06-T0344",
+      "AF06-T0345",
+      "AF06-T0347",
+      "AF06-T0348",
+      "AF06-T0356",
+      "AF06-T0357",
+      "AF06-T0358",
+      "AF06-T0362",
+      "AF06-T0363",
+      "AF06-T0365",
+      "AF06-T0368",
+      "AF06-T0369",
+      "AF06-T0370",
+      "AF06-T0371",
+      "AF06-T0372",
+      "AF06-T0373",
+      "AF06-T0380",
+      "AF06-T0381",
+      "AF06-T0383",
+      "AF06-T0384"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF06-F0900",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af06/frames/f0900.jpg",
+        "sha256": "a8b22988040057e556e7d42d449a83684f120dcb9692415d81c52984383d1731",
+        "video_time_ms": 900000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read all five case cue ranges (223 total), all 20 current AF06 effective unit bodies/conditions/limits/misuse and full declared cross-lesson prerequisites/current audits. Six case frames viewed at original resolution. Other lesson captions not claimed reread."
+  },
+  "context_and_object_identity": [
+    "900秒标题Monday Prior To CPI，AMH/AML、灰框与后来红色下行箭头；FOMO字样是作者教学标记。"
+  ],
+  "observed_source_sequence": [
+    "早盘上行。",
+    "午后AMH上反复，模型不干净。",
+    "最终大跌被用来讲解事后错过感和选择偏差。"
+  ],
+  "author_interpretation_basis": "研究者按case cue定位转述，环境例外另见所列完整上下文；非作者逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        316,
+        391
+      ],
+      "claim": "cue316—391作者明确灰框内并非干净MMSM，末端漂亮下跌不代表所有同类环境。"
+    },
+    {
+      "cue_range": [
+        316,
+        391
+      ],
+      "claim": "课程无新闻普通周一建议需保留NFP周例外，CPI前一天说明沿当前画面纠错，不能混成所有无新闻日禁令。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "将原环境选择、逐段实际交付和后来结果分开，不用终点替早期补低风险阶段。",
+    "若采用特定来源环境限制，保留对象和例外；不是用一个成功日推翻或验证所有同类规则。"
+  ],
+  "invalidation_and_management": [
+    "源讲减少不必要参与，不给固定日亏损/冷却/风险比例或强制逆向。",
+    "已经有仓时仍检查具体计划和保护，不把图中灰框当所有仓位平仓指令。"
+  ],
+  "transferable_conditions": [
+    "将原环境选择、逐段实际交付和后来结果分开，不用终点替早期补低风险阶段。",
+    "若采用特定来源环境限制，保留对象和例外；不是用一个成功日推翻或验证所有同类规则。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实当前事件日历与市场/时区身份、已收盘多周期事实和所选目标/区域的锚点及形成/可知时间。",
+    "以已有假设比较新交付、等待事实和反证；程序只测原始关系与事件，专业解释归LLM。",
+    "管理既有交易须读原计划/当前状态/实际保护，不能根据教学图或时钟单独改单。"
+  ],
+  "unrecoverable_from_source": [
+    "未独立认证本例CPI实际日历和市场日期；FOMO不是某交易者真实心理记录。",
+    "没有偏好/非偏好发生率、所有同类日收益或真实订单。",
+    "未核原音、原始OHLC、事前cutoff/annotation_known_at和真实净成本；不构成因果回放或盈利样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF06-X03",
+      "AF06-X05"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF06-X03/X04/X05及跨课前置限制按实际闭包同行；原有主张状态不改。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF06-K03"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "新闻示例完整原音及CB所指区域原图"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF06-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF06_00226.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把疑似CB位移当新闻前开仓充分条件"
+        ],
+        "further_review": "当前记录不升级状态。新闻示例完整原音及CB所指区域原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF06-X03",
+        "known_claims": [
+          "重大新闻前贸然猜反转与已确认模型成熟阶段应区分"
+        ],
+        "lesson_id": "AF06",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "43426cd49d69865ade306326099182e307c3902a71a669f6ac7aa6d86f600e04",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          81,
+          82
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "CB在该例的原词"
+        ],
+        "usable_scope": "重大新闻前贸然猜反转与已确认模型成熟阶段应区分。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "market_pair_identity",
+          "direction"
+        ],
+        "affected_unit_ids": [
+          "AF06-K07"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版多市场ticker及原音全称，核真实同步日期与时区"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF06-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af_ambiguity_frames/af01_08/AF06_00705.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能按译名自动选择反相关或正相关配对"
+        ],
+        "further_review": "当前记录不升级状态。原版多市场ticker及原音全称，核真实同步日期与时区；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF06-X05",
+        "known_claims": [
+          "多市场关系不支持清楚单边IOF可作为环境警告"
+        ],
+        "lesson_id": "AF06",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "abd34f6a7e7ebb22ae339cefecb046e732ad9334a2b8793d787015fec1599f58",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          254,
+          255
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "Dow/DXY/指数期货具体配对身份"
+        ],
+        "usable_scope": "多市场关系不支持清楚单边IOF可作为环境警告。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "灰框来回后最终下跌，事后认为自己本可抓全程。",
+      "reasoning_effect": "缺事前依据与执行账，不能补成已错过的确定收益。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把无新闻周一扩为所有无新闻交易日。",
+      "reasoning_effect": "超出对象范围且漏NFP周例外。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把事件前/某星期叙述硬编码为跨市场统一Gate或确定方向。",
+    "不把宏窗变挂单TTL、固定平仓/减仓或LLM每棒调用节奏。",
+    "不由图末端/作者强语气证明真实订单、机构机制或校准成功率。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_scope_explicit_model_maturity_news_exception_and_New_York_time_context_not_new_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "4efa07c646d67dac3b404b632bb7f53b9277f88f2b1621d82e9c24f10e7e6ef4",
+    "actual_case_cue_range": [
+      316,
+      391
+    ],
+    "actual_case_cue_count": 76,
+    "actual_viewed_frame_ids": [
+      "AF06-F0900"
+    ],
+    "actual_scope": "all760_AF06_translated_cues_read_for_independent_review_20_full_effective_units_dependencies_current_audits_and_6_original_case_frames_no_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "灰框内反复与后来漂亮下跌分开，不用终点补低风险阶段/确定错过收益。",
+      "NFP周例外和CPI前一天可见修订同行；新闻日历的现行星期/时刻不能以旧课声称。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "完整历史回看图与真实当时可知事实分开；发布日期/事件标签不认证真实事件日期或已成交订单。"
+  }
+}

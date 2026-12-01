@@ -1,0 +1,66 @@
+{
+  "schema_version": "ict_research_data_needs_v1",
+  "runtime_ready": false,
+  "requirements": [
+    {
+      "id": "market_identity",
+      "description": "source/venue/symbol/contract/timeframe与同源身份",
+      "applicable_when": "所有分析",
+      "unknown_handling": "未知则不得把教学截图映射为当前市场"
+    },
+    {
+      "id": "causal_snapshot",
+      "description": "截止时间、已收盘状态、各棒最早可知时间、来源版本",
+      "applicable_when": "所有分析",
+      "unknown_handling": "不能读取未来棒补确认"
+    },
+    {
+      "id": "hierarchy",
+      "description": "HTF→中间交易日/时段→LTF的完整价格背景",
+      "applicable_when": "背景/计划/管理",
+      "unknown_handling": "不能只给1分钟形态"
+    },
+    {
+      "id": "calendar",
+      "description": "当前/前周期边界、时区、DST及市场交易日历",
+      "applicable_when": "涉及TOI/周期",
+      "unknown_handling": "EST字样不是已验证DST政策，争议宏窗暂不编成交易条件"
+    },
+    {
+      "id": "opening_references",
+      "description": "所引周/日/时段开盘与前高低身份",
+      "applicable_when": "涉及对应参照",
+      "unknown_handling": "未提供则保持unknown，不猜固定开盘"
+    },
+    {
+      "id": "paired_markets",
+      "description": "配对来源、相关/反相关方向、同步时间与缺棒情况",
+      "applicable_when": "涉及SMT",
+      "unknown_handling": "不能因缺配对删掉模型的必要SMT再称原模型等价"
+    },
+    {
+      "id": "time_availability",
+      "description": "FVG/摆动/周期极值的形成与确认可知时点",
+      "applicable_when": "涉及结构/SMT",
+      "unknown_handling": "几何测量可代码，重要性/有效确认属LLM"
+    },
+    {
+      "id": "plan_state",
+      "description": "原始计划版本、引用、entry/结构SL/目标与后续变化",
+      "applicable_when": "持仓管理",
+      "unknown_handling": "不可由当前价格重写旧计划"
+    },
+    {
+      "id": "execution_state",
+      "description": "真实订单/成交/保护/对账新鲜度和账户归属",
+      "applicable_when": "涉及执行的后续应用",
+      "unknown_handling": "当前知识层未接交易接口，不以教例当持仓"
+    },
+    {
+      "id": "account_costs",
+      "description": "权益/可承受损失分母、并发敞口、tick/lot、费用/滑点/资金费",
+      "applicable_when": "评估可承担性",
+      "unknown_handling": "费用未知不补零，Prop与个人权益百分比不混用"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP02-C05-NOCHART-20261030",
+  "title": "早盘已扩张与午后小范围的条件预期",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP02-C05",
+  "source_case_sha256": "fc52f38266d7f756d61dde970aae9c6667368369804cb2e9885d60ac0f6d89bb",
+  "source_family": "AP02-large-small-day",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AP02-K13"
+  ],
+  "additional_context_unit_ids": [
+    "AP02-K02",
+    "AP02-K03",
+    "AP02-K04",
+    "AP02-K12",
+    "AP02-K22"
+  ],
+  "additional_context_basis": "complete_price_time_program_context_and_local_exceptions_not_every_array_or_clock_window_is_mandatory",
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K02",
+    "AP02-K03",
+    "AP02-K04",
+    "AP02-K12",
+    "AP02-K13",
+    "AP02-K22"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K02": "c680eafb4ec7a6da3ff58de032bb806722677974a80e01cfa3915bff358b36ca",
+    "AP02-K03": "03186b4db0492e082148a5678adb8a06a2aa2ce194c97510f07f528ef43bb135",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP02-K13": "3b9f05da694e03eb3d45c122b58a7dfe3edf1253c2af2352281cd89c40f2815a",
+    "AP02-K22": "72faa7fba41283212b65317a0c559e952ae4e39dd891723d507c8d696483d1da"
+  },
+  "source_review": {
+    "video_id": "AP02-VIDEO-LOCAL",
+    "video_sha256": "4081a6cc8e1acf9dc790af0f00ffe5bd2bdef6517676ffafa4c5e79e513f9517",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AP02-SUB-ZH",
+    "subtitle_source_sha256": "ee2c344cc04edcf9875cb152854469af948539d79188bcc3b38d201b06227156",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap02/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap02/transcript_index.jsonl",
+    "subtitle_index_sha256": "58237702f9f7ea6bf3b86fe3a2a9b3379e01f95d4b450942d85093c0fa6ceef7",
+    "subtitle_cue_range": [
+      341,
+      365
+    ],
+    "subtitle_cues_read": 25,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP02-T0349",
+      "AP02-T0350",
+      "AP02-T0351",
+      "AP02-T0363",
+      "AP02-T0364"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP02-F1020",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap02/frames/f1020.jpg",
+        "sha256": "fbef8b8dc3e8db0f68377e1c9c14c5e7ce8ddb05e720b641c62ba1280b6be121",
+        "video_time_ms": 1020000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Large Range/Small Range文字，Asia轮廓及LO/AM/PM多组A/M/D彩框，午夜/09:30参照；不含固定量化大小界。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 640,
+    "counting_policy": "Actually read all 640 translated lesson cues and all current lesson effective units/selected recursive prerequisites/audits; original-resolution case frames actually viewed. Shared context is not extra trade samples."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AP02-F1020"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "价格A→B与前周期交付为本课时间分析前提；固定窗口边界与实际AMD功能分开。",
+    "教学纽约时表、作者偏好与示例年份保留适用范围；DST/24小时市场不可直接移植。",
+    "不同session的范围大小与A/M/D功能分别记录；固定窗口不固定每段价格功能。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP02-F1020",
+      "observation": "Large Range/Small Range文字，Asia轮廓及LO/AM/PM多组A/M/D彩框，午夜/09:30参照；不含固定量化大小界。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "源图已显示后续；当时可用仅是截止前已确认的端点/区域/序列。图后续不倒填事前方向、触发或持仓效果。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/高概率措辞不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        341,
+        365
+      ],
+      "claim": "作者用Large Range/Small Range观察：亚洲、伦敦及AM已明显上行，本例PM范围较小。当前有效阅读已将AM A纠正为AM D，并保留伦敦A与D的局部指代；不是新增全局阶段。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先比较本日早段已交付范围和后续表现，不能只看时钟便宣判PM一定盘整。"
+  ],
+  "invalidation_and_management": [
+    "若PM真实重新扩张，不因早盘大范围忽略；没有固定大小比率、盘整阈值或午后禁入Gate。"
+  ],
+  "transferable_conditions": [
+    "可迁移已实现交付与剩余时段的条件预期；不把图示范围宽度变成ATR倍数。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实session已闭盘范围、比较口径与端点、当前PM进展；保留本例阶段文字修订来源。",
+    "必须以真实市场、venue、timeframe、分析截止、同源闭盘OHLC与稳定fact ID表达；程序给事实/known_at，LLM解释参照和反证。",
+    "当前保护/订单/费用另行真实读取；教材图不能为当前5m/1m bot发放交易资格。"
+  ],
+  "unrecoverable_from_source": [
+    "本例没有同源原始OHLC/事前cutoff/annotation_known_at和完整成交、费用及逐笔路径；不补SL、TP、仓位或净收益。",
+    "字幕时间有损坏/小数歧义，cue身份与图像PTS仅用于回源，不声称逐秒原音或原版等价。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [
+      "READ-AP02-K13"
+    ],
+    "no_status_upgrade": "沿当前有效阅读修订及整课已有审计使用，保留原字幕/旧case记录不改；不关闭62项或晋级运行。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "AM小范围而PM出现趋势扩张。",
+      "reasoning_effect": "本例先大后小不构成普遍日内定律。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将作者机制、偏好、高概率或图后续当真实委托行为/收益/校准概率。",
+    "不把单一时钟、50%、回补、影线或某个阵列做全部行情的全局Gate。",
+    "不从裁图像素猜真实tick/市场身份或把同源不同截图算独立样本。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_lesson_translated_cues_effective_units_selected_recursive_prerequisites_current_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      341,
+      365
+    ],
+    "actual_case_cue_count": 25,
+    "actual_whole_lesson_cue_count": 640,
+    "actual_viewed_frame_ids": [
+      "AP02-F1020"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

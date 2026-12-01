@@ -1,0 +1,402 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP15-C01-NOCHART-20261030",
+  "title": "周背景逐日再逐时段检验，旧青色路障与上周高目标不能混为已达同一对象",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP15-C01",
+  "source_case_sha256": "89100d22885a05b75c4b4fefdc125b0f36fa9255a78bd1394a5eab8e5e1af630",
+  "source_family": "AP15-NQ-20250602-06-WEEK",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP15-K02",
+    "AP15-K03",
+    "AP15-K04",
+    "AP15-K05",
+    "AP15-K06"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP15-K09",
+    "AP15-K14"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP15-K02",
+    "AP15-K03",
+    "AP15-K04",
+    "AP15-K05",
+    "AP15-K06",
+    "AP15-K09",
+    "AP15-K14"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP15-K02": "72ec971d27a78d68e036b6710b3b4c273053f9027d7c64fb9f61915e149e1496",
+    "AP15-K03": "57a8bc9e42b78d0805c0b2f84119e29ca54cc9ebd14ca43db56cfdc15cfbcd6e",
+    "AP15-K04": "706ea2141a8f01c99aa4ef14e1ed37062bcf10b3d9516a91246c7f348aa98636",
+    "AP15-K05": "af2b802eaaf647b84b5ea1d1948d66de5af37230c77f41af889abbc9a91870bd",
+    "AP15-K06": "76557cdc7100407a53be2f42c97550beb369f1cea488a77303dc409ced737bf0",
+    "AP15-K09": "bd7774224bccb38e86b2b565ad7dff7457e89e6c7d9153f47526c62176447ffc",
+    "AP15-K14": "a4b434857a9fe8764c5ea7202e2374bfb2b685703dc821ca4c0cff6e90d58ecd"
+  },
+  "source_review": {
+    "video_id": "AP15-VIDEO-LOCAL",
+    "video_sha256": "e4b58d24c40a326e9bf6653f913ae87c37bf384212bb8f57ad035032390d1898",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP15-SUB-ZH",
+    "subtitle_source_sha256": "9ab9c67f45bcc5854272e24981302cbf88081e17e415ac4ecdc35c22c716d7f6",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap15/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap15/transcript_index.jsonl",
+    "subtitle_index_sha256": "ff4d1fe1d15c99198d9f1eeddd1bcc74adae8916e4a4eb35ad29d92c3bdcce8c",
+    "subtitle_cue_range": [
+      33,
+      143
+    ],
+    "subtitle_cues_read": 111,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP15-T0033",
+      "AP15-T0034",
+      "AP15-T0038",
+      "AP15-T0039",
+      "AP15-T0045",
+      "AP15-T0046",
+      "AP15-T0049",
+      "AP15-T0050",
+      "AP15-T0061",
+      "AP15-T0062",
+      "AP15-T0070",
+      "AP15-T0071",
+      "AP15-T0073",
+      "AP15-T0076",
+      "AP15-T0077",
+      "AP15-T0078",
+      "AP15-T0083",
+      "AP15-T0084",
+      "AP15-T0085",
+      "AP15-T0087",
+      "AP15-T0088",
+      "AP15-T0098",
+      "AP15-T0099",
+      "AP15-T0117",
+      "AP15-T0132",
+      "AP15-T0135",
+      "AP15-T0137",
+      "AP15-T0138",
+      "AP15-T0139"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP15-F0230",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap15/frames/f0230.jpg",
+        "sha256": "26c4deb78d0c62e5ba76c63cc2f1d4b0ae0d52f134f798603fbccc7898b84fab",
+        "video_time_ms": 230030,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP15-F0340",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap15/frames/f0340.jpg",
+        "sha256": "16ae52a5b02f0387abadeb47b0648d0bf2f175b858868fdf3df2685dc195d12b",
+        "video_time_ms": 340006,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP15 cue1-211 (111+34 case cues and 66 shared cues), all 15 current effective unit bodies/conditions/limits/misuse and four lesson audits; viewed original f0230/f0340/f0575. Did not reread cue212-374 or certify audio/continuous video."
+  },
+  "context_and_object_identity": [
+    "230/340秒同一2025年6月NFP周NQ 1H全图，340秒Wed04Jun25标签可见。",
+    "上周高21858.75、旧青色区域、00:00/Y.O./M.O.各有角色；周三小灰框触旧青区，不据此认证周三已取上周高。"
+  ],
+  "observed_source_sequence": [
+    "作者已有HTF看涨前提；周初下行后周一London03:00附近低点上扩。",
+    "左SIBI先阻挡，回年度开盘；周二开盘后下行再上扩向上周高。",
+    "上周高前旧CB成路障，周一/二大区间后周三触DOL/POI、区间缩小并来回。",
+    "用目标是否完成重评旧观点，逐日再逐时段检验阵列支阻。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        33,
+        96
+      ],
+      "claim": "作者先给更高层看涨前提，周初下行后London低上扩，旧SIBI先阻再回年度开盘；周二下行再上，研究上周高且留意此前旧区间阻碍。"
+    },
+    {
+      "cue_range": [
+        97,
+        143
+      ],
+      "claim": "大周期进入周，再按每天/每时段实际交付检查目标/array；前两天扩张不能无限外推，作者将周三反复旧区称到POI/目标，须保留具体对象差别。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "月周日看涨前提没有完整展示，不能仅用这张小时图认证全部高层分析。",
+    "远DOL尚未到与中途POI已触分别记录；作者DOL/POI泛称不能把青区与21858.75算同一价位。",
+    "前两天大区间不强制第三天必小，日终高低只有发生后才可知；逐时段用新证据更新。"
+  ],
+  "invalidation_and_management": [
+    "目标完成后谨慎旧论点，但须明确是哪一个目标；中途阻碍不自动等于HTF终点完成或可反手。"
+  ],
+  "transferable_conditions": [
+    "月周日看涨前提没有完整展示，不能仅用这张小时图认证全部高层分析。",
+    "远DOL尚未到与中途POI已触分别记录；作者DOL/POI泛称不能把青区与21858.75算同一价位。",
+    "前两天大区间不强制第三天必小，日终高低只有发生后才可知；逐时段用新证据更新。",
+    "目标完成后谨慎旧论点，但须明确是哪一个目标；中途阻碍不自动等于HTF终点完成或可反手。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实月周日/小时已收盘、所选目标与旧区间/开盘线的独立身份/边界/形成知晓时间。",
+    "当前日内尚可知范围、前时段事实和原计划，不能输入当天未来高低。"
+  ],
+  "unrecoverable_from_source": [
+    "同一事后完整小时图，不代表各日高低预先已知。",
+    "未展示全部月/周证据、配对SMT或具体执行订单。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP15-X01",
+      "AP15-X02",
+      "AP15-X03",
+      "AP15-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AP15-X01",
+      "AP15-X02"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP15现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "reference_anchor",
+          "target"
+        ],
+        "affected_unit_ids": [
+          "AP15-K04"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "本课233/247语义段原音或明确英文区域标签"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP15-X01"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/frames/f0230.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/frames/f0340.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap15_0233.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap15_0247.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能用其他课hourly SIBI纠错跨课替换"
+        ],
+        "further_review": "当前记录不升级状态。本课233/247语义段原音或明确英文区域标签；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP15-X01",
+        "known_claims": [
+          "旧区域是到上周高前的中途障碍，不能忽略目标前反应"
+        ],
+        "lesson_id": "AP15",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "d8fab3f33235c1a3012f2b23f95714e9e18be8ff098003584a626a49424ea406",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          82,
+          94
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "RECB/CB的精确词及区域定义"
+        ],
+        "usable_scope": "旧区域是到上周高前的中途障碍，不能忽略目标前反应。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "affected_unit_ids": [
+          "AP15-K09"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "本句原音或原作者文字展开",
+          "保留上下文已定IOF主题"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP15-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap15/frames/f0700.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap15_0629.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能另造FOI指标，也不能认证原音已核"
+        ],
+        "further_review": "当前记录不升级状态。本句原音或原作者文字展开；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP15-X02",
+        "known_claims": [
+          "画面HTF IOF且上下文讨论高周期订单流后向DOL"
+        ],
+        "lesson_id": "AP15",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "baed821f0e4a71f64676ab27a540eb00d82b0706798378d574804b0a4dfd1e6b",
+        "priority": "lexical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          216,
+          216
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "FOI是否原音就是IOF"
+        ],
+        "usable_scope": "画面HTF IOF且上下文讨论高周期订单流后向DOL。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把周三触旧青区直接记成已完成21858.75上周高，或提前用周三日终高低判断当天小范围。",
+      "reasoning_effect": "POI与远DOL身份/到达状态不同，事后全天范围不可前置；中途反应不是HTF目标已取。"
+    }
+  ],
+  "excluded_inferences": [
+    "不造RECB/CB全称，不把周一03:00、NFP周路径或每日收盘范围设为信号。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "explicit_full_protocol_background_risk_and_event_scope_not_assertion_all_old_frames_have_fully_verified_confirmation",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_transcript_read_range": [
+      1,
+      211
+    ],
+    "actual_transcript_read_count": 211,
+    "actual_case_cue_range": [
+      33,
+      143
+    ],
+    "actual_case_cue_count": 111,
+    "actual_viewed_frame_ids": [
+      "AP15-F0230",
+      "AP15-F0340"
+    ],
+    "scope": "independent_declared_cues_full_current_lesson_effective_units_selected_complete_prerequisites_audits_and_all_assigned_original_frames_not_whole_lesson_audio",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true,
+    "editorial_proposal_review": {
+      "id": "ED-AP15-K05-01",
+      "finding": "agree_limited_wording_F0340_Wednesday_gray_box_and_teal_POI_below_21858_75_previous_week_high_no_completion_certification_no_source_rewrite",
+      "frames_actually_viewed": [
+        "AP15-F0230",
+        "AP15-F0340",
+        "AP15-F0575"
+      ]
+    }
+  }
+}

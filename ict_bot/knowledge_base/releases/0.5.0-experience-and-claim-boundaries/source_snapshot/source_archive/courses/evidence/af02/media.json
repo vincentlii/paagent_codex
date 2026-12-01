@@ -1,0 +1,19 @@
+{
+  "episode": 2,
+  "video_name": "【宙斯2024】 2 · 算法基础 2 · 关注点位 [2025-11-16 kYylVaICvSo].mp4",
+  "subtitle_name": "【宙斯2024】 2 · 算法基础 2 · 关注点位 [2025-11-16 kYylVaICvSo].srt",
+  "video_sha256": "0b4946d8c66af273e93dcec9bb8970a6b8e099d86004337827be9697eb7db39f",
+  "subtitle_sha256": "19c954fbaf173195575e6256c8e046a83a7373d11c5bb354ed291bdd5f155a6f",
+  "video_bytes": 19194949,
+  "subtitle_bytes": 39154,
+  "duration_ms": 1561120,
+  "fps": 24.0,
+  "cue_count": 540,
+  "invalid_cues": [
+    540
+  ],
+  "ambiguous_fraction_cues": 180,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

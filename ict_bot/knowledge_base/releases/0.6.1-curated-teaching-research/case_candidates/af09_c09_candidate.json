@@ -1,0 +1,205 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF09-C09-NOCHART-20261030",
+  "title": "无字幕执行片段的证据边界：仅保存实际画面与相关讲解关联",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "evidence_boundary_only_not_complete_trade_experience",
+  "candidate_processing_state": "reviewed_with_unrecoverable_source_gap",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF09-C09",
+  "source_case_sha256": "baaba3870c939db20f4418f6843b931bcc24c5e781276b0b4e59f1271fabb027",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [],
+  "additional_context_unit_ids": [
+    "AF09-K01",
+    "AF09-K18",
+    "AF09-K19",
+    "AF09-K20"
+  ],
+  "additional_context_basis": "explicit_editorial_context_not_recovered_spoken_content_or_new_author_trading_rule",
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF07-K01",
+    "AF07-K06",
+    "AF09-K01",
+    "AF09-K18",
+    "AF09-K19",
+    "AF09-K20"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K06": "4512ef9345ecdf1233c91299b87e32f483cb402c4243b07e2b380ea58eaf3350",
+    "AF09-K01": "b1d0bf0d47fa38d08f76b0f867f50f07bd61040f7913855f3f8f4f707199529a",
+    "AF09-K18": "b22104e1eb20804c1ce1fe1346770cb935e12ae24a5c60ee77f3567e4e034971",
+    "AF09-K19": "a10d18c4d996b554142180443072b2e095998a0e89dee4f3cfe6a5e15466e988",
+    "AF09-K20": "23fd0efca322238f27673814c01c9bb72169384cbdbd42e06602ed396f44fabf"
+  },
+  "source_review": {
+    "video_id": "AF09-VIDEO-LOCAL",
+    "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+    "video_hash_scope": "frozen_source_record_only_not_whole_video_rehashed",
+    "subtitle_source_id": "AF09-SUB-ZH",
+    "subtitle_source_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af09/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af09/transcript_index.jsonl",
+    "subtitle_index_sha256": "0d351bdcc2c7d0385070a69280a51e7ee84f3f9bfcfe85beb40f2ed169e9ccf3",
+    "subtitle_cue_range": [
+      486,
+      487
+    ],
+    "subtitle_cues_read": 2,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF09-T0487"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF09-F1730",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1730.jpg",
+        "sha256": "7ff4075772c610f073300e385ba6a7dcb747da93bdbf4f493f59eb536b168914",
+        "video_time_ms": 1730000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "字幕空隙中的27/3 NQ一分钟图可见14:30附近转下、Sellside、水平区域和空头数量/ticks样式；不能据此认证真实账户或最终利润。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "实际读本case全部已有cue，空档案例只有前后2条，不等于内部旁白已恢复。本批读487—795及开场/空档边界，相关有效单元/前提和当前审计完整合读；只看所列原尺寸帧，不认证原音/逐帧操作。"
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF09-F1730"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "原case knowledge_ids为空；cue范围仅是空档前后定位，内部没有已恢复的完整旁白。",
+    "补充上下文来自相同来源family后续讲解，明确是研究者关联，不假装原case已有完整文字。",
+    "空档后的487—513为非交易文字，不能误加工为作者入场/订单流教学；未听音也不认证其音轨性质。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF09-F1730",
+      "observation": "字幕空隙中的27/3 NQ一分钟图可见14:30附近转下、Sellside、水平区域和空头数量/ticks样式；不能据此认证真实账户或最终利润。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "后续路径和事后标注不提前当可知事实；单帧/作者自述不认证真实成交/净收益。"
+  },
+  "author_interpretation_basis": "有cue定位的研究者转述，非逐字原话；空档内部author_interpretation不编造。",
+  "author_interpretation": [],
+  "confirmation_and_alternatives": [
+    "界面目标/方向/数量/ticks可能是绘图、回放、模拟或其他状态；本库不凭单帧认证账户类型和成交。",
+    "无字幕不等于没有旁白或静默，图中所见不能补成逐帧行为因果。"
+  ],
+  "invalidation_and_management": [
+    "不从片段像素生成entry/SL/TP或管理命令；后续讲解中的作者自述不能自动补成该片段逐笔操作。",
+    "没有完整计划/保护状态和回执，不以图上订单样式替代风险保护或确认实际持仓。"
+  ],
+  "transferable_conditions": [
+    "可迁移的是证据分层：所见图像、后续解释、未知声轨/操作和未认证账户分开。",
+    "当前片段只供来源核查，不作为完整交易条件经验或独立收益/胜率样本。"
+  ],
+  "no_chart_fact_requirements": [
+    "若要恢复该段教学，须实际取得并审核原音/转录、连续画面和原始时轴；在此前只允许引用实际已看帧。",
+    "若要验证交易，还需原始行情、事前计划及账户订单/成交/成本账本；截图不能补齐。"
+  ],
+  "unrecoverable_from_source": [
+    "字幕空档内部spoken_content_recovered=false；本轮没有连续播放或听校原音。",
+    "空档后的487—513为非交易文字，不能误加工为作者入场/订单流教学；未听音也不认证其音轨性质。",
+    "事前cutoff、annotation_known_at、逐笔路径和净收益未知；同family讲解与片段不重复计独立样本。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_closure_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91",
+      "AF09-X01",
+      "AF09-X02",
+      "AF09-X03",
+      "AF09-X04",
+      "AF09-X05",
+      "AF09-X06",
+      "AF09-X07",
+      "AF09-X08",
+      "AF09-X09",
+      "AF09-X10",
+      "AF09-X90",
+      "AF09-X91"
+    ],
+    "claim_scope": "case_plus_explicit_context_full_dependency_closure",
+    "no_status_upgrade": "当前源内日期/术语/端点问题与字幕空档全部保留；不以案例加工关闭62未决，不以空档JSON存在证明完整经验。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同一订单样式图显示正ticks，但没有成交/账户账本。",
+      "reasoning_effect": "不能把显示值当真实盈利或已执行策略证据。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "后续有方向/管理解释，但空档内没有已恢复旁白。",
+      "reasoning_effect": "关联作为上下文保留，不能倒填该片段的完整教学或行为。"
+    }
+  ],
+  "excluded_inferences": [
+    "不由图中箭头、数字或最终路径补真实订单、概率、机构身份/动机或净收益。",
+    "不把特定时间/整数位/四分位当通用规则，代码不根据专业名词决定市场方向。",
+    "无字幕片段只承载证据边界，不成为完整条件经验或独立交易样本。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_existing_case_cues_effective_dependency_audit_and_original_resolution_selected_frame_review",
+    "status": "reviewed_evidence_boundary_only",
+    "actual_case_cue_range": [
+      486,
+      487
+    ],
+    "actual_case_cue_count": 2,
+    "actual_viewed_frame_ids": [
+      "AF09-F1730"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "source_gap": {
+    "carrier_seconds": [
+      1701.612,
+      1760.043
+    ],
+    "current_audit_id": "AF09-X08",
+    "related_lecture_case_id": "AF09-C05",
+    "inside_gap_cues_available": false,
+    "spoken_content_recovered": false,
+    "processing_limit": "selected_still_evidence_only_not_complete_teaching_or_execution"
+  }
+}

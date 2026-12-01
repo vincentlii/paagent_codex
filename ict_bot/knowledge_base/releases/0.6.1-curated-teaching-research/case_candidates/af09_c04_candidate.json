@@ -1,0 +1,285 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF09-C04-NOCHART-20261030",
+  "title": "同样像看涨Breaker，较大看跌背景与交付次序为何否决参与",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF09-C04",
+  "source_case_sha256": "6720a1e4f250c5b8b6da7b1afe6ec411bb7067e11cdd4997d5318ca15c095635",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_family": "AF09-weekcase-tuesday-pm",
+  "source_unit_ids": [
+    "AF09-K15",
+    "AF09-K16",
+    "AF09-K17"
+  ],
+  "additional_context_unit_ids": [],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF06-K01",
+    "AF09-K15",
+    "AF09-K16",
+    "AF09-K17"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF09-K15": "e3b7a99f76b72614e1dec2dff8a2d2c9f049833179a0bbd9fc9c20d87ecac26c",
+    "AF09-K16": "46870201bbc3da82b8692ae3722afa0b04d12b1c5656f89728d00378aeb39ddc",
+    "AF09-K17": "56f733d450d7c0ef52e31c65ae3a4599b40dac7242bbcaf3817a5f0334b774d9"
+  },
+  "source_review": {
+    "video_id": "AF09-VIDEO-LOCAL",
+    "video_sha256": "1bb08970e5720f73b8eed9d4db06e321dec058ee30191b288e51b55f7947098d",
+    "video_hash_recomputed_this_round": false,
+    "subtitle_source_id": "AF09-SUB-ZH",
+    "subtitle_source_sha256": "c6c255e5e2ff17e0153ef4ef66ac15b7206ec6185f39ecf50710780be4ca98f3",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af09/transcript_index.jsonl",
+    "subtitle_index_sha256": "0d351bdcc2c7d0385070a69280a51e7ee84f3f9bfcfe85beb40f2ed169e9ccf3",
+    "subtitle_cue_range": [
+      387,
+      486
+    ],
+    "subtitle_cues_read": 100,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF09-T0389",
+      "AF09-T0391",
+      "AF09-T0394",
+      "AF09-T0401",
+      "AF09-T0402",
+      "AF09-T0403",
+      "AF09-T0411",
+      "AF09-T0412",
+      "AF09-T0413",
+      "AF09-T0414",
+      "AF09-T0415",
+      "AF09-T0416",
+      "AF09-T0420",
+      "AF09-T0421",
+      "AF09-T0422",
+      "AF09-T0423",
+      "AF09-T0424",
+      "AF09-T0425",
+      "AF09-T0437",
+      "AF09-T0438",
+      "AF09-T0440",
+      "AF09-T0441",
+      "AF09-T0442",
+      "AF09-T0443",
+      "AF09-T0444",
+      "AF09-T0465",
+      "AF09-T0466",
+      "AF09-T0467",
+      "AF09-T0469",
+      "AF09-T0470",
+      "AF09-T0471",
+      "AF09-T0472",
+      "AF09-T0473",
+      "AF09-T0476",
+      "AF09-T0479",
+      "AF09-T0480",
+      "AF09-T0481"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF09-F1500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1500.jpg",
+        "sha256": "32bfbdefcb9b3b89186c42edd8a07a5d67cabd84bdd4c3ec94811854e1a9b656",
+        "video_time_ms": 1500000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF09-F1620",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af09/frames/f1620.jpg",
+        "sha256": "b586b70e450271390fd402366de06761ccd49dc64471e29aaf31df2653bd87e3",
+        "video_time_ms": 1620000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_listened": false,
+    "continuous_video_viewed": false,
+    "review_note": "主线程实际复读100条中文cue、8单元完整正文及前提/限制/误用、当前审计，并以原尺寸查看1500/1620秒两帧；不认证原片原音或同步市场身份。 唯一ICT专业复核Agent随后独立重读全部100条cue、完整8单元和30审计，并实际原尺寸重看两帧；这是AI专业视角审阅，不是持证真人认证。",
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false
+  },
+  "context_and_object_identity": [
+    "作者称周二下午。1500秒并列图左NQM2024 5M标25/3/2024，右ESM2024 5M标28/3/2024；1620秒单NQM2024 1M标26/3/2024，日期冲突不消除。",
+    "较大BISI未完全平衡、失守后转阻力、下午周期上行与随后向下交付是本例背景；不能把图中任何矩形都当同一对象。",
+    "1620秒可见14:37高、BRK/Breakaway Gap/Sellside及后来下跌；事后完整图不能证明这些标注在何时已存在。"
+  ],
+  "observed_source_sequence": [
+    {
+      "cue_range": [
+        387,
+        403
+      ],
+      "description": "先讨论原BISI部分交易、失守转阻力，以及作者所称NQ/ES高点差异。"
+    },
+    {
+      "cue_range": [
+        404,
+        442
+      ],
+      "description": "5m下午前两周期低/横向后上行，1m第三周期越前高并向下位移；14:30/14:37是本图过程定位。"
+    },
+    {
+      "cue_range": [
+        443,
+        455
+      ],
+      "description": "作者明确否决局部看涨Breaker：较大看跌/MMSM及原盘整背景不支持该买入解释。"
+    },
+    {
+      "cue_range": [
+        456,
+        486
+      ],
+      "description": "随后描述空头Breaker、新失衡回访、具体高点上止损、离开区域后缺口及14:45—15:15向Sellside交付。"
+    }
+  ],
+  "author_interpretation": [
+    {
+      "cue_range": [
+        388,
+        397
+      ],
+      "claim": "研究者转述：未平衡BISI后来失守且阻力有效，作者由此解释卖方方向；不是BISI一触即空。"
+    },
+    {
+      "cue_range": [
+        422,
+        455
+      ],
+      "claim": "研究者转述：局部看似看涨Breaker，在本例背景中不是合格买入机会；“假”是专业情境解释，没有给机器几何分类标准。"
+    },
+    {
+      "cue_range": [
+        456,
+        486
+      ],
+      "claim": "研究者转述：具体回访、拒绝及下扩中参与，所选失效高点和原目标同属该段论点；不是任意CB或时刻都能交易。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先有可说明的背景、位置和交付次序，再解释局部形态；仅有失衡与Breaker几何不足。",
+    "若较大背景实际已变、原区域重新被接受或向下论点被反向证据削弱，应重评；不能引用本图把所有逆HTF研究一概禁止。",
+    "作者高点SMT说明按未认证同步的教学比较保留，缺独立同截止配对数据时不作为已验证当前确认。"
+  ],
+  "invalidation_and_management": [
+    "作者将具体空头参与的保护放在所指高点上，原始精确价格/数量未给，不从截图末价抄订单。",
+    "固定保护的存在不等于可在其内无限容忍新反证；本例没有完整主动退出/分批协议，不填造。",
+    "目标、时段与后续破低用于解释该段交付，不证明本单真实成交、持有全程或成本后盈利。"
+  ],
+  "transferable_conditions": [
+    "同形不同背景可以得到不同参与结论；程序只算指定窗口的几何与时序，LLM判断其是否具有Breaker、背景或入场意义。",
+    "否决一个局部多头模式不等于立即授权空头；空头仍需自身位置、确认、失效和风险依据。",
+    "将观察、作者解释和后来路径分开，保留配对日期争议及每个参照的身份。"
+  ],
+  "no_chart_fact_requirements": [
+    "当前可确认的多周期棒、所研究BISI/摆动/前周期边界的fact ID、形成和最早可知时间。",
+    "当论点依赖SMT时，需要真实同截止且对应尺度的配对数据；不能复用本图冲突日期。",
+    "当前计划、实际保护、失效锚点及剩余目标空间；5m决策不能冒充已及时执行本例1m参与。"
+  ],
+  "unrecoverable_from_source": [
+    "未取得原始OHLC、逐笔路径、真实cutoff及annotation_known_at，无法认证事前可执行。",
+    "NQ/ES日期冲突，真实同步性未知；图上发布戳不是交易日期校正授权。",
+    "CB/IOFED的口述字形和作者订单机制解释未由原音核验，不推广缩写或容差。",
+    "无账户/委托/成交/点差/滑点/费用明细，精确保护和净收益未知。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF09-X01",
+      "AF09-X02",
+      "AF09-X03",
+      "AF09-X04",
+      "AF09-X05",
+      "AF09-X06",
+      "AF09-X07",
+      "AF09-X08",
+      "AF09-X09",
+      "AF09-X10",
+      "AF09-X90",
+      "AF09-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF09-X10"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF09-X10日期/同步冲突保留，AF01/AF06前提审计同行；没有新原音或主张关闭。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "局部几何相同，但已有独立证据支持较大买方交付。",
+      "reasoning_effect": "不能复制本例假Breaker否决；须按当前证据独立解释，也不自动买。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "较大仍偏空，但没有所需下行变化/回访或目标空间。",
+      "reasoning_effect": "否决买入不构成空头入场授权。"
+    }
+  ],
+  "excluded_inferences": [
+    "不以“制造流动性”证明真实散户委托、机构身份或止损数量。",
+    "不将14:37、14:45—15:15或图上精确价格固化为通用品种信号。",
+    "不以未来向下走势倒填此前背景、SMT同步或入场可知性。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "author_interpretation_basis": "研究者按cue定位转述，非逐字原话；局部否决不代替相反方向的完整依据。",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "independent_source_scope_review_after_parent_draft_with_actual_full_cue_and_original_resolution_frame_rereading",
+    "status": "completed_with_explicit_teaching_limits_not_runtime_acceptance",
+    "previous_candidate_sha256": "61fef723e273c299bb35eb841ebaba873ee5e42ffee2d755940a43a9cdfb1769",
+    "actual_case_cue_range": [
+      387,
+      486
+    ],
+    "actual_case_cue_count": 100,
+    "actual_viewed_frame_ids": [
+      "AF09-F1500",
+      "AF09-F1620"
+    ],
+    "actual_effective_units_read": 8,
+    "actual_current_audits_read": 30,
+    "original_audio_checked": false,
+    "review_findings": [
+      "否决局部多头不授权立即做空；空头参与需自身完整依据。",
+      "X10日期与同步未知保留，后续下跌不证明同步SMT。",
+      "CB字形不全局改称，作者机制不升级真实订单证据。",
+      "未来图和发布戳不倒填事前标注/执行；固定时刻和图价不成为通用阈值。"
+    ],
+    "independent_engineering_review_required": true
+  }
+}

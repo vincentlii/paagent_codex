@@ -1,0 +1,352 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP05-C07-NOCHART-20261030",
+  "title": "19250附近反转后逐个检验左侧SIBI，重要高与周期参照争议分开",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP05-C07",
+  "source_case_sha256": "08f33a26cc56de5cb245e9327b98e7efc93c7f62e04d593b2d24ee45d78b5316",
+  "source_family": "ap05-19250-19500-possible-shared-ap04",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP05-K18",
+    "AP05-K19",
+    "AP05-K22"
+  ],
+  "additional_context_unit_ids": [
+    "AP05-K11",
+    "AP02-K12",
+    "AP05-K16",
+    "AP05-K17",
+    "AP03-K08",
+    "AP03-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP03-K16",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K03",
+    "AP05-K04",
+    "AP05-K11",
+    "AP05-K14",
+    "AP05-K15",
+    "AP05-K16",
+    "AP05-K17",
+    "AP05-K18",
+    "AP05-K19",
+    "AP05-K22"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP03-K16": "1c91605603a1becba57b6bf81728ed75a90a60f7f30314e51607ab13f378124f",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K03": "2aaa3c290f1a138039bb2ee9763300ea4b7a90e77d5aaa9cea296d496fda255e",
+    "AP05-K04": "a7cf96ab4c0c14f0a4d7346a6655bfb928fb6553e04603973cfd8de5e894ff32",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP05-K14": "6a81cc1ab8f8553a635e12d518bb21aaa2e1fae8c0b664b0831e6bf8a4921649",
+    "AP05-K15": "61937e987572a595c69072e41a341bd9ebbc05aeef262522577f9f4c6acac494",
+    "AP05-K16": "1ae4e6abe9b3b6766ac85ccc34beecdfe3bdedcf5e46d1399550cd9a4816b482",
+    "AP05-K17": "98ca9f0569c298e2e1b1ad375a20772539bb0bf556ab911a5f2f6dc5f7bec2e7",
+    "AP05-K18": "ddb31283ef1b118ce4e942fd691a50ad2674207274aab32856c6220b6ccb8c55",
+    "AP05-K19": "86e3f3fffea1d0f2fc704d1a56e69d63b4aa876aec6059c5c5b4e20ca3ba526d",
+    "AP05-K22": "5e1bf37eafed7871dcb8a7d86db2c6eacc75abbe573503e3dfd2be46a0d57ce8"
+  },
+  "source_review": {
+    "video_id": "AP05-VIDEO-LOCAL",
+    "video_sha256": "33108a39e0fdc8ebbb3d21a337709790dfb2e8731c3382050eec35a4f2a9dc64",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP05-SUB-ZH",
+    "subtitle_source_sha256": "38bb90160df6852b1fea0a486df03b4392b5a80625c222dad4e4bc1688d88e92",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap05/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap05/transcript_index.jsonl",
+    "subtitle_index_sha256": "3aa17a9ecacdcd3846f42c36e7eeb575f059ee6f1bc9b20d96c33a79deb703eb",
+    "subtitle_cue_range": [
+      516,
+      650
+    ],
+    "subtitle_cues_read": 135,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP05-T0518",
+      "AP05-T0519",
+      "AP05-T0522",
+      "AP05-T0523",
+      "AP05-T0524",
+      "AP05-T0526",
+      "AP05-T0533",
+      "AP05-T0534",
+      "AP05-T0549",
+      "AP05-T0550",
+      "AP05-T0555",
+      "AP05-T0556",
+      "AP05-T0557",
+      "AP05-T0558",
+      "AP05-T0565",
+      "AP05-T0566",
+      "AP05-T0572",
+      "AP05-T0577",
+      "AP05-T0578",
+      "AP05-T0579",
+      "AP05-T0586",
+      "AP05-T0587",
+      "AP05-T0589",
+      "AP05-T0590",
+      "AP05-T0591",
+      "AP05-T0592",
+      "AP05-T0596",
+      "AP05-T0597",
+      "AP05-T0607",
+      "AP05-T0608",
+      "AP05-T0609",
+      "AP05-T0621",
+      "AP05-T0624",
+      "AP05-T0625",
+      "AP05-T0626",
+      "AP05-T0627",
+      "AP05-T0634",
+      "AP05-T0637",
+      "AP05-T0644",
+      "AP05-T0650"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP05-F1560",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f1560.jpg",
+        "sha256": "5be5cd6608f327d18256e9a6d2a7b9f7a0e713d55c032c8089f3a429c62de170",
+        "video_time_ms": 1560000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP05-F1630",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f1630.jpg",
+        "sha256": "abafb7476cff31c97d5cf6729fe7e14ddb9e52d0ed2958aa1145d1c10de84601",
+        "video_time_ms": 1630000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP05-F1685",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f1685.jpg",
+        "sha256": "b98c3d484b48d59fa58525b405a881ae0ee2c61852ff9ca18fdf072712a5c88b",
+        "video_time_ms": 1685000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP05-F1935",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap05/frames/f1935.jpg",
+        "sha256": "422fd79c1c46ab00e84437da575144d63a9f94c696159efd30498e7fa3288ab7",
+        "video_time_ms": 1935000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AP05 all 807 translated cues (410 in six new case ranges, 397 shared/previously published case context), all 28 current effective units and recursive prerequisite bodies/conditions/limits/misuse, six lesson audits and two claim boundaries; viewed 12 original frames for these six new candidates. No new audio/continuous video or prior correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "1560/1630/1685/1935秒同一局部19250—19500图，是19000—20000大范围内象限；Lunch高低与选三SIBI分开。",
+    "与AP04的19250—19500可能同一行情，日期未核，不作已证实独立样本。"
+  ],
+  "observed_source_sequence": [
+    "午间从19500侧下行产生多个左侧SIBI。",
+    "稍低19250后上位移回水平，反转不必精确触线。",
+    "先穿低SIBI，再穿中SIBI支撑，扫其内重要高，目标更高侧。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        516,
+        566
+      ],
+      "claim": "午间下行形成多个SIBI，稍低19250停留后上位移回线，先穿低SIBI/再中SIBI并支持，向19500研究。"
+    },
+    {
+      "cue_range": [
+        632,
+        650
+      ],
+      "claim": "作者强调被扫高形成于左SIBI；本句30分钟修订和IOFED拼写沿既有可见校正，但两个周期high/low对象仍未核。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "反转可稍离关键线，不是触19250就买，也没有给通用品种容差。",
+    "各旧SIBI先是否被穿越、再是否支持需要逐对象观察，不能凭三蓝块认三次机会。",
+    "重要高有左侧形成理由，30分钟对象未核不能构造high-below-high或high-below-low精确规则。"
+  ],
+  "invalidation_and_management": [
+    "后续支撑失败或更高目标先完成会改变原假设；不把未来19500触达倒填当前。"
+  ],
+  "transferable_conditions": [
+    "可迁移局部象限与大范围分开、左阵列逐个成败及重要高来源；前周期已反转后不每新窗resweep，不能复制V形路径。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实19250局部与大区间尺度、左SIBI/重要高/周期高低的独立对象及形成可知时间；专业选择理由由LLM保留。"
+  ],
+  "unrecoverable_from_source": [
+    "与AP04中19250—19500图形疑同一行情，完整日期不明，不算已证实独立样本。",
+    "cue640—641两个30分钟周期的high/low对象仍未闭合；本句IOFED拼写已有可见英文有限校正，原音及完整定义未认证。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AP05-X02"
+    ],
+    "reading_update_ids": [
+      "READ-AP05-K22"
+    ],
+    "no_status_upgrade": "AP05现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "reference_anchor",
+          "time_context"
+        ],
+        "affected_unit_ids": [
+          "AP05-K22"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原音与逐周期指针演示，明确当前周期及前周期身份"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AP05-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap05/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/ap05/frames/f1935.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap05_1901.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap05_1903.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap05_1905.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/ambiguity_frames/ap05_1906.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把low按等高常识改为high或套成通用扫高模式"
+        ],
+        "further_review": "当前记录不升级状态。原音与逐周期指针演示，明确当前周期及前周期身份；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AP05-X02",
+        "known_claims": [
+          "可见英文明确30分钟而非15分钟，low也存在于英文载体"
+        ],
+        "lesson_id": "AP05",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "22765ed9511932d694b34e8329dac8d506eff927e4fb24cc593059bf31632f7a",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          640,
+          641
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "两个30分钟周期及high/low参照对象"
+        ],
+        "usable_scope": "可见英文明确30分钟而非15分钟，low也存在于英文载体。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只有跌近19250，没有反转位移及左SIBI逐个穿越后支持，却期待19500。",
+      "reasoning_effect": "关键线不是触价买点，未知附近容差/周期high-low身份不能替确认。"
+    }
+  ],
+  "excluded_inferences": [
+    "不扩IOFED未教定义，不改low为high，不把工程化流动性说法当真实止损数量。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_scoped_time_array_and_not_yet_entry_model_source_context_not_a_new_global_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 807,
+    "actual_case_cue_range": [
+      516,
+      650
+    ],
+    "actual_case_cue_count": 135,
+    "actual_viewed_frame_ids": [
+      "AP05-F1560",
+      "AP05-F1630",
+      "AP05-F1685",
+      "AP05-F1935"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audits_and_all_assigned_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

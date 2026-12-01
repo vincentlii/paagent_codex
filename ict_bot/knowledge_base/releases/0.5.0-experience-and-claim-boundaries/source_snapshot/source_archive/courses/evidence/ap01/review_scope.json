@@ -1,0 +1,22 @@
+{
+  "all_cues_read": true,
+  "cue_count": 291,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    150,
+    275,
+    400,
+    535,
+    810
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "A的确认、实际水平和B选择需后续教材补足；不能从示意图生成订单。",
+    "字幕首cue结束时间17:46:41,997明显越视频；小数分位歧义未批量修正。",
+    "第1集字幕名无YouTube ID，视频名含9d1qY5fHeNk，仅载体关联，非原版等价认证。",
+    "跨市场算法/机构和盈利论断没有独立实证；没有听校音轨。"
+  ]
+}

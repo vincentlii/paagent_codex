@@ -1,0 +1,50 @@
+{
+  "all_cues_read": true,
+  "cue_count": 608,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    180,
+    360,
+    540,
+    720,
+    900,
+    1020,
+    1200,
+    1295,
+    1380,
+    1440,
+    1500,
+    1560
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音；cue2/3/5时间损坏与217个小数格式歧义未修。",
+    "CB/BC及手动收盘等词待原音核验。",
+    "第三例symbol未在已核帧完整可读；保留unknown，不补合约身份。",
+    "未来应用系列与会员完整心理原录像未取得；三例不构成管理策略统计验收。",
+    "第2—10集相关DOL、时间、区间及入场ID待主Agent关联。"
+  ],
+  "preparation_scope": "前制作Agent已通读全部cue、查看全部概览接触表及所列原尺寸帧；本续接依据该交接保留制作范围，不声称独立重复完成全课阅读。",
+  "continuation_verification": {
+    "cues_rechecked": [
+      [
+        246,
+        278
+      ],
+      [
+        322,
+        399
+      ]
+    ],
+    "full_resolution_frames_rechecked_seconds": [
+      900,
+      1020
+    ],
+    "audio_checked": false,
+    "scope": "检查生成稿、关键cue/画面、全cue结构覆盖、非空边界字段、引用及本地图像hash；未重复通看全视频或听原音。"
+  }
+}

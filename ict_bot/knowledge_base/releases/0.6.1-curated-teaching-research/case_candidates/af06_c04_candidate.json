@@ -1,0 +1,202 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF06-C04-NOCHART-20261030",
+  "title": "空头区域作用来自上下文和回访顺序，不是蓝框触及即卖",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF06-C04",
+  "source_case_sha256": "bd23ac58a67cc0bc1106296ce820b29db9a632a1626ff96a0c880d2b75dc459c",
+  "source_family": "AF06-bear-array",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF06-K17"
+  ],
+  "additional_context_unit_ids": [
+    "AF06-K01",
+    "AF06-K12",
+    "AF06-K14",
+    "AF02-K13"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF02-K13",
+    "AF06-K01",
+    "AF06-K12",
+    "AF06-K14",
+    "AF06-K17"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF06-K12": "9a44917bb0cf98d00bd8951cd2af8cc7eb30cf9e8d54941842e3dd6f2478ae86",
+    "AF06-K14": "8dda4b77eb045cbfabf104e85209f9e7c1ce952bfc60b41d7fef7402dc645096",
+    "AF06-K17": "6aff90dfd38a57318948451f28a632a0cedd02e03eba879c150d123a8dfbca1f"
+  },
+  "source_review": {
+    "video_id": "AF06-VIDEO-LOCAL",
+    "video_sha256": "2a51db437d5cb8758dedfe646e64bd1fefd3f31f29b1cd45b4f59a8ef13cc81f",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF06-SUB-ZH",
+    "subtitle_source_sha256": "49bcbce50d757e02510ab2c1a7c94e13706694b45c2b3255be365d806e2b13c2",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af06/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af06/transcript_index.jsonl",
+    "subtitle_index_sha256": "9b7831019064923ba78c356208da909ba95419874f52d8e71b2d5b97d4198da9",
+    "subtitle_cue_range": [
+      651,
+      665
+    ],
+    "subtitle_cues_read": 15,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF06-T0656",
+      "AF06-T0660",
+      "AF06-T0661",
+      "AF06-T0663",
+      "AF06-T0664",
+      "AF06-T0665"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF06-F1800",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af06/frames/f1800.jpg",
+        "sha256": "ed647c3369ca8a5b0de1626e34d7580f54a95a19c3c0278035cb3ed038ffa9c0",
+        "video_time_ms": 1800000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read all five case cue ranges (223 total), all 20 current AF06 effective unit bodies/conditions/limits/misuse and full declared cross-lesson prerequisites/current audits. Six case frames viewed at original resolution. Other lesson captions not claimed reread."
+  },
+  "context_and_object_identity": [
+    "1800秒开盘后下行、两处蓝区和09:45—10:15标记，后半段已含完整未来。"
+  ],
+  "observed_source_sequence": [
+    "开盘形成高点。",
+    "影线回访区域后下行。",
+    "跌破低点，新区回访继续下行。"
+  ],
+  "author_interpretation_basis": "研究者按case cue定位转述，环境例外另见所列完整上下文；非作者逐字原话。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        651,
+        665
+      ],
+      "claim": "cue651—665解释混乱开盘后的高点、回访所指区域受压、越相关低后形成新区域再回访，保持具体对象。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先有本例看跌路径与相关时间/价格背景，再解释阵列的阻力作用；不是所有框同等重要。",
+    "如果区域不再压制或原目标/背景变化，须保留竞争解释。"
+  ],
+  "invalidation_and_management": [
+    "未给真实保护价、数量或管理订单，不从像素和末价补计划。",
+    "原保护不因“每个阵列应阻力”普遍化而放宽；过程变化可触发重评。"
+  ],
+  "transferable_conditions": [
+    "先有本例看跌路径与相关时间/价格背景，再解释阵列的阻力作用；不是所有框同等重要。",
+    "如果区域不再压制或原目标/背景变化，须保留竞争解释。"
+  ],
+  "no_chart_fact_requirements": [
+    "真实当前事件日历与市场/时区身份、已收盘多周期事实和所选目标/区域的锚点及形成/可知时间。",
+    "以已有假设比较新交付、等待事实和反证；程序只测原始关系与事件，专业解释归LLM。",
+    "管理既有交易须读原计划/当前状态/实际保护，不能根据教学图或时钟单独改单。"
+  ],
+  "unrecoverable_from_source": [
+    "CB字形未由原音确认，本候选保持所指区域的中性说法。",
+    "没有精确结构价、真实订单、合约/日期与费用。",
+    "未核原音、原始OHLC、事前cutoff/annotation_known_at和真实净成本；不构成因果回放或盈利样本。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF06-X03/X04/X05及跨课前置限制按实际闭包同行；原有主张状态不改。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "颜色和触区相同，但后来接受区域上方。",
+      "reasoning_effect": "不能继续援引原阻力作用，不自动判断该做空。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "某蓝框被画出来，但形成/可知顺序不明。",
+      "reasoning_effect": "不能当事前可用POI。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把事件前/某星期叙述硬编码为跨市场统一Gate或确定方向。",
+    "不把宏窗变挂单TTL、固定平仓/减仓或LLM每棒调用节奏。",
+    "不由图末端/作者强语气证明真实订单、机构机制或校准成功率。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_scope_explicit_model_maturity_news_exception_and_New_York_time_context_not_new_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "status": "independently_reviewed_with_explicit_source_limits_pending_new_release",
+    "prior_candidate_sha256": "6e0d9ba88431b632ae4cc2ef5ef968590d0229a0ef84c17166cf1ac702ed61b0",
+    "actual_case_cue_range": [
+      651,
+      665
+    ],
+    "actual_case_cue_count": 15,
+    "actual_viewed_frame_ids": [
+      "AF06-F1800"
+    ],
+    "actual_scope": "all760_AF06_translated_cues_read_for_independent_review_20_full_effective_units_dependencies_current_audits_and_6_original_case_frames_no_audio",
+    "original_audio_checked": false,
+    "findings": [
+      "具体区域回访后的阻力与原目标/时空关系共同解释，颜色和完整未来不授权卖出。",
+      "CB不展开为已核术语，不从像素补精确结构价或净收益。"
+    ],
+    "independent_engineering_review_required": true
+  },
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "完整历史回看图与真实当时可知事实分开；发布日期/事件标签不认证真实事件日期或已成交订单。"
+  }
+}

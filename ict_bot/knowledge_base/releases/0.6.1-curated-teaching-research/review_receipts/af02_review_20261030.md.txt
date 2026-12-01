@@ -1,0 +1,29 @@
+# AF02完整案例条件精炼复核
+
+日期：2026-10-30。复核者为ICT专业审阅AI，不是真人认证。新建5份conditional_teaching_experience候选，均待新发行；旧发行经验重叠0。
+
+## 实际证据范围
+
+实际完整阅读本课540条现有译字幕，包括案例222条、其余共享上下文318条；实际原尺寸查看全部7张case关键帧。逐例读完整有效单元、递归前提、当前审计及阅读修订；图像连续过程/原音未审听，未认证转载与原版同时间轴。源视频hash仅核冻结登记，不声称重算原MP4或连续看完。实际字幕、索引和看过图片字节均核hash。
+
+| 案例 | 完整cue（数） | 时间歧义cue | 实看原图 | 单元/当前审计 | 候选SHA-256 |
+|---|---|---|---|---|---|
+| AF02-C01 | 47—84（38） | 14 | 1 | 11/19 | `b1d0437d2c06f790f82e792c0bf33244a6c260939a0c275bf47403f9f787a2c7` |
+| AF02-C02 | 85—114（30） | 12 | 1 | 13/19 | `40b0bb13a04921e899edb16d86e525f845154fae797f645becd21fcfde9532f1` |
+| AF02-C03 | 115—170（56） | 18 | 1 | 16/19 | `7ba0c962759f65c5460f79eb3e0e82bedc69fa031eb3742f77d7c8a215f51451` |
+| AF02-C04 | 171—210（40） | 9 | 1 | 12/19 | `ce0ba2266cc647413e77269e473787433a5654f631b6627f83c5ff13b4b22667` |
+| AF02-C05 | 211—268（58） | 22 | 3 | 18/19 | `086ee9c96e0086597e133b6dcf8760a9c7599f09190d8473599e2105c5ee4657` |
+
+## 专业结论
+
+先有背景、目标及TOI，再研究HTF POI与LTF反转；触价、蓝框或最终HTF阳线都不能代替当时确认。Breaker完整摆动、Mitigation失败摆动和强失衡是替代方案，不合成一套同时必要指标。C04图主要覆盖Breaker→BISI，纯强BISI来自后半段字幕，并无额外独立图认证。
+
+初学者范围50%不是胜率、仓位或所有目标，目标方法必须有端点身份。纽约时间保留DST/市场适配缺口，不直接移植24/7或5m/1m。S A P Y、ABC/BC、CB及Mitigation句中lower low张力继续保留，不以熟悉术语擅补原话。
+
+## 新鲜验证与保留边界
+
+重新从当前源文件加载完整知识，逐份experience_review._validate通过；case canonical hash、case+additional_context完整闭包、全部有效单元hash、图片及索引hash匹配，审计/claim/update精确一致。source manifest为`c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6`。
+
+新候选均reviewed_with_explicit_limits_pending_new_release；runtime、trade_authorization、empirical_trade_evidence、causal_reconstruction_verified、candidate_changes_published_coverage全false。无原始OHLC、历史cutoff/annotation_known_at、原音及实际订单/成本；无法认证因果回放、净收益或生产可用。未决62关闭0。
+
+只新建本课候选和本记录，不改旧稿/旧包/发行/共享verification或queue；无交易模型调用、回测或下单。独立工程与新发行审校由主线程完成。

@@ -1,0 +1,226 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF10-C05-NOCHART-20261030",
+  "title": "无字幕嵌入片段只保留可见证据边界，不能恢复未核旁白或成交过程",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "evidence_boundary_only_not_complete_trade_experience",
+  "candidate_processing_state": "reviewed_with_unrecoverable_source_gap",
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF10-F0770"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF10-C05",
+  "source_case_sha256": "e9bafb142e6255ebf4fba506f16a10af26f60dec59f04fc5b9b20e8b5a469d47",
+  "source_family": "AF10-oct4-afternoon",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [],
+  "additional_context_unit_ids": [
+    "AF10-K13",
+    "AF10-K14",
+    "AF10-K15",
+    "AF10-K16",
+    "AF10-K17"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF07-K01",
+    "AF07-K06",
+    "AF10-K13",
+    "AF10-K14",
+    "AF10-K15",
+    "AF10-K16",
+    "AF10-K17"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF07-K06": "4512ef9345ecdf1233c91299b87e32f483cb402c4243b07e2b380ea58eaf3350",
+    "AF10-K13": "7d9b5e47d666bd0881f620f49aef999aeafee42996cac6622b43f3518493ef4d",
+    "AF10-K14": "f0e397194dc46782f2558f46b6a0810c8875c72595a80cc1fb29e1f900addcf9",
+    "AF10-K15": "87ba90dae12b218016d51112918c290f87fd5d062340960b720d8aca7ba6f1fd",
+    "AF10-K16": "49dc9c630e2838a67cdb06ad4b6758da34d03f759aa382419d26ce1b7cf78b3d",
+    "AF10-K17": "5dcbbbdb0133097a0ef035c0b0cfe830a38e829a3eb3596074664e35aaba1505"
+  },
+  "source_review": {
+    "video_id": "AF10-VIDEO-LOCAL",
+    "video_sha256": "20c593b4158726fe70c5b5c0ae3b8e33d67babad769389b937c3310e7d49f54c",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF10-SUB-ZH",
+    "subtitle_source_sha256": "3aac3922aa0ed1d272c1e675e573136882b9a684aabfc94f2908ec76e0ddf8b1",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af10/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af10/transcript_index.jsonl",
+    "subtitle_index_sha256": "6cbd492ea8e8e1cb09f4f81edfcafa7edb30d0fb64e28d1d3cb5f842cb48714f",
+    "subtitle_cue_range": [
+      253,
+      254
+    ],
+    "subtitle_cues_read": 2,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF10-T0254"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF10-F0770",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af10/frames/f0770.jpg",
+        "sha256": "dccc0cac77036d67747788b374025c2444d0c19dbcc13abe992fedff472be283",
+        "video_time_ms": 770000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF10 all 460 translated cues, all 22 effective units and recursive prerequisites, all 8 current lesson audits; viewed 9 original case/context frames. C05 only has two adjacent cues, not recovered speech inside gap."
+  },
+  "context_and_object_identity": [
+    "字幕cue253/254仅定位716.838—822.029秒空档；770秒原帧显示NQZ2023 1M、4/10/2023、Want to see unfilled、目标及订单样式标记。"
+  ],
+  "observed_source_sequence": [
+    "字幕空档前后cue仅作定位，不表示空档已有完整文字。",
+    "中段可见动态盘面、目标/订单样式标记及作者注释。",
+    "须结合后续讲解，但不能把片段所有操作和终点收益自动补入。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [],
+  "confirmation_and_alternatives": [
+    "只记录实际所见与后续讲解的关联；单帧不覆盖全部操作/成交顺序。"
+  ],
+  "invalidation_and_management": [
+    "原图保护/目标样式不是账户对账，不从图标复制交易动作。"
+  ],
+  "transferable_conditions": [
+    "只记录实际所见与后续讲解的关联；单帧不覆盖全部操作/成交顺序。",
+    "原图保护/目标样式不是账户对账，不从图标复制交易动作。"
+  ],
+  "no_chart_fact_requirements": [
+    "本段若以后补证，需原连续音视频、实际时间轴；核真实成交还需订单账本。"
+  ],
+  "unrecoverable_from_source": [
+    "未听音；没有认证这一时间段无旁白或无音乐。",
+    "只看概览和中段，不覆盖逐帧操作与全部成交。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF07-X01",
+      "AF07-X02",
+      "AF07-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF10-X03"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "不关闭AF10-X03/X04或载体空隙，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "market_pair_identity",
+          "time_context",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF10-K17"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原版双图带真实时间戳以及说明是否录制/导出标签出错"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF10-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/frames/f1050.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af10/frames/f1078.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能用DXY截图的比较自动认证同步SMT"
+        ],
+        "further_review": "当前记录不升级状态。原版双图带真实时间戳以及说明是否录制/导出标签出错；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF10-X03",
+        "known_claims": [
+          "右图可见DXY而非Dow",
+          "左右日期5/10和4/10不一致"
+        ],
+        "lesson_id": "AF10",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "1dd1792431d624f1938e15c0ff402b5ee6e0dd29da9e3885ed591416512d24a0",
+        "priority": "critical",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          335,
+          346
+        ],
+        "source_status_changed": false,
+        "status": "open_source_conflict",
+        "unknown_claims": [
+          "反相关配对在同一时点是否成立"
+        ],
+        "usable_scope": "右图可见DXY而非Dow；左右日期5/10和4/10不一致。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [],
+  "excluded_inferences": [
+    "不称空档静默/无音乐，不补旁白、真实PnL或已恢复完整经验。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "spoken_content_recovered": false,
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 460,
+    "actual_case_cue_range": [
+      253,
+      254
+    ],
+    "actual_case_cue_count": 2,
+    "actual_viewed_frame_ids": [
+      "AF10-F0770"
+    ],
+    "scope": "independent_whole_lesson_caption_context_and_one_actual_gap_frame_only_two_adjacent_cues_do_not_recover_gap_speech",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

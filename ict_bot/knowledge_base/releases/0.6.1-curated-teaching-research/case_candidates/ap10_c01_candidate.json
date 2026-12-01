@@ -1,0 +1,249 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP10-C01-NOCHART-20261029",
+  "title": "三种看跌参与工具须归原A到B，止损示意不替代完整层级选择",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP10-C01",
+  "source_case_sha256": "2d51b510be0e108b51929222c0658a3a0f3399c4f9beec587956f1fa4f7dfbea",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP10-K02",
+    "AP10-K03",
+    "AP10-K04",
+    "AP10-K05",
+    "AP10-K06",
+    "AP10-K07"
+  ],
+  "requires_unit_ids": [
+    "AP09-K01",
+    "AP10-K01",
+    "AP10-K02",
+    "AP10-K03",
+    "AP10-K04",
+    "AP10-K05",
+    "AP10-K06",
+    "AP10-K07"
+  ],
+  "source_unit_sha256": {
+    "AP09-K01": "19de1dd7e098118d1b4ba844bdc23223bb5096a6169b2fce16924fec75c72666",
+    "AP10-K01": "e3ff507785fb393d2528e1674702d3f63c80a2ad08f95e068dd0baac7aa13bef",
+    "AP10-K02": "d4c4b159945c7ce1f863de9a48b57448a27f853cd5a2314f376b79110a67e305",
+    "AP10-K03": "45c24f287e0e73e880e31bc251de7530f3008e39da3ba42d9cf30cf3720eb65f",
+    "AP10-K04": "8935a28b28a3a31953503918922c35177119355a51ca0ff04b0d4521c1e9f781",
+    "AP10-K05": "d8c2885dfca7b09cb230dbd8c93f274a0b4c8ae92e6257c34c04dbffaa969094",
+    "AP10-K06": "7198a158288fc44623d28ffb6f8c840ee47fa1e29149bee91706acd3d44c8ba6",
+    "AP10-K07": "831f1cea79f91fea3e424d2aa8ff5f734f07848846f1d712996d3881c43c35e4"
+  },
+  "source_review": {
+    "video_id": "AP10-VIDEO-LOCAL",
+    "video_sha256": "09893a4d9e5fa76a9a19d9d85fb789623ced858b9a066f97e4b253d8ca9d8f06",
+    "subtitle_source_id": "AP10-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap10/transcript_index.jsonl",
+    "subtitle_index_sha256": "c14df570f4252288beae51d2111bbfbbd1016aa6eae9d793dfae3f46f0ff8a47",
+    "subtitle_cue_range": [
+      35,
+      143
+    ],
+    "subtitle_cues_read": 109,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP10-T0035",
+      "AP10-T0038",
+      "AP10-T0039",
+      "AP10-T0040",
+      "AP10-T0047",
+      "AP10-T0053",
+      "AP10-T0054",
+      "AP10-T0058",
+      "AP10-T0059",
+      "AP10-T0060",
+      "AP10-T0069",
+      "AP10-T0070",
+      "AP10-T0074",
+      "AP10-T0075",
+      "AP10-T0077",
+      "AP10-T0078",
+      "AP10-T0086",
+      "AP10-T0087",
+      "AP10-T0088",
+      "AP10-T0091",
+      "AP10-T0092",
+      "AP10-T0094",
+      "AP10-T0097",
+      "AP10-T0098",
+      "AP10-T0115",
+      "AP10-T0122",
+      "AP10-T0123",
+      "AP10-T0124",
+      "AP10-T0125",
+      "AP10-T0129",
+      "AP10-T0130",
+      "AP10-T0132",
+      "AP10-T0135",
+      "AP10-T0136",
+      "AP10-T0137",
+      "AP10-T0141",
+      "AP10-T0142",
+      "AP10-T0143"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP10-F0160",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0160.jpg",
+        "sha256": "b21dd71637b6fda3b67483635fbe1d3d1c6cc1c32a5d65eeeaa303ecac0dacfd",
+        "video_time_ms": 160027,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Breaker示意有旧高水平、后续更高高及向下大阴棒，灰/蓝框为教学风险/参与区，含完整未来路径，无真实价格轴。"
+      },
+      {
+        "id": "AP10-F0270",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0270.jpg",
+        "sha256": "2a151f0f50cf546f00de4b80a351ef3ee29af4b0179e10b85a9b8c5174153139",
+        "video_time_ms": 270003,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "Mitigation示意第二高未达旧高，之后下位移和回测；单市场示意不能认证另一市场Breaker或有效SMT。"
+      },
+      {
+        "id": "AP10-F0390",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap10/frames/f0390.jpg",
+        "sha256": "6e542abe88349d9680b614f590760c1e551d27f3be7b058a3ccd5314d0307249",
+        "video_time_ms": 390023,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "FVG示意向下三棒形成区间后反向绿棒回测，灰/蓝区域标示参与与风险；不证明真实买方缺失或必然回补盈利。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "本case完整cue逐条读取，实际看所列原尺寸既有关键帧；非连续播放、原音认证或逐句精确同步。"
+  },
+  "context": [
+    "先有POI附近的看跌A到B论点及对应时间/确认，再比较Breaker、Mitigation与FVG的参与方式。",
+    "图上是否创新高区分两种结构，不能把穷尽性或优劣说法升级为经验证市场定律。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AP10-F0160",
+      "observation": "Breaker示意有旧高水平、后续更高高及向下大阴棒，灰/蓝框为教学风险/参与区，含完整未来路径，无真实价格轴。"
+    },
+    {
+      "frame_id": "AP10-F0270",
+      "observation": "Mitigation示意第二高未达旧高，之后下位移和回测；单市场示意不能认证另一市场Breaker或有效SMT。"
+    },
+    {
+      "frame_id": "AP10-F0390",
+      "observation": "FVG示意向下三棒形成区间后反向绿棒回测，灰/蓝区域标示参与与风险；不证明真实买方缺失或必然回补盈利。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "先有POI附近的看跌A到B论点及对应时间/确认，再比较Breaker、Mitigation与FVG的参与方式。",
+      "图上是否创新高区分两种结构，不能把穷尽性或优劣说法升级为经验证市场定律。"
+    ],
+    "hindsight_separation": "教学示意/事后图完整路径与当前事实分开；没有原始OHLC或标注时点，不能由右侧结果生成事前参与。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        35,
+        68
+      ],
+      "claim": "Breaker先更高高，再穿促成最后上行的低/相应区域后回测；源讨论反转高及更激进Breaker高的失效层级，但BPR进一步规则延后。"
+    },
+    {
+      "cue_range": [
+        69,
+        107
+      ],
+      "claim": "Mitigation为失败创新高，再向下位移并回测；与相关另一市场Breaker的配对可由作者解释SMT，但不能单图补对方数据。两者无固定优劣。"
+    },
+    {
+      "cue_range": [
+        108,
+        143
+      ],
+      "claim": "SIBI三棒几何只有第三棒完成才可知；单缺口示意的第一棒高上保护不能覆盖所有多缺口/Breakaway层级，先掌握A到B。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "已选POI、B和原看跌方向不由图形补造，向下位移/回测仍属完整序列。",
+    "需要区分三棒几何、相关缺口层级和作者订单机制解释，后者不由OHLC证明。"
+  ],
+  "invalidation_and_management": [
+    "没有原POI/A到B、关键低形成依据或所需位移时，孤立三种形状都不构成完整计划。",
+    "未完成第三棒的区间不作已知FVG；回撤失败或原背景失效需重评。",
+    "反转高/Breaker高/相关缺口层级是不同候选失效，不机械选最近棒或最紧SL。",
+    "激进BPR/Breakaway条件未在本段完整教完，不能据提前示意编制风险算法。"
+  ],
+  "transferable_conditions": [
+    "先解释准备参与哪个完整论点，再选择已有证据支持的工具及失效层级。",
+    "形状区别是工具特征，不是自动策略、概率权重或对配对来源的替代。"
+  ],
+  "no_chart_fact_requirements": [
+    "原市场/周期/来源、cutoff、原POI/DOL及相关结构形成的原始factID和最早可知时间。",
+    "三棒几何在完成后可复算，但关键性、位置价值、回测确认和失效层级归LLM，不由程序命名。",
+    "相同论点多个相关区间的上下层级、配对同尺度同步数据、剩余空间与实际保护/费用状态分别提供。"
+  ],
+  "unrecoverable_from_source": [
+    "无市场、OHLC、真实订单、tick、费用、账户或事前标注时刻。",
+    "激进止损、相关多个FVG选择与Breakaway/BPR未闭合，无统一buffer或颜色必要条件。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_ap10_audit_ids": [
+      "AP10-X01",
+      "AP10-X02",
+      "AP10-X03",
+      "AP10-X04",
+      "AP10-X05",
+      "AP10-X90",
+      "AP10-X91"
+    ],
+    "scope_audit_ids": [
+      "AP10-X01",
+      "AP10-X02",
+      "AP10-X03",
+      "AP10-X04",
+      "AP10-X05"
+    ],
+    "timing_audit_ids": [
+      "AP10-X90",
+      "AP10-X91"
+    ],
+    "no_status_upgrade": "AP10-X01只校522/536秒C02具体SIBI对象，不全库CB替换；本批不恢复旧误词、不补BPR算法。X02保留绿棒示意非普遍必要条件；X03/X04分别保留具体跨周期与非唯一锚语境，不混入本例阈值。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "三种外形相同，但没有看跌背景/POI和目标。",
+      "reasoning_effect": "不能仅根据图形入场。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "最近一个FVG更窄，但上方尚有相关缺口。",
+      "reasoning_effect": "不能从单缺口示意自动选择最紧SL。"
+    }
+  ],
+  "excluded_inferences": [
+    "不把阴线颜色、扫高、失败创新高或FVG触价单独变卖出信号。",
+    "不以Breaker天然优于Mitigation或所有反转二分法作自动Gate。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

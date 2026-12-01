@@ -1,0 +1,50 @@
+{
+  "id": "AP12-X02-SCOPE-COUNTEREXAMPLE",
+  "basis": "authored_counterfactual_arithmetic_not_historical_result",
+  "source_units": [
+    "AP12-K02",
+    "AP12-K03"
+  ],
+  "source_audit_id": "AP12-X02",
+  "assumptions": [
+    "仅用课程固定3R演算语境检验一般命题，不主张实际目标都为3R。",
+    "首亏风险1%，之后风险0.5%；未计费用/滑点。",
+    "一组按每笔前权益计风险，另一组按起始权益固定基数，两种都未修复。"
+  ],
+  "sequence_current_equity": [
+    {
+      "step": "L1",
+      "equity_before": "100",
+      "risk_fraction": "0.01",
+      "teaching_R_result": "-1",
+      "equity_after": "99.00"
+    },
+    {
+      "step": "L2",
+      "equity_before": "99.00",
+      "risk_fraction": "0.005",
+      "teaching_R_result": "-1",
+      "equity_after": "98.50500"
+    },
+    {
+      "step": "L3",
+      "equity_before": "98.50500",
+      "risk_fraction": "0.005",
+      "teaching_R_result": "-1",
+      "equity_after": "98.01247500"
+    },
+    {
+      "step": "W4",
+      "equity_before": "98.01247500",
+      "risk_fraction": "0.005",
+      "teaching_R_result": "3",
+      "equity_after": "99.48266212500"
+    }
+  ],
+  "ending_current_equity": "99.48266212500",
+  "ending_fixed_initial_base": "99.5",
+  "conclusion": "存在一赢后仍低于初始100的亏损序列，所以不能把流程图Win→1%无条件推广为回撤已修复；作者具体应恢复哪一方案仍待明确。",
+  "is_trading_performance": false,
+  "changes_author_rule": false,
+  "new_resolution_of_original_conflict": false
+}

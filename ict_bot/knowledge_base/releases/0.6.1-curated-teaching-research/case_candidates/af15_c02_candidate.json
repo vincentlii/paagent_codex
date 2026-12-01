@@ -1,0 +1,498 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF15-C02-NOCHART-20261029",
+  "title": "重要摆动的形成位置和array作用是条件，四分位歧义不能变CSD阈值",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF15-C02",
+  "source_case_sha256": "17999eca19289a30bcbe4c40209358444f82d0396f4fc46e4cd36c0934637031",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF15-K07",
+    "AF15-K08",
+    "AF15-K09"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K08",
+    "AF01-K09",
+    "AF01-K10",
+    "AF01-K15",
+    "AF01-K16",
+    "AF01-K17",
+    "AF08-K02",
+    "AF15-K07",
+    "AF15-K08",
+    "AF15-K09"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K08": "dac488250e3636de761e5fde8a00b9d286c410e8dc9156dc94335796f06df5cd",
+    "AF01-K09": "cf9514f4b90cb5b13d60cd6df05c6bce14624d6123d547119c061d8ad8d3ca8c",
+    "AF01-K10": "9d2d533d008aa04df364ae99ff3cd996ef85ed516bcd8cc2f6a1aca8c5a04d72",
+    "AF01-K15": "c9e410c2109b5ab7ed28fc5ee050e5d5b7b87a969a922e34b023873e7cd45f8d",
+    "AF01-K16": "02ff6a2b89b4c40733d3d8220608df10984be0f1907968f2df2eebe32569fb1e",
+    "AF01-K17": "f074f490205ab0d5e3be5124cc187abd48bb946566eeb80107b33306b0db3002",
+    "AF08-K02": "09b276d543d0df086ba98028823a83c40864dbf9c2896f6e8609ff8575bc073f",
+    "AF15-K07": "9a1fcc8f64ccb4326875988e0ee0ca6ddd4495bfca574b12e14b81471596743e",
+    "AF15-K08": "39817719dc18130561d5eff2ac129b573f1704eb06402b21d7c523ce32f2ca25",
+    "AF15-K09": "8c5ccdbdca536170345ccd6db02874c5ce0f0314efce6309dcef47752e336c09"
+  },
+  "source_review": {
+    "video_id": "AF15-VIDEO-LOCAL",
+    "video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+    "subtitle_source_id": "AF15-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af15/transcript_index.jsonl",
+    "subtitle_index_sha256": "6ae50275a7da7a45a1f057fb06bf424406028567bea43937bfeedd4c38a7fadb",
+    "subtitle_cue_range": [
+      149,
+      245
+    ],
+    "subtitle_cues_read": 97,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF15-T0159",
+      "AF15-T0160",
+      "AF15-T0163",
+      "AF15-T0164",
+      "AF15-T0165",
+      "AF15-T0166",
+      "AF15-T0174",
+      "AF15-T0186",
+      "AF15-T0187",
+      "AF15-T0189",
+      "AF15-T0190",
+      "AF15-T0192",
+      "AF15-T0193",
+      "AF15-T0194",
+      "AF15-T0195",
+      "AF15-T0207",
+      "AF15-T0208",
+      "AF15-T0222",
+      "AF15-T0223",
+      "AF15-T0227",
+      "AF15-T0228",
+      "AF15-T0236",
+      "AF15-T0237",
+      "AF15-T0238",
+      "AF15-T0239",
+      "AF15-T0240",
+      "AF15-T0241",
+      "AF15-T0242"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF15-F0420",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f0420.jpg",
+        "sha256": "262f73ea5e8b658102f843116b355928df051ac2bdaf90b9ce4ccdb4fab86972",
+        "video_time_ms": 420000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "MMBM完整线图有Previous Cycle High/Low、下方POI、左右蓝区及低后向前高的路径；已有完整右侧后续，不是事前快照。"
+      },
+      {
+        "id": "AF15-F0540",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f0540.jpg",
+        "sha256": "301d8b31b621e160c6f6637ae76f588b6c9f876e655eb4fe59efcbc63e75b802",
+        "video_time_ms": 540000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同一MMBM图继续展示关键小高、左蓝区、右侧回撤及前高目标；没有0/25/50/75/100数值轴，不能从像素认证四分位基准。"
+      },
+      {
+        "id": "AF15-F0630",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f0630.jpg",
+        "sha256": "7b39bcaaa040d336b04c505c2f3a45102b146b212a1eef002ac3cdb065d486de",
+        "video_time_ms": 630000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "MMSM图有前高上方POI、前周期灰色范围、左/右蓝区、关键小低及下行到前低的箭头；图未给具体市场与交易价格。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读取本case全部cue并查看所列原尺寸关键帧；不是连续播放、原音核验或逐句精确同步。"
+  },
+  "context": [
+    "理想MMBM/MMSM示意先有前周期参照、相关POI与反转背景。",
+    "关键高/低的重要性来自它在左侧相关失衡与原结构中形成，而非任意最近极值。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF15-F0420",
+      "observation": "MMBM完整线图有Previous Cycle High/Low、下方POI、左右蓝区及低后向前高的路径；已有完整右侧后续，不是事前快照。"
+    },
+    {
+      "frame_id": "AF15-F0540",
+      "observation": "同一MMBM图继续展示关键小高、左蓝区、右侧回撤及前高目标；没有0/25/50/75/100数值轴，不能从像素认证四分位基准。"
+    },
+    {
+      "frame_id": "AF15-F0630",
+      "observation": "MMSM图有前高上方POI、前周期灰色范围、左/右蓝区、关键小低及下行到前低的箭头；图未给具体市场与交易价格。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "理想MMBM/MMSM示意先有前周期参照、相关POI与反转背景。",
+      "关键高/低的重要性来自它在左侧相关失衡与原结构中形成，而非任意最近极值。"
+    ],
+    "hindsight_separation": "本批为教学问答/线图/清单，完整路径或未来阶段仅供解释；没有原始行情及标注时点，不能变事前市场事实。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        149,
+        188
+      ],
+      "claim": "作者比较速度/动能及重要高的形成位置；突破左侧区后预期其转支撑，右侧上行腿另形成BISI。可能迟缓，未给自动位移阈值。"
+    },
+    {
+      "cue_range": [
+        189,
+        218
+      ],
+      "claim": "前周期完整范围、均衡与四分位可研究，但75%和第一四分位的方向/基准含混；图没有数值轴，不能生成25%/75%即CSD规则。"
+    },
+    {
+      "cue_range": [
+        219,
+        245
+      ],
+      "claim": "卖出示意需POI与左BISI内关键低关系；带失衡的下位移更支持原论点，均衡附近后续反应参与判断，不保证破低必到前低。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "先明确所选范围、POI、方向与关键锚形成过程。",
+    "区分越线早提示、重要结构及区域作用变化，继续读前提和反证。",
+    "四分位只作位置研究，歧义范围不参与精确确认。"
+  ],
+  "invalidation_and_management": [
+    "所指高/低没有已说明的形成依据，或区域未按预期转支阻，原推断不足。",
+    "未出现所需后续位移/作用变化时，不以理想完整右路径倒填确认。",
+    "本示意没有完整仓位/SL/TP协议，不能直接进入管理命令。",
+    "剩余目标及当前区域作用仍须重评，不能越线就无条件持有到区间另一端。"
+  ],
+  "transferable_conditions": [
+    "保留形成位置、先后及作用变化，比复制线图外形重要。",
+    "关系测量可列越界与位置，是否足以确认须由LLM在来源边界内判断。"
+  ],
+  "no_chart_fact_requirements": [
+    "来源/市场/尺度/时区和实际cutoff明确；前周期与当前周期已知窗口分别可查。",
+    "所选POI/DOL/重要高低的原始事实ID、形成原因及最早可知时间，不由程序自动命名。",
+    "有关结构/阶段的LLM解释、竞争假设、反证、未知及后续结果分开；代码只测时间、几何和引用。"
+  ],
+  "unrecoverable_from_source": [
+    "CB可靠全称、75%与第一四分位方向/CSD数值关系未核原音。",
+    "无OHLC、精确速度/动能阈值、事前标注或可回放交易。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AF01-K17"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF01-X05",
+      "AF01-X07",
+      "AF15-X02",
+      "AF15-X03"
+    ],
+    "claim_boundaries": [
+      {
+        "id": "AF01-X05",
+        "known_claims": [
+          "本段比较同一范围内买卖交付及回访顺序"
+        ],
+        "unknown_claims": [
+          "CB的可靠完整原词"
+        ],
+        "affected_decision_fields": [
+          "terminology"
+        ],
+        "priority": "lexical",
+        "excluded_inferences": [
+          "不能把本句CB全局替换为SIBI或BPR"
+        ],
+        "evidence_needed": [
+          "原版同段清晰音频及讲者指向的具体区域"
+        ],
+        "affected_unit_ids": [
+          "AF01-K10"
+        ],
+        "usable_scope": "本段比较同一范围内买卖交付及回访顺序。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原版同段清晰音频及讲者指向的具体区域；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0515.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0620.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "c4e0c61b97ab9342e478ad287a2befe6998b2c8da57fdf12dbff50271fd76237",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF01",
+        "source_cue_range": [
+          201,
+          218
+        ]
+      },
+      {
+        "id": "AF01-X07",
+        "known_claims": [
+          "所选高形成于讨论失衡范围，后被突破并提供支撑"
+        ],
+        "unknown_claims": [
+          "CE或CB的原音及该处是否有中点含义"
+        ],
+        "affected_decision_fields": [
+          "reference_anchor",
+          "confirmation"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能从CE中文词生成50%中点条件"
+        ],
+        "evidence_needed": [
+          "原音所选高/失衡指代段及对应完整图例"
+        ],
+        "affected_unit_ids": [
+          "AF01-K16",
+          "AF01-K17"
+        ],
+        "usable_scope": "所选高形成于讨论失衡范围，后被突破并提供支撑。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。原音所选高/失衡指代段及对应完整图例；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "partially_resolved",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF01-X07"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0945.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af01/frames/f0990.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/english_asr/transcript_index.jsonl"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "1ea9469418b84f22599e784b1ff7ad477044b8d127ecb5c548a17ea360bf54f9",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF01",
+        "source_cue_range": [
+          348,
+          368
+        ]
+      },
+      {
+        "id": "AF15-X02",
+        "known_claims": [
+          "重要高形成于左侧失衡，突破后区域转支撑"
+        ],
+        "unknown_claims": [
+          "CB在此处可靠完整原词"
+        ],
+        "affected_decision_fields": [
+          "terminology",
+          "reference_anchor"
+        ],
+        "priority": "high",
+        "excluded_inferences": [
+          "不能从相同形状跨课统一CB为SIBI"
+        ],
+        "evidence_needed": [
+          "本课原音及该数组有标签的原图"
+        ],
+        "affected_unit_ids": [
+          "AF15-K07"
+        ],
+        "usable_scope": "重要高形成于左侧失衡，突破后区域转支撑。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。本课原音及该数组有标签的原图；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "open_needs_original_audio",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF15-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af15/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af15/frames/f0420.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af15/frames/f0420.jpg"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "2da119780662e5a8c05a7ca678fb8f14c1f4a5c8b1a442d824f96bd140b8a20f",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF15",
+        "source_cue_range": [
+          168,
+          173
+        ]
+      },
+      {
+        "id": "AF15-X03",
+        "known_claims": [
+          "前周期完整范围及均衡/四分位可作位置研究"
+        ],
+        "unknown_claims": [
+          "75%与第一四分位上方的方向基准及CSD数值关系"
+        ],
+        "affected_decision_fields": [
+          "reference_anchor",
+          "confirmation"
+        ],
+        "priority": "critical",
+        "excluded_inferences": [
+          "不能制造25%或75%穿越即CSD规则"
+        ],
+        "evidence_needed": [
+          "明确画出方向及0/25/50/75/100轴的原图，作者原音或后续释例"
+        ],
+        "affected_unit_ids": [
+          "AF15-K08"
+        ],
+        "usable_scope": "前周期完整范围及均衡/四分位可作位置研究。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。",
+        "further_review": "当前记录不升级状态。明确画出方向及0/25/50/75/100轴的原图，作者原音或后续释例；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "status": "open_needs_original_audio",
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF15-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af15/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af15/frames/f0540.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af15/frames/f0540.jpg"
+          }
+        ],
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "audio_checked": false,
+        "source_status_changed": false,
+        "parent_audit_sha256": "14f7f02d77058c5d137f555df5056f247c02921dcc689736c0aba3e8cfa81ff7",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "lesson_id": "AF15",
+        "source_cue_range": [
+          194,
+          216
+        ]
+      }
+    ],
+    "current_af15_audit_ids": [
+      "AF15-X01",
+      "AF15-X02",
+      "AF15-X03",
+      "AF15-X04",
+      "AF15-X05",
+      "AF15-X06",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "timing_audit_ids": [
+      "AF15-X01",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "no_status_upgrade": "图无精确轴或原词时不补定义；当前修订与依赖争议保持，新候选不关闭未决。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样突破一高，但该高不是相关左区间形成的关键结构。",
+      "reasoning_effect": "不能沿用本例完整确认。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样回到某四分位，却没有原始基准方向和后续结构反应。",
+      "reasoning_effect": "不能把百分比变成交易信号。"
+    }
+  ],
+  "excluded_inferences": [
+    "不能从相同图形将CB统一替换为SIBI/BPR。",
+    "不使用25%/75%或任意破高低作为自动CSD/入场。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

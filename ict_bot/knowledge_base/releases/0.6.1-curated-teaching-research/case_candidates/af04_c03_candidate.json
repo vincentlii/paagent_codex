@@ -1,0 +1,268 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF04-C03-NOCHART-20261030",
+  "title": "London早扫与较后位移分开，假设SL容纳合理回测",
+  "status": "candidate_pending_new_release_and_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF04-C03",
+  "source_case_sha256": "e18fd40d1b18f7314f6f05621b5deda936b2d479308ef99d47463e9319a9cd32",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "published_experience_ids_at_review": [],
+  "source_unit_ids": [
+    "AF04-K07",
+    "AF04-K08"
+  ],
+  "additional_context_unit_ids": [
+    "AF04-K01",
+    "AF04-K23",
+    "AF02-K13",
+    "AF03-K33",
+    "AF03-K12"
+  ],
+  "additional_context_basis": "explicit_lesson_framework_time_and_where_needed_prior_AM_context_not_new_market_rule",
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF02-K02",
+    "AF02-K13",
+    "AF03-K05",
+    "AF03-K12",
+    "AF03-K33",
+    "AF04-K01",
+    "AF04-K07",
+    "AF04-K08",
+    "AF04-K23"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF02-K02": "f46b764e7a9bfbdf2f80497636cf996b797c45c4adb52a5a8a412b08c0ddff12",
+    "AF02-K13": "6ce56af2b76d2657928ccbe0adb8d8f221024f3a159527e930ccd42a87ee4be0",
+    "AF03-K05": "5b8466617a3ccf0b9e71000f6ec3c9b0699fc74dc31515a656c9b4590095cf9c",
+    "AF03-K12": "3c25e074d80f47ea6e33e0699d9293f920f00d2c18535f3029608fd8a0e1376f",
+    "AF03-K33": "2bd3157eab8578348b65d1286b7c2ffdc0107dc48b000e56f694c2087b5e0210",
+    "AF04-K01": "9414790b87a9abd597316b527fa86ff70d63177a8a2ba2a349dd677ef7a5ea08",
+    "AF04-K07": "b5298c2955f9af9b8cb30564f47053b18f43ac03cc99aa8a6ad7c0816e14b6c2",
+    "AF04-K08": "e53e69189849b640d3d6d84b7d623f8fde479db3ec50a311f574d9af54e66c42",
+    "AF04-K23": "6316d4d739be6cd2e8e00db9d6493629351d37dc987fbace5da338357658ce91"
+  },
+  "source_review": {
+    "video_id": "AF04-VIDEO-LOCAL",
+    "video_sha256": "ca56e5ebdf9cc9d701d92f98ec49408e14fde4d9785cff437d9b49aadcc42ca4",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched",
+    "subtitle_source_id": "AF04-SUB-ZH",
+    "subtitle_source_sha256": "40f31481f72891628118dac0645c06320c060006524b1b1acce647b856a2a28e",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af04/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af04/transcript_index.jsonl",
+    "subtitle_index_sha256": "fddb642ef0c2bf933a094270ff168194ae650e620dd56959b906d096758e7d61",
+    "subtitle_cue_range": [
+      169,
+      250
+    ],
+    "subtitle_cues_read": 82,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF04-T0170",
+      "AF04-T0171",
+      "AF04-T0179",
+      "AF04-T0180",
+      "AF04-T0186",
+      "AF04-T0187",
+      "AF04-T0188",
+      "AF04-T0189",
+      "AF04-T0195",
+      "AF04-T0196",
+      "AF04-T0206",
+      "AF04-T0207",
+      "AF04-T0211",
+      "AF04-T0215",
+      "AF04-T0217",
+      "AF04-T0218",
+      "AF04-T0219",
+      "AF04-T0229",
+      "AF04-T0230",
+      "AF04-T0232",
+      "AF04-T0233",
+      "AF04-T0234",
+      "AF04-T0238",
+      "AF04-T0239",
+      "AF04-T0240",
+      "AF04-T0241",
+      "AF04-T0246",
+      "AF04-T0248",
+      "AF04-T0249"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF04-F0600",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af04/frames/f0600.jpg",
+        "sha256": "bb0679160cf0491d3e5f5fe7fdcea7140793223805df4e3cec569362969b4cd0",
+        "video_time_ms": 600000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "London早期上扫后02:30附近高点、03:00后跌破两层紫框，原Asia Buyside下方持续下行；完整后续同时可见。"
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "shared_whole_lesson_cue_count": 935,
+    "counting_policy": "All935 translated cues actually read once across13 cases;15 distinct original-resolution case frames actually viewed. Cross-lesson effective dependencies and current audits reviewed, not original audio."
+  },
+  "new_visual_review": {
+    "performed": true,
+    "actual_frame_ids": [
+      "AF04-F0600"
+    ],
+    "original_resolution": true,
+    "continuous_video": false
+  },
+  "spoken_content_recovered": false,
+  "context": [
+    "HTF方向多来自作者说明，未独立取得完整高周期/同源市场历史；历史图右侧不是入场前知识。",
+    "沿本课程纽约时间/品种语境，不直接移植当前5m/1m或24/7；trade/保护资格仍未晋级。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF04-F0600",
+      "observation": "London早期上扫后02:30附近高点、03:00后跌破两层紫框，原Asia Buyside下方持续下行；完整后续同时可见。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "hindsight_separation": "历史图为回看，已见后续与标注时点未知；发布/复盘/交易图日期不互换，不从截图恢复OHLC或真实cutoff。"
+  },
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；作者机制/强普遍主张不升级事实。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        169,
+        211
+      ],
+      "claim": "Asia高早扫后等待TOI，02:30附近高点与03:00后位移是后来的证据。"
+    },
+    {
+      "cue_range": [
+        212,
+        250
+      ],
+      "claim": "原BISI失守转阻力；假设阴线实体空单的SL选上方阳线高，不能只为止损小选择更低CB高，因为可先回上方IFVG。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "失衡及特定摆动/蜡烛身份需明确，早扫、最终高和位移不合成同一时刻。",
+    "合理回测上方区域未被证伪时，较低锚并非自动更优。"
+  ],
+  "invalidation_and_management": [
+    "该SL是本例假设位置的结构说明，未给可执行价格/固定tick；不因此允许已有保护亏损后扩大。"
+  ],
+  "transferable_conditions": [
+    "参与前结构失效与正常回测范围要分开，代码复算指定几何，LLM选择有依据锚。"
+  ],
+  "no_chart_fact_requirements": [
+    "当时同源已闭盘多周期OHLC、所选高低/区域稳定fact ID、形成/确认/known_at及截止时点，LLM说明参照意义。",
+    "交易日、真实venue/symbol/timeframe、纽约时区/DST及目标身份分别核实；需要SMT时提供真实同步配对，不用发布日期代替。",
+    "现有计划/订单/保护/账户状态与专业意见分层，代码只复算几何及执行安全，不从图片像素猜tick/成交。"
+  ],
+  "unrecoverable_from_source": [
+    "CB/所选阳线精确原始OHLC未知，未认证实际做空或净收益。",
+    "无原始OHLC/事前cutoff或annotation_known_at、完整逐笔与执行/费用账，不能认证真实收益/因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_closure_audit_ids": [
+      "AF01-X01",
+      "AF01-X02",
+      "AF01-X03",
+      "AF01-X04",
+      "AF01-X05",
+      "AF01-X06",
+      "AF01-X07",
+      "AF01-X08",
+      "AF01-X09",
+      "AF01-X10",
+      "AF01-X11",
+      "AF01-X12",
+      "AF02-X01",
+      "AF02-X02",
+      "AF02-X03",
+      "AF02-X04",
+      "AF02-X05",
+      "AF02-X90",
+      "AF02-X91",
+      "AF03-X01",
+      "AF03-X02",
+      "AF03-X03",
+      "AF03-X04",
+      "AF03-X05",
+      "AF03-X06",
+      "AF03-X91",
+      "AF04-X01",
+      "AF04-X02",
+      "AF04-X03",
+      "AF04-X04",
+      "AF04-X05",
+      "AF04-X06",
+      "AF04-X07",
+      "AF04-X08",
+      "AF04-X90",
+      "AF04-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "case_reading_update_ids": [],
+    "no_status_upgrade": "源内对象/时间/管理冲突与全部当前审计继续同行；未听原音，62未决关闭0。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把SL放在较低CB高，仅因为它风险金额更小。",
+      "reasoning_effect": "会忽略作者仍允许的上方IFVG回测；不能以更紧等同更合理。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "局部路径相同，但HTF方向/DOL不清、目标已完成或现有保护不允许该计划。",
+      "reasoning_effect": "需保留缺口/竞争解释，不能照教学后续授权同样交易。"
+    }
+  ],
+  "excluded_inferences": [
+    "不从后续涨跌补当时确认或成交，不把影线/实体/50%全局化。",
+    "不以蜡烛颜色或时刻单独定方向，不强行合并不同尺度和方案。",
+    "作者机构/算法解释不是实测订单/概率，未决只限制具体依赖，不成为全库禁用。"
+  ],
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "assigned_ICT_review_AI_not_human_certification",
+    "scope": "actual_full_case_cues_current_effective_dependencies_audits_and_all_case_original_resolution_frames",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_case_cue_range": [
+      169,
+      250
+    ],
+    "actual_case_cue_count": 82,
+    "actual_viewed_frame_ids": [
+      "AF04-F0600"
+    ],
+    "original_audio_checked": false,
+    "independent_engineering_review_required": true
+  },
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "source_family": "AF04-history-03"
+}

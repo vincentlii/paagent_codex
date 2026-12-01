@@ -1,0 +1,33 @@
+{
+  "all_cues_read": true,
+  "cue_count": 500,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    160,
+    270,
+    390,
+    580,
+    720,
+    820,
+    870,
+    940,
+    1090,
+    1180,
+    1220,
+    1300,
+    1390,
+    1470
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "首条17:46:41,997结束越视频范围，末条分数解释候选可能越界；原SRT不改。",
+    "CB缩写、BPR/Breakaway完整教学及HTF例外原音尚待核。",
+    "四段实图为完整事后行情，发布戳不能认作交易日期，标的/周期/因果cutoff未认证。",
+    "所有反转必见该形态、慢左快右及订单叙事未经独立验证。",
+    "未听原音、未核官方原片等价、无真实LLM综合或交易测试。"
+  ]
+}

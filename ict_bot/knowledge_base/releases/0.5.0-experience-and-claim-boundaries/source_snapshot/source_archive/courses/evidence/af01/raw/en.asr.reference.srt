@@ -1,0 +1,4127 @@
+1
+00:00:14,240 --> 00:00:16,240
+Hello there. I hope that you're doing
+
+2
+00:00:16,240 --> 00:00:19,600
+well. Welcome to the first lecture of
+
+3
+00:00:19,600 --> 00:00:22,320
+today trading model. This lecture is
+
+4
+00:00:22,320 --> 00:00:25,039
+going to be about orderflow.
+
+5
+00:00:25,039 --> 00:00:27,119
+Before we begin this lecture, I want to
+
+6
+00:00:27,119 --> 00:00:30,000
+share a few key notes with regards to
+
+7
+00:00:30,000 --> 00:00:32,880
+this series. The first note is the
+
+8
+00:00:32,880 --> 00:00:34,559
+following.
+
+9
+00:00:34,559 --> 00:00:36,800
+During this series, I will guide you to
+
+10
+00:00:36,800 --> 00:00:38,879
+a higher level of understanding price
+
+11
+00:00:38,879 --> 00:00:41,200
+delivery. This does not mean that you
+
+12
+00:00:41,200 --> 00:00:43,200
+will reach profitability after watching
+
+13
+00:00:43,200 --> 00:00:46,480
+this series straight away.
+
+14
+00:00:46,480 --> 00:00:48,480
+The reason why I can't promise you to
+
+15
+00:00:48,480 --> 00:00:51,200
+become profitable is the following. You
+
+16
+00:00:51,200 --> 00:00:54,000
+are an individual who has its own
+
+17
+00:00:54,000 --> 00:00:58,000
+struggles. You might be given rules but
+
+18
+00:00:58,000 --> 00:01:00,239
+for some reason you are not disciplined
+
+19
+00:01:00,239 --> 00:01:03,600
+enough to stick to those rules. You will
+
+20
+00:01:03,600 --> 00:01:07,439
+bringing a lot of mental struggles to
+
+21
+00:01:07,439 --> 00:01:10,320
+this trading and that's what makes it so
+
+22
+00:01:10,320 --> 00:01:12,720
+hard and we will have psychological
+
+23
+00:01:12,720 --> 00:01:14,960
+lectures as well. So, I will share with
+
+24
+00:01:14,960 --> 00:01:17,520
+you insights how to overcome the
+
+25
+00:01:17,520 --> 00:01:19,759
+majority of certain psychological
+
+26
+00:01:19,759 --> 00:01:22,000
+struggles because I've been through them
+
+27
+00:01:22,000 --> 00:01:24,880
+as well. Anyone that says that this can
+
+28
+00:01:24,880 --> 00:01:27,840
+be easy, that it's easy to understand
+
+29
+00:01:27,840 --> 00:01:30,720
+how these markets look and it's easy to
+
+30
+00:01:30,720 --> 00:01:33,040
+make financial decisions based on them
+
+31
+00:01:33,040 --> 00:01:34,799
+is absolutely lying and you should run
+
+32
+00:01:34,799 --> 00:01:37,360
+away when someone says that. Secondly,
+
+33
+00:01:37,360 --> 00:01:39,360
+it's important to note that from the
+
+34
+00:01:39,360 --> 00:01:41,600
+release of this lecture, every single
+
+35
+00:01:41,600 --> 00:01:43,759
+week, a new lecture will be finished
+
+36
+00:01:43,759 --> 00:01:46,159
+until announced that the series is
+
+37
+00:01:46,159 --> 00:01:47,840
+complete.
+
+38
+00:01:47,840 --> 00:01:50,399
+And from there on, future add-ons will
+
+39
+00:01:50,399 --> 00:01:53,840
+be added, but not every single week.
+
+40
+00:01:53,840 --> 00:01:55,520
+And finally, I want to share with you
+
+41
+00:01:55,520 --> 00:01:58,399
+the following. It's important to take
+
+42
+00:01:58,399 --> 00:02:01,759
+proper notes from day one. So that means
+
+43
+00:02:01,759 --> 00:02:04,240
+during this lecture if you hear me say
+
+44
+00:02:04,240 --> 00:02:06,240
+something that you believe to be
+
+45
+00:02:06,240 --> 00:02:08,879
+valuable you should write that down and
+
+46
+00:02:08,879 --> 00:02:11,039
+then come back at a later point in time
+
+47
+00:02:11,039 --> 00:02:14,879
+and restudy it because the greatest
+
+48
+00:02:14,879 --> 00:02:17,040
+light bulb moments don't necessarily
+
+49
+00:02:17,040 --> 00:02:20,080
+come whilst watching or studying new
+
+50
+00:02:20,080 --> 00:02:23,040
+educational content. As weird as it may
+
+51
+00:02:23,040 --> 00:02:25,520
+seem, the greatest light bulb moments
+
+52
+00:02:25,520 --> 00:02:29,200
+that one can experience actually occur
+
+53
+00:02:29,200 --> 00:02:31,680
+just while doing regular daily stuff,
+
+54
+00:02:31,680 --> 00:02:34,080
+maybe whilst going for a walk and you're
+
+55
+00:02:34,080 --> 00:02:36,480
+thinking about that new concept that
+
+56
+00:02:36,480 --> 00:02:38,319
+you've learned and out of nowhere it
+
+57
+00:02:38,319 --> 00:02:41,840
+clicks. Ah, that's why it works. And
+
+58
+00:02:41,840 --> 00:02:45,200
+that's what I hope that you will achieve
+
+59
+00:02:45,200 --> 00:02:47,920
+after watching this first lecture and
+
+60
+00:02:47,920 --> 00:02:50,239
+the lectures that will come because that
+
+61
+00:02:50,239 --> 00:02:53,120
+light bulb moment is the most beautiful
+
+62
+00:02:53,120 --> 00:02:55,680
+thing that you can experience and every
+
+63
+00:02:55,680 --> 00:02:57,360
+single light bulb moment should be
+
+64
+00:02:57,360 --> 00:03:00,080
+journaled and cherished.
+
+65
+00:03:00,080 --> 00:03:04,319
+So enough of the rant. Let's begin with
+
+66
+00:03:04,319 --> 00:03:08,800
+the orderflow lecture. This model is
+
+67
+00:03:08,800 --> 00:03:11,120
+ideal for the personality that is
+
+68
+00:03:11,120 --> 00:03:12,959
+interested in getting in and out of the
+
+69
+00:03:12,959 --> 00:03:16,319
+market within a relatively short period
+
+70
+00:03:16,319 --> 00:03:20,560
+of time due to a v variety of reasons.
+
+71
+00:03:20,560 --> 00:03:23,920
+The reasons that could be present for a
+
+72
+00:03:23,920 --> 00:03:25,840
+person to be interested in day trading
+
+73
+00:03:25,840 --> 00:03:28,000
+over swing trading can be the following.
+
+74
+00:03:28,000 --> 00:03:30,000
+He or she does not want to be attached
+
+75
+00:03:30,000 --> 00:03:32,080
+to the charts all day. And you might
+
+76
+00:03:32,080 --> 00:03:36,879
+think, huh, are isn't it true that swing
+
+77
+00:03:36,879 --> 00:03:39,840
+traders aren't only not attached to the
+
+78
+00:03:39,840 --> 00:03:43,360
+charts all day? No. Reason why is
+
+79
+00:03:43,360 --> 00:03:45,920
+because the model that will be shared
+
+80
+00:03:45,920 --> 00:03:48,959
+with you is very timespecific. So that
+
+81
+00:03:48,959 --> 00:03:51,599
+means there are intervals
+
+82
+00:03:51,599 --> 00:03:54,799
+during which we will look at the charts.
+
+83
+00:03:54,799 --> 00:03:56,879
+We will not look at the charts outside
+
+84
+00:03:56,879 --> 00:03:58,959
+of those intervals.
+
+85
+00:03:58,959 --> 00:04:01,280
+And you might wonder why would we do
+
+86
+00:04:01,280 --> 00:04:04,239
+that? Because during very specific time
+
+87
+00:04:04,239 --> 00:04:06,720
+intervals the market delivers in a
+
+88
+00:04:06,720 --> 00:04:10,159
+certain manner. So if we know that our
+
+89
+00:04:10,159 --> 00:04:13,360
+job is to show up during the right times
+
+90
+00:04:13,360 --> 00:04:15,920
+because it's time that comes first and
+
+91
+00:04:15,920 --> 00:04:19,040
+then price. It's not okay. The price
+
+92
+00:04:19,040 --> 00:04:20,880
+pattern is present and it doesn't really
+
+93
+00:04:20,880 --> 00:04:23,040
+matter what time it is. It's London
+
+94
+00:04:23,040 --> 00:04:24,639
+lunch. It's 5:00 a.m. in the morning.
+
+95
+00:04:24,639 --> 00:04:26,000
+But you know what? I see a bearish
+
+96
+00:04:26,000 --> 00:04:31,080
+breaker so therefore I can trade it. No,
+
+97
+00:04:31,280 --> 00:04:35,280
+you will be given very specific times to
+
+98
+00:04:35,280 --> 00:04:37,759
+look for sp very specific algorithmic
+
+99
+00:04:37,759 --> 00:04:40,160
+signatures within the delivery of price.
+
+100
+00:04:40,160 --> 00:04:42,560
+And that's the goal of this model. And
+
+101
+00:04:42,560 --> 00:04:44,800
+finally, this model is ideal for the
+
+102
+00:04:44,800 --> 00:04:46,800
+personality that has a short attention
+
+103
+00:04:46,800 --> 00:04:50,960
+span, meaning that he or she has not the
+
+104
+00:04:50,960 --> 00:04:53,120
+ability to focus for long periods of
+
+105
+00:04:53,120 --> 00:04:57,199
+time and therefore has to be very
+
+106
+00:04:57,199 --> 00:05:00,000
+objective about during what times he or
+
+107
+00:05:00,000 --> 00:05:03,440
+she will utilize their focus. So it
+
+108
+00:05:03,440 --> 00:05:05,759
+means during what hours they will really
+
+109
+00:05:05,759 --> 00:05:08,400
+focus and be present and only think
+
+110
+00:05:08,400 --> 00:05:11,880
+about the charts.
+
+111
+00:05:12,800 --> 00:05:14,960
+Before you watch this lecture, it's
+
+112
+00:05:14,960 --> 00:05:17,440
+important that you have watched the
+
+113
+00:05:17,440 --> 00:05:19,199
+foundation lecture which has been
+
+114
+00:05:19,199 --> 00:05:22,960
+uploaded on the 15th of December 2023 on
+
+115
+00:05:22,960 --> 00:05:25,600
+the mentorship platform and that you
+
+116
+00:05:25,600 --> 00:05:28,240
+watch the beginning of the journey which
+
+117
+00:05:28,240 --> 00:05:31,199
+was uploaded on the 13th of December
+
+118
+00:05:31,199 --> 00:05:34,240
+2023. The reason why I want you to watch
+
+119
+00:05:34,240 --> 00:05:36,320
+these lectures before beginning this
+
+120
+00:05:36,320 --> 00:05:39,840
+model series is the following.
+
+121
+00:05:39,840 --> 00:05:41,520
+I will not treat you like a complete
+
+122
+00:05:41,520 --> 00:05:43,039
+beginner.
+
+123
+00:05:43,039 --> 00:05:45,120
+I will be talking to someone who has
+
+124
+00:05:45,120 --> 00:05:48,000
+already built up some understanding of
+
+125
+00:05:48,000 --> 00:05:49,600
+how to look at price delivery from an
+
+126
+00:05:49,600 --> 00:05:51,680
+algorithmic perspective. And the reason
+
+127
+00:05:51,680 --> 00:05:53,759
+why I want to do that is because I do
+
+128
+00:05:53,759 --> 00:06:00,000
+not want to make it too uncomfortable
+
+129
+00:06:00,000 --> 00:06:02,560
+for the more experienced traders to look
+
+130
+00:06:02,560 --> 00:06:04,639
+at this lectures. And I know that you
+
+131
+00:06:04,639 --> 00:06:06,960
+might think for as a complete beginner,
+
+132
+00:06:06,960 --> 00:06:10,960
+why aren't you then sharing it again the
+
+133
+00:06:10,960 --> 00:06:12,880
+knowledge? Well, because the knowledge
+
+134
+00:06:12,880 --> 00:06:14,560
+has already been shared within these
+
+135
+00:06:14,560 --> 00:06:17,039
+lectures. And just so you know, what I'm
+
+136
+00:06:17,039 --> 00:06:18,560
+referring to is just a simple
+
+137
+00:06:18,560 --> 00:06:21,199
+understanding of imbalances, a simple
+
+138
+00:06:21,199 --> 00:06:23,039
+understanding of breakers, a simple
+
+139
+00:06:23,039 --> 00:06:26,160
+understanding of just in general PD
+
+140
+00:06:26,160 --> 00:06:29,680
+arrays, just sell equity, buy quitty. I
+
+141
+00:06:29,680 --> 00:06:32,240
+would not share that again within this
+
+142
+00:06:32,240 --> 00:06:35,600
+series because I believe that you should
+
+143
+00:06:35,600 --> 00:06:38,080
+already know this before you watch this
+
+144
+00:06:38,080 --> 00:06:42,400
+series. So let's now really dive into
+
+145
+00:06:42,400 --> 00:06:44,400
+this lecture.
+
+146
+00:06:44,400 --> 00:06:46,479
+Before we can determine order flow, we
+
+147
+00:06:46,479 --> 00:06:48,400
+need to know by what order flow gets
+
+148
+00:06:48,400 --> 00:06:51,280
+measured. We will not be using any depth
+
+149
+00:06:51,280 --> 00:06:54,240
+of market, volume profile or whatever
+
+150
+00:06:54,240 --> 00:06:57,199
+tool retail minded traders might use
+
+151
+00:06:57,199 --> 00:06:59,680
+that they believe to give them insights
+
+152
+00:06:59,680 --> 00:07:02,880
+on the markets. All we will use is a
+
+153
+00:07:02,880 --> 00:07:05,759
+blank chart and on that blank chart we
+
+154
+00:07:05,759 --> 00:07:10,240
+will only use time and price. Meaning at
+
+155
+00:07:10,240 --> 00:07:13,360
+very specific times we we will be
+
+156
+00:07:13,360 --> 00:07:15,919
+looking at very specific algorithmic
+
+157
+00:07:15,919 --> 00:07:17,680
+signatures
+
+158
+00:07:17,680 --> 00:07:19,680
+that will
+
+159
+00:07:19,680 --> 00:07:23,120
+show us whether or not these algorithms
+
+160
+00:07:23,120 --> 00:07:26,080
+algorithms are right now active within
+
+161
+00:07:26,080 --> 00:07:28,639
+the markets.
+
+162
+00:07:28,639 --> 00:07:31,680
+First of all, you might think Zusie, you
+
+163
+00:07:31,680 --> 00:07:33,840
+just said we're not going to discuss any
+
+164
+00:07:33,840 --> 00:07:36,720
+basic knowledge and now you're showing
+
+165
+00:07:36,720 --> 00:07:38,800
+us an uptrend.
+
+166
+00:07:38,800 --> 00:07:41,199
+I know, but I'm going somewhere. Just
+
+167
+00:07:41,199 --> 00:07:43,840
+wait. Here we can see an uptrend. An
+
+168
+00:07:43,840 --> 00:07:46,080
+uptrend is basically that higher highs
+
+169
+00:07:46,080 --> 00:07:49,280
+are me being made. What we call this is
+
+170
+00:07:49,280 --> 00:07:51,440
+bullish institution order flow. means
+
+171
+00:07:51,440 --> 00:07:52,880
+that the market is going higher,
+
+172
+00:07:52,880 --> 00:07:55,120
+retracing higher, retracing higher,
+
+173
+00:07:55,120 --> 00:07:58,639
+retracing higher, retracing higher, etc.
+
+174
+00:07:58,639 --> 00:08:02,319
+That's bullish institutional order flow.
+
+175
+00:08:02,319 --> 00:08:04,400
+For bullish institutional order flow to
+
+176
+00:08:04,400 --> 00:08:06,400
+occur, there has to be a market maker
+
+177
+00:08:06,400 --> 00:08:09,440
+buy model. A market maker buy model is
+
+178
+00:08:09,440 --> 00:08:11,759
+simply the following schematic. It means
+
+179
+00:08:11,759 --> 00:08:16,000
+that there's a sellside delivery aka
+
+180
+00:08:16,000 --> 00:08:19,599
+delivery lower into a very specific
+
+181
+00:08:19,599 --> 00:08:22,879
+price level or point of interest and
+
+182
+00:08:22,879 --> 00:08:25,919
+from there on buy side delivery occurs.
+
+183
+00:08:25,919 --> 00:08:28,240
+So the market delivers higher and we see
+
+184
+00:08:28,240 --> 00:08:31,280
+that uptrend occur. It's very important
+
+185
+00:08:31,280 --> 00:08:33,440
+to note that this all has to occur
+
+186
+00:08:33,440 --> 00:08:35,919
+during a TOI
+
+187
+00:08:35,919 --> 00:08:40,479
+aka a time of interest. If we anticipate
+
+188
+00:08:40,479 --> 00:08:43,039
+higher prices, we will look for the POI
+
+189
+00:08:43,039 --> 00:08:45,040
+to be reached during our time of
+
+190
+00:08:45,040 --> 00:08:47,120
+interest and wait for signatures to
+
+191
+00:08:47,120 --> 00:08:49,200
+confirm the SMR.
+
+192
+00:08:49,200 --> 00:08:51,920
+The reason why this is important to know
+
+193
+00:08:51,920 --> 00:08:54,480
+because if we want to gouge order flow,
+
+194
+00:08:54,480 --> 00:08:56,959
+we first must know okay what are
+
+195
+00:08:56,959 --> 00:08:59,839
+potential key reversal prices where the
+
+196
+00:08:59,839 --> 00:09:03,279
+market could tap into before reversing.
+
+197
+00:09:03,279 --> 00:09:05,760
+And if we know that there's a certain
+
+198
+00:09:05,760 --> 00:09:07,600
+price level that is significant, for
+
+199
+00:09:07,600 --> 00:09:10,399
+example, a higher time frame PD ray and
+
+200
+00:09:10,399 --> 00:09:14,000
+the market trades into that then we can
+
+201
+00:09:14,000 --> 00:09:17,279
+wait and see okay will any reversal
+
+202
+00:09:17,279 --> 00:09:20,800
+signs be present. If not okay then the
+
+203
+00:09:20,800 --> 00:09:23,120
+market is going to continue the original
+
+204
+00:09:23,120 --> 00:09:26,560
+order flow. If it does however show
+
+205
+00:09:26,560 --> 00:09:29,600
+signs of reversing then order flow is
+
+206
+00:09:29,600 --> 00:09:31,839
+switching and a change in the state of
+
+207
+00:09:31,839 --> 00:09:35,480
+delivery is occurring.
+
+208
+00:09:36,000 --> 00:09:38,320
+If we take a look at a downtrend it's
+
+209
+00:09:38,320 --> 00:09:41,360
+falling lower lows are ma being made and
+
+210
+00:09:41,360 --> 00:09:43,680
+lower highs. So if we take a look at
+
+211
+00:09:43,680 --> 00:09:47,360
+this, we see sell side delivery retrace,
+
+212
+00:09:47,360 --> 00:09:50,080
+sell side delivery, retrace, sellside
+
+213
+00:09:50,080 --> 00:09:52,800
+delivery, retrace, sellside delivery,
+
+214
+00:09:52,800 --> 00:09:55,680
+retrace, sellside delivery. All right.
+
+215
+00:09:55,680 --> 00:09:58,560
+So here we can see the market make a
+
+216
+00:09:58,560 --> 00:10:02,320
+sell bottle schematic very simply put.
+
+217
+00:10:02,320 --> 00:10:04,480
+So what we can see is that there's
+
+218
+00:10:04,480 --> 00:10:07,680
+repricing higher into our point of
+
+219
+00:10:07,680 --> 00:10:10,240
+interest into that very specific price
+
+220
+00:10:10,240 --> 00:10:13,760
+level during our time of interest. And
+
+221
+00:10:13,760 --> 00:10:17,839
+if we anticipate lower prices, so if our
+
+222
+00:10:17,839 --> 00:10:20,160
+narrative and higher time frame order
+
+223
+00:10:20,160 --> 00:10:22,640
+flow is signal signaling to us, okay,
+
+224
+00:10:22,640 --> 00:10:26,959
+where we're likely to deliver lower for
+
+225
+00:10:26,959 --> 00:10:29,600
+the upcoming period, then we look for
+
+226
+00:10:29,600 --> 00:10:31,839
+that POI to be reached during our time
+
+227
+00:10:31,839 --> 00:10:33,680
+of interest and then we wait for
+
+228
+00:10:33,680 --> 00:10:36,800
+signatures to confirm the SMR, aka the
+
+229
+00:10:36,800 --> 00:10:39,200
+smart money reversal. And notice that
+
+230
+00:10:39,200 --> 00:10:40,880
+we're not even looking at the different
+
+231
+00:10:40,880 --> 00:10:42,880
+stages of the market maker models just
+
+232
+00:10:42,880 --> 00:10:45,360
+yet. The market goes higher until the
+
+233
+00:10:45,360 --> 00:10:47,360
+point of interest gets reached during
+
+234
+00:10:47,360 --> 00:10:49,920
+our time of interest. Then we see
+
+235
+00:10:49,920 --> 00:10:52,160
+signatures that confirm a reversal
+
+236
+00:10:52,160 --> 00:10:54,079
+occurring and from there on we see
+
+237
+00:10:54,079 --> 00:10:57,440
+sellside delivery or lower repricing.
+
+238
+00:10:57,440 --> 00:10:59,040
+All right. So now we're going to take a
+
+239
+00:10:59,040 --> 00:11:02,320
+look at reversal patterns. There are two
+
+240
+00:11:02,320 --> 00:11:05,360
+possible reversal scenarios. The first
+
+241
+00:11:05,360 --> 00:11:08,240
+one is a breaker block formation and the
+
+242
+00:11:08,240 --> 00:11:10,000
+second one is a mitigation block
+
+243
+00:11:10,000 --> 00:11:13,680
+formation. There are no market reversals
+
+244
+00:11:13,680 --> 00:11:16,800
+unless one of these two occurs. You can
+
+245
+00:11:16,800 --> 00:11:18,560
+go into the charts after you know what
+
+246
+00:11:18,560 --> 00:11:20,320
+they look like and you will never be
+
+247
+00:11:20,320 --> 00:11:23,839
+able to see a reversal occur without one
+
+248
+00:11:23,839 --> 00:11:26,560
+of these two occurring. It's as simple
+
+249
+00:11:26,560 --> 00:11:29,279
+as that. So let's take a look at the
+
+250
+00:11:29,279 --> 00:11:32,880
+breaker block formation. As you can see
+
+251
+00:11:32,880 --> 00:11:34,480
+the breakable block formation is the
+
+252
+00:11:34,480 --> 00:11:36,640
+following. We can see that sellside side
+
+253
+00:11:36,640 --> 00:11:39,760
+delivery occurs the market reprices
+
+254
+00:11:39,760 --> 00:11:43,760
+lower. A low gets engineered. The market
+
+255
+00:11:43,760 --> 00:11:45,920
+retraces
+
+256
+00:11:45,920 --> 00:11:48,399
+creates a high and that high gets
+
+257
+00:11:48,399 --> 00:11:51,519
+utilized to send price lower once more
+
+258
+00:11:51,519 --> 00:11:54,560
+purching sellside liquidity trading into
+
+259
+00:11:54,560 --> 00:11:56,800
+our point of interest into this price
+
+260
+00:11:56,800 --> 00:11:59,839
+level. And from there on a reversal
+
+261
+00:11:59,839 --> 00:12:02,720
+occurs, market displaces to the upside.
+
+262
+00:12:02,720 --> 00:12:06,399
+And from there on, we anticipate this
+
+263
+00:12:06,399 --> 00:12:09,200
+upco scandal to be utilized as support
+
+264
+00:12:09,200 --> 00:12:11,920
+moving forward.
+
+265
+00:12:11,920 --> 00:12:15,360
+You might wonder why would this occur?
+
+266
+00:12:15,360 --> 00:12:17,600
+Why would we want to see that co scandal
+
+267
+00:12:17,600 --> 00:12:20,639
+act as support on price? It has to do
+
+268
+00:12:20,639 --> 00:12:23,040
+with balance price ranges.
+
+269
+00:12:23,040 --> 00:12:25,519
+Balanced price ranges are the following.
+
+270
+00:12:25,519 --> 00:12:27,519
+They are in my opinion the most
+
+271
+00:12:27,519 --> 00:12:29,920
+important thing to understand when it
+
+272
+00:12:29,920 --> 00:12:31,680
+comes to understanding the hierarchy of
+
+273
+00:12:31,680 --> 00:12:34,240
+institutional order flow.
+
+274
+00:12:34,240 --> 00:12:37,440
+A balance price range can be understood
+
+275
+00:12:37,440 --> 00:12:40,959
+when you look at delivery cycles
+
+276
+00:12:40,959 --> 00:12:44,160
+from a seessaw perspective. So that
+
+277
+00:12:44,160 --> 00:12:46,399
+means you start counting how many times
+
+278
+00:12:46,399 --> 00:12:49,279
+each delivery cycle has occured within a
+
+279
+00:12:49,279 --> 00:12:51,839
+very specific price range. So if we
+
+280
+00:12:51,839 --> 00:12:55,040
+start counting we can see the following.
+
+281
+00:12:55,040 --> 00:12:58,399
+We can see that sellside delivery occurs
+
+282
+00:12:58,399 --> 00:13:02,079
+here. Inside of that sellside delivery a
+
+283
+00:13:02,079 --> 00:13:05,839
+CB gets created. The market offers buy
+
+284
+00:13:05,839 --> 00:13:08,639
+side into that CB
+
+285
+00:13:08,639 --> 00:13:11,920
+and it then offers sell side again
+
+286
+00:13:11,920 --> 00:13:15,760
+trading away into what into the sell
+
+287
+00:13:15,760 --> 00:13:18,959
+quity engineered below this row. So it
+
+288
+00:13:18,959 --> 00:13:21,839
+purchases that liquidity by tapping into
+
+289
+00:13:21,839 --> 00:13:24,000
+our point of interest and it then
+
+290
+00:13:24,000 --> 00:13:26,560
+reverses to the upside.
+
+291
+00:13:26,560 --> 00:13:29,600
+But hey what occurs here? Buyside
+
+292
+00:13:29,600 --> 00:13:32,959
+delivery gets delivered again. So from
+
+293
+00:13:32,959 --> 00:13:35,920
+there on if we start counting again we
+
+294
+00:13:35,920 --> 00:13:40,560
+can see sell side by side sell side by
+
+295
+00:13:40,560 --> 00:13:44,079
+side but there's something missing.
+
+296
+00:13:44,079 --> 00:13:46,240
+Why is there something missing? Because
+
+297
+00:13:46,240 --> 00:13:49,760
+this buy side delivery higher has made
+
+298
+00:13:49,760 --> 00:13:53,360
+the delivery within this price range
+
+299
+00:13:53,360 --> 00:13:56,560
+within this CB imbalanced. So what has
+
+300
+00:13:56,560 --> 00:13:58,800
+to occur is the following. The market
+
+301
+00:13:58,800 --> 00:14:02,000
+has to repric lower over sell side
+
+302
+00:14:02,000 --> 00:14:04,720
+delivery before it is allowed to expand
+
+303
+00:14:04,720 --> 00:14:06,639
+higher.
+
+304
+00:14:06,639 --> 00:14:10,320
+And that's why you will always see
+
+305
+00:14:10,320 --> 00:14:15,839
+a retracement form into a breaker block
+
+306
+00:14:15,839 --> 00:14:19,120
+and specifically into the imbalanced
+
+307
+00:14:19,120 --> 00:14:21,760
+price range here before it continues to
+
+308
+00:14:21,760 --> 00:14:23,680
+the upside.
+
+309
+00:14:23,680 --> 00:14:26,480
+And it's the same for mitigation block
+
+310
+00:14:26,480 --> 00:14:29,680
+for mitigation blocks. However, one
+
+311
+00:14:29,680 --> 00:14:32,320
+important thing to note is that buy side
+
+312
+00:14:32,320 --> 00:14:34,240
+and sell side delivery doesn't always
+
+313
+00:14:34,240 --> 00:14:37,519
+necessarily mean that it has to first
+
+314
+00:14:37,519 --> 00:14:41,920
+trade away a a lot. So, it means that
+
+315
+00:14:41,920 --> 00:14:43,839
+candles have to be formed outside the
+
+316
+00:14:43,839 --> 00:14:46,320
+price range and that it then retraces.
+
+317
+00:14:46,320 --> 00:14:48,720
+That's a possible scenario. However,
+
+318
+00:14:48,720 --> 00:14:50,320
+another possible scenario is the
+
+319
+00:14:50,320 --> 00:14:53,120
+following in which there's a wick of a
+
+320
+00:14:53,120 --> 00:14:57,040
+candle that reprices above the high of
+
+321
+00:14:57,040 --> 00:14:59,440
+the breaker block. I apologize for not
+
+322
+00:14:59,440 --> 00:15:01,519
+having the box annotated perfectly to
+
+323
+00:15:01,519 --> 00:15:04,079
+the high, but I want to show it clearly
+
+324
+00:15:04,079 --> 00:15:06,320
+that this is the high I'm referring to.
+
+325
+00:15:06,320 --> 00:15:08,639
+So, the moment that a wick reprices
+
+326
+00:15:08,639 --> 00:15:10,720
+above that high, it's already a
+
+327
+00:15:10,720 --> 00:15:12,639
+confirmed change in state of delivery.
+
+328
+00:15:12,639 --> 00:15:14,720
+And what's possible is that the next
+
+329
+00:15:14,720 --> 00:15:17,839
+candle then completely shoots price
+
+330
+00:15:17,839 --> 00:15:20,240
+higher after opening inside of the
+
+331
+00:15:20,240 --> 00:15:23,040
+breaker block. Why is that allowed to
+
+332
+00:15:23,040 --> 00:15:26,959
+occur? Because if that open occurs and
+
+333
+00:15:26,959 --> 00:15:29,040
+sellside delivery occurs once more in
+
+334
+00:15:29,040 --> 00:15:31,199
+the form of a wick, the market has
+
+335
+00:15:31,199 --> 00:15:33,680
+already delivered efficiently inside
+
+336
+00:15:33,680 --> 00:15:35,680
+that price range and it's allowed to
+
+337
+00:15:35,680 --> 00:15:39,600
+expand to the upside. So therefore, a
+
+338
+00:15:39,600 --> 00:15:42,160
+breaker block, it's part of a balanced
+
+339
+00:15:42,160 --> 00:15:44,000
+price range. And your breaker blocks
+
+340
+00:15:44,000 --> 00:15:45,519
+form
+
+341
+00:15:45,519 --> 00:15:49,360
+inside of imbalanced price ranges.
+
+342
+00:15:49,360 --> 00:15:51,040
+So if you take a look at the mitigation
+
+343
+00:15:51,040 --> 00:15:52,959
+block, the mitigation block looks like
+
+344
+00:15:52,959 --> 00:15:55,279
+the following. A mitigation block is
+
+345
+00:15:55,279 --> 00:15:58,399
+when sellside delivery occurs and the
+
+346
+00:15:58,399 --> 00:16:01,680
+sellside delivery trades all the way
+
+347
+00:16:01,680 --> 00:16:04,000
+into our point of interest into the
+
+348
+00:16:04,000 --> 00:16:06,079
+price level where we're anticipating a
+
+349
+00:16:06,079 --> 00:16:08,560
+reversal to originate from. From there
+
+350
+00:16:08,560 --> 00:16:12,240
+on, a high gets engineered. That high
+
+351
+00:16:12,240 --> 00:16:16,399
+then sends price lower once more but it
+
+352
+00:16:16,399 --> 00:16:19,519
+does not create a lower low relative to
+
+353
+00:16:19,519 --> 00:16:22,399
+this low to the low that formed prior to
+
+354
+00:16:22,399 --> 00:16:25,199
+the high and then price expands to the
+
+355
+00:16:25,199 --> 00:16:27,199
+upside. The up close candle is the
+
+356
+00:16:27,199 --> 00:16:29,680
+mitigation block and we can apply the
+
+357
+00:16:29,680 --> 00:16:32,959
+same logic to see whether or not this is
+
+358
+00:16:32,959 --> 00:16:35,120
+a balanced price range. Now when the
+
+359
+00:16:35,120 --> 00:16:37,120
+market has retraced into it and expanded
+
+360
+00:16:37,120 --> 00:16:39,600
+to the upside we can see the creation of
+
+361
+00:16:39,600 --> 00:16:41,920
+this CB here
+
+362
+00:16:41,920 --> 00:16:44,800
+then the market retraces into that CB
+
+363
+00:16:44,800 --> 00:16:46,800
+into that bearish for failure gap forms
+
+364
+00:16:46,800 --> 00:16:49,920
+a high. So it means buy side delivery
+
+365
+00:16:49,920 --> 00:16:52,959
+has secured into a price range where
+
+366
+00:16:52,959 --> 00:16:55,279
+only sellside delivery occurred then
+
+367
+00:16:55,279 --> 00:16:59,120
+sell side delivery occurs out of it buy
+
+368
+00:16:59,120 --> 00:17:01,279
+side delivery occurs again. So you might
+
+369
+00:17:01,279 --> 00:17:04,480
+think oh but now we have two times sell
+
+370
+00:17:04,480 --> 00:17:06,640
+delivery two times buy delivery right
+
+371
+00:17:06,640 --> 00:17:09,520
+yeah but buy delivery by itself already
+
+372
+00:17:09,520 --> 00:17:13,199
+here has an imbalance inside of it
+
+373
+00:17:13,199 --> 00:17:16,079
+there's a BC that formed so that means
+
+374
+00:17:16,079 --> 00:17:18,559
+sellside has to be delivered again
+
+375
+00:17:18,559 --> 00:17:20,480
+before the market is allowed to expand
+
+376
+00:17:20,480 --> 00:17:23,480
+higher
+
+377
+00:17:23,520 --> 00:17:26,000
+so that is why we can look at this and
+
+378
+00:17:26,000 --> 00:17:28,880
+say okay well a mitigation block is
+
+379
+00:17:28,880 --> 00:17:31,200
+basically a failure swing there's a
+
+380
+00:17:31,200 --> 00:17:33,520
+failure for the market to create a lower
+
+381
+00:17:33,520 --> 00:17:36,880
+low after the creation of this high.
+
+382
+00:17:36,880 --> 00:17:39,840
+Whilst for the breaker block, a lower
+
+383
+00:17:39,840 --> 00:17:42,080
+low gets created and that's why we call
+
+384
+00:17:42,080 --> 00:17:44,400
+that a full swing. And one of the
+
+385
+00:17:44,400 --> 00:17:46,720
+important things to note is that when a
+
+386
+00:17:46,720 --> 00:17:49,679
+breaker block forms on one market, we
+
+387
+00:17:49,679 --> 00:17:51,360
+usually see the formation of a
+
+388
+00:17:51,360 --> 00:17:53,840
+mitigation block on a highly correlated
+
+389
+00:17:53,840 --> 00:17:56,480
+market. And that means that one creates
+
+390
+00:17:56,480 --> 00:17:58,799
+a lower low whilst the other creates a
+
+391
+00:17:58,799 --> 00:18:02,000
+higher low. And that's what we call SMT,
+
+392
+00:18:02,000 --> 00:18:06,400
+smart money tool or smart money
+
+393
+00:18:06,400 --> 00:18:09,360
+technique. There's not a real name ded
+
+394
+00:18:09,360 --> 00:18:12,240
+to it, but what SMT basically signals is
+
+395
+00:18:12,240 --> 00:18:14,720
+that smart money is actively buying this
+
+396
+00:18:14,720 --> 00:18:18,320
+market inside of a bullish scenario. For
+
+397
+00:18:18,320 --> 00:18:20,640
+the bearish thesis, for the bearish
+
+398
+00:18:20,640 --> 00:18:24,320
+breakers, just infer the logic and the
+
+399
+00:18:24,320 --> 00:18:27,440
+same for the bearish mitigation box. So
+
+400
+00:18:27,440 --> 00:18:29,280
+for the bearish mitigation box, you
+
+401
+00:18:29,280 --> 00:18:32,400
+would be looking at a high that would
+
+402
+00:18:32,400 --> 00:18:35,120
+form, a low that would form, then a
+
+403
+00:18:35,120 --> 00:18:37,520
+lower high would form relative to that
+
+404
+00:18:37,520 --> 00:18:40,080
+initial high that formed markets to the
+
+405
+00:18:40,080 --> 00:18:42,720
+downside. Then that last row is your
+
+406
+00:18:42,720 --> 00:18:45,120
+mitigation block. And for the breaker,
+
+407
+00:18:45,120 --> 00:18:48,400
+it's when a high forms a low, a higher
+
+408
+00:18:48,400 --> 00:18:51,280
+high forms, displacement below that low.
+
+409
+00:18:51,280 --> 00:18:53,440
+Now that low that formed initially,
+
+410
+00:18:53,440 --> 00:18:55,600
+which send price higher is your bearish
+
+411
+00:18:55,600 --> 00:18:58,320
+breaker. So it's just the logic shared
+
+412
+00:18:58,320 --> 00:19:02,200
+here but then inverted.
+
+413
+00:19:03,440 --> 00:19:06,080
+All right. So here we are in the real
+
+414
+00:19:06,080 --> 00:19:08,880
+charts and I'm going to explain to you
+
+415
+00:19:08,880 --> 00:19:10,799
+what I mean with a higher time frame
+
+416
+00:19:10,799 --> 00:19:12,480
+retracement is the left side of the
+
+417
+00:19:12,480 --> 00:19:15,600
+curve and that the expansion lag on this
+
+418
+00:19:15,600 --> 00:19:17,360
+higher time frame is the right side of
+
+419
+00:19:17,360 --> 00:19:19,600
+the curve within a fractal market maker
+
+420
+00:19:19,600 --> 00:19:23,039
+model. What we can see is the following.
+
+421
+00:19:23,039 --> 00:19:25,039
+We can see that there's an indecisive
+
+422
+00:19:25,039 --> 00:19:27,600
+candle that forms after we have seen
+
+423
+00:19:27,600 --> 00:19:30,000
+multiple candles to the upside right
+
+424
+00:19:30,000 --> 00:19:33,120
+here. What then occurs is that a high
+
+425
+00:19:33,120 --> 00:19:37,840
+gets created here and the market then
+
+426
+00:19:37,840 --> 00:19:41,280
+displaces lower or re gets repriced
+
+427
+00:19:41,280 --> 00:19:44,400
+lower into the high of this up close
+
+428
+00:19:44,400 --> 00:19:46,960
+candle here. This is what we call
+
+429
+00:19:46,960 --> 00:19:49,440
+immediate rebalance.
+
+430
+00:19:49,440 --> 00:19:51,280
+I'm going to take you with me to the
+
+431
+00:19:51,280 --> 00:19:55,120
+lower time frames to see how price
+
+432
+00:19:55,120 --> 00:19:57,760
+reactive reacted off that immediate
+
+433
+00:19:57,760 --> 00:20:00,799
+rebalance price level. But after that
+
+434
+00:20:00,799 --> 00:20:03,120
+immediate rebalance occurs, we can see
+
+435
+00:20:03,120 --> 00:20:05,679
+that the next candle immediately targets
+
+436
+00:20:05,679 --> 00:20:10,640
+the buy side engineered above this high.
+
+437
+00:20:10,640 --> 00:20:13,679
+So here we can see the lower time frames
+
+438
+00:20:13,679 --> 00:20:17,440
+and as you can see this dotted line is
+
+439
+00:20:17,440 --> 00:20:20,000
+the high of that previous higher time
+
+440
+00:20:20,000 --> 00:20:23,840
+frame candle aka the immediate rebalance
+
+441
+00:20:23,840 --> 00:20:27,919
+that occurs. What we see is that buy
+
+442
+00:20:27,919 --> 00:20:30,480
+side got engineered above these highs
+
+443
+00:20:30,480 --> 00:20:32,799
+here. This is our original
+
+444
+00:20:32,799 --> 00:20:35,440
+consolidation. Then the sell side of the
+
+445
+00:20:35,440 --> 00:20:37,840
+curve unfolded
+
+446
+00:20:37,840 --> 00:20:40,080
+here
+
+447
+00:20:40,080 --> 00:20:44,000
+into that price level.
+
+448
+00:20:44,000 --> 00:20:46,320
+After that price level was reached the
+
+449
+00:20:46,320 --> 00:20:49,520
+market then reversed targeting buy side
+
+450
+00:20:49,520 --> 00:20:51,120
+liquidity.
+
+451
+00:20:51,120 --> 00:20:53,280
+If we go into even a lower time frame we
+
+452
+00:20:53,280 --> 00:20:55,600
+can see the following. We can see our
+
+453
+00:20:55,600 --> 00:20:58,559
+market make a buy model in here. We can
+
+454
+00:20:58,559 --> 00:20:59,840
+see that there's an original
+
+455
+00:20:59,840 --> 00:21:03,039
+consolidation up here.
+
+456
+00:21:03,039 --> 00:21:05,919
+Then we can see the distribution phases
+
+457
+00:21:05,919 --> 00:21:08,799
+in which every retracement is being sold
+
+458
+00:21:08,799 --> 00:21:11,280
+by smart money.
+
+459
+00:21:11,280 --> 00:21:14,880
+And from there on we can see that more
+
+460
+00:21:14,880 --> 00:21:18,640
+bias equity gets engineered here. We
+
+461
+00:21:18,640 --> 00:21:20,240
+look at the equal highs that get
+
+462
+00:21:20,240 --> 00:21:23,120
+generated and the market keeps on this
+
+463
+00:21:23,120 --> 00:21:26,240
+phasing lower. expand, retrace, expand,
+
+464
+00:21:26,240 --> 00:21:28,400
+retrace, expand, retrace, expand,
+
+465
+00:21:28,400 --> 00:21:31,840
+retrace, expand, retrace until it
+
+466
+00:21:31,840 --> 00:21:34,320
+reaches that very specific price level
+
+467
+00:21:34,320 --> 00:21:38,000
+at 1:22 p.m.
+
+468
+00:21:38,000 --> 00:21:40,880
+And from there on, we can see that the
+
+469
+00:21:40,880 --> 00:21:43,840
+market begins to deliver to the upside,
+
+470
+00:21:43,840 --> 00:21:48,240
+targeting what? Targeting the high of
+
+471
+00:21:48,240 --> 00:21:51,840
+that candle, of that indecisive candle.
+
+472
+00:21:51,840 --> 00:21:54,559
+And if we take a look at this reversal
+
+473
+00:21:54,559 --> 00:21:56,960
+here, we can see our bullish breaker
+
+474
+00:21:56,960 --> 00:21:58,480
+formation.
+
+475
+00:21:58,480 --> 00:22:00,080
+Where do we see the bullish breaker
+
+476
+00:22:00,080 --> 00:22:02,320
+formation? We see the bullish breaker
+
+477
+00:22:02,320 --> 00:22:04,559
+formation inside of this up close candle
+
+478
+00:22:04,559 --> 00:22:07,280
+here. And the reason why this up close
+
+479
+00:22:07,280 --> 00:22:11,200
+candle is important is because this up
+
+480
+00:22:11,200 --> 00:22:13,679
+close candle
+
+481
+00:22:13,679 --> 00:22:18,240
+formed or this high formed after we saw
+
+482
+00:22:18,240 --> 00:22:21,280
+an initial leg lower a low get
+
+483
+00:22:21,280 --> 00:22:24,080
+engineered. Boom. Market retraces.
+
+484
+00:22:24,080 --> 00:22:27,440
+Retraces into what? Into this CB here.
+
+485
+00:22:27,440 --> 00:22:29,840
+From there on it gets utilized to send
+
+486
+00:22:29,840 --> 00:22:32,799
+price lower once more into our key price
+
+487
+00:22:32,799 --> 00:22:35,200
+level. Boom.
+
+488
+00:22:35,200 --> 00:22:37,440
+Some time distortion here. Don't get
+
+489
+00:22:37,440 --> 00:22:40,320
+fooled by that. Begin to displace to the
+
+490
+00:22:40,320 --> 00:22:43,120
+upside or expand to the upside.
+
+491
+00:22:43,120 --> 00:22:45,679
+Imbalance forms inside the breaker
+
+492
+00:22:45,679 --> 00:22:48,640
+retrace. Boom. Sends it higher targeting
+
+493
+00:22:48,640 --> 00:22:52,640
+the buy side equity above that high.
+
+494
+00:22:52,640 --> 00:22:56,000
+If we take a look deeper into this chart
+
+495
+00:22:56,000 --> 00:22:57,679
+and we zoom in on the smart money
+
+496
+00:22:57,679 --> 00:23:00,720
+reversal, we can see the following. We
+
+497
+00:23:00,720 --> 00:23:04,480
+can see that I've extended this CB all
+
+498
+00:23:04,480 --> 00:23:06,640
+the way to the right. And you might
+
+499
+00:23:06,640 --> 00:23:08,159
+wonder
+
+500
+00:23:08,159 --> 00:23:10,720
+why is this high not important to you?
+
+501
+00:23:10,720 --> 00:23:13,280
+Why not this high? Why specifically that
+
+502
+00:23:13,280 --> 00:23:15,200
+high?
+
+503
+00:23:15,200 --> 00:23:17,039
+It's because what I just outlined to
+
+504
+00:23:17,039 --> 00:23:20,960
+you. When a high gets formed inside of
+
+505
+00:23:20,960 --> 00:23:24,080
+an imbalance, the moment that that high
+
+506
+00:23:24,080 --> 00:23:26,480
+gets broken and the moment that that
+
+507
+00:23:26,480 --> 00:23:29,600
+imbalance gets broken or displaced above
+
+508
+00:23:29,600 --> 00:23:32,960
+if this was a CB,
+
+509
+00:23:32,960 --> 00:23:34,960
+what we then want to see is that we want
+
+510
+00:23:34,960 --> 00:23:37,440
+to see the price range of the CB and
+
+511
+00:23:37,440 --> 00:23:39,919
+that upross scandal gets utilized as
+
+512
+00:23:39,919 --> 00:23:42,159
+support going forward because a change
+
+513
+00:23:42,159 --> 00:23:44,320
+in the state of delivery has been
+
+514
+00:23:44,320 --> 00:23:47,360
+confirmed by then. It already gets
+
+515
+00:23:47,360 --> 00:23:51,760
+confirmed earlier, but if this occurs,
+
+516
+00:23:51,760 --> 00:23:54,640
+it's so sweet and you will see it so
+
+517
+00:23:54,640 --> 00:23:58,559
+many times in your charts. And I have
+
+518
+00:23:58,559 --> 00:24:01,840
+dopped this pattern in which there's a
+
+519
+00:24:01,840 --> 00:24:04,559
+CB that gets formed, a high that gets
+
+520
+00:24:04,559 --> 00:24:06,400
+formed
+
+521
+00:24:06,400 --> 00:24:09,440
+in that CB followed by a displacement
+
+522
+00:24:09,440 --> 00:24:12,159
+rack above that high as the market
+
+523
+00:24:12,159 --> 00:24:14,799
+structure shift pattern. But there's one
+
+524
+00:24:14,799 --> 00:24:16,559
+more thing you need to note as the
+
+525
+00:24:16,559 --> 00:24:20,320
+following. Within the
+
+526
+00:24:20,320 --> 00:24:25,840
+break of this high and this CB within
+
+527
+00:24:25,840 --> 00:24:28,240
+the price
+
+528
+00:24:28,240 --> 00:24:30,799
+range that breaks through that high,
+
+529
+00:24:30,799 --> 00:24:32,880
+there has to be an imbalance. There has
+
+530
+00:24:32,880 --> 00:24:35,360
+to be a BC. This doesn't necessarily
+
+531
+00:24:35,360 --> 00:24:39,679
+mean that the BC has to be created above
+
+532
+00:24:39,679 --> 00:24:43,520
+this high, but it just means that in the
+
+533
+00:24:43,520 --> 00:24:46,159
+sequence of candles that breaks through
+
+534
+00:24:46,159 --> 00:24:48,720
+that high, there should be an imbalance
+
+535
+00:24:48,720 --> 00:24:52,480
+that we can utilize to buy from going
+
+536
+00:24:52,480 --> 00:24:54,320
+forward. And that's what we call the
+
+537
+00:24:54,320 --> 00:24:58,279
+market structure shift pattern.
+
+538
+00:24:58,799 --> 00:25:02,240
+So here's the final delivery where again
+
+539
+00:25:02,240 --> 00:25:07,559
+the bar quity above here got showcased.
+
+540
+00:25:07,919 --> 00:25:11,279
+So let's take a look at another chart.
+
+541
+00:25:11,279 --> 00:25:14,480
+As you can see here we are on a another
+
+542
+00:25:14,480 --> 00:25:16,880
+chart for those of you are that are
+
+543
+00:25:16,880 --> 00:25:19,200
+wondering what chart this is. This is
+
+544
+00:25:19,200 --> 00:25:23,679
+the door index chart and then the morphy
+
+545
+00:25:23,679 --> 00:25:26,640
+chart. What we see is the following. We
+
+546
+00:25:26,640 --> 00:25:29,440
+can see that the market consolidated
+
+547
+00:25:29,440 --> 00:25:32,640
+here. It purged sales so liquidity below
+
+548
+00:25:32,640 --> 00:25:36,480
+these lows then reverted higher or it
+
+549
+00:25:36,480 --> 00:25:42,000
+retraced into this CB here. This is a CB
+
+550
+00:25:42,000 --> 00:25:43,919
+because there's a lack of buy side
+
+551
+00:25:43,919 --> 00:25:46,240
+delivery inside of the price range
+
+552
+00:25:46,240 --> 00:25:49,279
+between this low right here to this
+
+553
+00:25:49,279 --> 00:25:52,559
+high. the market retraces and it then
+
+554
+00:25:52,559 --> 00:25:55,600
+begins to fall over begins to expand to
+
+555
+00:25:55,600 --> 00:25:58,640
+the downside.
+
+556
+00:25:58,640 --> 00:26:00,720
+What I want you to understand is that by
+
+557
+00:26:00,720 --> 00:26:02,960
+looking at this chart we can see the
+
+558
+00:26:02,960 --> 00:26:06,159
+following. We can see that by side
+
+559
+00:26:06,159 --> 00:26:10,799
+delivery occurs here or a retracement.
+
+560
+00:26:10,799 --> 00:26:15,520
+But within a lower time frame, we will
+
+561
+00:26:15,520 --> 00:26:17,919
+be able to see that that buy side
+
+562
+00:26:17,919 --> 00:26:20,799
+delivery is the left side of the curve
+
+563
+00:26:20,799 --> 00:26:23,840
+within a market maker sell model.
+
+564
+00:26:23,840 --> 00:26:27,919
+This expansion lag lower from net CB is
+
+565
+00:26:27,919 --> 00:26:31,039
+what we call the right side of the curve
+
+566
+00:26:31,039 --> 00:26:33,360
+or the cells set of the curve within a
+
+567
+00:26:33,360 --> 00:26:36,159
+market maker cell model.
+
+568
+00:26:36,159 --> 00:26:39,679
+And what we see is that if we zoom in
+
+569
+00:26:39,679 --> 00:26:42,000
+onto the weekly chart, we can see that
+
+570
+00:26:42,000 --> 00:26:45,200
+this was the buy side delivery. Boom.
+
+571
+00:26:45,200 --> 00:26:47,679
+Market consolidated a bit and then fell
+
+572
+00:26:47,679 --> 00:26:51,039
+over. [snorts] What we see is that
+
+573
+00:26:51,039 --> 00:26:53,760
+inside of that sellside delivery there
+
+574
+00:26:53,760 --> 00:26:57,679
+are multiple retracements that occur. So
+
+575
+00:26:57,679 --> 00:26:59,919
+you have an expansion leg lower retrace
+
+576
+00:26:59,919 --> 00:27:02,240
+expansion leg lower retrace expansion
+
+577
+00:27:02,240 --> 00:27:04,640
+leg lower.
+
+578
+00:27:04,640 --> 00:27:06,720
+And the reason why I'm sharing this with
+
+579
+00:27:06,720 --> 00:27:08,799
+you is the following.
+
+580
+00:27:08,799 --> 00:27:10,720
+If we think back to what was shared with
+
+581
+00:27:10,720 --> 00:27:14,720
+you and we understand that a
+
+582
+00:27:14,720 --> 00:27:18,400
+retracement on this time frame is the
+
+583
+00:27:18,400 --> 00:27:21,360
+left side of the curve within a lower
+
+584
+00:27:21,360 --> 00:27:24,320
+time frame or fractal marked maker cell
+
+585
+00:27:24,320 --> 00:27:27,120
+model. We already know that if we would
+
+586
+00:27:27,120 --> 00:27:30,480
+zoom in deep enough or low enough on the
+
+587
+00:27:30,480 --> 00:27:34,640
+time frames note this is a weekly chart.
+
+588
+00:27:34,640 --> 00:27:37,840
+we will see sub modals all over the
+
+589
+00:27:37,840 --> 00:27:41,200
+place. So if we know that the order flow
+
+590
+00:27:41,200 --> 00:27:43,919
+on the highest possible time frames has
+
+591
+00:27:43,919 --> 00:27:47,440
+shifted bearishly or has been bearish
+
+592
+00:27:47,440 --> 00:27:50,799
+then what we can see is that if we go
+
+593
+00:27:50,799 --> 00:27:53,600
+into lower time frames can see that from
+
+594
+00:27:53,600 --> 00:27:57,279
+those higher time frame price levels
+
+595
+00:27:57,279 --> 00:28:00,080
+smart money reversals occur breaker
+
+596
+00:28:00,080 --> 00:28:02,080
+block and mitigation block formations
+
+597
+00:28:02,080 --> 00:28:05,679
+occur and from there on reversals occur
+
+598
+00:28:05,679 --> 00:28:08,720
+that gets utilized be before price is
+
+599
+00:28:08,720 --> 00:28:11,679
+allowed to expand higher or lower in
+
+600
+00:28:11,679 --> 00:28:15,279
+this case. If we zoom in on that
+
+601
+00:28:15,279 --> 00:28:18,159
+reversal point above here, we can see
+
+602
+00:28:18,159 --> 00:28:23,200
+the following. We can see that a high
+
+603
+00:28:23,200 --> 00:28:25,600
+gets created here.
+
+604
+00:28:25,600 --> 00:28:27,520
+Low,
+
+605
+00:28:27,520 --> 00:28:30,240
+higher high. The moment that this row
+
+606
+00:28:30,240 --> 00:28:32,399
+gets broken,
+
+607
+00:28:32,399 --> 00:28:35,039
+it's already a sign of oh, it's a change
+
+608
+00:28:35,039 --> 00:28:37,200
+in state of delivery
+
+609
+00:28:37,200 --> 00:28:38,720
+potentially.
+
+610
+00:28:38,720 --> 00:28:41,360
+Why? Because this low formed inside of
+
+611
+00:28:41,360 --> 00:28:43,760
+this CB.
+
+612
+00:28:43,760 --> 00:28:47,600
+But what do we know then?
+
+613
+00:28:47,600 --> 00:28:52,000
+We see that consolidation takes place.
+
+614
+00:28:52,000 --> 00:28:54,000
+Why? Because it was not the right time
+
+615
+00:28:54,000 --> 00:28:56,640
+yet for the market to reverse.
+
+616
+00:28:56,640 --> 00:29:00,559
+So what then occurs is that within this
+
+617
+00:29:00,559 --> 00:29:02,320
+down coast scandal which is a bearish
+
+618
+00:29:02,320 --> 00:29:06,480
+raker here
+
+619
+00:29:06,480 --> 00:29:08,399
+there's another bearish breaker that
+
+620
+00:29:08,399 --> 00:29:10,159
+forms
+
+621
+00:29:10,159 --> 00:29:12,799
+inside that consolidation
+
+622
+00:29:12,799 --> 00:29:15,120
+because what we see is that a high gets
+
+623
+00:29:15,120 --> 00:29:20,720
+engineered here a low and that low gets
+
+624
+00:29:20,720 --> 00:29:23,679
+utilized to then send price higher
+
+625
+00:29:23,679 --> 00:29:27,440
+taking out the buyers equity above Here
+
+626
+00:29:27,440 --> 00:29:29,600
+what then occurs is that displacement
+
+627
+00:29:29,600 --> 00:29:32,399
+occurs below that low below that down
+
+628
+00:29:32,399 --> 00:29:35,440
+close candle. Market has to retrace.
+
+629
+00:29:35,440 --> 00:29:37,760
+Why? Because smart money bought this
+
+630
+00:29:37,760 --> 00:29:40,320
+down close candle and they need to
+
+631
+00:29:40,320 --> 00:29:43,919
+mitigate their losses.
+
+632
+00:29:43,919 --> 00:29:46,159
+So the market gets offered higher
+
+633
+00:29:46,159 --> 00:29:49,039
+retrace boom gets utilized to send price
+
+634
+00:29:49,039 --> 00:29:51,679
+lower. And what I want you to understand
+
+635
+00:29:51,679 --> 00:29:55,200
+again is that within this retracement w
+
+636
+00:29:55,200 --> 00:29:57,679
+higher there's a fractal market make a
+
+637
+00:29:57,679 --> 00:30:00,399
+sell model that formed
+
+638
+00:30:00,399 --> 00:30:03,200
+buy side of the curve
+
+639
+00:30:03,200 --> 00:30:05,520
+into a price level where we can
+
+640
+00:30:05,520 --> 00:30:07,440
+anticipate a smart money reversal to
+
+641
+00:30:07,440 --> 00:30:10,640
+occur from followed by the sell side of
+
+642
+00:30:10,640 --> 00:30:13,799
+the curve.
+
+643
+00:30:14,000 --> 00:30:17,520
+The same occurs here where we see a low
+
+644
+00:30:17,520 --> 00:30:19,120
+form
+
+645
+00:30:19,120 --> 00:30:23,200
+here. Two equal lows. Market retraces
+
+646
+00:30:23,200 --> 00:30:26,080
+into the CB. Institutional order for
+
+647
+00:30:26,080 --> 00:30:28,960
+entry drill takes place. Boom. Price
+
+648
+00:30:28,960 --> 00:30:31,840
+gets sent lower taking out the sell
+
+649
+00:30:31,840 --> 00:30:34,559
+quity below here. And what I want you to
+
+650
+00:30:34,559 --> 00:30:37,360
+understand is that within a lower time
+
+651
+00:30:37,360 --> 00:30:40,080
+frame, a market maker sell model is
+
+652
+00:30:40,080 --> 00:30:42,399
+present here. Again,
+
+653
+00:30:42,399 --> 00:30:45,679
+buy side of the curve, sell side of the
+
+654
+00:30:45,679 --> 00:30:47,520
+curve.
+
+655
+00:30:47,520 --> 00:30:53,919
+It happens in every single market stage.
+
+656
+00:30:53,919 --> 00:30:57,120
+All you need to do is go into low enough
+
+657
+00:30:57,120 --> 00:30:59,120
+time frames and you will see the market
+
+658
+00:30:59,120 --> 00:31:02,480
+make a sell models occur. It's simple as
+
+659
+00:31:02,480 --> 00:31:04,159
+that.
+
+660
+00:31:04,159 --> 00:31:06,559
+So, let's now take a look at time frame
+
+661
+00:31:06,559 --> 00:31:09,039
+synchronization.
+
+662
+00:31:09,039 --> 00:31:10,799
+Before we can use time frame
+
+663
+00:31:10,799 --> 00:31:13,200
+synchronization to determine the drawing
+
+664
+00:31:13,200 --> 00:31:16,159
+liquidity, we need to first know how to
+
+665
+00:31:16,159 --> 00:31:18,799
+spot institutional order flow. It is
+
+666
+00:31:18,799 --> 00:31:21,039
+crucial that you understand this because
+
+667
+00:31:21,039 --> 00:31:22,399
+without an understanding of
+
+668
+00:31:22,399 --> 00:31:24,640
+institutional order flow and or
+
+669
+00:31:24,640 --> 00:31:27,279
+narrative, you will get caught up in
+
+670
+00:31:27,279 --> 00:31:29,360
+chasing price patterns for the sake of
+
+671
+00:31:29,360 --> 00:31:31,840
+chasing price patterns.
+
+672
+00:31:31,840 --> 00:31:34,480
+It will make you just a new retail miner
+
+673
+00:31:34,480 --> 00:31:36,720
+trader. It would just make you a bull
+
+674
+00:31:36,720 --> 00:31:40,159
+flag or whatever flag or whatever animal
+
+675
+00:31:40,159 --> 00:31:44,159
+pattern you might use trader.
+
+676
+00:31:44,159 --> 00:31:46,000
+That doesn't matter. It doesn't matter
+
+677
+00:31:46,000 --> 00:31:48,960
+that the pattern occurs. What occur what
+
+678
+00:31:48,960 --> 00:31:51,679
+matters is that the pattern occurs at a
+
+679
+00:31:51,679 --> 00:31:55,200
+very specific point of interest at the
+
+680
+00:31:55,200 --> 00:31:58,720
+right point in time during a time of
+
+681
+00:31:58,720 --> 00:32:00,720
+interest.
+
+682
+00:32:00,720 --> 00:32:04,279
+That's what matters.
+
+683
+00:32:05,039 --> 00:32:07,120
+So how do we determine order flow and
+
+684
+00:32:07,120 --> 00:32:09,600
+narrative really?
+
+685
+00:32:09,600 --> 00:32:11,679
+First of all, we can look at the news
+
+686
+00:32:11,679 --> 00:32:14,480
+and the general market sentiment. We
+
+687
+00:32:14,480 --> 00:32:17,919
+know that when markets are going higher
+
+688
+00:32:17,919 --> 00:32:20,799
+and when the news is becoming very
+
+689
+00:32:20,799 --> 00:32:24,080
+bullish, euphoric so to say, we should
+
+690
+00:32:24,080 --> 00:32:26,159
+be cautious because we know that that
+
+691
+00:32:26,159 --> 00:32:28,799
+you news gets utilized or that leg
+
+692
+00:32:28,799 --> 00:32:31,279
+higher gets utilized for smart money to
+
+693
+00:32:31,279 --> 00:32:33,919
+over open short positions against to
+
+694
+00:32:33,919 --> 00:32:36,159
+sell against.
+
+695
+00:32:36,159 --> 00:32:38,480
+So when the news turns bullish and price
+
+696
+00:32:38,480 --> 00:32:42,240
+is near or at premium race, premium race
+
+697
+00:32:42,240 --> 00:32:45,760
+being premium breakers, premium
+
+698
+00:32:45,760 --> 00:32:47,200
+mitigation blocks, premium
+
+699
+00:32:47,200 --> 00:32:50,000
+inefficiencies, premium balance price
+
+700
+00:32:50,000 --> 00:32:52,480
+ranges, premium volume and balance, etc.
+
+701
+00:32:52,480 --> 00:32:55,360
+Premium liquidity pools. We should be
+
+702
+00:32:55,360 --> 00:32:59,519
+warned because we know that they use
+
+703
+00:32:59,519 --> 00:33:03,840
+that news for manipulation purposes.
+
+704
+00:33:03,840 --> 00:33:06,240
+When the news turns bearish and price is
+
+705
+00:33:06,240 --> 00:33:08,799
+near or at discounter race, we should
+
+706
+00:33:08,799 --> 00:33:11,600
+also be warned. Discount arrays coming
+
+707
+00:33:11,600 --> 00:33:14,000
+in the form of for example discount
+
+708
+00:33:14,000 --> 00:33:16,480
+balance price ranges, discount breakers,
+
+709
+00:33:16,480 --> 00:33:18,880
+discount mitigation blocks, discount
+
+710
+00:33:18,880 --> 00:33:22,159
+imbalances, bcies to be precise
+
+711
+00:33:22,159 --> 00:33:24,960
+and we know that they utilize that news
+
+712
+00:33:24,960 --> 00:33:27,919
+for manipulation purposes again. So when
+
+713
+00:33:27,919 --> 00:33:30,159
+the markets are dropping, we want to be
+
+714
+00:33:30,159 --> 00:33:33,279
+looking for signs to justify looking for
+
+715
+00:33:33,279 --> 00:33:35,919
+buy signals if the higher time frame
+
+716
+00:33:35,919 --> 00:33:39,559
+order is bullish.
+
+717
+00:33:41,039 --> 00:33:42,640
+So let's take a look at the same
+
+718
+00:33:42,640 --> 00:33:44,799
+schematic again, but let's now add
+
+719
+00:33:44,799 --> 00:33:47,519
+another variable to the sequence. The
+
+720
+00:33:47,519 --> 00:33:49,279
+variable that we've now added is the
+
+721
+00:33:49,279 --> 00:33:53,679
+following news. As we can see during the
+
+722
+00:33:53,679 --> 00:33:56,159
+sell side of the curve, news gets
+
+723
+00:33:56,159 --> 00:34:00,000
+released. This news get utilized to send
+
+724
+00:34:00,000 --> 00:34:03,679
+price lower into our point of interest
+
+725
+00:34:03,679 --> 00:34:06,880
+during our time of interest. This news
+
+726
+00:34:06,880 --> 00:34:09,520
+gets utilized for the final repricing
+
+727
+00:34:09,520 --> 00:34:12,560
+lower before the real move is allowed to
+
+728
+00:34:12,560 --> 00:34:15,200
+occur. And that's something that a lot
+
+729
+00:34:15,200 --> 00:34:18,639
+of people seem to
+
+730
+00:34:18,639 --> 00:34:22,079
+not get. Many people that have been
+
+731
+00:34:22,079 --> 00:34:25,599
+trading and they have been investing,
+
+732
+00:34:25,599 --> 00:34:27,040
+they have been active in the stock
+
+733
+00:34:27,040 --> 00:34:31,679
+market etc. We ask ask them the question
+
+734
+00:34:31,679 --> 00:34:35,119
+what usually happens when positive news
+
+735
+00:34:35,119 --> 00:34:37,040
+comes out.
+
+736
+00:34:37,040 --> 00:34:40,399
+What follows? Well, usually they say the
+
+737
+00:34:40,399 --> 00:34:43,679
+price begins to start dropping.
+
+738
+00:34:43,679 --> 00:34:46,879
+So what happens when bad news comes out?
+
+739
+00:34:46,879 --> 00:34:49,919
+Well, usually the price begins to start
+
+740
+00:34:49,919 --> 00:34:53,760
+rising after a period of time.
+
+741
+00:34:53,760 --> 00:34:56,960
+So that means that initially there can
+
+742
+00:34:56,960 --> 00:35:00,960
+be if the news is bearish a lag lower.
+
+743
+00:35:00,960 --> 00:35:05,920
+But that leg lower follows
+
+744
+00:35:05,920 --> 00:35:10,720
+that higher time frame order flow into
+
+745
+00:35:10,720 --> 00:35:12,800
+that price level that we've been waiting
+
+746
+00:35:12,800 --> 00:35:16,160
+for. And from there on a buy program
+
+747
+00:35:16,160 --> 00:35:19,440
+unfolds, sending price higher. And it's
+
+748
+00:35:19,440 --> 00:35:22,160
+funny to realize that because then it
+
+749
+00:35:22,160 --> 00:35:24,320
+makes sense how the whole smart money
+
+750
+00:35:24,320 --> 00:35:27,520
+paradigm sets you free from all retail
+
+751
+00:35:27,520 --> 00:35:30,240
+minded traders their beliefs because
+
+752
+00:35:30,240 --> 00:35:33,040
+they look after the fact why something
+
+753
+00:35:33,040 --> 00:35:35,920
+has happened. We look on the right side
+
+754
+00:35:35,920 --> 00:35:38,560
+of the charts that blank area that no
+
+755
+00:35:38,560 --> 00:35:41,920
+one has ever seen or touched. That's our
+
+756
+00:35:41,920 --> 00:35:45,839
+goal as smart money-minded traders.
+
+757
+00:35:45,839 --> 00:35:49,200
+If we take a look at the mark maker cell
+
+758
+00:35:49,200 --> 00:35:51,839
+model schematic that I've been utilizing
+
+759
+00:35:51,839 --> 00:35:55,760
+with you so far, we can see that there's
+
+760
+00:35:55,760 --> 00:35:59,760
+a lag higher and near the end of that
+
+761
+00:35:59,760 --> 00:36:03,040
+lag near or the reaching of a point of
+
+762
+00:36:03,040 --> 00:36:06,640
+interest, news gets released during a
+
+763
+00:36:06,640 --> 00:36:11,440
+time of interest that sends price higher
+
+764
+00:36:11,440 --> 00:36:13,599
+into that price level that we've been
+
+765
+00:36:13,599 --> 00:36:17,880
+anticipating and waiting. waiting for
+
+766
+00:36:20,560 --> 00:36:23,680
+and from there on a sale program begins
+
+767
+00:36:23,680 --> 00:36:26,880
+and price is distributed lower. So
+
+768
+00:36:26,880 --> 00:36:30,240
+again, the function of the news was to
+
+769
+00:36:30,240 --> 00:36:34,320
+send price higher once more, trap retail
+
+770
+00:36:34,320 --> 00:36:36,880
+mined buyers into believing that the
+
+771
+00:36:36,880 --> 00:36:39,599
+markets were going to continue to rise.
+
+772
+00:36:39,599 --> 00:36:42,000
+Boom. Lower time frame break or
+
+773
+00:36:42,000 --> 00:36:44,400
+mitigation block formation
+
+774
+00:36:44,400 --> 00:36:46,880
+during the right time. And there it
+
+775
+00:36:46,880 --> 00:36:51,119
+goes. Smart money universal confirmed.
+
+776
+00:36:51,119 --> 00:36:54,000
+And here's an example of that. As we can
+
+777
+00:36:54,000 --> 00:36:57,200
+see this is an article of Ruters or
+
+778
+00:36:57,200 --> 00:37:00,800
+Ruters however you pronounce it and what
+
+779
+00:37:00,800 --> 00:37:04,560
+we can see that on the September 20th
+
+780
+00:37:04,560 --> 00:37:07,920
+2023 they wrote an article saying the
+
+781
+00:37:07,920 --> 00:37:10,560
+door index on the verge of forming a
+
+782
+00:37:10,560 --> 00:37:13,599
+bullish golden cross the bank of America
+
+783
+00:37:13,599 --> 00:37:17,200
+says so the bank of America is a pretty
+
+784
+00:37:17,200 --> 00:37:20,000
+substantial bank within America and they
+
+785
+00:37:20,000 --> 00:37:23,680
+said that the door index was likely to
+
+786
+00:37:23,680 --> 00:37:27,985
+form a very bullish retail minded
+
+787
+00:37:27,985 --> 00:37:31,119
+[snorts] pattern so to say. If we take a
+
+788
+00:37:31,119 --> 00:37:34,480
+look at the door chart in a bit and see
+
+789
+00:37:34,480 --> 00:37:37,760
+when this news article was released
+
+790
+00:37:37,760 --> 00:37:41,119
+relative to where door was at and we
+
+791
+00:37:41,119 --> 00:37:43,119
+look at this from the perspective that
+
+792
+00:37:43,119 --> 00:37:45,520
+I'm teaching you to look at the markets
+
+793
+00:37:45,520 --> 00:37:50,000
+from a light bulb moment should go off
+
+794
+00:37:50,000 --> 00:37:54,079
+at September 20th. that article came out
+
+795
+00:37:54,079 --> 00:37:55,920
+from muttors.
+
+796
+00:37:55,920 --> 00:37:59,440
+It was inside of this candle here on
+
+797
+00:37:59,440 --> 00:38:02,160
+this day that that article came out.
+
+798
+00:38:02,160 --> 00:38:05,280
+Notice that afterwards
+
+799
+00:38:05,280 --> 00:38:07,359
+there were only
+
+800
+00:38:07,359 --> 00:38:11,520
+about 10 candles that were still inside
+
+801
+00:38:11,520 --> 00:38:13,680
+of an uptrend.
+
+802
+00:38:13,680 --> 00:38:17,680
+And from there on a monthly CB gets
+
+803
+00:38:17,680 --> 00:38:21,599
+reached that CB that we discussed. And
+
+804
+00:38:21,599 --> 00:38:24,240
+from there on the sell side of the curve
+
+805
+00:38:24,240 --> 00:38:27,119
+unfolds. And what I'm trying to prove to
+
+806
+00:38:27,119 --> 00:38:29,599
+you here is the following. The moment
+
+807
+00:38:29,599 --> 00:38:35,760
+that so to say legitimate sources or
+
+808
+00:38:35,760 --> 00:38:40,160
+reliable sources or governments come out
+
+809
+00:38:40,160 --> 00:38:43,200
+and they say something
+
+810
+00:38:43,200 --> 00:38:45,839
+that is
+
+811
+00:38:45,839 --> 00:38:48,480
+against our higher time frame idea of
+
+812
+00:38:48,480 --> 00:38:51,359
+what should occur. It's the best
+
+813
+00:38:51,359 --> 00:38:53,920
+confirmation tool that we can utilize
+
+814
+00:38:53,920 --> 00:38:55,760
+because we know that they manipulate
+
+815
+00:38:55,760 --> 00:38:58,000
+these markets and they utilize the news
+
+816
+00:38:58,000 --> 00:39:02,000
+for repricing purposes. So therefore, I
+
+817
+00:39:02,000 --> 00:39:04,560
+suggest you to just go into your own
+
+818
+00:39:04,560 --> 00:39:07,359
+charts and see when certain things were
+
+819
+00:39:07,359 --> 00:39:11,040
+set and what was followed. Because if we
+
+820
+00:39:11,040 --> 00:39:15,680
+think about what occurred in 2020 when
+
+821
+00:39:15,680 --> 00:39:19,359
+the C virus came out, I'm not going to
+
+822
+00:39:19,359 --> 00:39:21,200
+say that out loud because then this
+
+823
+00:39:21,200 --> 00:39:24,400
+mentorship platform might be
+
+824
+00:39:24,400 --> 00:39:25,839
+shadowbanned or something like that. I'm
+
+825
+00:39:25,839 --> 00:39:27,520
+not too worried to be fair because it's
+
+826
+00:39:27,520 --> 00:39:29,359
+our own platform etc. We're not
+
+827
+00:39:29,359 --> 00:39:31,920
+depending on any sources. But still, I'm
+
+828
+00:39:31,920 --> 00:39:34,160
+being careful with uh saying that
+
+829
+00:39:34,160 --> 00:39:36,079
+because we know how it goes on the
+
+830
+00:39:36,079 --> 00:39:38,000
+internet nowadays.
+
+831
+00:39:38,000 --> 00:39:41,599
+Because that seafirus came out, we saw
+
+832
+00:39:41,599 --> 00:39:43,760
+the markets drop for a few months. There
+
+833
+00:39:43,760 --> 00:39:45,680
+was panic there. People were like, "Huh,
+
+834
+00:39:45,680 --> 00:39:48,160
+what's happening?" And blah blah blah
+
+835
+00:39:48,160 --> 00:39:50,800
+all that stuff. However, what followed
+
+836
+00:39:50,800 --> 00:39:53,359
+was one of the most explosive bull
+
+837
+00:39:53,359 --> 00:39:56,960
+markets or higher repricing events that
+
+838
+00:39:56,960 --> 00:40:00,079
+occurred in the past decades.
+
+839
+00:40:00,079 --> 00:40:02,960
+So what we can take away from that again
+
+840
+00:40:02,960 --> 00:40:05,520
+is that the news gets utilized for
+
+841
+00:40:05,520 --> 00:40:09,599
+repricing purposes and therefore we can
+
+842
+00:40:09,599 --> 00:40:12,000
+anticipate news as well to come by
+
+843
+00:40:12,000 --> 00:40:14,640
+simply looking at the charts. what
+
+844
+00:40:14,640 --> 00:40:18,320
+happens is already priced in and the
+
+845
+00:40:18,320 --> 00:40:21,119
+news comes after the fact and I'll let
+
+846
+00:40:21,119 --> 00:40:23,040
+you think about what that really means
+
+847
+00:40:23,040 --> 00:40:25,440
+about how controlled and engineered the
+
+848
+00:40:25,440 --> 00:40:28,400
+world really is. Secondly, to spot
+
+849
+00:40:28,400 --> 00:40:30,480
+institutional order flow, we will be
+
+850
+00:40:30,480 --> 00:40:32,800
+looking at the relationship of the PD
+
+851
+00:40:32,800 --> 00:40:35,520
+arrays that get created and act as
+
+852
+00:40:35,520 --> 00:40:41,359
+support or resistance or fail to do so.
+
+853
+00:40:41,359 --> 00:40:43,839
+Within bullish order row, our eye is
+
+854
+00:40:43,839 --> 00:40:47,839
+drawn to a blue shaded box here on the
+
+855
+00:40:47,839 --> 00:40:50,240
+left side of the curve on the sell of
+
+856
+00:40:50,240 --> 00:40:53,040
+the curve. Inside of that blue shaded
+
+857
+00:40:53,040 --> 00:40:56,079
+box are inefficiencies, CBS to be
+
+858
+00:40:56,079 --> 00:40:58,720
+precise.
+
+859
+00:40:58,720 --> 00:41:00,960
+The market reprices into our point of
+
+860
+00:41:00,960 --> 00:41:03,359
+interest into our price level during our
+
+861
+00:41:03,359 --> 00:41:06,800
+time of interest. Boom. Market responds
+
+862
+00:41:06,800 --> 00:41:10,560
+to the upside. And because these CBS are
+
+863
+00:41:10,560 --> 00:41:13,520
+failing to act as resistance on price,
+
+864
+00:41:13,520 --> 00:41:15,599
+meaning the market doesn't retrace into
+
+865
+00:41:15,599 --> 00:41:18,720
+that CB and then continues lower because
+
+866
+00:41:18,720 --> 00:41:21,920
+it fails to occur because those CBS
+
+867
+00:41:21,920 --> 00:41:24,880
+fails fail to act as resistance on
+
+868
+00:41:24,880 --> 00:41:28,480
+price. It's a sign to us that a change
+
+869
+00:41:28,480 --> 00:41:30,880
+in the state of delivery is occurring or
+
+870
+00:41:30,880 --> 00:41:34,960
+has occured. Because if we take a look
+
+871
+00:41:34,960 --> 00:41:37,440
+at or if we think back to the example
+
+872
+00:41:37,440 --> 00:41:39,920
+that was shared prior with you with
+
+873
+00:41:39,920 --> 00:41:41,920
+regards to the market make a buy model
+
+874
+00:41:41,920 --> 00:41:44,319
+on NASDAQ.
+
+875
+00:41:44,319 --> 00:41:47,920
+And we think back to that CB that got
+
+876
+00:41:47,920 --> 00:41:50,240
+created. Then a high formed inside of
+
+877
+00:41:50,240 --> 00:41:54,560
+that CB. Market was sent lower. After
+
+878
+00:41:54,560 --> 00:41:56,079
+reaching our point of interest, the
+
+879
+00:41:56,079 --> 00:41:58,319
+market traded above that CB. And now the
+
+880
+00:41:58,319 --> 00:42:00,800
+CB began to act as support on price
+
+881
+00:42:00,800 --> 00:42:02,800
+moving forward.
+
+882
+00:42:02,800 --> 00:42:04,800
+The reason why that's important to note
+
+883
+00:42:04,800 --> 00:42:06,480
+is because if the market would be
+
+884
+00:42:06,480 --> 00:42:09,280
+bearish that CB would not get broken. It
+
+885
+00:42:09,280 --> 00:42:11,760
+would not get violated. So if it does
+
+886
+00:42:11,760 --> 00:42:15,839
+get broken as we can see occure then we
+
+887
+00:42:15,839 --> 00:42:18,400
+can say okay now buy side is likely to
+
+888
+00:42:18,400 --> 00:42:21,040
+be the draw next
+
+889
+00:42:21,040 --> 00:42:24,000
+but only if our point of interest has
+
+890
+00:42:24,000 --> 00:42:26,560
+been reached during a time of interest
+
+891
+00:42:26,560 --> 00:42:28,800
+and we see the confirmation size that we
+
+892
+00:42:28,800 --> 00:42:32,240
+will be looking for.
+
+893
+00:42:32,240 --> 00:42:35,040
+And here's another example. What we can
+
+894
+00:42:35,040 --> 00:42:37,440
+see is that there's a CB on the left
+
+895
+00:42:37,440 --> 00:42:40,160
+side of the curve that got created here.
+
+896
+00:42:40,160 --> 00:42:43,520
+A high formed inside of that CB. This is
+
+897
+00:42:43,520 --> 00:42:47,280
+that same price example. Again, by the
+
+898
+00:42:47,280 --> 00:42:49,920
+way, but annotated a bit differently.
+
+899
+00:42:49,920 --> 00:42:52,079
+What we see is that that high gets
+
+900
+00:42:52,079 --> 00:42:55,040
+created inside of that CB. price gets
+
+901
+00:42:55,040 --> 00:42:57,920
+sent lower afterwards, purchasing the
+
+902
+00:42:57,920 --> 00:43:00,319
+low that was utilized to even create the
+
+903
+00:43:00,319 --> 00:43:03,119
+high in the first place. Then the market
+
+904
+00:43:03,119 --> 00:43:06,079
+revers and from there on a buy program
+
+905
+00:43:06,079 --> 00:43:08,400
+begins. But what confirms the buy
+
+906
+00:43:08,400 --> 00:43:12,160
+program? Well, if we take a look at this
+
+907
+00:43:12,160 --> 00:43:16,480
+price action and we see this CB, this is
+
+908
+00:43:16,480 --> 00:43:19,280
+the most significant CB inside of the
+
+909
+00:43:19,280 --> 00:43:22,079
+final leg lower to my eye because this
+
+910
+00:43:22,079 --> 00:43:24,800
+high formed inside of it. So, the moment
+
+911
+00:43:24,800 --> 00:43:27,440
+that price breaks above that high, I
+
+912
+00:43:27,440 --> 00:43:29,920
+want to see the candle of that high be
+
+913
+00:43:29,920 --> 00:43:33,040
+utilized as support moving forward. And
+
+914
+00:43:33,040 --> 00:43:36,319
+the fact that price broke above this CB
+
+915
+00:43:36,319 --> 00:43:38,720
+signals to me, okay, there's a
+
+916
+00:43:38,720 --> 00:43:40,560
+willingness for the market to now move
+
+917
+00:43:40,560 --> 00:43:42,800
+higher. And if we take a look at all of
+
+918
+00:43:42,800 --> 00:43:46,880
+the CBS that followed afterwards, or I
+
+919
+00:43:46,880 --> 00:43:49,839
+mean the CBS that got broken afterwards,
+
+920
+00:43:49,839 --> 00:43:53,119
+we can see a CB here fails to act as
+
+921
+00:43:53,119 --> 00:43:56,319
+resist resistance on price. Price breaks
+
+922
+00:43:56,319 --> 00:43:58,720
+through it. Boom. Begins to act as
+
+923
+00:43:58,720 --> 00:44:02,800
+support on price. Next CB up here. Price
+
+924
+00:44:02,800 --> 00:44:05,200
+breaks through it
+
+925
+00:44:05,200 --> 00:44:08,079
+here. Boom. CB begins to act as support
+
+926
+00:44:08,079 --> 00:44:12,000
+on price. Next CB here.
+
+927
+00:44:12,000 --> 00:44:14,319
+Price spends a bit of time in it but
+
+928
+00:44:14,319 --> 00:44:16,640
+eventually breaks through it. And then
+
+929
+00:44:16,640 --> 00:44:18,640
+that CB begins to act as support on
+
+930
+00:44:18,640 --> 00:44:21,599
+price. So what I'm showcasing to you is
+
+931
+00:44:21,599 --> 00:44:23,440
+that we need to look at the left side of
+
+932
+00:44:23,440 --> 00:44:26,160
+the curve in order to determine how the
+
+933
+00:44:26,160 --> 00:44:28,480
+right side of the curve is likely to
+
+934
+00:44:28,480 --> 00:44:32,000
+deliver. I will go more on depth in this
+
+935
+00:44:32,000 --> 00:44:34,079
+later because we will specifically look
+
+936
+00:44:34,079 --> 00:44:35,920
+at the left side of the curve to also
+
+937
+00:44:35,920 --> 00:44:38,800
+justify entries and trade management.
+
+938
+00:44:38,800 --> 00:44:40,800
+However, for now, it's important to note
+
+939
+00:44:40,800 --> 00:44:42,720
+that the moment that the imbalances on
+
+940
+00:44:42,720 --> 00:44:45,359
+the left side of the curve begin to fail
+
+941
+00:44:45,359 --> 00:44:47,920
+to act as resistance from price, we need
+
+942
+00:44:47,920 --> 00:44:50,800
+to be warned and we need to anticipate
+
+943
+00:44:50,800 --> 00:44:54,960
+higher prices to occur next.
+
+944
+00:44:54,960 --> 00:44:58,079
+So if we're to taking a look at bearish
+
+945
+00:44:58,079 --> 00:45:00,079
+orderflow or the market make a sell
+
+946
+00:45:00,079 --> 00:45:04,000
+model, our eye is drawn to pieces that
+
+947
+00:45:04,000 --> 00:45:06,960
+form inside of that final PL final leg
+
+948
+00:45:06,960 --> 00:45:09,440
+higher targeting
+
+949
+00:45:09,440 --> 00:45:12,800
+or price level or point of interest. The
+
+950
+00:45:12,800 --> 00:45:15,520
+moment that those imbalances get broken,
+
+951
+00:45:15,520 --> 00:45:18,480
+get violated, we will be looking for a
+
+952
+00:45:18,480 --> 00:45:20,640
+change in the state of delivery to have
+
+953
+00:45:20,640 --> 00:45:23,280
+occurred and therefore sell side
+
+954
+00:45:23,280 --> 00:45:25,920
+delivery is likely to be next because if
+
+955
+00:45:25,920 --> 00:45:28,079
+the market was going to continue higher,
+
+956
+00:45:28,079 --> 00:45:30,800
+it would retrace into those BCs and then
+
+957
+00:45:30,800 --> 00:45:34,520
+continue higher.
+
+958
+00:45:34,640 --> 00:45:37,040
+Here we are again on the dollar chart
+
+959
+00:45:37,040 --> 00:45:38,480
+and what I've done is that I've
+
+960
+00:45:38,480 --> 00:45:41,200
+annotated all the BCs and extended them
+
+961
+00:45:41,200 --> 00:45:43,839
+to the right. [snorts] All the BCes that
+
+962
+00:45:43,839 --> 00:45:46,800
+are significant to my eye
+
+963
+00:45:46,800 --> 00:45:50,880
+and that are easily spotted by you. What
+
+964
+00:45:50,880 --> 00:45:53,040
+we can see is that the highest BC here
+
+965
+00:45:53,040 --> 00:45:55,280
+got broken through. And notice that all
+
+966
+00:45:55,280 --> 00:45:57,520
+the bodies closed inside their price
+
+967
+00:45:57,520 --> 00:46:00,079
+range. There were a few wicks above it,
+
+968
+00:46:00,079 --> 00:46:02,000
+but the wigs do the damage and the
+
+969
+00:46:02,000 --> 00:46:04,960
+bodies tell the story.
+
+970
+00:46:04,960 --> 00:46:08,480
+What we then see is that this BC is also
+
+971
+00:46:08,480 --> 00:46:11,920
+relevant. Why this BC specifically is
+
+972
+00:46:11,920 --> 00:46:14,480
+because we can see that a real
+
+973
+00:46:14,480 --> 00:46:17,119
+significant row formed inside of that.
+
+974
+00:46:17,119 --> 00:46:22,520
+Same can be said about this BC here.
+
+975
+00:46:22,640 --> 00:46:26,160
+Next BC is here.
+
+976
+00:46:26,160 --> 00:46:30,079
+And notice how price is first finding
+
+977
+00:46:30,079 --> 00:46:35,040
+support in or at those VCs, retrace,
+
+978
+00:46:35,040 --> 00:46:38,480
+boom, gets broken, gets broken.
+
+979
+00:46:38,480 --> 00:46:42,400
+This BC again market trades into it but
+
+980
+00:46:42,400 --> 00:46:45,839
+completely overshoots it. Market trades
+
+981
+00:46:45,839 --> 00:46:50,640
+into a lower BC as well. This is where
+
+982
+00:46:50,640 --> 00:46:52,880
+short-term low gets created. Market
+
+983
+00:46:52,880 --> 00:46:55,440
+retraces. Look at the bodies closing
+
+984
+00:46:55,440 --> 00:46:58,640
+below 50% of that invers inverted fair
+
+985
+00:46:58,640 --> 00:47:01,920
+failure gap. Boom. Sends lower. And the
+
+986
+00:47:01,920 --> 00:47:03,839
+reason why I'm showcasing this to you is
+
+987
+00:47:03,839 --> 00:47:06,079
+because of the following. I want you to
+
+988
+00:47:06,079 --> 00:47:08,800
+see how price is moving through those
+
+989
+00:47:08,800 --> 00:47:10,960
+imbalances on the left side of the curve
+
+990
+00:47:10,960 --> 00:47:13,359
+and how it's referring to those
+
+991
+00:47:13,359 --> 00:47:15,119
+imbalances on the right side of the
+
+992
+00:47:15,119 --> 00:47:16,720
+curve.
+
+993
+00:47:16,720 --> 00:47:18,960
+This is what we mean when we say that
+
+994
+00:47:18,960 --> 00:47:21,040
+the left side of the curve influences
+
+995
+00:47:21,040 --> 00:47:24,400
+the right side of the curve.
+
+996
+00:47:24,400 --> 00:47:26,160
+And this is how we can gouge
+
+997
+00:47:26,160 --> 00:47:29,520
+institutional orderflow.
+
+998
+00:47:29,520 --> 00:47:32,560
+So we have come to the end of the order
+
+999
+00:47:32,560 --> 00:47:34,960
+flow lecture. I want to give you some
+
+1000
+00:47:34,960 --> 00:47:37,760
+homework. I want you to go into your own
+
+1001
+00:47:37,760 --> 00:47:40,800
+charts and study all of the times price
+
+1002
+00:47:40,800 --> 00:47:44,400
+reached a POI that you deemed to be
+
+1003
+00:47:44,400 --> 00:47:48,160
+relevant and PD race began to fail to
+
+1004
+00:47:48,160 --> 00:47:51,359
+act as resistance or support on price.
+
+1005
+00:47:51,359 --> 00:47:53,359
+If you are looking at market maker buy
+
+1006
+00:47:53,359 --> 00:47:55,680
+models, your eye should be drawn to the
+
+1007
+00:47:55,680 --> 00:47:58,160
+CBS on the left side of the curve to see
+
+1008
+00:47:58,160 --> 00:47:59,680
+whether or not they're acting as
+
+1009
+00:47:59,680 --> 00:48:02,319
+resistance on price going forward. If
+
+1010
+00:48:02,319 --> 00:48:04,319
+you're studying marked make cell models,
+
+1011
+00:48:04,319 --> 00:48:07,359
+your eye should be drawn to the BCS that
+
+1012
+00:48:07,359 --> 00:48:09,920
+form inside of the left side of the
+
+1013
+00:48:09,920 --> 00:48:13,920
+curve and their unwillingness to be
+
+1014
+00:48:13,920 --> 00:48:16,560
+utilized as support before being sent
+
+1015
+00:48:16,560 --> 00:48:19,560
+higher.
+
+1016
+00:48:20,960 --> 00:48:23,760
+You should study at what time or what
+
+1017
+00:48:23,760 --> 00:48:27,119
+time interval this reversal period
+
+1018
+00:48:27,119 --> 00:48:30,079
+occurs in which the imbalances begin to
+
+1019
+00:48:30,079 --> 00:48:32,400
+fail to act as support or resistance on
+
+1020
+00:48:32,400 --> 00:48:34,400
+price and the market begins to show
+
+1021
+00:48:34,400 --> 00:48:37,280
+signs of reversing. I want you to
+
+1022
+00:48:37,280 --> 00:48:40,319
+collect at least 30 plus charts that
+
+1023
+00:48:40,319 --> 00:48:43,200
+have been annotated in depth before
+
+1024
+00:48:43,200 --> 00:48:46,000
+watching the next lecture of the model
+
+1025
+00:48:46,000 --> 00:48:49,000
+series.
+
+1026
+00:48:50,559 --> 00:48:53,440
+The next lecture will be about point of
+
+1027
+00:48:53,440 --> 00:48:54,960
+interests.
+
+1028
+00:48:54,960 --> 00:48:57,680
+We will create this mechanical rulebased
+
+1029
+00:48:57,680 --> 00:49:01,359
+model step by step. I want to thank you
+
+1030
+00:49:01,359 --> 00:49:04,000
+for watching this lecture. Be safe and I
+
+1031
+00:49:04,000 --> 00:49:06,079
+look forward to welcoming you within the
+
+1032
+00:49:06,079 --> 00:49:08,559
+next one

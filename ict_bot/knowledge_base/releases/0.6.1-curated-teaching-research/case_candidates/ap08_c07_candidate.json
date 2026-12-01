@@ -1,0 +1,228 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP08-C07-NOCHART-20261030",
+  "title": "Double SMT是大结构内较小关系的偏好，不能升级所有方案恰好两个的硬条件",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP08-C07",
+  "source_case_sha256": "44cfa6944f6e4c88c194f1cf157a8d2df4cea102726dba9e3f854084efee532b",
+  "source_family": "AP08-double-smt-slide",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP08-K14"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP08-K02",
+    "AP07-K02"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP07-K02",
+    "AP08-K02",
+    "AP08-K14"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP07-K02": "a6054d9d83560d40c87c3f402de514cf9fc699ce26c9fda3d60b21f017356c9f",
+    "AP08-K02": "ffb9dedf65ffe3aa2e32e3170ead89ac4058aba6329b4ca33ba3c0dcc8825953",
+    "AP08-K14": "d8bdcfb08b15a320201398a9839969000ed1aab5a7264d3f9f2a9b2941385624"
+  },
+  "source_review": {
+    "video_id": "AP08-VIDEO-LOCAL",
+    "video_sha256": "66ecb809279e719f4f0d26ddc8aa91eaf653c53ebb662dd3827bb0e0a54fb791",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP08-SUB-ZH",
+    "subtitle_source_sha256": "ead46e405ea6e88416e187e078edc9bb6f3938abef209cf178ab9c1bbf93d245",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap08/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap08/transcript_index.jsonl",
+    "subtitle_index_sha256": "a2557555f0c23aa06acc95a92643f48a063b901b1f134d599a7581601b7b2395",
+    "subtitle_cue_range": [
+      246,
+      276
+    ],
+    "subtitle_cues_read": 31,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP08-T0246",
+      "AP08-T0247",
+      "AP08-T0248",
+      "AP08-T0249",
+      "AP08-T0253",
+      "AP08-T0254",
+      "AP08-T0256",
+      "AP08-T0259",
+      "AP08-T0260",
+      "AP08-T0261",
+      "AP08-T0262",
+      "AP08-T0264",
+      "AP08-T0270",
+      "AP08-T0271",
+      "AP08-T0273",
+      "AP08-T0274",
+      "AP08-T0276"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP08-F0740",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap08/frames/f0740.jpg",
+        "sha256": "c38ce49aa5e4e9cd1dfcbfca124324c055888e22241f467e6b852bac4ba78b13",
+        "video_time_ms": 740006,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AP08-F0790",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap08/frames/f0790.jpg",
+        "sha256": "c7132ab43cf95e3c35716df0010ac6fae358e1d1178aec49ca7da49f60c0d9e0",
+        "video_time_ms": 790023,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP08 all 297 translated cues, all 15 current effective unit bodies/conditions/limits/misuse and six audits; viewed nine original frames of the six new cases. Published C03 context retained but its frames not newly reviewed in this round. No original audio/continuous video or prior correction-evidence recertification."
+  },
+  "context_and_object_identity": [
+    "740/790秒同一大低点圈及内部小低点放大折线，未给真实交易数据或统一周期配比。"
+  ],
+  "observed_source_sequence": [
+    "大周期一方更高低另一方更低低",
+    "圈出LTF MMBM底部",
+    "再见较小SMT，被作者称Double SMT"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        246,
+        276
+      ],
+      "claim": "作者喜欢时段SMT的LTF模型底部再出现30/10/3分钟等小SMT，称Double SMT并支持低点形成。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "大周期SMT及全部前序步骤已成立，内部小关系真实存在；未见小SMT不自动否定所有其他模型。",
+    "大小关系来自同源价格，不能作两独立概率相乘或独立量价证据。"
+  ],
+  "invalidation_and_management": [
+    "偏好不补风险/保护/执行条件，不因图形嵌套给自动交易授权。"
+  ],
+  "transferable_conditions": [
+    "大周期SMT及全部前序步骤已成立，内部小关系真实存在；未见小SMT不自动否定所有其他模型。",
+    "大小关系来自同源价格，不能作两独立概率相乘或独立量价证据。",
+    "偏好不补风险/保护/执行条件，不因图形嵌套给自动交易授权。"
+  ],
+  "no_chart_fact_requirements": [
+    "两个尺度各自周期/端点/市场身份与最早可知时间，真实配对和原论点/POI/目标明确。"
+  ],
+  "unrecoverable_from_source": [
+    "教学示意，无统计独立性与必要条件证明。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP07-X01",
+      "AP07-X02",
+      "AP07-X03",
+      "AP07-X04",
+      "AP07-X91",
+      "AP08-X01",
+      "AP08-X02",
+      "AP08-X03",
+      "AP08-X04",
+      "AP08-X90",
+      "AP08-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP08现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "大周期SMT尚不成立，却任找两个小背离自称Double并将概率相乘。",
+      "reasoning_effect": "偏好嵌套关系不是恰好两个硬Gate，更不能重复计源信息。"
+    }
+  ],
+  "excluded_inferences": [
+    "不固定大小周期倍数、不以双重词汇制造额外胜率。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "existing_program_time_target_background_and_confirmation_only_scope",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 297,
+    "actual_case_cue_range": [
+      246,
+      276
+    ],
+    "actual_case_cue_count": 31,
+    "actual_viewed_frame_ids": [
+      "AP08-F0740",
+      "AP08-F0790"
+    ],
+    "scope": "independent_full_lesson_cues_15_effective_units_selected_complete_dependencies_current_audits_and_9_assigned_case_original_frames_C03_released_case_frames_not_reread",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

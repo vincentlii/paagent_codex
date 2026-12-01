@@ -1,0 +1,55 @@
+{
+  "identity": "reader_a_first_open_book_teaching_readthrough_receipt",
+  "input_file": "D:/new_paagent_codex_vnext/ict_bot/knowledge_base/work/experience_refinement_20261028/blind_packet_a.json",
+  "input_sha256": "e9dbf2b645143658ff4d2fdf2f1ebe0dfa300c858e7c7ee3e8e51cf9202b01d8",
+  "hash_algorithm": "SHA256",
+  "actual_read": {
+    "instructions": true,
+    "teaching_cards": [
+      "EXP01",
+      "EXP02",
+      "EXP03",
+      "EXP04",
+      "EXP05",
+      "EXP06",
+      "EXP07",
+      "EXP08",
+      "EXP09",
+      "EXP10",
+      "EXP11",
+      "EXP12",
+      "EXP13",
+      "EXP14"
+    ],
+    "scenarios": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07"
+    ],
+    "complete": true,
+    "note": "实际阅读指定文件的全部卡片与题面；首次工具显示中段截断，已从同一文件补读EXP07、EXP08、EXP09。"
+  },
+  "answered_scenarios": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+  ],
+  "saw_images": false,
+  "rubric_read": false,
+  "source_cases_or_source_frames_read": false,
+  "other_reader_answers_read": false,
+  "other_agents_results_read": false,
+  "network_used": false,
+  "model_api_called": false,
+  "first_answers_preserved": true,
+  "research_scope": "仅依据指定盲测包的研究者教材综合卡与7道构造教学情境作开卷试读；不是历史行情回放、因果重建、真实交易证据或运行验收，不补造题外事实、价格、概率、成交和未来结果。",
+  "metadata_only_prewrite_checks": "检查当前branch、工作区是否有变更及两个输出目标是否已存在；未查看其他文件内容，未修改既有变更。"
+}

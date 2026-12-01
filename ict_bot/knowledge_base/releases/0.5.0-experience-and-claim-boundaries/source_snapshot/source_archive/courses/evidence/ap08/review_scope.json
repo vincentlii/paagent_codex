@@ -1,0 +1,32 @@
+{
+  "all_cues_read": true,
+  "cue_count": 297,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    65,
+    180,
+    195,
+    300,
+    360,
+    420,
+    460,
+    510,
+    595,
+    650,
+    700,
+    740,
+    790,
+    850
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "cue1结束17:46:41,997远超视频；不修时码。",
+    "Time题名/Tool字幕命名张力待原音及官方版本认证。",
+    "完整前置流程在本课只强调依赖，不能自行补成固定布尔规则。",
+    "相关市场配对同步、原始OHLC、detector实现未审。",
+    "多周期分形、Breaker/Mitigation普遍性和深回撤经验为作者主张，无收益验证。"
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP07-C07-NOCHART-20261030",
+  "title": "10:28反转到10:45回SIBI的二次讲解共享身份，RTH低须在当时已形成",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP07-C07",
+  "source_case_sha256": "dc471b3d027b6a51efad7b9b6bdbdd1abc88c8ed787828da2bf95ca8d681ca88",
+  "source_family": "AP07-am-1028",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP07-K12",
+    "AP07-K17"
+  ],
+  "additional_context_unit_ids": [
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP07-K01",
+    "AP07-K02",
+    "AP03-K08"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP03-K02",
+    "AP03-K08",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP07-K01",
+    "AP07-K02",
+    "AP07-K12",
+    "AP07-K17"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP03-K02": "5d36b5e5e1b89d303c069162adde7f6f946df2e376f415ad9e91279db9291157",
+    "AP03-K08": "4f3b5846ac794c11c07ac68b26b36e812ad4fc84fcc26e792672d097177ff938",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP07-K01": "0f69e6cdc30e3bf48541932eb576bb9a31aa7d6caa3203f83b418ad18670ee64",
+    "AP07-K02": "a6054d9d83560d40c87c3f402de514cf9fc699ce26c9fda3d60b21f017356c9f",
+    "AP07-K12": "0a00832c79f208c1408bc1de6ea8e8543fa90994647daaaded8df5789088f3b5",
+    "AP07-K17": "bc463ed376030c950729bbf2855236054c4b2c54c043387a5eae1ce1df3ea84a"
+  },
+  "source_review": {
+    "video_id": "AP07-VIDEO-LOCAL",
+    "video_sha256": "be3549d935a443fe6b3402e605612f6e3cc9d9eeb87ac9f55a447c4571458be5",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP07-SUB-ZH",
+    "subtitle_source_sha256": "5257e08d48c1d3bef932342387273a6e28dcbcd60e2b2f77c048d5952a2cb9a3",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap07/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap07/transcript_index.jsonl",
+    "subtitle_index_sha256": "0e67894de78708cfe59ba9e3a6f7fa118721d8972f89e7794c32efdf74508efb",
+    "subtitle_cue_range": [
+      246,
+      399
+    ],
+    "subtitle_cues_read": 154,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP07-T0258",
+      "AP07-T0260",
+      "AP07-T0261",
+      "AP07-T0268",
+      "AP07-T0271",
+      "AP07-T0272",
+      "AP07-T0274",
+      "AP07-T0287",
+      "AP07-T0288",
+      "AP07-T0292",
+      "AP07-T0293",
+      "AP07-T0294",
+      "AP07-T0295",
+      "AP07-T0299",
+      "AP07-T0300",
+      "AP07-T0301",
+      "AP07-T0303",
+      "AP07-T0304",
+      "AP07-T0310",
+      "AP07-T0311",
+      "AP07-T0322",
+      "AP07-T0323",
+      "AP07-T0340",
+      "AP07-T0341",
+      "AP07-T0342",
+      "AP07-T0345",
+      "AP07-T0346",
+      "AP07-T0347",
+      "AP07-T0348",
+      "AP07-T0354",
+      "AP07-T0355",
+      "AP07-T0359",
+      "AP07-T0360",
+      "AP07-T0361",
+      "AP07-T0362",
+      "AP07-T0363",
+      "AP07-T0364",
+      "AP07-T0365",
+      "AP07-T0384",
+      "AP07-T0386",
+      "AP07-T0387",
+      "AP07-T0394",
+      "AP07-T0396",
+      "AP07-T0397",
+      "AP07-T0398"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP07-F1160",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap07/frames/f1160.jpg",
+        "sha256": "ecaf46d36b552aca687207d2e223692db059e6f3dc1d66fac11a92ed3cff934c",
+        "video_time_ms": 1160026,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP07 all 420 translated cues, all 18 effective unit bodies/conditions/limits/misuse, five audits and one unresolved claim; viewed all eight original case frames. Case C07 declared cue246-399 overlaps C06 and shared teaching; counts are not independent samples. No new audio/continuous video certification."
+  },
+  "context_and_object_identity": [
+    "1160秒10:28高、10:45—11:15线、新SIBI和RTH Sellside；246—270与373—399复讲同图，宽cue范围含共享教学及下午另例。"
+  ],
+  "observed_source_sequence": [
+    "先上行盘整及跨市场SMT",
+    "10:28转下并位移，10:45回测SIBI",
+    "随后扩张至09:30后形成的RTH低点"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        246,
+        270
+      ],
+      "claim": "先上行盘整后10:28反转下位移，等待10:45—11:15回撤/扩张研究入场。"
+    },
+    {
+      "cue_range": [
+        373,
+        399
+      ],
+      "claim": "再讲同图，加入10点开盘上行/SMT、10:45回SIBI，以及09:30后截至当前已形成RTH低的目标身份。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "不是任何小低点下破即可，原方向/位置、SMT与位移/回撤链仍要成立。",
+    "10:28提示与10:45参与是不同阶段，不为凑宏窗删除窗外反转或虚构10:45才首次确认。"
+  ],
+  "invalidation_and_management": [
+    "RTH低不是当天未来绝对低点，不得为提高RR改选任意历史低；同图反复讲解不增加成功交易数。"
+  ],
+  "transferable_conditions": [
+    "不是任何小低点下破即可，原方向/位置、SMT与位移/回撤链仍要成立。",
+    "10:28提示与10:45参与是不同阶段，不为凑宏窗删除窗外反转或虚构10:45才首次确认。",
+    "RTH低不是当天未来绝对低点，不得为提高RR改选任意历史低；同图反复讲解不增加成功交易数。"
+  ],
+  "no_chart_fact_requirements": [
+    "09:30后已收盘窗口及RTH低形成知晓时间、关键高/SMT配对/新SIBI身份、当前目标和反证。"
+  ],
+  "unrecoverable_from_source": [
+    "246—270与373—399同图复讲，共用family并非新交易。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP07-X01",
+      "AP07-X02",
+      "AP07-X03",
+      "AP07-X04",
+      "AP07-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AP07现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "把10:45当首次反转并用当日未来最低作RTH目标，删去10:28已发生位移。",
+      "reasoning_effect": "时序/目标可知性均改变；不能据图后续重写本例。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将宽cue范围内PM另例合为同一订单，不设10:28固定卖点。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "full_scoped_direction_target_and_time_background_with_selected_array_definition_not_uniform_gate",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 420,
+    "actual_case_cue_range": [
+      246,
+      399
+    ],
+    "actual_case_cue_count": 154,
+    "actual_viewed_frame_ids": [
+      "AP07-F1160"
+    ],
+    "scope": "independent_full_lesson_cues_18_effective_units_selected_complete_dependencies_current_audits_and_all_8_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

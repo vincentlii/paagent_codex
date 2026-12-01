@@ -1,0 +1,23 @@
+{
+  "all_cues_read": true,
+  "cue_count": 612,
+  "overview_sheets_viewed": [
+    "sheet_01.jpg",
+    "sheet_02.jpg",
+    "sheet_03.jpg"
+  ],
+  "full_resolution_frames_viewed_seconds": [
+    450,
+    840,
+    930,
+    1230,
+    1500,
+    1650
+  ],
+  "audio_checked": false,
+  "remaining_gaps": [
+    "未听原音，译制与官方原版等价未认证。",
+    "cue1及611时间无效，216条fraction歧义按原索引保留。",
+    "SMT相关市场完整配对图、主观位移阈值和加仓总风险公式未闭合。"
+  ]
+}

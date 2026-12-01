@@ -1,0 +1,3465 @@
+{
+  "research_date": "2026-10-27",
+  "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+  "channel_handle": "@frankof369",
+  "channel_url": "https://www.youtube.com/channel/UCu6nBKHAbzpdxLIVJCO7ZZg",
+  "channel_playlists_url": "https://www.youtube.com/channel/UCu6nBKHAbzpdxLIVJCO7ZZg/playlists",
+  "generated_at": "2026-10-26T17:22:59.148799+00:00",
+  "scope": "three author-owned playlists plus public PXH/PXL and Trade Management; metadata only",
+  "playlists": [
+    {
+      "playlist_id": "PLMQLc51nO5LrbALdPMXzWgBrUUg0kRZhl",
+      "expected_label": "Zeussy 2024 Private Mentorship",
+      "title": "Zeussy 2024 Private Mentorship",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LrbALdPMXzWgBrUUg0kRZhl",
+      "retrieved_at": "2026-10-26T17:22:29.416204+00:00",
+      "response_sha256": "9d591dd116ffd0b91208cd8e84a537ec380545576ac6c525391a80553902746d",
+      "video_count_observed": 15,
+      "continuation_item_count": 1,
+      "sidebar_stats": [
+        {
+          "stats": [
+            "15 部影片",
+            "收看次數：68,227 次",
+            "上次更新時間：2025年12月22日"
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "video_id": "2bnviOCmGoA",
+          "title": "Algorithmic Foundations 1 - Orderflow",
+          "playlist_order_observed": 1,
+          "duration_text": "49:08",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "kYylVaICvSo",
+          "title": "Algorithmic Foundations 2 - Points Of Interest",
+          "playlist_order_observed": 2,
+          "duration_text": "34:56",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "y6PNK0GTQ8g",
+          "title": "Algorithmic Foundations 3 - Time",
+          "playlist_order_observed": 3,
+          "duration_text": "1:19:49",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "KHD00xSuyBI",
+          "title": "Algorithmic Foundations 4 - Application",
+          "playlist_order_observed": 4,
+          "duration_text": "51:51",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "S_zFxSFD0IY",
+          "title": "Algorithmic Foundations 5 - Additions",
+          "playlist_order_observed": 5,
+          "duration_text": "1:24:12",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "W8KWeWyTpbA",
+          "title": "Algorithmic Foundations 6 - Environment Selection",
+          "playlist_order_observed": 6,
+          "duration_text": "47:14",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "08j9Z3T8jdc",
+          "title": "Algorithmic Foundations 7 - Risk Management",
+          "playlist_order_observed": 7,
+          "duration_text": "37:06",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "Hc869tP8kOs",
+          "title": "Algorithmic Foundations 8 - Ranges",
+          "playlist_order_observed": 8,
+          "duration_text": "51:29",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "aRtSlL6goQs",
+          "title": "Algorithmic Foundations 9 - Live Executions",
+          "playlist_order_observed": 9,
+          "duration_text": "1:03:51",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "A_--3A19stc",
+          "title": "Algorithmic Foundations 10 - The Process",
+          "playlist_order_observed": 10,
+          "duration_text": "34:45",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "TFs1Xl-OGhA",
+          "title": "Algorithmic Foundations 11 - Breakthroughs",
+          "playlist_order_observed": 11,
+          "duration_text": "37:21",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "mPCAuq5yy1E",
+          "title": "Algorithmic Foundations 12 - Trade Management",
+          "playlist_order_observed": 12,
+          "duration_text": "39:05",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "JmUK4JQ1FqA",
+          "title": "Algorithmic Foundations 13 - Psychology",
+          "playlist_order_observed": 13,
+          "duration_text": "46:15",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "pTlxzGYYAR0",
+          "title": "Algorithmic Foundations 14 - Money Management",
+          "playlist_order_observed": 14,
+          "duration_text": "28:36",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "VAmgBB-80o8",
+          "title": "Algorithmic Foundations 15 - The Summary",
+          "playlist_order_observed": 15,
+          "duration_text": "35:28",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        }
+      ],
+      "method": "public playlist HTML ytInitialData lockupViewModel"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5Lq97zy22ajmnsbXKQWAViLZ",
+      "expected_label": "Zeussy 2025 Private Mentorship",
+      "title": "Zeussy 2025 Private Mentorship",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5Lq97zy22ajmnsbXKQWAViLZ",
+      "retrieved_at": "2026-10-26T17:22:29.905033+00:00",
+      "response_sha256": "ffbb4a7eabaac1dc833fb7ad8fbd049218c7258bfc3ec0e21a9768b3fb3fca0b",
+      "video_count_observed": 15,
+      "continuation_item_count": 1,
+      "sidebar_stats": [
+        {
+          "stats": [
+            "15 部影片",
+            "收看次數：92,857 次",
+            "上次更新時間：2026年2月1日"
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "video_id": "9d1qY5fHeNk",
+          "title": "Algorithmic Precision 1 - Price Cycles",
+          "playlist_order_observed": 1,
+          "duration_text": "20:40",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "k4gArPDPbR4",
+          "title": "Algorithmic Precision 2 - Time Cycles",
+          "playlist_order_observed": 2,
+          "duration_text": "39:05",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "T7RJQO15eSc",
+          "title": "Algorithmic Precision 3 - PD Arrays",
+          "playlist_order_observed": 3,
+          "duration_text": "35:41",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "-H54K2tc9lY",
+          "title": "Algorithmic Precision 4 - Higher Timeframe Institutional Orderflow",
+          "playlist_order_observed": 4,
+          "duration_text": "33:45",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "iX9__ButvZU",
+          "title": "Algorithmic Precision 5 - Draw On Liquidity",
+          "playlist_order_observed": 5,
+          "duration_text": "45:46",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "yKpExulxjH8",
+          "title": "Algorithmic Precision 6 - Investigating",
+          "playlist_order_observed": 6,
+          "duration_text": "34:59",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "MmKABN9l23A",
+          "title": "Algorithmic Precision 7 - Times of Interest",
+          "playlist_order_observed": 7,
+          "duration_text": "22:36",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "mwnM4gMX_NA",
+          "title": "Algorithmic Precision 8 - Smart Money Time (SMT)",
+          "playlist_order_observed": 8,
+          "duration_text": "17:25",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "Rfb4ADCbYho",
+          "title": "Algorithmic Precision 9 - Change In The State of Delivery (CSD)",
+          "playlist_order_observed": 9,
+          "duration_text": "27:05",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "W_QwfVxSy8w",
+          "title": "Algorithmic Precision 10 - Entry Patterns",
+          "playlist_order_observed": 10,
+          "duration_text": "30:58",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "zSsDe79ATFc",
+          "title": "Algorithmic Precision 11 - Trade Management",
+          "playlist_order_observed": 11,
+          "duration_text": "35:15",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "H82Hyxx2GAE",
+          "title": "Algorithmic Precision 12 - Risk Management",
+          "playlist_order_observed": 12,
+          "duration_text": "19:35",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "RfkMqNE94Io",
+          "title": "Algorithmic Precision 13 - Points of Interest",
+          "playlist_order_observed": 13,
+          "duration_text": "50:13",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "OajYPajpF6o",
+          "title": "Algorithmic Precision 14 - Protocol Development",
+          "playlist_order_observed": 14,
+          "duration_text": "37:44",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "mc-EfGY557Q",
+          "title": "Algorithmic Precision 15 - Questions Answered",
+          "playlist_order_observed": 15,
+          "duration_text": "22:50",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        }
+      ],
+      "method": "public playlist HTML ytInitialData lockupViewModel"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LprsQsCP01EisWlUGRlTYsY",
+      "expected_label": "2025 Zeussy Mentorship",
+      "title": "2025 Zeussy Mentorship",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LprsQsCP01EisWlUGRlTYsY",
+      "retrieved_at": "2026-10-26T17:22:30.563153+00:00",
+      "response_sha256": "2e2e446798048d6d0b5bf37f43e9718c24e2d122daa02bfe9d7a6cb0f8271ad1",
+      "video_count_observed": 37,
+      "continuation_item_count": 1,
+      "sidebar_stats": [
+        {
+          "stats": [
+            "37 部影片",
+            "收看次數：189,785 次",
+            "上次更新時間：2026年2月1日"
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "video_id": "jM2peO_4I3w",
+          "title": "2025 Zeussy Mentorship Episode 1",
+          "playlist_order_observed": 1,
+          "duration_text": "19:11",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "75VIf3oNjpw",
+          "title": "2025 Zeussy Mentorship Episode 2",
+          "playlist_order_observed": 2,
+          "duration_text": "23:59",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "3zErZjbokYQ",
+          "title": "2025 Zeussy Mentorship Episode 3",
+          "playlist_order_observed": 3,
+          "duration_text": "25:02",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "_mPXaB37F00",
+          "title": "2025 Zeussy Mentorship Episode 4",
+          "playlist_order_observed": 4,
+          "duration_text": "24:30",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "2i4L0uZsitA",
+          "title": "2025 Zeussy Mentorship Episode 5",
+          "playlist_order_observed": 5,
+          "duration_text": "40:25",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "KaFg7keog9I",
+          "title": "Nasdaq Buy Model Pre-Market / 2025 Zeussy Mentorship Episode 6",
+          "playlist_order_observed": 6,
+          "duration_text": "53:07",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "TCrEWj_qa5A",
+          "title": "Nasdaq Buy Model London / 2025 Zeussy Mentorship Episode 7",
+          "playlist_order_observed": 7,
+          "duration_text": "5:19",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "Kh8iP99vjQA",
+          "title": "2025 Zeussy Mentorship Episode 8",
+          "playlist_order_observed": 8,
+          "duration_text": "20:53",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "n_60CUYLLp4",
+          "title": "2025 Zeussy Mentorship Episode 9",
+          "playlist_order_observed": 9,
+          "duration_text": "18:30",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "_cUojovEkPg",
+          "title": "Nasdaq Buy Model New York Morning Session / 2025 Zeussy Mentorship Episode 10",
+          "playlist_order_observed": 10,
+          "duration_text": "3:25",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "h6o2qmT4Ruc",
+          "title": "This Is What Trading Mastery Looks Like. Thank You @InnerCircleTrader.",
+          "playlist_order_observed": 11,
+          "duration_text": "5:31",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "59dMUmtzTBE",
+          "title": "2025 Zeussy Mentorship Episode 11",
+          "playlist_order_observed": 12,
+          "duration_text": "15:52",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "fCrctR8bssU",
+          "title": "2025 Zeussy Mentorship Episode 12",
+          "playlist_order_observed": 13,
+          "duration_text": "34:02",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "fcogwlNNAUc",
+          "title": "Showcasing Automated SMT Detection In Trading",
+          "playlist_order_observed": 14,
+          "duration_text": "2:59",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "eG_2_nVzIls",
+          "title": "Timing Market Reversals Using Automated SMT Detection",
+          "playlist_order_observed": 15,
+          "duration_text": "4:03",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "kFCxCNnZE1U",
+          "title": "Trading The Sell Program Matrix | Nasdaq Futures",
+          "playlist_order_observed": 16,
+          "duration_text": "3:43",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "AmzFymD1dqA",
+          "title": "2025 Zeussy Mentorship Episode 13",
+          "playlist_order_observed": 17,
+          "duration_text": "9:58",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "zJPvSTAxWOY",
+          "title": "Trading Both Sides Of The MMBM Using Time Cycles | Nasdaq Futures",
+          "playlist_order_observed": 18,
+          "duration_text": "3:48",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "E7EqZgeNCLk",
+          "title": "2025 Zeussy Mentorship Episode 14",
+          "playlist_order_observed": 19,
+          "duration_text": "13:30",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "IHcV8yy6Mfk",
+          "title": "Trading In Sync With High Frequency Trading Algorithms On Nasdaq Futures",
+          "playlist_order_observed": 20,
+          "duration_text": "14:41",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "8H30T8hIk10",
+          "title": "2025 Zeussy Mentorship Episode 15",
+          "playlist_order_observed": 21,
+          "duration_text": "14:20",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "T_owVZ5xddc",
+          "title": "2025 Zeussy Mentorship Episode 16",
+          "playlist_order_observed": 22,
+          "duration_text": "19:23",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "liFv8gzp-eo",
+          "title": "Trading Both Directions On Nasdaq Futures Using Algorithmic Price Delivery",
+          "playlist_order_observed": 23,
+          "duration_text": "4:53",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "09gT0XcAonU",
+          "title": "Trading In Sync With The Algorithm Behind Financial Markets",
+          "playlist_order_observed": 24,
+          "duration_text": "6:22",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "pic8P86ySNk",
+          "title": "Trading Both Sides Of The Market Maker Model",
+          "playlist_order_observed": 25,
+          "duration_text": "4:19",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "GKdI4yULEQY",
+          "title": "When Being Wrong Can Still Be Profitable | Nasdaq Futures",
+          "playlist_order_observed": 26,
+          "duration_text": "4:30",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "TP-o7wSc-vc",
+          "title": "Market Review Tariff Chaos / 2025 Zeussy Mentorship Episode 17",
+          "playlist_order_observed": 27,
+          "duration_text": "21:31",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "to-3ibIVyfg",
+          "title": "Trading The Full Range On Nasdaq Futures",
+          "playlist_order_observed": 28,
+          "duration_text": "16:28",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "gCfJscAFri8",
+          "title": "Trading In Sync With The Algorithm That Delivers Price | Nasdaq Futures",
+          "playlist_order_observed": 29,
+          "duration_text": "3:57",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "uAUQTzGDeUc",
+          "title": "Making $37,745 Day Trading Nasdaq Futures At 19 Years Old",
+          "playlist_order_observed": 30,
+          "duration_text": "19:30",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "ij1WJhqm-Ds",
+          "title": "Insane Nasdaq Rally Explained Using MMXM & Time Cycles",
+          "playlist_order_observed": 31,
+          "duration_text": "22:04",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "JciU91DBIaI",
+          "title": "Time & Price Cycles In Action | Nasdaq Futures",
+          "playlist_order_observed": 32,
+          "duration_text": "4:47",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "lPyKYZC9APA",
+          "title": "How To Draw Lines And Predict The Future In Trading (Full Raw Breakdown)",
+          "playlist_order_observed": 33,
+          "duration_text": "18:55",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "_at-SLr7GiA",
+          "title": "The Only Orderflow Trading Strategy You'll Ever Need",
+          "playlist_order_observed": 34,
+          "duration_text": "1:01:03",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "y5CwbE_T2-s",
+          "title": "At 20, I Made Millions Trading - Here's How",
+          "playlist_order_observed": 35,
+          "duration_text": "15:07",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "gPSgKAkBtn8",
+          "title": "Master Liquidity With Time (Objective Trading Approach)",
+          "playlist_order_observed": 36,
+          "duration_text": "36:29",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        },
+        {
+          "video_id": "mS1Z5ijhjfY",
+          "title": "Balanced Price Ranges Explained (PD Array Matrix Exposed)",
+          "playlist_order_observed": 37,
+          "duration_text": "25:22",
+          "channel_ids_in_item": [
+            "UCu6nBKHAbzpdxLIVJCO7ZZg"
+          ]
+        }
+      ],
+      "method": "public playlist HTML ytInitialData lockupViewModel"
+    }
+  ],
+  "videos": [
+    {
+      "video_id": "2bnviOCmGoA",
+      "title": "Algorithmic Foundations 1 - Orderflow",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=2bnviOCmGoA",
+      "retrieved_at": "2026-10-26T17:22:32.556691+00:00",
+      "response_sha256": "b2b08e25c4829fc38c4b1fa5d557f876879cbad41a1b308316ee2953bfad07d3",
+      "publish_date": "2025-11-16T11:55:26-08:00",
+      "upload_date": "2025-11-16T11:55:26-08:00",
+      "duration_seconds_video_details": "2947",
+      "duration_seconds_microformat": "2948",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "kYylVaICvSo",
+      "title": "Algorithmic Foundations 2 - Points Of Interest",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=kYylVaICvSo",
+      "retrieved_at": "2026-10-26T17:22:31.669697+00:00",
+      "response_sha256": "358aa8e3b5b04cdf8995a06d90528c6e55a86109f095eef60d5d4cac1feb9426",
+      "publish_date": "2025-11-16T11:59:25-08:00",
+      "upload_date": "2025-11-16T11:59:25-08:00",
+      "duration_seconds_video_details": "2096",
+      "duration_seconds_microformat": "2096",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "y6PNK0GTQ8g",
+      "title": "Algorithmic Foundations 3 - Time",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=y6PNK0GTQ8g",
+      "retrieved_at": "2026-10-26T17:22:32.018469+00:00",
+      "response_sha256": "936c14bec5728bda2f4a28351d162a582bf4d335d4faf96a609c5564d88e1a42",
+      "publish_date": "2025-11-16T12:13:59-08:00",
+      "upload_date": "2025-11-16T12:13:59-08:00",
+      "duration_seconds_video_details": "4789",
+      "duration_seconds_microformat": "4789",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "ja",
+          "name": "日文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "id",
+          "name": "印尼文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "hi",
+          "name": "印地文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "es-US",
+          "name": "西班牙文（美國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "fr-FR",
+          "name": "法文（法國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pl",
+          "name": "波蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pa",
+          "name": "旁遮普文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ta",
+          "name": "泰米爾文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "te",
+          "name": "泰盧固文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "uk",
+          "name": "烏克蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl-NL",
+          "name": "荷蘭文（荷蘭） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "it",
+          "name": "意大利文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pt-BR",
+          "name": "葡萄牙文（巴西） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "de-DE",
+          "name": "德文（德國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "KHD00xSuyBI",
+      "title": "Algorithmic Foundations 4 - Application",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=KHD00xSuyBI",
+      "retrieved_at": "2026-10-26T17:22:31.835666+00:00",
+      "response_sha256": "0ad014861c375fb74173d24d4e73e22cce23082ba388d6fec6c4333ffbdcd9cb",
+      "publish_date": "2025-11-17T10:09:50-08:00",
+      "upload_date": "2025-11-17T10:09:50-08:00",
+      "duration_seconds_video_details": "3111",
+      "duration_seconds_microformat": "3111",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "S_zFxSFD0IY",
+      "title": "Algorithmic Foundations 5 - Additions",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=S_zFxSFD0IY",
+      "retrieved_at": "2026-10-26T17:22:32.539356+00:00",
+      "response_sha256": "085a3001137f8eb985e5e8adbcc55847fce47186a3b03d8d1dc6866b80c29803",
+      "publish_date": "2025-11-17T10:10:13-08:00",
+      "upload_date": "2025-11-17T10:10:13-08:00",
+      "duration_seconds_video_details": "5051",
+      "duration_seconds_microformat": "5052",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "ja",
+          "name": "日文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "id",
+          "name": "印尼文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "hi",
+          "name": "印地文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "es-US",
+          "name": "西班牙文（美國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "fr-FR",
+          "name": "法文（法國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pl",
+          "name": "波蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pa",
+          "name": "旁遮普文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ta",
+          "name": "泰米爾文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "te",
+          "name": "泰盧固文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "uk",
+          "name": "烏克蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl-NL",
+          "name": "荷蘭文（荷蘭） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "it",
+          "name": "意大利文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pt-BR",
+          "name": "葡萄牙文（巴西） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "de-DE",
+          "name": "德文（德國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "W8KWeWyTpbA",
+      "title": "Algorithmic Foundations 6 - Environment Selection",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=W8KWeWyTpbA",
+      "retrieved_at": "2026-10-26T17:22:32.865848+00:00",
+      "response_sha256": "f7c0c5fddf1516d86a89f90ce5c5edf3b17953e0a10fc1081268dc80cbc2b03d",
+      "publish_date": "2025-11-17T10:10:23-08:00",
+      "upload_date": "2025-11-17T10:10:23-08:00",
+      "duration_seconds_video_details": "2834",
+      "duration_seconds_microformat": "2834",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "08j9Z3T8jdc",
+      "title": "Algorithmic Foundations 7 - Risk Management",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=08j9Z3T8jdc",
+      "retrieved_at": "2026-10-26T17:22:35.071255+00:00",
+      "response_sha256": "92179e284773ad42a3181910ba9a573f98daea85af06770b4feb1193a73809d7",
+      "publish_date": "2025-11-18T11:08:33-08:00",
+      "upload_date": "2025-11-18T11:08:33-08:00",
+      "duration_seconds_video_details": "2226",
+      "duration_seconds_microformat": "2226",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "Hc869tP8kOs",
+      "title": "Algorithmic Foundations 8 - Ranges",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=Hc869tP8kOs",
+      "retrieved_at": "2026-10-26T17:22:33.968454+00:00",
+      "response_sha256": "05ce92f27322e10af81b2d40f930e5d3ed9b4b65a99acec21f11359d9b9694dd",
+      "publish_date": "2025-11-18T11:15:29-08:00",
+      "upload_date": "2025-11-18T11:15:29-08:00",
+      "duration_seconds_video_details": "3088",
+      "duration_seconds_microformat": "3089",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "aRtSlL6goQs",
+      "title": "Algorithmic Foundations 9 - Live Executions",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=aRtSlL6goQs",
+      "retrieved_at": "2026-10-26T17:22:33.370019+00:00",
+      "response_sha256": "b10dd911f85c48805382bd53ee1479d95864ef3946a1eb7f31dfe0853af90047",
+      "publish_date": "2025-11-18T11:40:27-08:00",
+      "upload_date": "2025-11-18T11:40:27-08:00",
+      "duration_seconds_video_details": "3830",
+      "duration_seconds_microformat": "3831",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "A_--3A19stc",
+      "title": "Algorithmic Foundations 10 - The Process",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=A_--3A19stc",
+      "retrieved_at": "2026-10-26T17:22:34.095179+00:00",
+      "response_sha256": "186210357b2e6cadafd942bfb7f721f41b842b784a76be62c667066bd499f243",
+      "publish_date": "2025-11-19T11:48:21-08:00",
+      "upload_date": "2025-11-19T11:48:21-08:00",
+      "duration_seconds_video_details": "2085",
+      "duration_seconds_microformat": "2085",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "TFs1Xl-OGhA",
+      "title": "Algorithmic Foundations 11 - Breakthroughs",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=TFs1Xl-OGhA",
+      "retrieved_at": "2026-10-26T17:22:34.904763+00:00",
+      "response_sha256": "24a46910adf1a6a788d3c782c8bde072b43f47c376e61c6f7eb35215536f441d",
+      "publish_date": "2025-11-19T11:50:41-08:00",
+      "upload_date": "2025-11-19T11:50:41-08:00",
+      "duration_seconds_video_details": "2240",
+      "duration_seconds_microformat": "2241",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "mPCAuq5yy1E",
+      "title": "Algorithmic Foundations 12 - Trade Management",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=mPCAuq5yy1E",
+      "retrieved_at": "2026-10-26T17:22:35.040627+00:00",
+      "response_sha256": "156138645061dd6d776246444653ce0675cdd78bdf056b488411b2bd70381c28",
+      "publish_date": "2025-11-19T11:56:33-08:00",
+      "upload_date": "2025-11-19T11:56:33-08:00",
+      "duration_seconds_video_details": "2344",
+      "duration_seconds_microformat": "2345",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "JmUK4JQ1FqA",
+      "title": "Algorithmic Foundations 13 - Psychology",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=JmUK4JQ1FqA",
+      "retrieved_at": "2026-10-26T17:22:35.371454+00:00",
+      "response_sha256": "b70b9b8b76dbf95fe65dde24183b68d0dd88ee562e2d32a67e29be20285fbd69",
+      "publish_date": "2025-11-20T14:28:43-08:00",
+      "upload_date": "2025-11-20T14:28:43-08:00",
+      "duration_seconds_video_details": "2774",
+      "duration_seconds_microformat": "2775",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "pTlxzGYYAR0",
+      "title": "Algorithmic Foundations 14 - Money Management",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=pTlxzGYYAR0",
+      "retrieved_at": "2026-10-26T17:22:36.239511+00:00",
+      "response_sha256": "13a3e92730ca8867d1adf418729b6ee81d46842a68842f00fa3668eb835c203a",
+      "publish_date": "2025-11-20T14:46:15-08:00",
+      "upload_date": "2025-11-20T14:46:15-08:00",
+      "duration_seconds_video_details": "1716",
+      "duration_seconds_microformat": "1716",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "VAmgBB-80o8",
+      "title": "Algorithmic Foundations 15 - The Summary",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=VAmgBB-80o8",
+      "retrieved_at": "2026-10-26T17:22:38.694423+00:00",
+      "response_sha256": "e086c9ee566d6fa1795f77bfd413bf726478990581e37818cf40cd424ff428ab",
+      "publish_date": "2025-11-20T14:49:00-08:00",
+      "upload_date": "2025-11-20T14:49:00-08:00",
+      "duration_seconds_video_details": "2127",
+      "duration_seconds_microformat": "2128",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "9d1qY5fHeNk",
+      "title": "Algorithmic Precision 1 - Price Cycles",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=9d1qY5fHeNk",
+      "retrieved_at": "2026-10-26T17:22:36.182733+00:00",
+      "response_sha256": "bcccc7faf55f3bd70b3eafbd1a87a5a59e97dca62564c2b5f184341f49b84281",
+      "publish_date": "2025-11-23T07:01:22-08:00",
+      "upload_date": "2025-11-23T07:01:22-08:00",
+      "duration_seconds_video_details": "1239",
+      "duration_seconds_microformat": "1240",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "k4gArPDPbR4",
+      "title": "Algorithmic Precision 2 - Time Cycles",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=k4gArPDPbR4",
+      "retrieved_at": "2026-10-26T17:22:36.377129+00:00",
+      "response_sha256": "0c5bc059d6ce9a845fd2c008501d379368411e17f1846495f98e388c648c152f",
+      "publish_date": "2025-11-23T07:02:09-08:00",
+      "upload_date": "2025-11-23T07:02:09-08:00",
+      "duration_seconds_video_details": "2345",
+      "duration_seconds_microformat": "2345",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "T7RJQO15eSc",
+      "title": "Algorithmic Precision 3 - PD Arrays",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=T7RJQO15eSc",
+      "retrieved_at": "2026-10-26T17:22:38.310967+00:00",
+      "response_sha256": "f1c0d0c5ebbdb81009cbbde3246eb0739b27d3724487a016e74628ea081a240d",
+      "publish_date": "2025-11-23T07:10:55-08:00",
+      "upload_date": "2025-11-23T07:10:55-08:00",
+      "duration_seconds_video_details": "2140",
+      "duration_seconds_microformat": "2141",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "-H54K2tc9lY",
+      "title": "Algorithmic Precision 4 - Higher Timeframe Institutional Orderflow",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=-H54K2tc9lY",
+      "retrieved_at": "2026-10-26T17:22:37.696392+00:00",
+      "response_sha256": "c103781c5a3a88a71d5b3c3ce14f33f30f4dc10713b0884cb4764145731fcf98",
+      "publish_date": "2025-11-24T12:12:12-08:00",
+      "upload_date": "2025-11-24T12:12:12-08:00",
+      "duration_seconds_video_details": "2025",
+      "duration_seconds_microformat": "2025",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "iX9__ButvZU",
+      "title": "Algorithmic Precision 5 - Draw On Liquidity",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=iX9__ButvZU",
+      "retrieved_at": "2026-10-26T17:22:38.083528+00:00",
+      "response_sha256": "e9dffc07018c243f637ce3b4034fba43655e0febfedb14127b589661e5aa7903",
+      "publish_date": "2025-11-24T12:29:55-08:00",
+      "upload_date": "2025-11-24T12:29:55-08:00",
+      "duration_seconds_video_details": "2745",
+      "duration_seconds_microformat": "2746",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "yKpExulxjH8",
+      "title": "Algorithmic Precision 6 - Investigating",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=yKpExulxjH8",
+      "retrieved_at": "2026-10-26T17:22:39.878423+00:00",
+      "response_sha256": "c958d65f6cd97226a2935d14f77e13b57253fcb5d418c534196ffb4d0e0d01bd",
+      "publish_date": "2025-11-24T13:11:31-08:00",
+      "upload_date": "2025-11-24T13:11:31-08:00",
+      "duration_seconds_video_details": "2098",
+      "duration_seconds_microformat": "2099",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "MmKABN9l23A",
+      "title": "Algorithmic Precision 7 - Times of Interest",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=MmKABN9l23A",
+      "retrieved_at": "2026-10-26T17:22:39.866328+00:00",
+      "response_sha256": "b6fdd5ca49d100900bbca502f05e9280213e656c4baa10115385c0c3d2ff8105",
+      "publish_date": "2025-11-28T15:51:24-08:00",
+      "upload_date": "2025-11-28T15:51:24-08:00",
+      "duration_seconds_video_details": "1356",
+      "duration_seconds_microformat": "1356",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "mwnM4gMX_NA",
+      "title": "Algorithmic Precision 8 - Smart Money Time (SMT)",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=mwnM4gMX_NA",
+      "retrieved_at": "2026-10-26T17:22:40.232138+00:00",
+      "response_sha256": "9e3044b1470daaf7d404c886e68398ea81b1fe6bead7c34cef25f853a874a948",
+      "publish_date": "2025-11-28T15:52:44-08:00",
+      "upload_date": "2025-11-28T15:52:44-08:00",
+      "duration_seconds_video_details": "1044",
+      "duration_seconds_microformat": "1045",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "Rfb4ADCbYho",
+      "title": "Algorithmic Precision 9 - Change In The State of Delivery (CSD)",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=Rfb4ADCbYho",
+      "retrieved_at": "2026-10-26T17:22:40.300001+00:00",
+      "response_sha256": "6ffb61cf43a79e1fc22cd19ad6d70f08012a8e6b9b0b6516ddf4c87a9a74249d",
+      "publish_date": "2025-11-28T15:54:37-08:00",
+      "upload_date": "2025-11-28T15:54:37-08:00",
+      "duration_seconds_video_details": "1624",
+      "duration_seconds_microformat": "1625",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "W_QwfVxSy8w",
+      "title": "Algorithmic Precision 10 - Entry Patterns",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=W_QwfVxSy8w",
+      "retrieved_at": "2026-10-26T17:22:41.621311+00:00",
+      "response_sha256": "bd9a4a5646ecfceaff106348f791866c2acd4ebf7cc8a3aad667eca13cdcf071",
+      "publish_date": "2025-11-30T15:26:43-08:00",
+      "upload_date": "2025-11-30T15:26:43-08:00",
+      "duration_seconds_video_details": "1857",
+      "duration_seconds_microformat": "1858",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "zSsDe79ATFc",
+      "title": "Algorithmic Precision 11 - Trade Management",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=zSsDe79ATFc",
+      "retrieved_at": "2026-10-26T17:22:41.671077+00:00",
+      "response_sha256": "65f63ce92488291319f639a9b2715a9220afa87bd5eccaea48013bce7f8b9ceb",
+      "publish_date": "2025-11-30T15:26:46-08:00",
+      "upload_date": "2025-11-30T15:26:46-08:00",
+      "duration_seconds_video_details": "2114",
+      "duration_seconds_microformat": "2115",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "H82Hyxx2GAE",
+      "title": "Algorithmic Precision 12 - Risk Management",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=H82Hyxx2GAE",
+      "retrieved_at": "2026-10-26T17:22:41.784722+00:00",
+      "response_sha256": "b97b9cdcf640be7491d70428b3982291bc783b916a6c42ffe876f5d5ca8656e4",
+      "publish_date": "2025-11-30T15:26:49-08:00",
+      "upload_date": "2025-11-30T15:26:49-08:00",
+      "duration_seconds_video_details": "1174",
+      "duration_seconds_microformat": "1175",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "RfkMqNE94Io",
+      "title": "Algorithmic Precision 13 - Points of Interest",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=RfkMqNE94Io",
+      "retrieved_at": "2026-10-26T17:22:41.926003+00:00",
+      "response_sha256": "9b06c8816ba31222aceda65b522a698cd2545364a56661c365a97f802fa5f4b4",
+      "publish_date": "2025-12-05T09:52:12-08:00",
+      "upload_date": "2025-12-05T09:52:12-08:00",
+      "duration_seconds_video_details": "3013",
+      "duration_seconds_microformat": "3013",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "OajYPajpF6o",
+      "title": "Algorithmic Precision 14 - Protocol Development",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=OajYPajpF6o",
+      "retrieved_at": "2026-10-26T17:22:43.062577+00:00",
+      "response_sha256": "42081fbd444e3ac9f1d7f941e26d570cacdaf6813956a3881d92fd6bbd8ec466",
+      "publish_date": "2025-12-05T09:52:15-08:00",
+      "upload_date": "2025-12-05T09:52:15-08:00",
+      "duration_seconds_video_details": "2263",
+      "duration_seconds_microformat": "2264",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "mc-EfGY557Q",
+      "title": "Algorithmic Precision 15 - Questions Answered",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=mc-EfGY557Q",
+      "retrieved_at": "2026-10-26T17:22:43.332398+00:00",
+      "response_sha256": "e094cbe5aa190f338f525dece8c79a28cc14222bbbcb211a6453324e4d3a6678",
+      "publish_date": "2025-12-05T09:52:18-08:00",
+      "upload_date": "2025-12-05T09:52:18-08:00",
+      "duration_seconds_video_details": "1370",
+      "duration_seconds_microformat": "1370",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "jM2peO_4I3w",
+      "title": "2025 Zeussy Mentorship Episode 1",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=jM2peO_4I3w",
+      "retrieved_at": "2026-10-26T17:22:43.147100+00:00",
+      "response_sha256": "eed8ec14dce096f6affe126e61543e21baec604beba5232fb58a09d19d1b65e5",
+      "publish_date": "2025-01-04T02:36:45-08:00",
+      "upload_date": "2025-01-04T02:36:45-08:00",
+      "duration_seconds_video_details": "1151",
+      "duration_seconds_microformat": "1151",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "75VIf3oNjpw",
+      "title": "2025 Zeussy Mentorship Episode 2",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=75VIf3oNjpw",
+      "retrieved_at": "2026-10-26T17:22:45.056558+00:00",
+      "response_sha256": "dd651ad6720693c6ced55c80040da85f7cbb6560b26c608b33ce8f6e8241b36b",
+      "publish_date": "2025-01-06T11:21:10-08:00",
+      "upload_date": "2025-01-06T11:21:10-08:00",
+      "duration_seconds_video_details": "1439",
+      "duration_seconds_microformat": "1439",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "3zErZjbokYQ",
+      "title": "2025 Zeussy Mentorship Episode 3",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=3zErZjbokYQ",
+      "retrieved_at": "2026-10-26T17:22:45.084310+00:00",
+      "response_sha256": "5d741a469c6f692b3f0b3bb83575e1c5de02e6172e4f435dd63f78de3ac98cfe",
+      "publish_date": "2025-01-10T13:06:14-08:00",
+      "upload_date": "2025-01-10T13:06:14-08:00",
+      "duration_seconds_video_details": "1501",
+      "duration_seconds_microformat": "1502",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "id",
+          "name": "印尼文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "hi",
+          "name": "印地文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "es-US",
+          "name": "西班牙文（美國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "fr-FR",
+          "name": "法文（法國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pl",
+          "name": "波蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pa",
+          "name": "旁遮普文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ta",
+          "name": "泰米爾文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "te",
+          "name": "泰盧固文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl-NL",
+          "name": "荷蘭文（荷蘭） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "it",
+          "name": "意大利文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pt-BR",
+          "name": "葡萄牙文（巴西） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "de-DE",
+          "name": "德文（德國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "_mPXaB37F00",
+      "title": "2025 Zeussy Mentorship Episode 4",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=_mPXaB37F00",
+      "retrieved_at": "2026-10-26T17:22:45.103066+00:00",
+      "response_sha256": "d505f8eb44a8fe26681154cc8b1a25c82ef76a63477d26a890cdbcd999002559",
+      "publish_date": "2025-01-18T01:29:42-08:00",
+      "upload_date": "2025-01-18T01:29:42-08:00",
+      "duration_seconds_video_details": "1470",
+      "duration_seconds_microformat": "1470",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "2i4L0uZsitA",
+      "title": "2025 Zeussy Mentorship Episode 5",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=2i4L0uZsitA",
+      "retrieved_at": "2026-10-26T17:22:45.142153+00:00",
+      "response_sha256": "e29dfe05e9dcdeb29d58225f8857be28650344c838200c272ebb097823ce615e",
+      "publish_date": "2025-01-25T04:05:16-08:00",
+      "upload_date": "2025-01-25T04:05:16-08:00",
+      "duration_seconds_video_details": "2424",
+      "duration_seconds_microformat": "2425",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "KaFg7keog9I",
+      "title": "Nasdaq Buy Model Pre-Market / 2025 Zeussy Mentorship Episode 6",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=KaFg7keog9I",
+      "retrieved_at": "2026-10-26T17:22:46.299784+00:00",
+      "response_sha256": "b2337ec6671b1d0f082efb7ec34d96fe007dc53525ce0af08760ded67be9209e",
+      "publish_date": "2025-01-28T08:25:56-08:00",
+      "upload_date": "2025-01-28T08:25:56-08:00",
+      "duration_seconds_video_details": "3186",
+      "duration_seconds_microformat": "3187",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "es",
+          "name": "西班牙文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pl",
+          "name": "波蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "uk",
+          "name": "烏克蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl",
+          "name": "荷蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "TCrEWj_qa5A",
+      "title": "Nasdaq Buy Model London / 2025 Zeussy Mentorship Episode 7",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=TCrEWj_qa5A",
+      "retrieved_at": "2026-10-26T17:22:46.306732+00:00",
+      "response_sha256": "9def5dfa20d46ef5a3cad5cd1744b74ceb33616a767b3868c488c2dfd48f3201",
+      "publish_date": "2025-01-30T02:11:07-08:00",
+      "upload_date": "2025-01-30T02:11:07-08:00",
+      "duration_seconds_video_details": "319",
+      "duration_seconds_microformat": "319",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "Kh8iP99vjQA",
+      "title": "2025 Zeussy Mentorship Episode 8",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=Kh8iP99vjQA",
+      "retrieved_at": "2026-10-26T17:22:47.484689+00:00",
+      "response_sha256": "b3b6ba5e30a31a4cc425d024271a2fa0fd843e5e60152669a1e8c6a053b89524",
+      "publish_date": "2025-02-04T01:11:57-08:00",
+      "upload_date": "2025-02-04T01:11:57-08:00",
+      "duration_seconds_video_details": "1253",
+      "duration_seconds_microformat": "1253",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "id",
+          "name": "印尼文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "hi",
+          "name": "印地文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "es-US",
+          "name": "西班牙文（美國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "fr-FR",
+          "name": "法文（法國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pl",
+          "name": "波蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pa",
+          "name": "旁遮普文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ta",
+          "name": "泰米爾文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "te",
+          "name": "泰盧固文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "uk",
+          "name": "烏克蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl-NL",
+          "name": "荷蘭文（荷蘭） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "it",
+          "name": "意大利文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pt-BR",
+          "name": "葡萄牙文（巴西） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "de-DE",
+          "name": "德文（德國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "n_60CUYLLp4",
+      "title": "2025 Zeussy Mentorship Episode 9",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=n_60CUYLLp4",
+      "retrieved_at": "2026-10-26T17:22:46.407141+00:00",
+      "response_sha256": "33d1ee117e407c1629671b95a827b880712c936f8952dd83a35364861705b0ad",
+      "publish_date": "2025-02-09T01:38:01-08:00",
+      "upload_date": "2025-02-09T01:38:01-08:00",
+      "duration_seconds_video_details": "1110",
+      "duration_seconds_microformat": "1110",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "_cUojovEkPg",
+      "title": "Nasdaq Buy Model New York Morning Session / 2025 Zeussy Mentorship Episode 10",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=_cUojovEkPg",
+      "retrieved_at": "2026-10-26T17:22:48.281910+00:00",
+      "response_sha256": "355542a5c4d00c1e7b44d7dcc40f6c78d396a812bb3423a029e4740017e7a402",
+      "publish_date": "2025-02-10T08:19:22-08:00",
+      "upload_date": "2025-02-10T08:19:22-08:00",
+      "duration_seconds_video_details": "204",
+      "duration_seconds_microformat": "205",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "h6o2qmT4Ruc",
+      "title": "This Is What Trading Mastery Looks Like. Thank You @InnerCircleTrader.",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=h6o2qmT4Ruc",
+      "retrieved_at": "2026-10-26T17:22:48.066413+00:00",
+      "response_sha256": "124af8719f66029b81846d0cde11fa11be7ec633a94038a77bf7fa31a27c5a24",
+      "publish_date": "2025-02-13T07:52:54-08:00",
+      "upload_date": "2025-02-13T07:52:54-08:00",
+      "duration_seconds_video_details": "330",
+      "duration_seconds_microformat": "331",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "59dMUmtzTBE",
+      "title": "2025 Zeussy Mentorship Episode 11",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=59dMUmtzTBE",
+      "retrieved_at": "2026-10-26T17:22:48.287294+00:00",
+      "response_sha256": "1ad2b1fa6a3b7bf8567c8dad96ddd2634a4951e1190ada27004f838df431b89b",
+      "publish_date": "2025-02-15T00:49:09-08:00",
+      "upload_date": "2025-02-15T00:49:09-08:00",
+      "duration_seconds_video_details": "952",
+      "duration_seconds_microformat": "952",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "fCrctR8bssU",
+      "title": "2025 Zeussy Mentorship Episode 12",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=fCrctR8bssU",
+      "retrieved_at": "2026-10-26T17:22:49.291054+00:00",
+      "response_sha256": "8bfc6e001fa0d7735726833dafec33c487e5d0ae70acbe09621d104c085588a4",
+      "publish_date": "2025-02-24T04:02:19-08:00",
+      "upload_date": "2025-02-24T04:02:19-08:00",
+      "duration_seconds_video_details": "2042",
+      "duration_seconds_microformat": "2042",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "fcogwlNNAUc",
+      "title": "Showcasing Automated SMT Detection In Trading",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=fcogwlNNAUc",
+      "retrieved_at": "2026-10-26T17:22:49.440909+00:00",
+      "response_sha256": "81ace5851c75fb4b641053f152e49815ac59e16bf479d93b1c0e2121aded962e",
+      "publish_date": "2025-02-25T15:04:13-08:00",
+      "upload_date": "2025-02-25T15:04:13-08:00",
+      "duration_seconds_video_details": "179",
+      "duration_seconds_microformat": "179",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "eG_2_nVzIls",
+      "title": "Timing Market Reversals Using Automated SMT Detection",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=eG_2_nVzIls",
+      "retrieved_at": "2026-10-26T17:22:50.009403+00:00",
+      "response_sha256": "71d42a0dee0ed48286c20a0292f1b67ee55081af57be562f6a6b3e01b4113e15",
+      "publish_date": "2025-03-05T07:50:00-08:00",
+      "upload_date": "2025-03-05T07:50:00-08:00",
+      "duration_seconds_video_details": "242",
+      "duration_seconds_microformat": "243",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "kFCxCNnZE1U",
+      "title": "Trading The Sell Program Matrix | Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=kFCxCNnZE1U",
+      "retrieved_at": "2026-10-26T17:22:49.719818+00:00",
+      "response_sha256": "a8dffc26805a9c2346a5d6ddd570759235cdcee0e84b53e8fab67582052eb4c2",
+      "publish_date": "2025-03-10T09:09:26-07:00",
+      "upload_date": "2025-03-10T09:09:26-07:00",
+      "duration_seconds_video_details": "222",
+      "duration_seconds_microformat": "223",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "AmzFymD1dqA",
+      "title": "2025 Zeussy Mentorship Episode 13",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=AmzFymD1dqA",
+      "retrieved_at": "2026-10-26T17:22:50.986231+00:00",
+      "response_sha256": "74293913a5d167b16af98b541e75d5149b49b6e4b4870861fb28d904475d8599",
+      "publish_date": "2025-03-11T02:28:18-07:00",
+      "upload_date": "2025-03-11T02:28:18-07:00",
+      "duration_seconds_video_details": "598",
+      "duration_seconds_microformat": "598",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "zJPvSTAxWOY",
+      "title": "Trading Both Sides Of The MMBM Using Time Cycles | Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=zJPvSTAxWOY",
+      "retrieved_at": "2026-10-26T17:22:51.197072+00:00",
+      "response_sha256": "ef22d3e4b3772b23bda7a5e269df3420551b7095ed953ce97cb2967e1aee9ee0",
+      "publish_date": "2025-03-13T08:32:28-07:00",
+      "upload_date": "2025-03-13T08:32:28-07:00",
+      "duration_seconds_video_details": "228",
+      "duration_seconds_microformat": "228",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "E7EqZgeNCLk",
+      "title": "2025 Zeussy Mentorship Episode 14",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=E7EqZgeNCLk",
+      "retrieved_at": "2026-10-26T17:22:51.321075+00:00",
+      "response_sha256": "61adacd486d68b1adf6290d43ef1fa2dcc55d291de818c0973988e194f41bcda",
+      "publish_date": "2025-03-16T12:04:08-07:00",
+      "upload_date": "2025-03-16T12:04:08-07:00",
+      "duration_seconds_video_details": "810",
+      "duration_seconds_microformat": "810",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "ja",
+          "name": "日文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "id",
+          "name": "印尼文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "hi",
+          "name": "印地文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "es-US",
+          "name": "西班牙文（美國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "fr-FR",
+          "name": "法文（法國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pl",
+          "name": "波蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pa",
+          "name": "旁遮普文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ta",
+          "name": "泰米爾文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "te",
+          "name": "泰盧固文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "uk",
+          "name": "烏克蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl-NL",
+          "name": "荷蘭文（荷蘭） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "it",
+          "name": "意大利文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "de-DE",
+          "name": "德文（德國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "IHcV8yy6Mfk",
+      "title": "Trading In Sync With High Frequency Trading Algorithms On Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=IHcV8yy6Mfk",
+      "retrieved_at": "2026-10-26T17:22:51.294956+00:00",
+      "response_sha256": "511b444df5db6d821fbd8123a100a426870676ebb443ad12f031270761d19613",
+      "publish_date": "2025-03-19T13:50:39-07:00",
+      "upload_date": "2025-03-19T13:50:39-07:00",
+      "duration_seconds_video_details": "880",
+      "duration_seconds_microformat": "881",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "8H30T8hIk10",
+      "title": "2025 Zeussy Mentorship Episode 15",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=8H30T8hIk10",
+      "retrieved_at": "2026-10-26T17:22:52.219504+00:00",
+      "response_sha256": "44bcf37e5488e6c23ce185dd19a01c1a457004dde9ff3aaa456c799d338936a7",
+      "publish_date": "2025-03-22T14:51:06-07:00",
+      "upload_date": "2025-03-22T14:51:06-07:00",
+      "duration_seconds_video_details": "860",
+      "duration_seconds_microformat": "860",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "T_owVZ5xddc",
+      "title": "2025 Zeussy Mentorship Episode 16",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=T_owVZ5xddc",
+      "retrieved_at": "2026-10-26T17:22:52.520762+00:00",
+      "response_sha256": "841d1f28eb06b126a98427e694ef88e17c65f5bb57372b7b75c280b0e4c3215c",
+      "publish_date": "2025-03-27T01:41:39-07:00",
+      "upload_date": "2025-03-27T01:41:39-07:00",
+      "duration_seconds_video_details": "1163",
+      "duration_seconds_microformat": "1163",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "liFv8gzp-eo",
+      "title": "Trading Both Directions On Nasdaq Futures Using Algorithmic Price Delivery",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=liFv8gzp-eo",
+      "retrieved_at": "2026-10-26T17:22:52.839591+00:00",
+      "response_sha256": "8bfcc3068ba76491e7df88db72210879142971ef36f89de81b8ffbb9b7d4c963",
+      "publish_date": "2025-03-31T12:19:01-07:00",
+      "upload_date": "2025-03-31T12:19:01-07:00",
+      "duration_seconds_video_details": "293",
+      "duration_seconds_microformat": "293",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "09gT0XcAonU",
+      "title": "Trading In Sync With The Algorithm Behind Financial Markets",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=09gT0XcAonU",
+      "retrieved_at": "2026-10-26T17:22:52.910753+00:00",
+      "response_sha256": "68e524f08f4c7c642c167cf76a59a29c434951635d05fc3ecad65f8d6844ed31",
+      "publish_date": "2025-04-04T13:07:35-07:00",
+      "upload_date": "2025-04-04T13:07:35-07:00",
+      "duration_seconds_video_details": "381",
+      "duration_seconds_microformat": "382",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "pic8P86ySNk",
+      "title": "Trading Both Sides Of The Market Maker Model",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=pic8P86ySNk",
+      "retrieved_at": "2026-10-26T17:22:53.540863+00:00",
+      "response_sha256": "4683f1a020d449bfc689968acec341524fefc29f4e8633f50b79dcfd9da8976c",
+      "publish_date": "2025-04-16T13:57:42-07:00",
+      "upload_date": "2025-04-16T13:57:42-07:00",
+      "duration_seconds_video_details": "259",
+      "duration_seconds_microformat": "259",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "GKdI4yULEQY",
+      "title": "When Being Wrong Can Still Be Profitable | Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=GKdI4yULEQY",
+      "retrieved_at": "2026-10-26T17:22:54.137266+00:00",
+      "response_sha256": "0c37b2b4d25ca0658badfc726147caae6151c9a6cc33b6353bc31e264e4bf30e",
+      "publish_date": "2025-04-21T06:07:21-07:00",
+      "upload_date": "2025-04-21T06:07:21-07:00",
+      "duration_seconds_video_details": "269",
+      "duration_seconds_microformat": "270",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "TP-o7wSc-vc",
+      "title": "Market Review Tariff Chaos / 2025 Zeussy Mentorship Episode 17",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=TP-o7wSc-vc",
+      "retrieved_at": "2026-10-26T17:22:54.832352+00:00",
+      "response_sha256": "4f4b9b45bb66a1c739b5261507febeaed301c342b4ce2710b42bdccc17025e57",
+      "publish_date": "2025-04-23T14:09:11-07:00",
+      "upload_date": "2025-04-23T14:09:11-07:00",
+      "duration_seconds_video_details": "1290",
+      "duration_seconds_microformat": "1291",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "to-3ibIVyfg",
+      "title": "Trading The Full Range On Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=to-3ibIVyfg",
+      "retrieved_at": "2026-10-26T17:22:54.448086+00:00",
+      "response_sha256": "3b7ad1cd968298d6468bbecf2ebbf9f763d9cfb120e9c6a4d79fffe71f19da4e",
+      "publish_date": "2025-04-24T11:04:22-07:00",
+      "upload_date": "2025-04-24T11:04:22-07:00",
+      "duration_seconds_video_details": "988",
+      "duration_seconds_microformat": "988",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "gCfJscAFri8",
+      "title": "Trading In Sync With The Algorithm That Delivers Price | Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=gCfJscAFri8",
+      "retrieved_at": "2026-10-26T17:22:54.922227+00:00",
+      "response_sha256": "8e566de2ae54286be4179389efd50bbc5df822d4fa5492ba39efc3ffa095abc1",
+      "publish_date": "2025-04-30T12:39:30-07:00",
+      "upload_date": "2025-04-30T12:39:30-07:00",
+      "duration_seconds_video_details": "237",
+      "duration_seconds_microformat": "237",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "uAUQTzGDeUc",
+      "title": "Making $37,745 Day Trading Nasdaq Futures At 19 Years Old",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=uAUQTzGDeUc",
+      "retrieved_at": "2026-10-26T17:22:55.222531+00:00",
+      "response_sha256": "de1b3c7bb84c4aae0e8b24d5bcab18240e272a493a65e29d3ed4fb300cbf264a",
+      "publish_date": "2025-05-06T13:59:55-07:00",
+      "upload_date": "2025-05-06T13:59:55-07:00",
+      "duration_seconds_video_details": "1170",
+      "duration_seconds_microformat": "1170",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "ij1WJhqm-Ds",
+      "title": "Insane Nasdaq Rally Explained Using MMXM & Time Cycles",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=ij1WJhqm-Ds",
+      "retrieved_at": "2026-10-26T17:22:58.600698+00:00",
+      "response_sha256": "d9ecee6f08c6be4610726324606a009f61f40bf559c15cae89c03b54a2ee773d",
+      "publish_date": "2025-05-17T11:06:36-07:00",
+      "upload_date": "2025-05-17T11:06:36-07:00",
+      "duration_seconds_video_details": "1323",
+      "duration_seconds_microformat": "1324",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "JciU91DBIaI",
+      "title": "Time & Price Cycles In Action | Nasdaq Futures",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=JciU91DBIaI",
+      "retrieved_at": "2026-10-26T17:22:55.936223+00:00",
+      "response_sha256": "3a09e37eebc5248fc432549373c9e3aa22c985b02560bd66294d21aee88a4760",
+      "publish_date": "2025-06-11T14:49:05-07:00",
+      "upload_date": "2025-06-11T14:49:05-07:00",
+      "duration_seconds_video_details": "287",
+      "duration_seconds_microformat": "287",
+      "is_private": false,
+      "is_unlisted": true,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "lPyKYZC9APA",
+      "title": "How To Draw Lines And Predict The Future In Trading (Full Raw Breakdown)",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=lPyKYZC9APA",
+      "retrieved_at": "2026-10-26T17:22:56.368779+00:00",
+      "response_sha256": "3966648865586c4f790a0f2d1225a38d2beb24bc608e3aa3a2257097214239d2",
+      "publish_date": "2025-06-12T10:09:01-07:00",
+      "upload_date": "2025-06-12T10:09:01-07:00",
+      "duration_seconds_video_details": "1135",
+      "duration_seconds_microformat": "1135",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "_at-SLr7GiA",
+      "title": "The Only Orderflow Trading Strategy You'll Ever Need",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=_at-SLr7GiA",
+      "retrieved_at": "2026-10-26T17:22:56.593476+00:00",
+      "response_sha256": "f955be0d8a1fe5a45ea08493b350785182e9639ea2a4ca5db9e6e768b77c37aa",
+      "publish_date": "2025-06-28T05:10:17-07:00",
+      "upload_date": "2025-06-28T05:10:17-07:00",
+      "duration_seconds_video_details": "3662",
+      "duration_seconds_microformat": "3663",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "ja",
+          "name": "日文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "id",
+          "name": "印尼文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "es-US",
+          "name": "西班牙文（美國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "iw",
+          "name": "希伯來文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "bn",
+          "name": "孟加拉文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "fr-FR",
+          "name": "法文（法國） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ar",
+          "name": "阿拉伯文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ru",
+          "name": "俄文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ta",
+          "name": "泰米爾文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "uk",
+          "name": "烏克蘭文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ml",
+          "name": "馬拉雅拉姆文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "nl-NL",
+          "name": "荷蘭文（荷蘭） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "it",
+          "name": "意大利文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "pt-BR",
+          "name": "葡萄牙文（巴西） (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        },
+        {
+          "language_code": "ko",
+          "name": "韓文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "y5CwbE_T2-s",
+      "title": "At 20, I Made Millions Trading - Here's How",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=y5CwbE_T2-s",
+      "retrieved_at": "2026-10-26T17:22:57.159406+00:00",
+      "response_sha256": "8d1f98b36bda735967c3908eea07841f5db9c918e59b0f24c680495a0890da48",
+      "publish_date": "2025-07-02T03:01:53-07:00",
+      "upload_date": "2025-07-02T03:01:53-07:00",
+      "duration_seconds_video_details": "906",
+      "duration_seconds_microformat": "907",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "gPSgKAkBtn8",
+      "title": "Master Liquidity With Time (Objective Trading Approach)",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=gPSgKAkBtn8",
+      "retrieved_at": "2026-10-26T17:22:58.189481+00:00",
+      "response_sha256": "0ce565c19c56465085588b66ab5f9657b79c4357504e22d267993c8cfc2022e0",
+      "publish_date": "2025-07-06T07:17:27-07:00",
+      "upload_date": "2025-07-06T07:17:27-07:00",
+      "duration_seconds_video_details": "2188",
+      "duration_seconds_microformat": "2189",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "mS1Z5ijhjfY",
+      "title": "Balanced Price Ranges Explained (PD Array Matrix Exposed)",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=mS1Z5ijhjfY",
+      "retrieved_at": "2026-10-26T17:22:57.994009+00:00",
+      "response_sha256": "7050f33575a7922d3a9585ade6ab778ad2efce6f2786b8ba63283f9624e5ccfa",
+      "publish_date": "2025-07-18T08:20:17-07:00",
+      "upload_date": "2025-07-18T08:20:17-07:00",
+      "duration_seconds_video_details": "1522",
+      "duration_seconds_microformat": "1522",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "mQ6p6V4GhY0",
+      "title": "Read Orderflow By Using Time Cycles (PXH/PXL) 🪄",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=mQ6p6V4GhY0",
+      "retrieved_at": "2026-10-26T17:22:58.766115+00:00",
+      "response_sha256": "3beefc4d601619ad01692f90b2eb0651db8e839599acb9fbeafdc71c097bff7f",
+      "publish_date": "2024-03-09T05:45:21-08:00",
+      "upload_date": "2024-03-09T05:45:21-08:00",
+      "duration_seconds_video_details": "3237",
+      "duration_seconds_microformat": "3237",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    },
+    {
+      "video_id": "5wYGwCrBO4k",
+      "title": "Trade Management Explained",
+      "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+      "author": "Frank369",
+      "source_url": "https://www.youtube.com/watch?v=5wYGwCrBO4k",
+      "retrieved_at": "2026-10-26T17:22:59.148053+00:00",
+      "response_sha256": "5b036ec103c77055541c62161d49749e4bbe00993350aa10506d4c4497f5d230",
+      "publish_date": "2024-08-21T01:13:08-07:00",
+      "upload_date": "2024-08-21T01:13:08-07:00",
+      "duration_seconds_video_details": "1126",
+      "duration_seconds_microformat": "1126",
+      "is_private": false,
+      "is_unlisted": false,
+      "is_live_content": false,
+      "playability_status": "OK",
+      "captions_metadata": [
+        {
+          "language_code": "en",
+          "name": "英文 (自動產生)",
+          "kind": "asr",
+          "is_translatable": true
+        }
+      ],
+      "actual_transcript_retrieved": false,
+      "audio_or_video_watched": false,
+      "charts_reviewed": false,
+      "method": "public watch HTML ytInitialPlayerResponse filtered metadata only"
+    }
+  ],
+  "notes": [
+    "Public metadata collected without sign-in; no media downloaded.",
+    "Original course year labels differ from actual upload dates; preserve both.",
+    "Duration fields can differ by one second; neither silently overwritten.",
+    "Caption track metadata is not a retrieved or verified transcript.",
+    "InitialData modern lockupViewModel parser; legacy playlistVideoRenderer is not used to infer missing content."
+  ],
+  "channel_identity": {
+    "channel_id": "UCu6nBKHAbzpdxLIVJCO7ZZg",
+    "title": "Frank369",
+    "owner_urls": [
+      "http://www.youtube.com/@frankof369"
+    ],
+    "source_url": "https://www.youtube.com/channel/UCu6nBKHAbzpdxLIVJCO7ZZg/playlists",
+    "retrieved_at": "2026-10-26T17:25:04.231374+00:00",
+    "response_sha256": "7c8930655be453d3e43c9291bececf82679b125e3875e55640b4ae8a86967aa7"
+  },
+  "channel_playlists_observed": [
+    {
+      "playlist_id": "PLMQLc51nO5Lq97zy22ajmnsbXKQWAViLZ",
+      "title": "Zeussy 2025 Private Mentorship",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5Lq97zy22ajmnsbXKQWAViLZ"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LrbALdPMXzWgBrUUg0kRZhl",
+      "title": "Zeussy 2024 Private Mentorship",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LrbALdPMXzWgBrUUg0kRZhl"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5Lq1upMvzf1CgZ-x_f7nzLiJ",
+      "title": "Never Give Up",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5Lq1upMvzf1CgZ-x_f7nzLiJ"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5Loun9KLHE45ImVych-pS93t",
+      "title": "Trade Breakdowns",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5Loun9KLHE45ImVych-pS93t"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LoMgKlyp2E3UgPGHruupJfj",
+      "title": "The TMU Movement - Student Journeys & Breakthroughs",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LoMgKlyp2E3UgPGHruupJfj"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LrfBQ3Ks2s_3LtW-dAG1Md-",
+      "title": "Smart Money Basics",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LrfBQ3Ks2s_3LtW-dAG1Md-"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LprsQsCP01EisWlUGRlTYsY",
+      "title": "2025 Zeussy Mentorship",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LprsQsCP01EisWlUGRlTYsY"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LrP3naI7UBtMv7KvClNCPgt",
+      "title": "Time Meets Price - Executions",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LrP3naI7UBtMv7KvClNCPgt"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5LrjNrVqVal-fsa-jgaJPXmX",
+      "title": "Zeussy Lectures",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5LrjNrVqVal-fsa-jgaJPXmX"
+    },
+    {
+      "playlist_id": "PLMQLc51nO5Lqa8AmMxK7eHsQQHWT3nu15",
+      "title": "ICT Motivational Speeches",
+      "source_url": "https://www.youtube.com/playlist?list=PLMQLc51nO5Lqa8AmMxK7eHsQQHWT3nu15"
+    }
+  ],
+  "caption_acquisition_plan": "User will export captions with their plugin; this metadata task does not fetch caption bodies."
+}

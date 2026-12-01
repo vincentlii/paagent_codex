@@ -1,0 +1,85 @@
+{
+  "id": "ict_knowledge_application_research_v1",
+  "schema_version": "ict_knowledge_application_v1",
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "model_evaluated": false,
+  "default_profile": "planning",
+  "always_concept_ids": [
+    "ICT-C19",
+    "ICT-C20"
+  ],
+  "profiles": [
+    {
+      "id": "context",
+      "title": "背景与等待",
+      "concept_ids": [
+        "ICT-C01",
+        "ICT-C02",
+        "ICT-C03",
+        "ICT-C04",
+        "ICT-C05",
+        "ICT-C06"
+      ],
+      "purpose": "先说明尺度、方向/目标、POI与竞争路径；证据不全时明确等待什么。"
+    },
+    {
+      "id": "planning",
+      "title": "计划综合审阅",
+      "concept_ids": [
+        "ICT-C17"
+      ],
+      "purpose": "将背景、目标、位置、时间、确认、入场失效、风险和管理作为同一计划思考；不预设必须交易。"
+    },
+    {
+      "id": "management",
+      "title": "已有计划的管理与重评",
+      "concept_ids": [
+        "ICT-C12",
+        "ICT-C13",
+        "ICT-C14",
+        "ICT-C15",
+        "ICT-C16"
+      ],
+      "purpose": "结合原计划与当前证据检查持有/失效/目标/保护，重新入场须新分析。"
+    },
+    {
+      "id": "study_all",
+      "title": "完整核心主题学习",
+      "concept_ids": [
+        "ICT-C01",
+        "ICT-C02",
+        "ICT-C03",
+        "ICT-C04",
+        "ICT-C05",
+        "ICT-C06",
+        "ICT-C07",
+        "ICT-C08",
+        "ICT-C09",
+        "ICT-C10",
+        "ICT-C11",
+        "ICT-C12",
+        "ICT-C13",
+        "ICT-C14",
+        "ICT-C15",
+        "ICT-C16",
+        "ICT-C17",
+        "ICT-C18",
+        "ICT-C19",
+        "ICT-C20"
+      ],
+      "purpose": "离线学习全部已组织核心概念；不承诺每次实盘应全量读取。"
+    }
+  ],
+  "excluded_concept_ids": [
+    "ICT-C21"
+  ],
+  "excluded_branch_policy": "新增369时间分支可显式研究读取，未经完整定义/同市场验证不进入默认应用清单。",
+  "knowledge_updates": "应用任务绑定父manifest digest；不在分析期间联网改教材。",
+  "images_policy": "图像index不表示看图；需视觉判断时提供完整图像并记录实际读取。",
+  "numeric_defaults": {},
+  "probability_policy": "作者高概率和教学RR/风险表不作为校准胜率或机器人仓位默认值。",
+  "runtime_actions_enabled": [],
+  "professional_judgment_owner": "LLM",
+  "code_owner": "同源可复算事实、引用范围、订单数学与执行安全；本工具只做知识递送。"
+}

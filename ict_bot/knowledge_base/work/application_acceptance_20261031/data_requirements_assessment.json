@@ -1,0 +1,99 @@
+{
+  "schema_version": "ict_application_data_assessment_v1",
+  "date": "2026-10-31",
+  "rows": [
+    {
+      "applicable_when": "所有分析",
+      "description": "source/venue/symbol/contract/timeframe与同源身份",
+      "id": "market_identity",
+      "unknown_handling": "未知则不得把教学截图映射为当前市场",
+      "current_support": "implemented_local",
+      "engineering_assessment": "Candle validates declared OKX source/venue/price-kind; this is identity checking, not contract equivalence.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "所有分析",
+      "description": "截止时间、已收盘状态、各棒最早可知时间、来源版本",
+      "id": "causal_snapshot",
+      "unknown_handling": "不能读取未来棒补确认",
+      "current_support": "implemented_local",
+      "engineering_assessment": "Confirmed bars and source observation known_at are frozen; future/right-confirmation data cannot be backfilled.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "背景/计划/管理",
+      "description": "HTF→中间交易日/时段→LTF的完整价格背景",
+      "id": "hierarchy",
+      "unknown_handling": "不能只给1分钟形态",
+      "current_support": "partial_requires_professional_assessment",
+      "engineering_assessment": "Multiple fixed streams exist; window length does not prove sufficient HTF background for a particular model.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "涉及TOI/周期",
+      "description": "当前/前周期边界、时区、DST及市场交易日历",
+      "id": "calendar",
+      "unknown_handling": "EST字样不是已验证DST政策，争议宏窗暂不编成交易条件",
+      "current_support": "partial_2026_research_only",
+      "engineering_assessment": "session_for uses explicitly verified2026 NYSE and IANA zone; not OKX venue hours/author universal window.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "涉及对应参照",
+      "description": "所引周/日/时段开盘与前高低身份",
+      "id": "opening_references",
+      "unknown_handling": "未提供则保持unknown，不猜固定开盘",
+      "current_support": "partial_explicit_anchor_only",
+      "engineering_assessment": "Explicit window/level measurement exists; NY trading-day/week/session anchors need exact independent identities, UTC daily does not substitute.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "涉及SMT",
+      "description": "配对来源、相关/反相关方向、同步时间与缺棒情况",
+      "id": "paired_markets",
+      "unknown_handling": "不能因缺配对删掉模型的必要SMT再称原模型等价",
+      "current_support": "raw_streams_available_applicability_not_verified",
+      "engineering_assessment": "Matching time intervals/declared source data may be measured; corresponding swings and current-pair applicability are separate.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "涉及结构/SMT",
+      "description": "FVG/摆动/周期极值的形成与确认可知时点",
+      "id": "time_availability",
+      "unknown_handling": "几何测量可代码，重要性/有效确认属LLM",
+      "current_support": "bar_level_implemented_geometric_candidates_not_implemented",
+      "engineering_assessment": "Bars carry known_at; no generic causal pivot/FVG candidate implementation or automatic ICT significance.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "持仓管理",
+      "description": "原始计划版本、引用、entry/结构SL/目标与后续变化",
+      "id": "plan_state",
+      "unknown_handling": "不可由当前价格重写旧计划",
+      "current_support": "implemented_local_simulation_only",
+      "engineering_assessment": "Journal/plan revision track authorized local simulation; prior opinion retains original cutoff.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "涉及执行的后续应用",
+      "description": "真实订单/成交/保护/对账新鲜度和账户归属",
+      "id": "execution_state",
+      "unknown_handling": "当前知识层未接交易接口，不以教例当持仓",
+      "current_support": "not_verified_for_exchange",
+      "engineering_assessment": "No live broker adapter or actual account/partial-fill/protection reconciliation admission.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    },
+    {
+      "applicable_when": "评估可承担性",
+      "description": "权益/可承受损失分母、并发敞口、tick/lot、费用/滑点/资金费",
+      "id": "account_costs",
+      "unknown_handling": "费用未知不补零，Prop与个人权益百分比不混用",
+      "current_support": "not_verified",
+      "engineering_assessment": "Local unit-risk arithmetic is not account sizing; current commissions/slippage/funding/total exposure unavailable.",
+      "absence_means": "Restrict only reasoning/actions that require this input; unknown is not zero and other background remains usable."
+    }
+  ],
+  "current_public_data_capture": "failed_DataSourceTransientError_no_data_or_market_applicability_claim",
+  "original_market_to_OKX_equivalence_verified": false,
+  "runtime_admission": false
+}

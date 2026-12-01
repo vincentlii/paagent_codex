@@ -1,0 +1,19 @@
+{
+  "episode": 1,
+  "video_name": "【Frank369二创】宙斯2025 001 精准算法 1 价格周期 [2025-11-23 9d1qY5fHeNk].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 001 精准算法 1 价格周期 .srt",
+  "video_sha256": "69d557e8e8a79e82b502f9ef4e49900994a153f5e88a3089dad3af7af1c836d6",
+  "subtitle_sha256": "bd99306175dbd7b45deb52f10ca4721fd7bd94e98e42f7d4c750f9632c884f0d",
+  "video_bytes": 12567622,
+  "subtitle_bytes": 22687,
+  "duration_ms": 902380,
+  "fps": 24.0,
+  "cue_count": 291,
+  "invalid_cues": [
+    1
+  ],
+  "ambiguous_fraction_cues": 101,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

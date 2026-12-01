@@ -1,0 +1,255 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF12-C05-NOCHART-20261029",
+  "title": "9:30与HTF区间只是具体计划参照，延续或失效需结合结构与速度",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF12-C05",
+  "source_case_sha256": "952cc5d63e4d8175c5273a2cc84f430c6f079c750cce104d28dc37c7a578b68e",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF12-K16",
+    "AF12-K17",
+    "AF12-K18"
+  ],
+  "requires_unit_ids": [
+    "AF01-K02",
+    "AF01-K03",
+    "AF01-K04",
+    "AF01-K05",
+    "AF01-K06",
+    "AF01-K22",
+    "AF06-K01",
+    "AF07-K01",
+    "AF12-K01",
+    "AF12-K02",
+    "AF12-K16",
+    "AF12-K17",
+    "AF12-K18"
+  ],
+  "source_unit_sha256": {
+    "AF01-K02": "812ff5279c2ee3a44ec4c5020ec102e46b45d5e906a5393a0c9399aaa3990695",
+    "AF01-K03": "63cde53d14fee7ed811f0464924d2f529fb9b007bfed9d66c5626be58124ea00",
+    "AF01-K04": "8034010bfe8c3d77c85a90059d525b34472c6d70c042a7792f304ebd03b51a7e",
+    "AF01-K05": "8010bb0976ebc7d5f7a1b75ec2c86f301bddba323024e62ed3a4e3c412621c56",
+    "AF01-K06": "c0eb3f7af21c0f8cacb8dfe84d5a92e0716f182aae9b54999d04d5fc51717d83",
+    "AF01-K22": "1e2cea3daf882f1ec0ab3e33d1fa456ad5b10bd9a74d00f75f3832e8bf942ebc",
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF07-K01": "0f068af84cfe6c8a32d5564744bd4a27c7a4b99bc5cd6637cca9c7cdf328419e",
+    "AF12-K01": "63a4b7c9c57fb99b2f82eb82c7ef68c16025fa903f83e1cc3a2fd08c89da8802",
+    "AF12-K02": "79cf12947b9444895c526a85916d065f8246fee227f87bbf4e118d8ba0866819",
+    "AF12-K16": "fd8e727e3b4a2e9bf7929d473fb6bcdb6ae3548114ef4c563c5ce09d354694e1",
+    "AF12-K17": "6f7b3fb15687140d4fad95fd15b004ab7df27a4bf4034507d9b1b3af0ac683ee",
+    "AF12-K18": "98652ec09cd95e7c4242ba686cbb834968622cf9c220b6094e78a3ec33c82d78"
+  },
+  "source_review": {
+    "video_id": "AF12-VIDEO-LOCAL",
+    "video_sha256": "807b113b8b836e6b77a91a37db7e5ba0027ca045126e9badc280ef770849ec72",
+    "subtitle_source_id": "AF12-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af12/transcript_index.jsonl",
+    "subtitle_index_sha256": "8b039c7f5f6d3c1065f477dc3fb48fed73ab170dbf283bf76a85ce1f6bad00c2",
+    "subtitle_cue_range": [
+      468,
+      544
+    ],
+    "subtitle_cues_read": 77,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF12-T0469",
+      "AF12-T0477",
+      "AF12-T0480",
+      "AF12-T0482",
+      "AF12-T0483",
+      "AF12-T0484",
+      "AF12-T0485",
+      "AF12-T0487",
+      "AF12-T0488",
+      "AF12-T0491",
+      "AF12-T0492",
+      "AF12-T0496",
+      "AF12-T0497",
+      "AF12-T0508",
+      "AF12-T0509",
+      "AF12-T0521",
+      "AF12-T0522",
+      "AF12-T0523",
+      "AF12-T0524",
+      "AF12-T0525",
+      "AF12-T0529",
+      "AF12-T0530",
+      "AF12-T0532",
+      "AF12-T0533",
+      "AF12-T0538",
+      "AF12-T0539",
+      "AF12-T0542"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF12-F1380",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1380.jpg",
+        "sha256": "973acf0455daf2c34a1f65b2dc204e85ad93e0840927c3e3dbbe872088691e47",
+        "video_time_ms": 1380000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "图上18/4/2024、1M，蓝区、09:30 Opening Price、Buyside和Tuesday Low可见，低侧反应后回到蓝区上侧附近；屏显具体价位不升级为认证交易数据。"
+      },
+      {
+        "id": "AF12-F1440",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1440.jpg",
+        "sha256": "305b62de29d1ab06dc5bbf70983cde132988f6fb5a65d76e3809a64fe9528f3e",
+        "video_time_ms": 1440000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "同录像新增上行箭头，价格在蓝区和09:30参照附近上行；蓝区中点及回探可能性不等于必走路径。"
+      },
+      {
+        "id": "AF12-F1500",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1500.jpg",
+        "sha256": "0816fde59eb37d456f3fb3323a008a3c3e1e7aa9ba4475feecad9f062474152a",
+        "video_time_ms": 1500000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "右侧在上方新红区附近，保留原蓝区及开盘价；可见多层参照，并不能从两张图确定每次止损是否真实修改。"
+      },
+      {
+        "id": "AF12-F1560",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af12/frames/f1560.jpg",
+        "sha256": "4380aa26a7803392212debbb5444a6204dc107a12414b099fa4f55fc1cae3664",
+        "video_time_ms": 1560000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "末段价格向上越过Buyside/Tuesday Low附近到更高处，播放器至尾；可见后续扩张，不证明实际订单最终全部成交或净收益。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读本案例完整cue范围，原尺寸查看所列关键帧；未连续播放、未听原音，不以歧义时间作逐句精确同步。"
+  },
+  "context": [
+    "作者称2024-04-18执行，当前有效READ-AF12-K16将演示标的限于此前可见$ES；完整合约/交易所/实际执行身份仍未知。",
+    "具体BISI、低点、阳棒与Breaker重合及上方目标是作者解释前提，不是代码共振打分。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF12-F1380",
+      "observation": "图上18/4/2024、1M，蓝区、09:30 Opening Price、Buyside和Tuesday Low可见，低侧反应后回到蓝区上侧附近；屏显具体价位不升级为认证交易数据。"
+    },
+    {
+      "frame_id": "AF12-F1440",
+      "observation": "同录像新增上行箭头，价格在蓝区和09:30参照附近上行；蓝区中点及回探可能性不等于必走路径。"
+    },
+    {
+      "frame_id": "AF12-F1500",
+      "observation": "右侧在上方新红区附近，保留原蓝区及开盘价；可见多层参照，并不能从两张图确定每次止损是否真实修改。"
+    },
+    {
+      "frame_id": "AF12-F1560",
+      "observation": "末段价格向上越过Buyside/Tuesday Low附近到更高处，播放器至尾；可见后续扩张，不证明实际订单最终全部成交或净收益。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "作者称2024-04-18执行，当前有效READ-AF12-K16将演示标的限于此前可见$ES；完整合约/交易所/实际执行身份仍未知。",
+      "具体BISI、低点、阳棒与Breaker重合及上方目标是作者解释前提，不是代码共振打分。"
+    ],
+    "hindsight_separation": "所看图像来自完整教学示意/执行回放，可能已有事后标注；后续路径和叙述与真实当时可知事实分开。没有原始行情及标注时间，不重建逐棒历史。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        468,
+        495
+      ],
+      "claim": "BISI内低点与相关阳棒/Breaker为原多头解释；蓝区为5m IFVG，9:30开盘参考附近挣扎允许存在，可能更深回探但非必须。"
+    },
+    {
+      "cue_range": [
+        496,
+        524
+      ],
+      "claim": "观察潜在反向Breaker/MSS及低点反证；已强势收上9:30后再猛烈向下会违背本计划预期，作者据具体结构讨论更新保护参考。"
+    },
+    {
+      "cue_range": [
+        525,
+        544
+      ],
+      "claim": "选择促成下跌的相关阳棒及相邻棒关系，实体大小与结构意义共同解释；不是机械前一棒、最大棒或固定tick。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "同一次计划中保留区间身份、开盘价、结构低与随后收盘/速度事实；不能从单个价格水平宣布延续。",
+    "潜在反向结构只在后续相应事实出现时重评，不能提前贴已确认MSS。"
+  ],
+  "invalidation_and_management": [
+    "具体强上破后的低点/区域作用受猛烈反向位移，可能破坏原低点及延续假设。",
+    "合理回探与强反向交付要结合尺度和形成顺序解释，没有来源给固定容忍距离。",
+    "保护参考与当前结构同一计划绑定；不因每次接近9:30就收紧或反手。",
+    "本例提到实际/心理跟踪语义依回放旁白，不据静帧推断每条真实执行命令。"
+  ],
+  "transferable_conditions": [
+    "已知时间价参照只能作为背景之一，须与原结构、位置及新证据共同解释。",
+    "同形相邻棒中何者重要取决于形成原因和所处区间，不以数值排序替代专业选择。"
+  ],
+  "no_chart_fact_requirements": [
+    "绑定当前计划及版本、原结构/目标/位置和形成顺序的事实ID、明确尺度与最早可知时间。",
+    "给定区间/水平的OHLC关系、完整窗口与跨周期对应及缺失状态；程序只测量，不能直接命名有效确认。",
+    "实际保护/仓位状态和模型管理意见分别保存，保留实际交付时间及执行/成本unknown。"
+  ],
+  "unrecoverable_from_source": [
+    "会员完整现场心理录像未取得；未核原音，不认证原思考时刻或真实执行账本。",
+    "本轮未重看此前1322/1335秒$ES证据帧，只继承当前已验证阅读修订；具体合约不可由5070价位反推。",
+    "无原始OHLC、事前cutoff、标注known_at、完整5m区间来源或费用滑点，不把图像变成因果回放。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [
+      "READ-AF12-K16"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_af12_audit_ids": [
+      "AF12-X01",
+      "AF12-X02",
+      "AF12-X03",
+      "AF12-X04",
+      "AF12-X05",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "timing_audit_ids": [
+      "AF12-X01",
+      "AF12-X90",
+      "AF12-X91"
+    ],
+    "no_status_upgrade": "本次候选不改旧主张状态；没有原音/实际成交/因果重建认证。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "同样收盘在9:30上方，但没有原BISI/Breaker/低点及目标背景。",
+      "reasoning_effect": "不能仅从开盘价关系生成买入或收紧保护。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "价格暂时更深回探，但没有被解释为明显反向位移或结构失效的证据。",
+      "reasoning_effect": "不能把所有回探当失效，也不能以作者允许回探为无限放宽风险理由。"
+    }
+  ],
+  "excluded_inferences": [
+    "9:30上方不等于永远看涨；中点回探不是必经过程或自动买点。",
+    "不将实体大小变固定阈值，不将同时出现几个结构当机械评分。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

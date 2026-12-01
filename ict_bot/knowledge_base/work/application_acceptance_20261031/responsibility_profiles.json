@@ -1,0 +1,392 @@
+{
+  "schema_version": "ict_responsibility_profiles_v1",
+  "date": "2026-10-31",
+  "policy": "Profiles describe responsibilities and discovery; no code chooses market structure. Selected source conditions and exact current ambiguities override a broad profile. Optional paired/plan/execution requirements apply only if used.",
+  "profiles": [
+    {
+      "id": "background",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C01",
+        "ICT-C02",
+        "ICT-C03",
+        "ICT-C19"
+      ],
+      "code_capability_ids": [
+        "selected_window_measurement",
+        "cross_window_relationship"
+      ],
+      "llm_responsibility": "解释交易尺度、HTF/局部路径和竞争假设；不能把统计净推进方向直接叫趋势或IOF。",
+      "application_limits": "资料长度/尺度不足时限制当前论点，不从局部棒补高层背景。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "orderflow_dol",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity",
+        "opening_references",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C01",
+        "ICT-C02",
+        "ICT-C06",
+        "ICT-C16"
+      ],
+      "code_capability_ids": [
+        "selected_window_measurement"
+      ],
+      "llm_responsibility": "选择有依据的DOL、是否已完成及剩余空间；“算法交付/机构意图”保留作者模型身份。",
+      "application_limits": "目标参照的对象/尺度/形成时点未知时不创造DOL；目标完成不自动反手。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "poi",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C05",
+        "ICT-C06",
+        "ICT-C07",
+        "ICT-C08"
+      ],
+      "code_capability_ids": [
+        "selected_window_measurement",
+        "cross_window_relationship"
+      ],
+      "llm_responsibility": "判断区域价值、阵列作用及支阻变化，不把触区或区间重叠叫获得支持。",
+      "application_limits": "没有有依据边界时不从截图像素补精确价格；新POI不倒填早期。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "structure_confirmation",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C07",
+        "ICT-C08",
+        "ICT-C09",
+        "ICT-C10",
+        "ICT-C17"
+      ],
+      "code_capability_ids": [
+        "selected_window_measurement",
+        "cross_window_relationship"
+      ],
+      "llm_responsibility": "选择重要摆动、解释位移与CSD层次；需要配对的方案另核paired_markets，不能用通用几何检测替代。",
+      "application_limits": "右侧确认在cutoff后不可用；FVG几何与有效确认、模型所需位移是不同判断。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "time_cycles",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "calendar",
+        "causal_snapshot",
+        "market_identity",
+        "opening_references",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C01",
+        "ICT-C03",
+        "ICT-C04"
+      ],
+      "code_capability_ids": [
+        "calendar_conversion",
+        "selected_window_measurement"
+      ],
+      "llm_responsibility": "选用有版本的TOI/周期及解释当前交付阶段，不能由钟点强制方向/平仓。",
+      "application_limits": "时窗冲突保留不同版本，UTC日棒不冒称纽约交易日；不支持的15秒过程不插值。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "range",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "market_identity",
+        "opening_references",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C03",
+        "ICT-C05",
+        "ICT-C06"
+      ],
+      "code_capability_ids": [
+        "selected_window_measurement",
+        "cross_window_relationship"
+      ],
+      "llm_responsibility": "选择有意义范围及解释均衡/接受/拒绝，程序只算已指定端点。",
+      "application_limits": "未知端点不猜；25/50/75%不变统一确认/止损规则，例价不写成tick或容差。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "entry",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "account_costs",
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity",
+        "paired_markets",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C02",
+        "ICT-C06",
+        "ICT-C09",
+        "ICT-C10",
+        "ICT-C11",
+        "ICT-C12",
+        "ICT-C13",
+        "ICT-C17"
+      ],
+      "code_capability_ids": [
+        "local_order_geometry"
+      ],
+      "llm_responsibility": "说明所选方案完整前提、参与理由、结构失效、目标空间与替代路径；配对需求按实际方案而非本topic硬编码。",
+      "application_limits": "限价几何有效不代表专业机会成立；数据/费用/执行缺口不由模型猜补。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "invalidation",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity",
+        "plan_state",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C07",
+        "ICT-C10",
+        "ICT-C12",
+        "ICT-C15"
+      ],
+      "code_capability_ids": [
+        "local_order_geometry",
+        "local_protection"
+      ],
+      "llm_responsibility": "判断所选结构在哪一层失效、正常回撤与反证；原结构止损不被代码ATR/最近点代替。",
+      "application_limits": "心中参照、主动退出与实际已提交保护分开；不得因等待LLM取消旧保护。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "management",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "account_costs",
+        "causal_snapshot",
+        "execution_state",
+        "market_identity",
+        "plan_state"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C12",
+        "ICT-C13",
+        "ICT-C14",
+        "ICT-C15",
+        "ICT-C16"
+      ],
+      "code_capability_ids": [
+        "local_management_contract",
+        "local_protection"
+      ],
+      "llm_responsibility": "有证据地选择持有/减仓/退出/调整保护/复入；没有新方向全套依据不能由警告反手。",
+      "application_limits": "实际仓位/版本不明先对账；加仓与15秒分支当前不支持，不能悄悄近似。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "risk",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "account_costs",
+        "causal_snapshot",
+        "market_identity",
+        "plan_state"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C11",
+        "ICT-C12",
+        "ICT-C13",
+        "ICT-C14"
+      ],
+      "code_capability_ids": [
+        "local_order_geometry",
+        "local_management_contract"
+      ],
+      "llm_responsibility": "在可说明的失效/空间及项目风险政策内判断是否值得参与；不替项目制定风险限额。",
+      "application_limits": "权益与可损资本分母、费用/资金费未知保持未知；回撤恢复冲突不编为唯一规则。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "capital",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "account_costs",
+        "causal_snapshot",
+        "execution_state",
+        "market_identity"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C13",
+        "ICT-C14"
+      ],
+      "code_capability_ids": [
+        "local_order_geometry"
+      ],
+      "llm_responsibility": "解释不同账户/融资/利润再冒险的条件用途，不把假设资金表变真实收益或已校准概率。",
+      "application_limits": "来源表/统计冲突及Prop口径分列；实际数量、风险上限与费用适配尚待N9。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "psychology",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "market_identity",
+        "plan_state"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C18",
+        "ICT-C19",
+        "ICT-C20"
+      ],
+      "code_capability_ids": [
+        "event_recording"
+      ],
+      "llm_responsibility": "保留人的学习/心理语境，借鉴可审计纪律和复盘，不能给机器编造情绪或把亏损全归心理。",
+      "application_limits": "一时段一笔/每周次数是作者人的例子，不直接变交易配额或模型调用节奏。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "process",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "market_identity",
+        "plan_state"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C17",
+        "ICT-C18",
+        "ICT-C19",
+        "ICT-C20"
+      ],
+      "code_capability_ids": [
+        "event_recording"
+      ],
+      "llm_responsibility": "组织选择/识别/确认/管理/重新评价；完整知识允许有理由参与，技术失败另记。",
+      "application_limits": "作业数量/精选图例不作验收资格；错过不追价，重置不删除订单/保护/历史失败。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "breakout",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "hierarchy",
+        "market_identity",
+        "time_availability"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C07",
+        "ICT-C08",
+        "ICT-C10"
+      ],
+      "code_capability_ids": [
+        "selected_window_measurement"
+      ],
+      "llm_responsibility": "区别越界、收回、扩张与背景目标，局部跨线不是自动突破交易。",
+      "application_limits": "柱内顺序不确定、边界身份未知时保留两条路径；扫单机构叙事不是OHLC事实。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "evidence_limits",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "market_identity"
+      ],
+      "concept_discovery_ids": [
+        "ICT-C19",
+        "ICT-C20"
+      ],
+      "code_capability_ids": [
+        "causal_packet",
+        "event_recording"
+      ],
+      "llm_responsibility": "识别作者主张、研究者解释、实际观察、事后展示与未知；不制造新原话/数据/收益。",
+      "application_limits": "缺正文、元数据/宣传和源冲突只用已知范围；不把引用合法当观点正确。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    },
+    {
+      "id": "unclassified_source_metadata",
+      "basis": "researcher_authored_application_responsibility_not_author_rule",
+      "data_requirement_ids": [
+        "causal_snapshot",
+        "market_identity"
+      ],
+      "concept_discovery_ids": [],
+      "code_capability_ids": [
+        "event_recording"
+      ],
+      "llm_responsibility": "来源没有topic的条目先读取完整正文与20条人工topic补注，再由LLM研究相关性；不按空topic判无用。",
+      "application_limits": "此profile只覆盖读取/出处边界，不为未分类条目自动补市场含义或归为可执行。",
+      "entire_source_unit_compiles_to_signal": false,
+      "topic_assignment_is_semantic_acceptance": false,
+      "missing_data_is_global_trade_gate": false
+    }
+  ]
+}

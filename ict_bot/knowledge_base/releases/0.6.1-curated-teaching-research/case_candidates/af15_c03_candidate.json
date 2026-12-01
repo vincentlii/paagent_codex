@@ -1,0 +1,199 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF15-C03-NOCHART-20261029",
+  "title": "当前周期需回看过去并更新预期，不能用未来补AMD或固定钟点",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF15-C03",
+  "source_case_sha256": "6e942d98306e0c6e4be31c9ab6c694aadb09e2e190690a83ba08d108a530a012",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF15-K10",
+    "AF15-K11",
+    "AF15-K12"
+  ],
+  "requires_unit_ids": [
+    "AF15-K10",
+    "AF15-K11",
+    "AF15-K12"
+  ],
+  "source_unit_sha256": {
+    "AF15-K10": "ad75a741eba90ca47025997e487c4431a77edbbbcd5a8b8904a8491bdb1d90bb",
+    "AF15-K11": "578489d215f3ec14544dd01f54df90006ee8aa8b80fa4b5d68653cee5a880380",
+    "AF15-K12": "28ef73bc029aa1452c23afc740542876f4a0b5565c3a7eb225cd4e22745620f6"
+  },
+  "source_review": {
+    "video_id": "AF15-VIDEO-LOCAL",
+    "video_sha256": "f80cd3e0b646e926c042dc2b5437d0f4d64cbade02d20929b8aa205818353266",
+    "subtitle_source_id": "AF15-SUB-ZH",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af15/transcript_index.jsonl",
+    "subtitle_index_sha256": "6ae50275a7da7a45a1f057fb06bf424406028567bea43937bfeedd4c38a7fadb",
+    "subtitle_cue_range": [
+      246,
+      333
+    ],
+    "subtitle_cues_read": 88,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF15-T0246",
+      "AF15-T0250",
+      "AF15-T0259",
+      "AF15-T0260",
+      "AF15-T0262",
+      "AF15-T0267",
+      "AF15-T0268",
+      "AF15-T0269",
+      "AF15-T0278",
+      "AF15-T0279",
+      "AF15-T0282",
+      "AF15-T0283",
+      "AF15-T0287",
+      "AF15-T0288",
+      "AF15-T0289",
+      "AF15-T0292",
+      "AF15-T0294",
+      "AF15-T0298",
+      "AF15-T0299",
+      "AF15-T0300",
+      "AF15-T0306",
+      "AF15-T0308",
+      "AF15-T0309",
+      "AF15-T0316",
+      "AF15-T0317",
+      "AF15-T0320",
+      "AF15-T0321",
+      "AF15-T0323",
+      "AF15-T0324",
+      "AF15-T0332",
+      "AF15-T0333"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF15-F0780",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af15/frames/f0780.jpg",
+        "sha256": "6474d1fddd28b4fab8727522c19adaf86e800cebf6b5a49dfd35e314d9d7c269",
+        "video_time_ms": 780000,
+        "actual_viewed_original_resolution": true,
+        "image_edits": "none",
+        "observation": "问答页显示两个PREVIOUS TIME CYCLE和CURRENT TIME CYCLE；蓝箭头向前推进并回看，英文说明当前参考previous cycles的high/low确定orderflow，没有真实价格路径或标注时间。"
+      }
+    ],
+    "continuous_video_watched": false,
+    "audio_checked": false,
+    "original_equivalence_certified": false,
+    "review_note": "逐条读取本case全部cue并查看所列原尺寸关键帧；不是连续播放、原音核验或逐句精确同步。"
+  },
+  "context": [
+    "当前循环结合前一/前二循环已知高低和交付解释，当前又为下一循环形成假设。",
+    "AMD与机构控制措辞属于作者解释，不由OHLC证明操纵主体。"
+  ],
+  "source_visible_teaching": [
+    {
+      "frame_id": "AF15-F0780",
+      "observation": "问答页显示两个PREVIOUS TIME CYCLE和CURRENT TIME CYCLE；蓝箭头向前推进并回看，英文说明当前参考previous cycles的high/low确定orderflow，没有真实价格路径或标注时间。"
+    }
+  ],
+  "as_of_information": {
+    "historical_decision_cutoff_ms": null,
+    "annotation_known_at_ms": null,
+    "market_symbol": null,
+    "market_venue": null,
+    "market_timeframe": null,
+    "raw_ohlc_available": false,
+    "replay_ready": false,
+    "teaching_preconditions_only": [
+      "当前循环结合前一/前二循环已知高低和交付解释，当前又为下一循环形成假设。",
+      "AMD与机构控制措辞属于作者解释，不由OHLC证明操纵主体。"
+    ],
+    "hindsight_separation": "本批为教学问答/线图/清单，完整路径或未来阶段仅供解释；没有原始行情及标注时点，不能变事前市场事实。"
+  },
+  "author_interpretation": [
+    {
+      "cue_range": [
+        246,
+        273
+      ],
+      "claim": "参考先前周期的已发生线索，再解释当前及下一周期预期；前后关系不是读取未来数据。"
+    },
+    {
+      "cue_range": [
+        274,
+        309
+      ],
+      "claim": "上午90分钟示例亦可看更早周期；不是每天恰10:00必派发，作者说有时序列会移，但未给窗口移动检测算法。"
+    },
+    {
+      "cue_range": [
+        310,
+        333
+      ],
+      "claim": "作者偏好TOI内相对前周期流动性的已确认反转来研究当前A到B；当前盘整后未来操纵/派发是例如式预期，不是既定结果。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "声明当前cutoff，列已完成与尚在形成的周期。",
+    "仅使用当时已知前周期事实和当前可见数据解释阶段。",
+    "保留多条下一周期路径，新数据后重评，不回写当前标签。"
+  ],
+  "invalidation_and_management": [
+    "当前没有所需反转/位置/时间确认时，固定AMD序列不足以形成交易。",
+    "如果只能靠事后移动窗口才能对齐，不能视为当时已有依据。",
+    "本例不提供持仓动作/数量/保护规则，下一周期预期本身不能改变旧保护。",
+    "时段只是复查背景之一，不要求每棒调用LLM或固定30/90分钟入场。"
+  ],
+  "transferable_conditions": [
+    "显式区分过去事实、当前解释和未来假设。",
+    "保留阶段可能变化及未知，不用钟点代替形成证据。"
+  ],
+  "no_chart_fact_requirements": [
+    "来源/市场/尺度/时区和实际cutoff明确；前周期与当前周期已知窗口分别可查。",
+    "所选POI/DOL/重要高低的原始事实ID、形成原因及最早可知时间，不由程序自动命名。",
+    "有关结构/阶段的LLM解释、竞争假设、反证、未知及后续结果分开；代码只测时间、几何和引用。"
+  ],
+  "unrecoverable_from_source": [
+    "没有窗口移动算法、真实市场OHLC、时区/DST统一政策或经校准阶段标签。",
+    "单图逻辑无法还原作者当时具体行情判断。"
+  ],
+  "audit_and_revision": {
+    "case_reading_update_ids": [],
+    "intersecting_unresolved_claim_ids": [],
+    "claim_boundaries": [],
+    "current_af15_audit_ids": [
+      "AF15-X01",
+      "AF15-X02",
+      "AF15-X03",
+      "AF15-X04",
+      "AF15-X05",
+      "AF15-X06",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "timing_audit_ids": [
+      "AF15-X01",
+      "AF15-X90",
+      "AF15-X91"
+    ],
+    "no_status_upgrade": "图无精确轴或原词时不补定义；当前修订与依赖争议保持，新候选不关闭未决。"
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "当前时钟10:00但没有反转或交付变化。",
+      "reasoning_effect": "不能因时间到贴派发标签。"
+    },
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "只有下一周期走势能使当前AMD解释成立。",
+      "reasoning_effect": "这种解释不能倒填当时可知判断。"
+    }
+  ],
+  "excluded_inferences": [
+    "不固定每天10:00派发，也不自由移动窗口来贴未来走势。",
+    "不把作者机制叙事升级为已证实机构操纵。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false
+}

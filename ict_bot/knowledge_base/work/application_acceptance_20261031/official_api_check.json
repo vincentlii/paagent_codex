@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-31",
+  "source_title": "OKX API guide official documentation",
+  "url": "https://www.okx.com/docs-v5/en/",
+  "read_scope": "Public instrument tickSz/lotSz/minSz/ctVal and instrument updates, not account access or a new successful live capture.",
+  "facts_used": [
+    "Derivative order size units require actual contract specification.",
+    "Instrument parameters are dynamic; frozen/current observed specification is required."
+  ],
+  "current_instrument_values_certified": false,
+  "public_API_opens": "Both web opens for US100/US500 instruments unavailable; local collector also returned DataSourceTransientError. No fallback market data fabricated.",
+  "source_class": "primary_official_documentation"
+}

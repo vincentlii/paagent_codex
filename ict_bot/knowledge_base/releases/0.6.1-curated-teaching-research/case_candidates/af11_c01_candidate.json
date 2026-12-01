@@ -1,0 +1,406 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF11-C01-NOCHART-20261030",
+  "title": "同一CPI周可以避开周一横盘并研究周二有背景的向上交付",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF11-C01",
+  "source_case_sha256": "d7f1e1d6f3e01178a36a516d5a8dfe38332a5d26572c5b752f81299b87290590",
+  "source_family": "AF11-APR2024-CPI-WEEK",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF11-K02",
+    "AF11-K03",
+    "AF11-K04",
+    "AF11-K05",
+    "AF11-K06"
+  ],
+  "additional_context_unit_ids": [
+    "AF11-K01",
+    "AF10-K06",
+    "AF10-K07"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF11-K01",
+    "AF11-K02",
+    "AF11-K03",
+    "AF11-K04",
+    "AF11-K05",
+    "AF11-K06"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF11-K01": "ee3413acf93306b1cc5d4fe9f046ca22ef6a1231c47d177ef38b077be95e2b28",
+    "AF11-K02": "65c08ea244f9a676664d2d1c9b610403f1c46350cdcc2140098f311b69ba767f",
+    "AF11-K03": "0c5e2df84414ba5e331cd2105fc20bb5bfaf1f1a1cd52189ff37d29ab8ae7239",
+    "AF11-K04": "081526d384426fe9125d4f419459728e287d10bd8c74d7cec5f000bf9479ccf4",
+    "AF11-K05": "1b179e3d3275fb9bbd2fdab35b9648aeaa7a36f327e3259ae67199fa7904d771",
+    "AF11-K06": "f36a67118aaeda1ccd69d1e76e4ecd0c2b2de0ecfa0635507537dcbd9d15bc0c"
+  },
+  "source_review": {
+    "video_id": "AF11-VIDEO-LOCAL",
+    "video_sha256": "23d07a610c6fc085499028637204904ca69ae6fc9d5bac621006ceb7729f4a87",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF11-SUB-ZH",
+    "subtitle_source_sha256": "77a4ce0cb8bcf4d210657c1d3527560ebf5106ef83a34532fe6ea1ffc8a81830",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af11/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af11/transcript_index.jsonl",
+    "subtitle_index_sha256": "9cb58a0d00e54c467097560f646f5e5c49f01d5c83a721f43793f8bea562b0c7",
+    "subtitle_cue_range": [
+      43,
+      180
+    ],
+    "subtitle_cues_read": 138,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF11-T0045",
+      "AF11-T0048",
+      "AF11-T0049",
+      "AF11-T0050",
+      "AF11-T0054",
+      "AF11-T0055",
+      "AF11-T0056",
+      "AF11-T0057",
+      "AF11-T0058",
+      "AF11-T0059",
+      "AF11-T0064",
+      "AF11-T0066",
+      "AF11-T0067",
+      "AF11-T0068",
+      "AF11-T0069",
+      "AF11-T0070",
+      "AF11-T0071",
+      "AF11-T0072",
+      "AF11-T0073",
+      "AF11-T0074",
+      "AF11-T0076",
+      "AF11-T0077",
+      "AF11-T0081",
+      "AF11-T0082",
+      "AF11-T0091",
+      "AF11-T0092",
+      "AF11-T0093",
+      "AF11-T0099",
+      "AF11-T0100",
+      "AF11-T0102",
+      "AF11-T0103",
+      "AF11-T0110",
+      "AF11-T0117",
+      "AF11-T0118",
+      "AF11-T0119",
+      "AF11-T0123",
+      "AF11-T0136",
+      "AF11-T0137",
+      "AF11-T0140",
+      "AF11-T0141",
+      "AF11-T0143",
+      "AF11-T0144",
+      "AF11-T0145",
+      "AF11-T0150",
+      "AF11-T0151",
+      "AF11-T0154",
+      "AF11-T0155",
+      "AF11-T0157",
+      "AF11-T0158",
+      "AF11-T0162",
+      "AF11-T0163",
+      "AF11-T0164",
+      "AF11-T0165",
+      "AF11-T0166",
+      "AF11-T0167",
+      "AF11-T0168",
+      "AF11-T0169",
+      "AF11-T0171",
+      "AF11-T0172",
+      "AF11-T0176",
+      "AF11-T0177",
+      "AF11-T0178",
+      "AF11-T0179",
+      "AF11-T0180"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF11-F0300",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f0300.jpg",
+        "sha256": "5e3c7516fde9a78ddc57dbb8ac8a93fffbeebe8eab34dafa48dc45ff7e866d7a",
+        "video_time_ms": 300000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF11-F0420",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f0420.jpg",
+        "sha256": "a073a1f8b7eec297d5e8efea15c9bd0c6d56ad03c66d70c52967e9e7a1096db4",
+        "video_time_ms": 420000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF11-F0480",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f0480.jpg",
+        "sha256": "b653cfc6857aebd8157bdd1d25fb3eda6a95eb8f0e897e6da6742f0b11620e6a",
+        "video_time_ms": 480000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF11 all 605 translated cues, all 20 effective units, all 6 current lesson audits and four claim boundaries; viewed all 10 original case frames. No original audio or continuous video review."
+  },
+  "context_and_object_identity": [
+    "300秒NO NEWS MONDAY CPI WEEK框属于Monday，右侧另为Tuesday；口述代词冲突保留。",
+    "420秒ESM2024 60M与NQ阵列触达比较，480秒NQM2024 1M的15:10、Previous Cycle Low、IFVG/+BRK及Lunch Buyside分开。"
+  ],
+  "observed_source_sequence": [
+    "周一横向来回，作者选择避开。",
+    "周二下跌未延续，比较NQ与ES拒绝块触达差异。",
+    "PM3扫前周期低后上扩到午餐买方流动性。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        43,
+        97
+      ],
+      "claim": "无新闻周一小时图缺清晰订单流压力，伦敦双侧高低被取，不是本模型偏好的单边交付；不否认其他策略区间机会。"
+    },
+    {
+      "cue_range": [
+        98,
+        157
+      ],
+      "claim": "周二明确上方等高牵引，下跌未延续；NQ/ES对应拒绝阵列触达不同支持作者SMT解释，但缩写原音未定。"
+    },
+    {
+      "cue_range": [
+        158,
+        180
+      ],
+      "claim": "PM前两段形成上方目标，第三段扫PM2低/拒绝块后反转向Lunch Buyside；积累不必完美横盘。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "下跌未延续要与原牵引/失衡/周期背景合读，不能设三根小时棒超时反向。",
+    "两市场对应array必须有可核同步身份，Dow叙述无完整配对图不能补认证。",
+    "同周相邻日可以形成不同参与判断，不由周一建议一律禁掉周二或所有CPI前日。"
+  ],
+  "invalidation_and_management": [
+    "真正向下位移并持续交付会要求重评向上论点；未给完整入场/SL/数量。",
+    "不用未来拉升倒填15:10前已确认，不给机器人虚构报复情绪。"
+  ],
+  "transferable_conditions": [
+    "下跌未延续要与原牵引/失衡/周期背景合读，不能设三根小时棒超时反向。",
+    "两市场对应array必须有可核同步身份，Dow叙述无完整配对图不能补认证。",
+    "同周相邻日可以形成不同参与判断，不由周一建议一律禁掉周二或所有CPI前日。",
+    "真正向下位移并持续交付会要求重评向上论点；未给完整入场/SL/数量。",
+    "不用未来拉升倒填15:10前已确认，不给机器人虚构报复情绪。"
+  ],
+  "no_chart_fact_requirements": [
+    "同周真实日历及已收盘HTF/LTF、前周期低/目标/拒绝块选择依据和形成可知时间。",
+    "对应ES/NQ配对时间、array触达和顺序；心理过程仅作人的语境。"
+  ],
+  "unrecoverable_from_source": [
+    "图示含事后路径；配对并非完整同步数据；不补完整订单。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91",
+      "AF11-X01",
+      "AF11-X02",
+      "AF11-X03",
+      "AF11-X04",
+      "AF11-X05",
+      "AF11-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF11-X02",
+      "AF11-X03"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF11现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "time_context",
+          "reference_anchor"
+        ],
+        "affected_unit_ids": [
+          "AF11-K03",
+          "AF11-K04"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "原图整段周内时轴与逐句指针录像，区分Monday红框和Tuesday段"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF11-X02"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/frames/f0300.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/frames/f0300.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能将周一环境建议套为周二条件"
+        ],
+        "further_review": "当前记录不升级状态。原图整段周内时轴与逐句指针录像，区分Monday红框和Tuesday段；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF11-X02",
+        "known_claims": [
+          "图红框NO NEWS MONDAY CPI WEEK，右侧另有Tuesday段"
+        ],
+        "lesson_id": "AF11",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "4d77dd6b1d1c7b50b36bf4e8f8a8fc0e44e4ddf671a8141c49b2c946d83f70e7",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          98,
+          104
+        ],
+        "source_status_changed": false,
+        "status": "partially_resolved",
+        "unknown_claims": [
+          "各口述周一/周二代词对应何段"
+        ],
+        "usable_scope": "图红框NO NEWS MONDAY CPI WEEK，右侧另有Tuesday段。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      },
+      {
+        "affected_decision_fields": [
+          "terminology",
+          "confirmation"
+        ],
+        "affected_unit_ids": [
+          "AF11-K05"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "本课原音146—154语义段和明确写出展开的原版讲义"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF11-X03"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/frames/f0420.jpg"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/frames/f0420.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能按后课名称回写该课原话",
+          "不以所有市场必破同一高低定义SMT"
+        ],
+        "further_review": "当前记录不升级状态。本课原音146—154语义段和明确写出展开的原版讲义；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF11-X03",
+        "known_claims": [
+          "该译稿明确把T解释为Time，案例比较阵列触达差异"
+        ],
+        "lesson_id": "AF11",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "16c79a4c668f03b92c83e3fe86b709b250a4d229666ce0ee2fed0c244093c1da",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          149,
+          152
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "技巧/时间的精确原音及该课完整展开"
+        ],
+        "usable_scope": "该译稿明确把T解释为Time，案例比较阵列触达差异。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "保留上方等高目标，但价格从所指失衡持续向下位移并失去拒绝块支持。",
+      "reasoning_effect": "源中未向下交付的前提改变，应重评多头，不能固定等三根小时棒便反向买入。"
+    }
+  ],
+  "excluded_inferences": [
+    "不按T=Time或Technique争议展开创建条件，不从后来终点造成功样本。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_prerequisite_model_context_not_assertion_each_historical_example_has_certified_all_conditions_or_identical_clock_window",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 605,
+    "actual_case_cue_range": [
+      43,
+      180
+    ],
+    "actual_case_cue_count": 138,
+    "actual_viewed_frame_ids": [
+      "AF11-F0300",
+      "AF11-F0420",
+      "AF11-F0480"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

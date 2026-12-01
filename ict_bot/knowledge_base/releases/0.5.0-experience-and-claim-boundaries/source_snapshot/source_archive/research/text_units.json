@@ -1,0 +1,538 @@
+[
+  {
+    "id": "TXT-K01",
+    "title": "TAPDA先联系时间与阵列",
+    "body": "作者不孤立看阵列形状，先关联其形成时间和后续回访时点。",
+    "conditions": [
+      "按2023联合线程语境。"
+    ],
+    "misuse": [
+      "任意FVG触碰即交易。"
+    ],
+    "limits": [
+      "不证明机构程序；本轮未看关联直播。"
+    ],
+    "source_ids": [
+      "WEB-T01"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T01",
+        "section": "正文 Introducing TAPDA / foundation 段",
+        "anchor_text": "The foundation of TAPDA",
+        "url": "https://threadreaderapp.com/thread/1729966303320920202.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C03",
+      "ICT-C07"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0010"
+    ]
+  },
+  {
+    "id": "TXT-K02",
+    "title": "TAPDA首征兆与时间例外",
+    "body": "预期支阻缺失仅为CSD早警告；同刻文字并列3PM/3AM，不能自行统一成12或24小时规则。",
+    "conditions": [
+      "先有预期阵列作用。"
+    ],
+    "misuse": [
+      "早警告等于完整MSS。"
+    ],
+    "limits": [
+      "时间范围未决，非数字匹配Gate。"
+    ],
+    "source_ids": [
+      "WEB-T01"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T01",
+        "section": "正文相同时刻段与3PM/3AM例",
+        "anchor_text": "first sign of a CSD",
+        "url": "https://threadreaderapp.com/thread/1729966303320920202.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C04",
+      "ICT-C10",
+      "ICT-C20"
+    ],
+    "requires": [
+      "TXT-K01"
+    ],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0011"
+    ]
+  },
+  {
+    "id": "TXT-K03",
+    "title": "PCH/PCL必须带方向背景",
+    "body": "前90分钟高低为PCH/PCL；看涨讨论低至高，看跌讨论高至低，观察反应而非触线即入场。",
+    "conditions": [
+      "已有对应方向环境。"
+    ],
+    "misuse": [
+      "每周期强制反手。"
+    ],
+    "limits": [
+      "沿用源定义，不偷换所有PXH含义。"
+    ],
+    "source_ids": [
+      "WEB-T02"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T02",
+        "section": "正文PCH/PCL定义段",
+        "anchor_text": "Previous Cycle High (PCH)",
+        "url": "https://threadreaderapp.com/thread/1746238304377311662.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C02",
+      "ICT-C06"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0001"
+    ]
+  },
+  {
+    "id": "TXT-K04",
+    "title": "90分钟时间表保留原版",
+    "body": "该帖列07:00—16:00六个90分钟段，午餐为11:30—13:00；这不是全球市场通用时间配置。",
+    "conditions": [
+      "对应该帖的研究时间表。"
+    ],
+    "misuse": [
+      "不说明时区就跨市场套用。"
+    ],
+    "limits": [
+      "时区/DST仍需版本核验。"
+    ],
+    "source_ids": [
+      "WEB-T02"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T02",
+        "section": "正文六周期列表及PM段",
+        "anchor_text": "11:30-13:00 = Lunch Cycle",
+        "url": "https://threadreaderapp.com/thread/1746238304377311662.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C03",
+      "ICT-C04"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0002"
+    ]
+  },
+  {
+    "id": "TXT-K05",
+    "title": "延续看突破后的作用",
+    "body": "看涨越前高后看支撑，看跌破前低后看阻力；前方向与后续作用同时保留。",
+    "conditions": [
+      "已有方向和对应突破。"
+    ],
+    "misuse": [
+      "一次越线自动入场。"
+    ],
+    "limits": [
+      "没有统一反应数值阈值。"
+    ],
+    "source_ids": [
+      "WEB-T03"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T03",
+        "section": "正文Continuations段",
+        "anchor_text": "Continuations:",
+        "url": "https://threadreaderapp.com/thread/1765444308289913207.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C02",
+      "ICT-C07"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0003",
+      "zei-k-0004"
+    ]
+  },
+  {
+    "id": "TXT-K06",
+    "title": "变化警告不是已确认反转",
+    "body": "原预期支阻未出现，是订单流可能变化的首警告；须重评而不是无条件翻向。",
+    "conditions": [
+      "检验同一前周期参照。"
+    ],
+    "misuse": [
+      "警告替代完整确认。"
+    ],
+    "limits": [
+      "图例精选，不能校准成功率。"
+    ],
+    "source_ids": [
+      "WEB-T03"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T03",
+        "section": "正文Reversals段",
+        "anchor_text": "First Warning Sign",
+        "url": "https://threadreaderapp.com/thread/1765444308289913207.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C10",
+      "ICT-C15"
+    ],
+    "requires": [
+      "TXT-K05"
+    ],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0005"
+    ]
+  },
+  {
+    "id": "TXT-K07",
+    "title": "具体时间须配具体价格表现",
+    "body": "作者把特定周期与价格特征结合，并以前周期水平组织当前观察；不靠钟表单独命名机会。",
+    "conditions": [
+      "二者共同成立才研究。"
+    ],
+    "misuse": [
+      "到时刻便定方向。"
+    ],
+    "limits": [
+      "高概率未经本库校准。"
+    ],
+    "source_ids": [
+      "WEB-T04"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T04",
+        "section": "正文 Highest Probability 段",
+        "anchor_text": "Very specific Time cycle",
+        "url": "https://threadreaderapp.com/thread/1841464680172126242.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C03",
+      "ICT-C04"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0007"
+    ]
+  },
+  {
+    "id": "TXT-K08",
+    "title": "AMD和30分钟嵌套是解释范围",
+    "body": "正文把session、90分钟及内部30分钟序列相连；其理想化AMD叙事不强制每周期都完整三段。",
+    "conditions": [
+      "保留原例阶段与尺度。"
+    ],
+    "misuse": [
+      "固定时间标签替代当日判断。"
+    ],
+    "limits": [
+      "本轮未看帖内六段视频。"
+    ],
+    "source_ids": [
+      "WEB-T04"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T04",
+        "section": "正文AMD及AM/PM子周期列表",
+        "anchor_text": "Morning Session Middle/Manipulation Cycle",
+        "url": "https://threadreaderapp.com/thread/1841464680172126242.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C03",
+      "ICT-C05"
+    ],
+    "requires": [
+      "TXT-K07"
+    ],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "origin_knowledge_ids": [
+      "zei-k-0008"
+    ]
+  },
+  {
+    "id": "TXT-K09",
+    "title": "执行统计只属于所选公开视频",
+    "body": "作者研究ICT公开AM/PM执行例，非账户全部交易；总160与110+14+37不一致，不能据此算胜率。",
+    "conditions": [
+      "按作者所述样本范围。"
+    ],
+    "misuse": [
+      "精选盈利例当总体。"
+    ],
+    "limits": [
+      "明细库404，未独立复算。"
+    ],
+    "source_ids": [
+      "WEB-T06"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T06",
+        "section": "正文Analysing / AM / Lunch / PM数据段",
+        "anchor_text": "a total of 160 trade executions",
+        "url": "https://threadreaderapp.com/thread/1676892836787101698.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C19",
+      "ICT-C20"
+    ],
+    "requires": [],
+    "basis": "researcher_source_synthesis",
+    "runtime_ready": false,
+    "new_ambiguity_id": "TXT-A01"
+  },
+  {
+    "id": "TXT-K10",
+    "title": "统计session边界不是90m教规",
+    "body": "此项统计用AM08:30—12:00、Lunch12:00—13:00、PM13:00—16:00，不覆盖其他课程的周期划分。",
+    "conditions": [
+      "限2023所选样本分组。"
+    ],
+    "misuse": [
+      "把统计分类当唯一交易时段。"
+    ],
+    "limits": [
+      "与90m表分别保存。"
+    ],
+    "source_ids": [
+      "WEB-T06"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T06",
+        "section": "正文Session periods for analysis列表",
+        "anchor_text": "Session periods for analysis:",
+        "url": "https://threadreaderapp.com/thread/1676892836787101698.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C03",
+      "ICT-C20"
+    ],
+    "requires": [
+      "TXT-K09"
+    ],
+    "basis": "source_paraphrase",
+    "runtime_ready": false
+  },
+  {
+    "id": "TXT-K11",
+    "title": "先选研究周期再检验现象",
+    "body": "作者以09:30—10:30为研究周期，划30/20分钟段，考察盘整、扩张、回撤和反转。",
+    "conditions": [
+      "这是所选观察窗口。"
+    ],
+    "misuse": [
+      "把统计集中等同可交易优势。"
+    ],
+    "limits": [
+      "形成周期含主观选择，须另验。"
+    ],
+    "source_ids": [
+      "WEB-T07"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T07",
+        "section": "正文Deciphering / Practical Applications段",
+        "anchor_text": "Practical Applications of Time Cycles",
+        "url": "https://threadreaderapp.com/thread/1678443420455510037.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C03",
+      "ICT-C19"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false
+  },
+  {
+    "id": "TXT-K12",
+    "title": "开盘一侧偏好仍受交付背景约束",
+    "body": "作者同谈低于开盘买、高于开盘卖，也承认有持续方向交付时可在反侧参与；开盘位置不能独立否决。",
+    "conditions": [
+      "叙事、IOF与DOL仍需解释。"
+    ],
+    "misuse": [
+      "硬编码只买开盘下。"
+    ],
+    "limits": [
+      "不补统一开盘容差。"
+    ],
+    "source_ids": [
+      "WEB-T07"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T07",
+        "section": "正文Interpreting the Data段",
+        "anchor_text": "short below and buy above",
+        "url": "https://threadreaderapp.com/thread/1678443420455510037.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C02",
+      "ICT-C05",
+      "ICT-C11"
+    ],
+    "requires": [
+      "TXT-K11"
+    ],
+    "basis": "source_paraphrase",
+    "runtime_ready": false
+  },
+  {
+    "id": "TXT-K13",
+    "title": "57和58不被抹平成精确样本",
+    "body": "同一09:30—10:30片段首帖称58、次帖称57；未取得明细前保留差异，不拼接为校准证据。",
+    "conditions": [
+      "比较两个线程原数字。"
+    ],
+    "misuse": [
+      "静默修总数。"
+    ],
+    "limits": [
+      "无法判断口径或笔误原因。"
+    ],
+    "source_ids": [
+      "WEB-T07",
+      "WEB-T06"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T07",
+        "section": "正文57 entries及37/57说明",
+        "anchor_text": "57 entries",
+        "url": "https://threadreaderapp.com/thread/1678443420455510037.html"
+      },
+      {
+        "source_id": "WEB-T06",
+        "section": "正文09:30—10:30统计",
+        "anchor_text": "58 out of 110",
+        "url": "https://threadreaderapp.com/thread/1676892836787101698.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C19",
+      "ICT-C20"
+    ],
+    "requires": [
+      "TXT-K09",
+      "TXT-K11"
+    ],
+    "basis": "researcher_source_synthesis",
+    "runtime_ready": false,
+    "new_ambiguity_id": "TXT-A02"
+  },
+  {
+    "id": "TXT-K14",
+    "title": "369是另一个有日期的研究分支",
+    "body": "2025帖分别用小时加分钟、仅分钟解释369，并列执行例；不据此重写30课的宏时间或SMT。",
+    "conditions": [
+      "保留两个口径及原示例。"
+    ],
+    "misuse": [
+      "用数字和单独决定方向。"
+    ],
+    "limits": [
+      "没有统一算法/全样本校准。"
+    ],
+    "source_ids": [
+      "WEB-T08"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T08",
+        "section": "正文开场两种口径",
+        "anchor_text": "Hour + Minute",
+        "url": "https://threadreaderapp.com/thread/1971962531230220766.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C21",
+      "ICT-C20"
+    ],
+    "requires": [],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "research_branch": "369_time",
+    "default_application_status": "excluded_pending_validation"
+  },
+  {
+    "id": "TXT-K15",
+    "title": "SMRT字面与SMT不可混合",
+    "body": "该帖把SMRT写作Smart Money Reversal Times并讨论进出时刻；不自动等同跨市场SMT确认。",
+    "conditions": [
+      "区分缩写与所指职能。"
+    ],
+    "misuse": [
+      "名称相近便合并。"
+    ],
+    "limits": [
+      "未核其所链接ICT原执行视频。"
+    ],
+    "source_ids": [
+      "WEB-T08"
+    ],
+    "source_locators": [
+      {
+        "source_id": "WEB-T08",
+        "section": "正文Key note及执行例",
+        "anchor_text": "Smart Money Reversal Times",
+        "url": "https://threadreaderapp.com/thread/1971962531230220766.html"
+      }
+    ],
+    "concept_ids": [
+      "ICT-C21",
+      "ICT-C09",
+      "ICT-C20"
+    ],
+    "requires": [
+      "TXT-K14"
+    ],
+    "basis": "source_paraphrase",
+    "runtime_ready": false,
+    "research_branch": "369_time",
+    "default_application_status": "excluded_pending_validation"
+  }
+]

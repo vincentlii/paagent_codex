@@ -1,0 +1,380 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AF11-C03-NOCHART-20261030",
+  "title": "周四上午参与论点与下午做空反证分开；没有拒绝不能凭扫高猜反转",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AF11-C03",
+  "source_case_sha256": "47119a6096c589d8e6e18fa6bc9af932fb6e37c9fa4c913d11389d4a213ebdf4",
+  "source_family": "AF11-APR2024-CPI-WEEK",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AF11-K10",
+    "AF11-K11",
+    "AF11-K12",
+    "AF11-K13",
+    "AF11-K14",
+    "AF11-K15",
+    "AF11-K16",
+    "AF11-K17",
+    "AF11-K18"
+  ],
+  "additional_context_unit_ids": [
+    "AF11-K01",
+    "AF10-K06",
+    "AF10-K07"
+  ],
+  "requires_unit_ids": [
+    "AF06-K01",
+    "AF10-K02",
+    "AF10-K03",
+    "AF10-K06",
+    "AF10-K07",
+    "AF11-K01",
+    "AF11-K10",
+    "AF11-K11",
+    "AF11-K12",
+    "AF11-K13",
+    "AF11-K14",
+    "AF11-K15",
+    "AF11-K16",
+    "AF11-K17",
+    "AF11-K18"
+  ],
+  "source_unit_sha256": {
+    "AF06-K01": "a5bf259f80fe879b01bcb8624da0257a1f8062e6d675cf628795c73a9f817cb6",
+    "AF10-K02": "cd4aee1d9e2072fb02ebc1ce3bc6b952448cf4b7f5e7e6116c0f393ff0ab4cd7",
+    "AF10-K03": "b1ce5eed9afd14905bf4eebc87714dafe70ee782894ca2959f045391066edbac",
+    "AF10-K06": "93c5effc4b5e787eaddd9f67ae1f57e6e42e74a1056454e73befcef6ec555674",
+    "AF10-K07": "9f8204d54882b895e039a06733f29d3225baedbddf6bcdd10f84157b2008ab51",
+    "AF11-K01": "ee3413acf93306b1cc5d4fe9f046ca22ef6a1231c47d177ef38b077be95e2b28",
+    "AF11-K10": "4f16f5e07435a7bdb50196d41d58a5af4696e23aa9f724002efe3adbd7d681eb",
+    "AF11-K11": "dbb94bbe2e4f70628daf48dcc3b2b6ca055a6e1ed5e229e23eeb2088ec06288d",
+    "AF11-K12": "4b367a642c87fd38462b6bd91ce92a04a17ea56957477e1968700dbcb8eee650",
+    "AF11-K13": "5ea55d962103452a5ef4fbd04f01d36ef1a6027c99c268976ecb289580125d1f",
+    "AF11-K14": "03ded0a0e3c84938e3d227d8f291750c0b88ba4dead0c0c80c34f3b1455dfbf6",
+    "AF11-K15": "21daba3429f520472c2cc894c87fd427e3c61af19231c7cbd505cf8f1aa72cc7",
+    "AF11-K16": "cb8f1a5deafa9da6e970769a50452c60916bd3a2458f35f50adbcc6bba3db4c3",
+    "AF11-K17": "e5a0f33f25f123f26613f073a7598e40782a5f9b48b19fbe4aa757baa7136718",
+    "AF11-K18": "1cac0ef8a1b098a1029f09e2f89c594d3a55d3412e0b55f9700b4d32a6d13f9f"
+  },
+  "source_review": {
+    "video_id": "AF11-VIDEO-LOCAL",
+    "video_sha256": "23d07a610c6fc085499028637204904ca69ae6fc9d5bac621006ceb7729f4a87",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AF11-SUB-ZH",
+    "subtitle_source_sha256": "77a4ce0cb8bcf4d210657c1d3527560ebf5106ef83a34532fe6ea1ffc8a81830",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/af11/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/af11/transcript_index.jsonl",
+    "subtitle_index_sha256": "9cb58a0d00e54c467097560f646f5e5c49f01d5c83a721f43793f8bea562b0c7",
+    "subtitle_cue_range": [
+      276,
+      530
+    ],
+    "subtitle_cues_read": 255,
+    "ambiguous_timing_cues_in_read_range": [
+      "AF11-T0277",
+      "AF11-T0280",
+      "AF11-T0281",
+      "AF11-T0282",
+      "AF11-T0283",
+      "AF11-T0290",
+      "AF11-T0291",
+      "AF11-T0297",
+      "AF11-T0298",
+      "AF11-T0300",
+      "AF11-T0301",
+      "AF11-T0309",
+      "AF11-T0310",
+      "AF11-T0312",
+      "AF11-T0313",
+      "AF11-T0319",
+      "AF11-T0320",
+      "AF11-T0321",
+      "AF11-T0329",
+      "AF11-T0330",
+      "AF11-T0331",
+      "AF11-T0340",
+      "AF11-T0341",
+      "AF11-T0350",
+      "AF11-T0351",
+      "AF11-T0357",
+      "AF11-T0359",
+      "AF11-T0360",
+      "AF11-T0361",
+      "AF11-T0365",
+      "AF11-T0366",
+      "AF11-T0369",
+      "AF11-T0372",
+      "AF11-T0375",
+      "AF11-T0378",
+      "AF11-T0379",
+      "AF11-T0396",
+      "AF11-T0398",
+      "AF11-T0399",
+      "AF11-T0402",
+      "AF11-T0403",
+      "AF11-T0407",
+      "AF11-T0409",
+      "AF11-T0412",
+      "AF11-T0413",
+      "AF11-T0415",
+      "AF11-T0416",
+      "AF11-T0428",
+      "AF11-T0429",
+      "AF11-T0430",
+      "AF11-T0435",
+      "AF11-T0436",
+      "AF11-T0442",
+      "AF11-T0443",
+      "AF11-T0446",
+      "AF11-T0447",
+      "AF11-T0449",
+      "AF11-T0450",
+      "AF11-T0451",
+      "AF11-T0452",
+      "AF11-T0455",
+      "AF11-T0456",
+      "AF11-T0459",
+      "AF11-T0466",
+      "AF11-T0467",
+      "AF11-T0468",
+      "AF11-T0473",
+      "AF11-T0478",
+      "AF11-T0480",
+      "AF11-T0481",
+      "AF11-T0485",
+      "AF11-T0486",
+      "AF11-T0487",
+      "AF11-T0489",
+      "AF11-T0490",
+      "AF11-T0492",
+      "AF11-T0502",
+      "AF11-T0503",
+      "AF11-T0509",
+      "AF11-T0510",
+      "AF11-T0519",
+      "AF11-T0524",
+      "AF11-T0525",
+      "AF11-T0526"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AF11-F0780",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f0780.jpg",
+        "sha256": "f30eca9e407257ba877b2f39ca832771ca48ba9ed0cf2999ee419877e75c2371",
+        "video_time_ms": 780000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF11-F1020",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f1020.jpg",
+        "sha256": "b36214c74c7e283677ef0ef2be0d017279778ce743df49de736e978e18f1ceef",
+        "video_time_ms": 1020000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF11-F1260",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f1260.jpg",
+        "sha256": "8fe198c9757010c4a321d124e1a38082388f6854064f2db5e380a6702ea667a6",
+        "video_time_ms": 1260000,
+        "actual_viewed_original_resolution": true
+      },
+      {
+        "id": "AF11-F1440",
+        "library_path": "source_snapshot/source_archive/courses/evidence/af11/frames/f1440.jpg",
+        "sha256": "3b6fa46dc4871ce799d7f6a0f59be6d0171719016da236fa51bed4a2cfbcfd19",
+        "video_time_ms": 1440000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread actually read AF11 all 605 translated cues, all 20 effective units, all 6 current lesson audits and four claim boundaries; viewed all 10 original case frames. No original audio or continuous video review."
+  },
+  "context_and_object_identity": [
+    "780/1020秒同周小时NQ图，08:00与CPI.Buyside、+RB、SMT w/ES、MMBM为不同对象。",
+    "1260/1440秒为同一下午NQ 1M三箭头重标，18,500属作者高级范围参照，不是三个交易。"
+  ],
+  "observed_source_sequence": [
+    "上午回拒绝块并上扩；作者选择较近前周期高点目标。",
+    "下午新闻推高后没有拒绝，没有明确向下速度。",
+    "三处可观察反证，以及18,500均衡附近盘整，支持放弃做空。"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        276,
+        350
+      ],
+      "claim": "周四触CPI棒拒绝区未下行，配对线索和8:30新位移支持多头；作者因整周环境选择前周期高点较近目标，出错一句动作未定。"
+    },
+    {
+      "cue_range": [
+        351,
+        390
+      ],
+      "claim": "同8—9小时参考加其他确认说明Delta，非成交量Delta；折价回撤仍需反转迹象。"
+    },
+    {
+      "cue_range": [
+        391,
+        530
+      ],
+      "claim": "下午强上行越目标后无拒绝、扫内部低后不下位移、等高上缓走、最后疲弱回落无array转向，均是放弃做空的反证。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "新闻或拒绝块触价并非买入；现有目标、SMT与实际反向转向须支持。",
+    "下午假设若昨日高出现拒绝才研究回折价，实际并未发生；小回落不满足所需速度/力度。",
+    "18,500高级EQ端点本课未完整给，不能以整数或任意50%自动认重要性。"
+  ],
+  "invalidation_and_management": [
+    "较近目标可以是有背景的取舍，不强求持到最大HTF终点。",
+    "放弃空头想法不等于自动做多，三箭头非三次真实退出或三笔成功。"
+  ],
+  "transferable_conditions": [
+    "新闻或拒绝块触价并非买入；现有目标、SMT与实际反向转向须支持。",
+    "下午假设若昨日高出现拒绝才研究回折价，实际并未发生；小回落不满足所需速度/力度。",
+    "18,500高级EQ端点本课未完整给，不能以整数或任意50%自动认重要性。",
+    "较近目标可以是有背景的取舍，不强求持到最大HTF终点。",
+    "放弃空头想法不等于自动做多，三箭头非三次真实退出或三笔成功。"
+  ],
+  "no_chart_fact_requirements": [
+    "分开上午/下午论点及实际目标，读取所选范围/关键高低/array的形成与可知时间。",
+    "对应小时身份、真实日历/时区、配对同截止事实；实际持仓保护单独管理。"
+  ],
+  "unrecoverable_from_source": [
+    "三箭头同一行情；不能当三个成功交易样本。",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AF06-X01",
+      "AF06-X02",
+      "AF06-X03",
+      "AF06-X04",
+      "AF06-X05",
+      "AF06-X91",
+      "AF10-X01",
+      "AF10-X02",
+      "AF10-X03",
+      "AF10-X04",
+      "AF10-X05",
+      "AF10-X06",
+      "AF10-X90",
+      "AF10-X91",
+      "AF11-X01",
+      "AF11-X02",
+      "AF11-X03",
+      "AF11-X04",
+      "AF11-X05",
+      "AF11-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [
+      "AF11-X05"
+    ],
+    "reading_update_ids": [],
+    "no_status_upgrade": "AF11现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": [
+      {
+        "affected_decision_fields": [
+          "management",
+          "entry"
+        ],
+        "affected_unit_ids": [
+          "AF11-K12"
+        ],
+        "audio_checked": false,
+        "evidence_needed": [
+          "完整执行/复盘原音明确动作与时间，必要时账户记录"
+        ],
+        "evidence_refs": [
+          {
+            "kind": "parent_audit",
+            "path": "unified/ambiguity_audit.jsonl",
+            "record_id": "AF11-X05"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/corrections.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/courses/evidence/af11/transcript_index.jsonl"
+          },
+          {
+            "kind": "local",
+            "path": "source_archive/review_evidence/af09_15_frames/af11_0930.jpg"
+          }
+        ],
+        "excluded_inferences": [
+          "不能把模糊自述当一笔失败交易标签"
+        ],
+        "further_review": "当前记录不升级状态。完整执行/复盘原音明确动作与时间，必要时账户记录；原版与转载时间轴不共享，先按语义定位再听校/看图。",
+        "id": "AF11-X05",
+        "known_claims": [
+          "作者明确考虑整周环境用较近目标，不强求CPI高点"
+        ],
+        "lesson_id": "AF11",
+        "mapping_basis": "cue_intersection_then_reviewed_unit_identity_not_market_rule",
+        "parent_audit_sha256": "2c871460b50d31a0a57790e9f4447724c1f2d96acaad75365bb3f2f3ed74368b",
+        "priority": "high",
+        "review_scope": "parent_audit_and_intersecting_full_unit_body_review_no_audio",
+        "source_cue_range": [
+          341,
+          350
+        ],
+        "source_status_changed": false,
+        "status": "open_needs_original_audio",
+        "unknown_claims": [
+          "出错指入场、错过、管理还是别的动作"
+        ],
+        "usable_scope": "作者明确考虑整周环境用较近目标，不强求CPI高点。仅在原来源的完整背景/尺度/前提中作教学解释，争议部分不参加精确条件。"
+      }
+    ]
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "仅扫昨日高后小幅下跌，没有清楚向下位移及折价array失守，却称空头模型已完成。",
+      "reasoning_effect": "缺本方案所需反向交付，扫高不授权做空；放弃空想法亦不自动建立多头。"
+    }
+  ],
+  "excluded_inferences": [
+    "不补出错一句的交易标签，不以目测三分之一/一半当阈值，不将操纵/散户止损叙述当已测事实。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "source_prerequisite_model_context_not_assertion_each_historical_example_has_certified_all_conditions_or_identical_clock_window",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 605,
+    "actual_case_cue_range": [
+      276,
+      530
+    ],
+    "actual_case_cue_count": 255,
+    "actual_viewed_frame_ids": [
+      "AF11-F0780",
+      "AF11-F1020",
+      "AF11-F1260",
+      "AF11-F1440"
+    ],
+    "scope": "independently_read_all_lesson_translated_cues_all_effective_lesson_units_selected_recursive_prerequisites_current_audit_semantics_and_all_case_original_resolution_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}

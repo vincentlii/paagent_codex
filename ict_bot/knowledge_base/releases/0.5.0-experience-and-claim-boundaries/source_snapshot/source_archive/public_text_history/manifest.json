@@ -1,0 +1,85 @@
+{
+  "release_id": "0.1.0-public-text",
+  "schema_version": "zeussy_kb_pilot_v1",
+  "created_at": "2026-10-26T17:39:29.440298+00:00",
+  "research_date": "2026-10-27",
+  "status": "partial_research",
+  "decision_ready": false,
+  "core_teaching_complete": false,
+  "counts": {
+    "sources": 80,
+    "knowledge": 11,
+    "cases": 4,
+    "media": 17,
+    "official_videos": 69,
+    "official_playlists": 3,
+    "archive_threads_read": 4,
+    "transcripts_acquired": 0,
+    "complete_teaching_models": 0,
+    "replay_ready_cases": 0
+  },
+  "review": "researcher extraction plus parent source/selected-image check; not independent expert approval",
+  "input_digests": {
+    "official_inventory.json": "b116994693792e5f67b636e62f053b202ac6ef14695e0e157b433d23ba9199c5",
+    "thread_anchors.json": "47be7c869c8a0f5d0401ea4bb76f295b8c3f95b90ad5dd064d035e459d9299a3",
+    "text_evidence.json": "a7f44f22c984164f66f7aa52bdc96ad1e98c557d0ecd53b7db666cc0b3788bc1",
+    "editorial_seed.json": "a5eaea37cc2c4aaa82581adf4afc226934661ee4522c401c470252ea9159d907"
+  },
+  "members": [
+    {
+      "path": "cases.jsonl",
+      "bytes": 3002,
+      "sha256": "95504de4435e1403679045eb720bdba43e312a8b9ffd772e7a8afcd2d912a90e"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 498,
+      "sha256": "72a807ad62d78c21ba6551d5f1d9745ea6e7fc21de29b5cf8f09d0a87d199d77"
+    },
+    {
+      "path": "conflicts-and-gaps.md",
+      "bytes": 2252,
+      "sha256": "19bc469ea3ee4819fa5a7824c4d0d21aac3f5bb5e43ae58f997f6a570e299eee"
+    },
+    {
+      "path": "course_catalog.json",
+      "bytes": 125046,
+      "sha256": "b116994693792e5f67b636e62f053b202ac6ef14695e0e157b433d23ba9199c5"
+    },
+    {
+      "path": "coverage.md",
+      "bytes": 2292,
+      "sha256": "9c8ee683fd1be73efa0e70b3ff1e519798d002adb6b10c93a33d25e572018291"
+    },
+    {
+      "path": "glossary.md",
+      "bytes": 869,
+      "sha256": "e5e7b3e906ba089f325ea5930e6955a8543c97199db709abd66e8fd45a9f0d93"
+    },
+    {
+      "path": "handbook.md",
+      "bytes": 1294,
+      "sha256": "af86cc0df37409040d3c85f3fc3c46c961bfa17269f689a61624dd118c67be38"
+    },
+    {
+      "path": "knowledge.jsonl",
+      "bytes": 6205,
+      "sha256": "f7517c24d85c8e2e0de6355fed7b82292dee0fef7e5ffffcf1815a252fe67b28"
+    },
+    {
+      "path": "media.jsonl",
+      "bytes": 7451,
+      "sha256": "b5bf7a70bad9bafdfcf3e06fb7bfa49f6db15db036cf95bfddcca4ebb94b0af9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1880,
+      "sha256": "1fc81baad6544ec6f12949868b9d96897d414ea03aa0404cd863d26128083ede"
+    },
+    {
+      "path": "sources.jsonl",
+      "bytes": 112500,
+      "sha256": "dab7fc5569fb8114bfb78164ca3ec6cfa6734100086bb495227b0845983c238d"
+    }
+  ]
+}

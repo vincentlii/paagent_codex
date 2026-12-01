@@ -1,0 +1,20 @@
+{
+  "episode": 11,
+  "video_name": "【Frank369二创】宙斯2025 011 精准算法 11 交易管理 [2025-11-30 zSsDe79ATFc].mp4",
+  "subtitle_name": "【Frank369二创】宙斯2025 011 精准算法 11 交易管理 [2025-11-30 zSsDe79ATFc].srt",
+  "video_sha256": "d07811d67eb9745114ad52f2c008c66e805237cb6c501f04fa3ed410ecf58556",
+  "subtitle_sha256": "de0369b904d254ec6e21d55090a63241a885c41504d64a718f77d76af70fd3dd",
+  "video_bytes": 58388530,
+  "subtitle_bytes": 46341,
+  "duration_ms": 1778780,
+  "fps": 29.97,
+  "cue_count": 612,
+  "invalid_cues": [
+    1,
+    611
+  ],
+  "ambiguous_fraction_cues": 216,
+  "audio_checked": false,
+  "original_equivalence_certified": false,
+  "platform_url": null
+}

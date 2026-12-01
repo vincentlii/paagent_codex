@@ -1,0 +1,1032 @@
+{"id": "ENAF01-T0001", "cue": 1, "raw_timing": "00:00:14,240 --> 00:00:16,240", "text": "Hello there. I hope that you're doing", "audio_checked": false}
+{"id": "ENAF01-T0002", "cue": 2, "raw_timing": "00:00:16,240 --> 00:00:19,600", "text": "well. Welcome to the first lecture of", "audio_checked": false}
+{"id": "ENAF01-T0003", "cue": 3, "raw_timing": "00:00:19,600 --> 00:00:22,320", "text": "today trading model. This lecture is", "audio_checked": false}
+{"id": "ENAF01-T0004", "cue": 4, "raw_timing": "00:00:22,320 --> 00:00:25,039", "text": "going to be about orderflow.", "audio_checked": false}
+{"id": "ENAF01-T0005", "cue": 5, "raw_timing": "00:00:25,039 --> 00:00:27,119", "text": "Before we begin this lecture, I want to", "audio_checked": false}
+{"id": "ENAF01-T0006", "cue": 6, "raw_timing": "00:00:27,119 --> 00:00:30,000", "text": "share a few key notes with regards to", "audio_checked": false}
+{"id": "ENAF01-T0007", "cue": 7, "raw_timing": "00:00:30,000 --> 00:00:32,880", "text": "this series. The first note is the", "audio_checked": false}
+{"id": "ENAF01-T0008", "cue": 8, "raw_timing": "00:00:32,880 --> 00:00:34,559", "text": "following.", "audio_checked": false}
+{"id": "ENAF01-T0009", "cue": 9, "raw_timing": "00:00:34,559 --> 00:00:36,800", "text": "During this series, I will guide you to", "audio_checked": false}
+{"id": "ENAF01-T0010", "cue": 10, "raw_timing": "00:00:36,800 --> 00:00:38,879", "text": "a higher level of understanding price", "audio_checked": false}
+{"id": "ENAF01-T0011", "cue": 11, "raw_timing": "00:00:38,879 --> 00:00:41,200", "text": "delivery. This does not mean that you", "audio_checked": false}
+{"id": "ENAF01-T0012", "cue": 12, "raw_timing": "00:00:41,200 --> 00:00:43,200", "text": "will reach profitability after watching", "audio_checked": false}
+{"id": "ENAF01-T0013", "cue": 13, "raw_timing": "00:00:43,200 --> 00:00:46,480", "text": "this series straight away.", "audio_checked": false}
+{"id": "ENAF01-T0014", "cue": 14, "raw_timing": "00:00:46,480 --> 00:00:48,480", "text": "The reason why I can't promise you to", "audio_checked": false}
+{"id": "ENAF01-T0015", "cue": 15, "raw_timing": "00:00:48,480 --> 00:00:51,200", "text": "become profitable is the following. You", "audio_checked": false}
+{"id": "ENAF01-T0016", "cue": 16, "raw_timing": "00:00:51,200 --> 00:00:54,000", "text": "are an individual who has its own", "audio_checked": false}
+{"id": "ENAF01-T0017", "cue": 17, "raw_timing": "00:00:54,000 --> 00:00:58,000", "text": "struggles. You might be given rules but", "audio_checked": false}
+{"id": "ENAF01-T0018", "cue": 18, "raw_timing": "00:00:58,000 --> 00:01:00,239", "text": "for some reason you are not disciplined", "audio_checked": false}
+{"id": "ENAF01-T0019", "cue": 19, "raw_timing": "00:01:00,239 --> 00:01:03,600", "text": "enough to stick to those rules. You will", "audio_checked": false}
+{"id": "ENAF01-T0020", "cue": 20, "raw_timing": "00:01:03,600 --> 00:01:07,439", "text": "bringing a lot of mental struggles to", "audio_checked": false}
+{"id": "ENAF01-T0021", "cue": 21, "raw_timing": "00:01:07,439 --> 00:01:10,320", "text": "this trading and that's what makes it so", "audio_checked": false}
+{"id": "ENAF01-T0022", "cue": 22, "raw_timing": "00:01:10,320 --> 00:01:12,720", "text": "hard and we will have psychological", "audio_checked": false}
+{"id": "ENAF01-T0023", "cue": 23, "raw_timing": "00:01:12,720 --> 00:01:14,960", "text": "lectures as well. So, I will share with", "audio_checked": false}
+{"id": "ENAF01-T0024", "cue": 24, "raw_timing": "00:01:14,960 --> 00:01:17,520", "text": "you insights how to overcome the", "audio_checked": false}
+{"id": "ENAF01-T0025", "cue": 25, "raw_timing": "00:01:17,520 --> 00:01:19,759", "text": "majority of certain psychological", "audio_checked": false}
+{"id": "ENAF01-T0026", "cue": 26, "raw_timing": "00:01:19,759 --> 00:01:22,000", "text": "struggles because I've been through them", "audio_checked": false}
+{"id": "ENAF01-T0027", "cue": 27, "raw_timing": "00:01:22,000 --> 00:01:24,880", "text": "as well. Anyone that says that this can", "audio_checked": false}
+{"id": "ENAF01-T0028", "cue": 28, "raw_timing": "00:01:24,880 --> 00:01:27,840", "text": "be easy, that it's easy to understand", "audio_checked": false}
+{"id": "ENAF01-T0029", "cue": 29, "raw_timing": "00:01:27,840 --> 00:01:30,720", "text": "how these markets look and it's easy to", "audio_checked": false}
+{"id": "ENAF01-T0030", "cue": 30, "raw_timing": "00:01:30,720 --> 00:01:33,040", "text": "make financial decisions based on them", "audio_checked": false}
+{"id": "ENAF01-T0031", "cue": 31, "raw_timing": "00:01:33,040 --> 00:01:34,799", "text": "is absolutely lying and you should run", "audio_checked": false}
+{"id": "ENAF01-T0032", "cue": 32, "raw_timing": "00:01:34,799 --> 00:01:37,360", "text": "away when someone says that. Secondly,", "audio_checked": false}
+{"id": "ENAF01-T0033", "cue": 33, "raw_timing": "00:01:37,360 --> 00:01:39,360", "text": "it's important to note that from the", "audio_checked": false}
+{"id": "ENAF01-T0034", "cue": 34, "raw_timing": "00:01:39,360 --> 00:01:41,600", "text": "release of this lecture, every single", "audio_checked": false}
+{"id": "ENAF01-T0035", "cue": 35, "raw_timing": "00:01:41,600 --> 00:01:43,759", "text": "week, a new lecture will be finished", "audio_checked": false}
+{"id": "ENAF01-T0036", "cue": 36, "raw_timing": "00:01:43,759 --> 00:01:46,159", "text": "until announced that the series is", "audio_checked": false}
+{"id": "ENAF01-T0037", "cue": 37, "raw_timing": "00:01:46,159 --> 00:01:47,840", "text": "complete.", "audio_checked": false}
+{"id": "ENAF01-T0038", "cue": 38, "raw_timing": "00:01:47,840 --> 00:01:50,399", "text": "And from there on, future add-ons will", "audio_checked": false}
+{"id": "ENAF01-T0039", "cue": 39, "raw_timing": "00:01:50,399 --> 00:01:53,840", "text": "be added, but not every single week.", "audio_checked": false}
+{"id": "ENAF01-T0040", "cue": 40, "raw_timing": "00:01:53,840 --> 00:01:55,520", "text": "And finally, I want to share with you", "audio_checked": false}
+{"id": "ENAF01-T0041", "cue": 41, "raw_timing": "00:01:55,520 --> 00:01:58,399", "text": "the following. It's important to take", "audio_checked": false}
+{"id": "ENAF01-T0042", "cue": 42, "raw_timing": "00:01:58,399 --> 00:02:01,759", "text": "proper notes from day one. So that means", "audio_checked": false}
+{"id": "ENAF01-T0043", "cue": 43, "raw_timing": "00:02:01,759 --> 00:02:04,240", "text": "during this lecture if you hear me say", "audio_checked": false}
+{"id": "ENAF01-T0044", "cue": 44, "raw_timing": "00:02:04,240 --> 00:02:06,240", "text": "something that you believe to be", "audio_checked": false}
+{"id": "ENAF01-T0045", "cue": 45, "raw_timing": "00:02:06,240 --> 00:02:08,879", "text": "valuable you should write that down and", "audio_checked": false}
+{"id": "ENAF01-T0046", "cue": 46, "raw_timing": "00:02:08,879 --> 00:02:11,039", "text": "then come back at a later point in time", "audio_checked": false}
+{"id": "ENAF01-T0047", "cue": 47, "raw_timing": "00:02:11,039 --> 00:02:14,879", "text": "and restudy it because the greatest", "audio_checked": false}
+{"id": "ENAF01-T0048", "cue": 48, "raw_timing": "00:02:14,879 --> 00:02:17,040", "text": "light bulb moments don't necessarily", "audio_checked": false}
+{"id": "ENAF01-T0049", "cue": 49, "raw_timing": "00:02:17,040 --> 00:02:20,080", "text": "come whilst watching or studying new", "audio_checked": false}
+{"id": "ENAF01-T0050", "cue": 50, "raw_timing": "00:02:20,080 --> 00:02:23,040", "text": "educational content. As weird as it may", "audio_checked": false}
+{"id": "ENAF01-T0051", "cue": 51, "raw_timing": "00:02:23,040 --> 00:02:25,520", "text": "seem, the greatest light bulb moments", "audio_checked": false}
+{"id": "ENAF01-T0052", "cue": 52, "raw_timing": "00:02:25,520 --> 00:02:29,200", "text": "that one can experience actually occur", "audio_checked": false}
+{"id": "ENAF01-T0053", "cue": 53, "raw_timing": "00:02:29,200 --> 00:02:31,680", "text": "just while doing regular daily stuff,", "audio_checked": false}
+{"id": "ENAF01-T0054", "cue": 54, "raw_timing": "00:02:31,680 --> 00:02:34,080", "text": "maybe whilst going for a walk and you're", "audio_checked": false}
+{"id": "ENAF01-T0055", "cue": 55, "raw_timing": "00:02:34,080 --> 00:02:36,480", "text": "thinking about that new concept that", "audio_checked": false}
+{"id": "ENAF01-T0056", "cue": 56, "raw_timing": "00:02:36,480 --> 00:02:38,319", "text": "you've learned and out of nowhere it", "audio_checked": false}
+{"id": "ENAF01-T0057", "cue": 57, "raw_timing": "00:02:38,319 --> 00:02:41,840", "text": "clicks. Ah, that's why it works. And", "audio_checked": false}
+{"id": "ENAF01-T0058", "cue": 58, "raw_timing": "00:02:41,840 --> 00:02:45,200", "text": "that's what I hope that you will achieve", "audio_checked": false}
+{"id": "ENAF01-T0059", "cue": 59, "raw_timing": "00:02:45,200 --> 00:02:47,920", "text": "after watching this first lecture and", "audio_checked": false}
+{"id": "ENAF01-T0060", "cue": 60, "raw_timing": "00:02:47,920 --> 00:02:50,239", "text": "the lectures that will come because that", "audio_checked": false}
+{"id": "ENAF01-T0061", "cue": 61, "raw_timing": "00:02:50,239 --> 00:02:53,120", "text": "light bulb moment is the most beautiful", "audio_checked": false}
+{"id": "ENAF01-T0062", "cue": 62, "raw_timing": "00:02:53,120 --> 00:02:55,680", "text": "thing that you can experience and every", "audio_checked": false}
+{"id": "ENAF01-T0063", "cue": 63, "raw_timing": "00:02:55,680 --> 00:02:57,360", "text": "single light bulb moment should be", "audio_checked": false}
+{"id": "ENAF01-T0064", "cue": 64, "raw_timing": "00:02:57,360 --> 00:03:00,080", "text": "journaled and cherished.", "audio_checked": false}
+{"id": "ENAF01-T0065", "cue": 65, "raw_timing": "00:03:00,080 --> 00:03:04,319", "text": "So enough of the rant. Let's begin with", "audio_checked": false}
+{"id": "ENAF01-T0066", "cue": 66, "raw_timing": "00:03:04,319 --> 00:03:08,800", "text": "the orderflow lecture. This model is", "audio_checked": false}
+{"id": "ENAF01-T0067", "cue": 67, "raw_timing": "00:03:08,800 --> 00:03:11,120", "text": "ideal for the personality that is", "audio_checked": false}
+{"id": "ENAF01-T0068", "cue": 68, "raw_timing": "00:03:11,120 --> 00:03:12,959", "text": "interested in getting in and out of the", "audio_checked": false}
+{"id": "ENAF01-T0069", "cue": 69, "raw_timing": "00:03:12,959 --> 00:03:16,319", "text": "market within a relatively short period", "audio_checked": false}
+{"id": "ENAF01-T0070", "cue": 70, "raw_timing": "00:03:16,319 --> 00:03:20,560", "text": "of time due to a v variety of reasons.", "audio_checked": false}
+{"id": "ENAF01-T0071", "cue": 71, "raw_timing": "00:03:20,560 --> 00:03:23,920", "text": "The reasons that could be present for a", "audio_checked": false}
+{"id": "ENAF01-T0072", "cue": 72, "raw_timing": "00:03:23,920 --> 00:03:25,840", "text": "person to be interested in day trading", "audio_checked": false}
+{"id": "ENAF01-T0073", "cue": 73, "raw_timing": "00:03:25,840 --> 00:03:28,000", "text": "over swing trading can be the following.", "audio_checked": false}
+{"id": "ENAF01-T0074", "cue": 74, "raw_timing": "00:03:28,000 --> 00:03:30,000", "text": "He or she does not want to be attached", "audio_checked": false}
+{"id": "ENAF01-T0075", "cue": 75, "raw_timing": "00:03:30,000 --> 00:03:32,080", "text": "to the charts all day. And you might", "audio_checked": false}
+{"id": "ENAF01-T0076", "cue": 76, "raw_timing": "00:03:32,080 --> 00:03:36,879", "text": "think, huh, are isn't it true that swing", "audio_checked": false}
+{"id": "ENAF01-T0077", "cue": 77, "raw_timing": "00:03:36,879 --> 00:03:39,840", "text": "traders aren't only not attached to the", "audio_checked": false}
+{"id": "ENAF01-T0078", "cue": 78, "raw_timing": "00:03:39,840 --> 00:03:43,360", "text": "charts all day? No. Reason why is", "audio_checked": false}
+{"id": "ENAF01-T0079", "cue": 79, "raw_timing": "00:03:43,360 --> 00:03:45,920", "text": "because the model that will be shared", "audio_checked": false}
+{"id": "ENAF01-T0080", "cue": 80, "raw_timing": "00:03:45,920 --> 00:03:48,959", "text": "with you is very timespecific. So that", "audio_checked": false}
+{"id": "ENAF01-T0081", "cue": 81, "raw_timing": "00:03:48,959 --> 00:03:51,599", "text": "means there are intervals", "audio_checked": false}
+{"id": "ENAF01-T0082", "cue": 82, "raw_timing": "00:03:51,599 --> 00:03:54,799", "text": "during which we will look at the charts.", "audio_checked": false}
+{"id": "ENAF01-T0083", "cue": 83, "raw_timing": "00:03:54,799 --> 00:03:56,879", "text": "We will not look at the charts outside", "audio_checked": false}
+{"id": "ENAF01-T0084", "cue": 84, "raw_timing": "00:03:56,879 --> 00:03:58,959", "text": "of those intervals.", "audio_checked": false}
+{"id": "ENAF01-T0085", "cue": 85, "raw_timing": "00:03:58,959 --> 00:04:01,280", "text": "And you might wonder why would we do", "audio_checked": false}
+{"id": "ENAF01-T0086", "cue": 86, "raw_timing": "00:04:01,280 --> 00:04:04,239", "text": "that? Because during very specific time", "audio_checked": false}
+{"id": "ENAF01-T0087", "cue": 87, "raw_timing": "00:04:04,239 --> 00:04:06,720", "text": "intervals the market delivers in a", "audio_checked": false}
+{"id": "ENAF01-T0088", "cue": 88, "raw_timing": "00:04:06,720 --> 00:04:10,159", "text": "certain manner. So if we know that our", "audio_checked": false}
+{"id": "ENAF01-T0089", "cue": 89, "raw_timing": "00:04:10,159 --> 00:04:13,360", "text": "job is to show up during the right times", "audio_checked": false}
+{"id": "ENAF01-T0090", "cue": 90, "raw_timing": "00:04:13,360 --> 00:04:15,920", "text": "because it's time that comes first and", "audio_checked": false}
+{"id": "ENAF01-T0091", "cue": 91, "raw_timing": "00:04:15,920 --> 00:04:19,040", "text": "then price. It's not okay. The price", "audio_checked": false}
+{"id": "ENAF01-T0092", "cue": 92, "raw_timing": "00:04:19,040 --> 00:04:20,880", "text": "pattern is present and it doesn't really", "audio_checked": false}
+{"id": "ENAF01-T0093", "cue": 93, "raw_timing": "00:04:20,880 --> 00:04:23,040", "text": "matter what time it is. It's London", "audio_checked": false}
+{"id": "ENAF01-T0094", "cue": 94, "raw_timing": "00:04:23,040 --> 00:04:24,639", "text": "lunch. It's 5:00 a.m. in the morning.", "audio_checked": false}
+{"id": "ENAF01-T0095", "cue": 95, "raw_timing": "00:04:24,639 --> 00:04:26,000", "text": "But you know what? I see a bearish", "audio_checked": false}
+{"id": "ENAF01-T0096", "cue": 96, "raw_timing": "00:04:26,000 --> 00:04:31,080", "text": "breaker so therefore I can trade it. No,", "audio_checked": false}
+{"id": "ENAF01-T0097", "cue": 97, "raw_timing": "00:04:31,280 --> 00:04:35,280", "text": "you will be given very specific times to", "audio_checked": false}
+{"id": "ENAF01-T0098", "cue": 98, "raw_timing": "00:04:35,280 --> 00:04:37,759", "text": "look for sp very specific algorithmic", "audio_checked": false}
+{"id": "ENAF01-T0099", "cue": 99, "raw_timing": "00:04:37,759 --> 00:04:40,160", "text": "signatures within the delivery of price.", "audio_checked": false}
+{"id": "ENAF01-T0100", "cue": 100, "raw_timing": "00:04:40,160 --> 00:04:42,560", "text": "And that's the goal of this model. And", "audio_checked": false}
+{"id": "ENAF01-T0101", "cue": 101, "raw_timing": "00:04:42,560 --> 00:04:44,800", "text": "finally, this model is ideal for the", "audio_checked": false}
+{"id": "ENAF01-T0102", "cue": 102, "raw_timing": "00:04:44,800 --> 00:04:46,800", "text": "personality that has a short attention", "audio_checked": false}
+{"id": "ENAF01-T0103", "cue": 103, "raw_timing": "00:04:46,800 --> 00:04:50,960", "text": "span, meaning that he or she has not the", "audio_checked": false}
+{"id": "ENAF01-T0104", "cue": 104, "raw_timing": "00:04:50,960 --> 00:04:53,120", "text": "ability to focus for long periods of", "audio_checked": false}
+{"id": "ENAF01-T0105", "cue": 105, "raw_timing": "00:04:53,120 --> 00:04:57,199", "text": "time and therefore has to be very", "audio_checked": false}
+{"id": "ENAF01-T0106", "cue": 106, "raw_timing": "00:04:57,199 --> 00:05:00,000", "text": "objective about during what times he or", "audio_checked": false}
+{"id": "ENAF01-T0107", "cue": 107, "raw_timing": "00:05:00,000 --> 00:05:03,440", "text": "she will utilize their focus. So it", "audio_checked": false}
+{"id": "ENAF01-T0108", "cue": 108, "raw_timing": "00:05:03,440 --> 00:05:05,759", "text": "means during what hours they will really", "audio_checked": false}
+{"id": "ENAF01-T0109", "cue": 109, "raw_timing": "00:05:05,759 --> 00:05:08,400", "text": "focus and be present and only think", "audio_checked": false}
+{"id": "ENAF01-T0110", "cue": 110, "raw_timing": "00:05:08,400 --> 00:05:11,880", "text": "about the charts.", "audio_checked": false}
+{"id": "ENAF01-T0111", "cue": 111, "raw_timing": "00:05:12,800 --> 00:05:14,960", "text": "Before you watch this lecture, it's", "audio_checked": false}
+{"id": "ENAF01-T0112", "cue": 112, "raw_timing": "00:05:14,960 --> 00:05:17,440", "text": "important that you have watched the", "audio_checked": false}
+{"id": "ENAF01-T0113", "cue": 113, "raw_timing": "00:05:17,440 --> 00:05:19,199", "text": "foundation lecture which has been", "audio_checked": false}
+{"id": "ENAF01-T0114", "cue": 114, "raw_timing": "00:05:19,199 --> 00:05:22,960", "text": "uploaded on the 15th of December 2023 on", "audio_checked": false}
+{"id": "ENAF01-T0115", "cue": 115, "raw_timing": "00:05:22,960 --> 00:05:25,600", "text": "the mentorship platform and that you", "audio_checked": false}
+{"id": "ENAF01-T0116", "cue": 116, "raw_timing": "00:05:25,600 --> 00:05:28,240", "text": "watch the beginning of the journey which", "audio_checked": false}
+{"id": "ENAF01-T0117", "cue": 117, "raw_timing": "00:05:28,240 --> 00:05:31,199", "text": "was uploaded on the 13th of December", "audio_checked": false}
+{"id": "ENAF01-T0118", "cue": 118, "raw_timing": "00:05:31,199 --> 00:05:34,240", "text": "2023. The reason why I want you to watch", "audio_checked": false}
+{"id": "ENAF01-T0119", "cue": 119, "raw_timing": "00:05:34,240 --> 00:05:36,320", "text": "these lectures before beginning this", "audio_checked": false}
+{"id": "ENAF01-T0120", "cue": 120, "raw_timing": "00:05:36,320 --> 00:05:39,840", "text": "model series is the following.", "audio_checked": false}
+{"id": "ENAF01-T0121", "cue": 121, "raw_timing": "00:05:39,840 --> 00:05:41,520", "text": "I will not treat you like a complete", "audio_checked": false}
+{"id": "ENAF01-T0122", "cue": 122, "raw_timing": "00:05:41,520 --> 00:05:43,039", "text": "beginner.", "audio_checked": false}
+{"id": "ENAF01-T0123", "cue": 123, "raw_timing": "00:05:43,039 --> 00:05:45,120", "text": "I will be talking to someone who has", "audio_checked": false}
+{"id": "ENAF01-T0124", "cue": 124, "raw_timing": "00:05:45,120 --> 00:05:48,000", "text": "already built up some understanding of", "audio_checked": false}
+{"id": "ENAF01-T0125", "cue": 125, "raw_timing": "00:05:48,000 --> 00:05:49,600", "text": "how to look at price delivery from an", "audio_checked": false}
+{"id": "ENAF01-T0126", "cue": 126, "raw_timing": "00:05:49,600 --> 00:05:51,680", "text": "algorithmic perspective. And the reason", "audio_checked": false}
+{"id": "ENAF01-T0127", "cue": 127, "raw_timing": "00:05:51,680 --> 00:05:53,759", "text": "why I want to do that is because I do", "audio_checked": false}
+{"id": "ENAF01-T0128", "cue": 128, "raw_timing": "00:05:53,759 --> 00:06:00,000", "text": "not want to make it too uncomfortable", "audio_checked": false}
+{"id": "ENAF01-T0129", "cue": 129, "raw_timing": "00:06:00,000 --> 00:06:02,560", "text": "for the more experienced traders to look", "audio_checked": false}
+{"id": "ENAF01-T0130", "cue": 130, "raw_timing": "00:06:02,560 --> 00:06:04,639", "text": "at this lectures. And I know that you", "audio_checked": false}
+{"id": "ENAF01-T0131", "cue": 131, "raw_timing": "00:06:04,639 --> 00:06:06,960", "text": "might think for as a complete beginner,", "audio_checked": false}
+{"id": "ENAF01-T0132", "cue": 132, "raw_timing": "00:06:06,960 --> 00:06:10,960", "text": "why aren't you then sharing it again the", "audio_checked": false}
+{"id": "ENAF01-T0133", "cue": 133, "raw_timing": "00:06:10,960 --> 00:06:12,880", "text": "knowledge? Well, because the knowledge", "audio_checked": false}
+{"id": "ENAF01-T0134", "cue": 134, "raw_timing": "00:06:12,880 --> 00:06:14,560", "text": "has already been shared within these", "audio_checked": false}
+{"id": "ENAF01-T0135", "cue": 135, "raw_timing": "00:06:14,560 --> 00:06:17,039", "text": "lectures. And just so you know, what I'm", "audio_checked": false}
+{"id": "ENAF01-T0136", "cue": 136, "raw_timing": "00:06:17,039 --> 00:06:18,560", "text": "referring to is just a simple", "audio_checked": false}
+{"id": "ENAF01-T0137", "cue": 137, "raw_timing": "00:06:18,560 --> 00:06:21,199", "text": "understanding of imbalances, a simple", "audio_checked": false}
+{"id": "ENAF01-T0138", "cue": 138, "raw_timing": "00:06:21,199 --> 00:06:23,039", "text": "understanding of breakers, a simple", "audio_checked": false}
+{"id": "ENAF01-T0139", "cue": 139, "raw_timing": "00:06:23,039 --> 00:06:26,160", "text": "understanding of just in general PD", "audio_checked": false}
+{"id": "ENAF01-T0140", "cue": 140, "raw_timing": "00:06:26,160 --> 00:06:29,680", "text": "arrays, just sell equity, buy quitty. I", "audio_checked": false}
+{"id": "ENAF01-T0141", "cue": 141, "raw_timing": "00:06:29,680 --> 00:06:32,240", "text": "would not share that again within this", "audio_checked": false}
+{"id": "ENAF01-T0142", "cue": 142, "raw_timing": "00:06:32,240 --> 00:06:35,600", "text": "series because I believe that you should", "audio_checked": false}
+{"id": "ENAF01-T0143", "cue": 143, "raw_timing": "00:06:35,600 --> 00:06:38,080", "text": "already know this before you watch this", "audio_checked": false}
+{"id": "ENAF01-T0144", "cue": 144, "raw_timing": "00:06:38,080 --> 00:06:42,400", "text": "series. So let's now really dive into", "audio_checked": false}
+{"id": "ENAF01-T0145", "cue": 145, "raw_timing": "00:06:42,400 --> 00:06:44,400", "text": "this lecture.", "audio_checked": false}
+{"id": "ENAF01-T0146", "cue": 146, "raw_timing": "00:06:44,400 --> 00:06:46,479", "text": "Before we can determine order flow, we", "audio_checked": false}
+{"id": "ENAF01-T0147", "cue": 147, "raw_timing": "00:06:46,479 --> 00:06:48,400", "text": "need to know by what order flow gets", "audio_checked": false}
+{"id": "ENAF01-T0148", "cue": 148, "raw_timing": "00:06:48,400 --> 00:06:51,280", "text": "measured. We will not be using any depth", "audio_checked": false}
+{"id": "ENAF01-T0149", "cue": 149, "raw_timing": "00:06:51,280 --> 00:06:54,240", "text": "of market, volume profile or whatever", "audio_checked": false}
+{"id": "ENAF01-T0150", "cue": 150, "raw_timing": "00:06:54,240 --> 00:06:57,199", "text": "tool retail minded traders might use", "audio_checked": false}
+{"id": "ENAF01-T0151", "cue": 151, "raw_timing": "00:06:57,199 --> 00:06:59,680", "text": "that they believe to give them insights", "audio_checked": false}
+{"id": "ENAF01-T0152", "cue": 152, "raw_timing": "00:06:59,680 --> 00:07:02,880", "text": "on the markets. All we will use is a", "audio_checked": false}
+{"id": "ENAF01-T0153", "cue": 153, "raw_timing": "00:07:02,880 --> 00:07:05,759", "text": "blank chart and on that blank chart we", "audio_checked": false}
+{"id": "ENAF01-T0154", "cue": 154, "raw_timing": "00:07:05,759 --> 00:07:10,240", "text": "will only use time and price. Meaning at", "audio_checked": false}
+{"id": "ENAF01-T0155", "cue": 155, "raw_timing": "00:07:10,240 --> 00:07:13,360", "text": "very specific times we we will be", "audio_checked": false}
+{"id": "ENAF01-T0156", "cue": 156, "raw_timing": "00:07:13,360 --> 00:07:15,919", "text": "looking at very specific algorithmic", "audio_checked": false}
+{"id": "ENAF01-T0157", "cue": 157, "raw_timing": "00:07:15,919 --> 00:07:17,680", "text": "signatures", "audio_checked": false}
+{"id": "ENAF01-T0158", "cue": 158, "raw_timing": "00:07:17,680 --> 00:07:19,680", "text": "that will", "audio_checked": false}
+{"id": "ENAF01-T0159", "cue": 159, "raw_timing": "00:07:19,680 --> 00:07:23,120", "text": "show us whether or not these algorithms", "audio_checked": false}
+{"id": "ENAF01-T0160", "cue": 160, "raw_timing": "00:07:23,120 --> 00:07:26,080", "text": "algorithms are right now active within", "audio_checked": false}
+{"id": "ENAF01-T0161", "cue": 161, "raw_timing": "00:07:26,080 --> 00:07:28,639", "text": "the markets.", "audio_checked": false}
+{"id": "ENAF01-T0162", "cue": 162, "raw_timing": "00:07:28,639 --> 00:07:31,680", "text": "First of all, you might think Zusie, you", "audio_checked": false}
+{"id": "ENAF01-T0163", "cue": 163, "raw_timing": "00:07:31,680 --> 00:07:33,840", "text": "just said we're not going to discuss any", "audio_checked": false}
+{"id": "ENAF01-T0164", "cue": 164, "raw_timing": "00:07:33,840 --> 00:07:36,720", "text": "basic knowledge and now you're showing", "audio_checked": false}
+{"id": "ENAF01-T0165", "cue": 165, "raw_timing": "00:07:36,720 --> 00:07:38,800", "text": "us an uptrend.", "audio_checked": false}
+{"id": "ENAF01-T0166", "cue": 166, "raw_timing": "00:07:38,800 --> 00:07:41,199", "text": "I know, but I'm going somewhere. Just", "audio_checked": false}
+{"id": "ENAF01-T0167", "cue": 167, "raw_timing": "00:07:41,199 --> 00:07:43,840", "text": "wait. Here we can see an uptrend. An", "audio_checked": false}
+{"id": "ENAF01-T0168", "cue": 168, "raw_timing": "00:07:43,840 --> 00:07:46,080", "text": "uptrend is basically that higher highs", "audio_checked": false}
+{"id": "ENAF01-T0169", "cue": 169, "raw_timing": "00:07:46,080 --> 00:07:49,280", "text": "are me being made. What we call this is", "audio_checked": false}
+{"id": "ENAF01-T0170", "cue": 170, "raw_timing": "00:07:49,280 --> 00:07:51,440", "text": "bullish institution order flow. means", "audio_checked": false}
+{"id": "ENAF01-T0171", "cue": 171, "raw_timing": "00:07:51,440 --> 00:07:52,880", "text": "that the market is going higher,", "audio_checked": false}
+{"id": "ENAF01-T0172", "cue": 172, "raw_timing": "00:07:52,880 --> 00:07:55,120", "text": "retracing higher, retracing higher,", "audio_checked": false}
+{"id": "ENAF01-T0173", "cue": 173, "raw_timing": "00:07:55,120 --> 00:07:58,639", "text": "retracing higher, retracing higher, etc.", "audio_checked": false}
+{"id": "ENAF01-T0174", "cue": 174, "raw_timing": "00:07:58,639 --> 00:08:02,319", "text": "That's bullish institutional order flow.", "audio_checked": false}
+{"id": "ENAF01-T0175", "cue": 175, "raw_timing": "00:08:02,319 --> 00:08:04,400", "text": "For bullish institutional order flow to", "audio_checked": false}
+{"id": "ENAF01-T0176", "cue": 176, "raw_timing": "00:08:04,400 --> 00:08:06,400", "text": "occur, there has to be a market maker", "audio_checked": false}
+{"id": "ENAF01-T0177", "cue": 177, "raw_timing": "00:08:06,400 --> 00:08:09,440", "text": "buy model. A market maker buy model is", "audio_checked": false}
+{"id": "ENAF01-T0178", "cue": 178, "raw_timing": "00:08:09,440 --> 00:08:11,759", "text": "simply the following schematic. It means", "audio_checked": false}
+{"id": "ENAF01-T0179", "cue": 179, "raw_timing": "00:08:11,759 --> 00:08:16,000", "text": "that there's a sellside delivery aka", "audio_checked": false}
+{"id": "ENAF01-T0180", "cue": 180, "raw_timing": "00:08:16,000 --> 00:08:19,599", "text": "delivery lower into a very specific", "audio_checked": false}
+{"id": "ENAF01-T0181", "cue": 181, "raw_timing": "00:08:19,599 --> 00:08:22,879", "text": "price level or point of interest and", "audio_checked": false}
+{"id": "ENAF01-T0182", "cue": 182, "raw_timing": "00:08:22,879 --> 00:08:25,919", "text": "from there on buy side delivery occurs.", "audio_checked": false}
+{"id": "ENAF01-T0183", "cue": 183, "raw_timing": "00:08:25,919 --> 00:08:28,240", "text": "So the market delivers higher and we see", "audio_checked": false}
+{"id": "ENAF01-T0184", "cue": 184, "raw_timing": "00:08:28,240 --> 00:08:31,280", "text": "that uptrend occur. It's very important", "audio_checked": false}
+{"id": "ENAF01-T0185", "cue": 185, "raw_timing": "00:08:31,280 --> 00:08:33,440", "text": "to note that this all has to occur", "audio_checked": false}
+{"id": "ENAF01-T0186", "cue": 186, "raw_timing": "00:08:33,440 --> 00:08:35,919", "text": "during a TOI", "audio_checked": false}
+{"id": "ENAF01-T0187", "cue": 187, "raw_timing": "00:08:35,919 --> 00:08:40,479", "text": "aka a time of interest. If we anticipate", "audio_checked": false}
+{"id": "ENAF01-T0188", "cue": 188, "raw_timing": "00:08:40,479 --> 00:08:43,039", "text": "higher prices, we will look for the POI", "audio_checked": false}
+{"id": "ENAF01-T0189", "cue": 189, "raw_timing": "00:08:43,039 --> 00:08:45,040", "text": "to be reached during our time of", "audio_checked": false}
+{"id": "ENAF01-T0190", "cue": 190, "raw_timing": "00:08:45,040 --> 00:08:47,120", "text": "interest and wait for signatures to", "audio_checked": false}
+{"id": "ENAF01-T0191", "cue": 191, "raw_timing": "00:08:47,120 --> 00:08:49,200", "text": "confirm the SMR.", "audio_checked": false}
+{"id": "ENAF01-T0192", "cue": 192, "raw_timing": "00:08:49,200 --> 00:08:51,920", "text": "The reason why this is important to know", "audio_checked": false}
+{"id": "ENAF01-T0193", "cue": 193, "raw_timing": "00:08:51,920 --> 00:08:54,480", "text": "because if we want to gouge order flow,", "audio_checked": false}
+{"id": "ENAF01-T0194", "cue": 194, "raw_timing": "00:08:54,480 --> 00:08:56,959", "text": "we first must know okay what are", "audio_checked": false}
+{"id": "ENAF01-T0195", "cue": 195, "raw_timing": "00:08:56,959 --> 00:08:59,839", "text": "potential key reversal prices where the", "audio_checked": false}
+{"id": "ENAF01-T0196", "cue": 196, "raw_timing": "00:08:59,839 --> 00:09:03,279", "text": "market could tap into before reversing.", "audio_checked": false}
+{"id": "ENAF01-T0197", "cue": 197, "raw_timing": "00:09:03,279 --> 00:09:05,760", "text": "And if we know that there's a certain", "audio_checked": false}
+{"id": "ENAF01-T0198", "cue": 198, "raw_timing": "00:09:05,760 --> 00:09:07,600", "text": "price level that is significant, for", "audio_checked": false}
+{"id": "ENAF01-T0199", "cue": 199, "raw_timing": "00:09:07,600 --> 00:09:10,399", "text": "example, a higher time frame PD ray and", "audio_checked": false}
+{"id": "ENAF01-T0200", "cue": 200, "raw_timing": "00:09:10,399 --> 00:09:14,000", "text": "the market trades into that then we can", "audio_checked": false}
+{"id": "ENAF01-T0201", "cue": 201, "raw_timing": "00:09:14,000 --> 00:09:17,279", "text": "wait and see okay will any reversal", "audio_checked": false}
+{"id": "ENAF01-T0202", "cue": 202, "raw_timing": "00:09:17,279 --> 00:09:20,800", "text": "signs be present. If not okay then the", "audio_checked": false}
+{"id": "ENAF01-T0203", "cue": 203, "raw_timing": "00:09:20,800 --> 00:09:23,120", "text": "market is going to continue the original", "audio_checked": false}
+{"id": "ENAF01-T0204", "cue": 204, "raw_timing": "00:09:23,120 --> 00:09:26,560", "text": "order flow. If it does however show", "audio_checked": false}
+{"id": "ENAF01-T0205", "cue": 205, "raw_timing": "00:09:26,560 --> 00:09:29,600", "text": "signs of reversing then order flow is", "audio_checked": false}
+{"id": "ENAF01-T0206", "cue": 206, "raw_timing": "00:09:29,600 --> 00:09:31,839", "text": "switching and a change in the state of", "audio_checked": false}
+{"id": "ENAF01-T0207", "cue": 207, "raw_timing": "00:09:31,839 --> 00:09:35,480", "text": "delivery is occurring.", "audio_checked": false}
+{"id": "ENAF01-T0208", "cue": 208, "raw_timing": "00:09:36,000 --> 00:09:38,320", "text": "If we take a look at a downtrend it's", "audio_checked": false}
+{"id": "ENAF01-T0209", "cue": 209, "raw_timing": "00:09:38,320 --> 00:09:41,360", "text": "falling lower lows are ma being made and", "audio_checked": false}
+{"id": "ENAF01-T0210", "cue": 210, "raw_timing": "00:09:41,360 --> 00:09:43,680", "text": "lower highs. So if we take a look at", "audio_checked": false}
+{"id": "ENAF01-T0211", "cue": 211, "raw_timing": "00:09:43,680 --> 00:09:47,360", "text": "this, we see sell side delivery retrace,", "audio_checked": false}
+{"id": "ENAF01-T0212", "cue": 212, "raw_timing": "00:09:47,360 --> 00:09:50,080", "text": "sell side delivery, retrace, sellside", "audio_checked": false}
+{"id": "ENAF01-T0213", "cue": 213, "raw_timing": "00:09:50,080 --> 00:09:52,800", "text": "delivery, retrace, sellside delivery,", "audio_checked": false}
+{"id": "ENAF01-T0214", "cue": 214, "raw_timing": "00:09:52,800 --> 00:09:55,680", "text": "retrace, sellside delivery. All right.", "audio_checked": false}
+{"id": "ENAF01-T0215", "cue": 215, "raw_timing": "00:09:55,680 --> 00:09:58,560", "text": "So here we can see the market make a", "audio_checked": false}
+{"id": "ENAF01-T0216", "cue": 216, "raw_timing": "00:09:58,560 --> 00:10:02,320", "text": "sell bottle schematic very simply put.", "audio_checked": false}
+{"id": "ENAF01-T0217", "cue": 217, "raw_timing": "00:10:02,320 --> 00:10:04,480", "text": "So what we can see is that there's", "audio_checked": false}
+{"id": "ENAF01-T0218", "cue": 218, "raw_timing": "00:10:04,480 --> 00:10:07,680", "text": "repricing higher into our point of", "audio_checked": false}
+{"id": "ENAF01-T0219", "cue": 219, "raw_timing": "00:10:07,680 --> 00:10:10,240", "text": "interest into that very specific price", "audio_checked": false}
+{"id": "ENAF01-T0220", "cue": 220, "raw_timing": "00:10:10,240 --> 00:10:13,760", "text": "level during our time of interest. And", "audio_checked": false}
+{"id": "ENAF01-T0221", "cue": 221, "raw_timing": "00:10:13,760 --> 00:10:17,839", "text": "if we anticipate lower prices, so if our", "audio_checked": false}
+{"id": "ENAF01-T0222", "cue": 222, "raw_timing": "00:10:17,839 --> 00:10:20,160", "text": "narrative and higher time frame order", "audio_checked": false}
+{"id": "ENAF01-T0223", "cue": 223, "raw_timing": "00:10:20,160 --> 00:10:22,640", "text": "flow is signal signaling to us, okay,", "audio_checked": false}
+{"id": "ENAF01-T0224", "cue": 224, "raw_timing": "00:10:22,640 --> 00:10:26,959", "text": "where we're likely to deliver lower for", "audio_checked": false}
+{"id": "ENAF01-T0225", "cue": 225, "raw_timing": "00:10:26,959 --> 00:10:29,600", "text": "the upcoming period, then we look for", "audio_checked": false}
+{"id": "ENAF01-T0226", "cue": 226, "raw_timing": "00:10:29,600 --> 00:10:31,839", "text": "that POI to be reached during our time", "audio_checked": false}
+{"id": "ENAF01-T0227", "cue": 227, "raw_timing": "00:10:31,839 --> 00:10:33,680", "text": "of interest and then we wait for", "audio_checked": false}
+{"id": "ENAF01-T0228", "cue": 228, "raw_timing": "00:10:33,680 --> 00:10:36,800", "text": "signatures to confirm the SMR, aka the", "audio_checked": false}
+{"id": "ENAF01-T0229", "cue": 229, "raw_timing": "00:10:36,800 --> 00:10:39,200", "text": "smart money reversal. And notice that", "audio_checked": false}
+{"id": "ENAF01-T0230", "cue": 230, "raw_timing": "00:10:39,200 --> 00:10:40,880", "text": "we're not even looking at the different", "audio_checked": false}
+{"id": "ENAF01-T0231", "cue": 231, "raw_timing": "00:10:40,880 --> 00:10:42,880", "text": "stages of the market maker models just", "audio_checked": false}
+{"id": "ENAF01-T0232", "cue": 232, "raw_timing": "00:10:42,880 --> 00:10:45,360", "text": "yet. The market goes higher until the", "audio_checked": false}
+{"id": "ENAF01-T0233", "cue": 233, "raw_timing": "00:10:45,360 --> 00:10:47,360", "text": "point of interest gets reached during", "audio_checked": false}
+{"id": "ENAF01-T0234", "cue": 234, "raw_timing": "00:10:47,360 --> 00:10:49,920", "text": "our time of interest. Then we see", "audio_checked": false}
+{"id": "ENAF01-T0235", "cue": 235, "raw_timing": "00:10:49,920 --> 00:10:52,160", "text": "signatures that confirm a reversal", "audio_checked": false}
+{"id": "ENAF01-T0236", "cue": 236, "raw_timing": "00:10:52,160 --> 00:10:54,079", "text": "occurring and from there on we see", "audio_checked": false}
+{"id": "ENAF01-T0237", "cue": 237, "raw_timing": "00:10:54,079 --> 00:10:57,440", "text": "sellside delivery or lower repricing.", "audio_checked": false}
+{"id": "ENAF01-T0238", "cue": 238, "raw_timing": "00:10:57,440 --> 00:10:59,040", "text": "All right. So now we're going to take a", "audio_checked": false}
+{"id": "ENAF01-T0239", "cue": 239, "raw_timing": "00:10:59,040 --> 00:11:02,320", "text": "look at reversal patterns. There are two", "audio_checked": false}
+{"id": "ENAF01-T0240", "cue": 240, "raw_timing": "00:11:02,320 --> 00:11:05,360", "text": "possible reversal scenarios. The first", "audio_checked": false}
+{"id": "ENAF01-T0241", "cue": 241, "raw_timing": "00:11:05,360 --> 00:11:08,240", "text": "one is a breaker block formation and the", "audio_checked": false}
+{"id": "ENAF01-T0242", "cue": 242, "raw_timing": "00:11:08,240 --> 00:11:10,000", "text": "second one is a mitigation block", "audio_checked": false}
+{"id": "ENAF01-T0243", "cue": 243, "raw_timing": "00:11:10,000 --> 00:11:13,680", "text": "formation. There are no market reversals", "audio_checked": false}
+{"id": "ENAF01-T0244", "cue": 244, "raw_timing": "00:11:13,680 --> 00:11:16,800", "text": "unless one of these two occurs. You can", "audio_checked": false}
+{"id": "ENAF01-T0245", "cue": 245, "raw_timing": "00:11:16,800 --> 00:11:18,560", "text": "go into the charts after you know what", "audio_checked": false}
+{"id": "ENAF01-T0246", "cue": 246, "raw_timing": "00:11:18,560 --> 00:11:20,320", "text": "they look like and you will never be", "audio_checked": false}
+{"id": "ENAF01-T0247", "cue": 247, "raw_timing": "00:11:20,320 --> 00:11:23,839", "text": "able to see a reversal occur without one", "audio_checked": false}
+{"id": "ENAF01-T0248", "cue": 248, "raw_timing": "00:11:23,839 --> 00:11:26,560", "text": "of these two occurring. It's as simple", "audio_checked": false}
+{"id": "ENAF01-T0249", "cue": 249, "raw_timing": "00:11:26,560 --> 00:11:29,279", "text": "as that. So let's take a look at the", "audio_checked": false}
+{"id": "ENAF01-T0250", "cue": 250, "raw_timing": "00:11:29,279 --> 00:11:32,880", "text": "breaker block formation. As you can see", "audio_checked": false}
+{"id": "ENAF01-T0251", "cue": 251, "raw_timing": "00:11:32,880 --> 00:11:34,480", "text": "the breakable block formation is the", "audio_checked": false}
+{"id": "ENAF01-T0252", "cue": 252, "raw_timing": "00:11:34,480 --> 00:11:36,640", "text": "following. We can see that sellside side", "audio_checked": false}
+{"id": "ENAF01-T0253", "cue": 253, "raw_timing": "00:11:36,640 --> 00:11:39,760", "text": "delivery occurs the market reprices", "audio_checked": false}
+{"id": "ENAF01-T0254", "cue": 254, "raw_timing": "00:11:39,760 --> 00:11:43,760", "text": "lower. A low gets engineered. The market", "audio_checked": false}
+{"id": "ENAF01-T0255", "cue": 255, "raw_timing": "00:11:43,760 --> 00:11:45,920", "text": "retraces", "audio_checked": false}
+{"id": "ENAF01-T0256", "cue": 256, "raw_timing": "00:11:45,920 --> 00:11:48,399", "text": "creates a high and that high gets", "audio_checked": false}
+{"id": "ENAF01-T0257", "cue": 257, "raw_timing": "00:11:48,399 --> 00:11:51,519", "text": "utilized to send price lower once more", "audio_checked": false}
+{"id": "ENAF01-T0258", "cue": 258, "raw_timing": "00:11:51,519 --> 00:11:54,560", "text": "purching sellside liquidity trading into", "audio_checked": false}
+{"id": "ENAF01-T0259", "cue": 259, "raw_timing": "00:11:54,560 --> 00:11:56,800", "text": "our point of interest into this price", "audio_checked": false}
+{"id": "ENAF01-T0260", "cue": 260, "raw_timing": "00:11:56,800 --> 00:11:59,839", "text": "level. And from there on a reversal", "audio_checked": false}
+{"id": "ENAF01-T0261", "cue": 261, "raw_timing": "00:11:59,839 --> 00:12:02,720", "text": "occurs, market displaces to the upside.", "audio_checked": false}
+{"id": "ENAF01-T0262", "cue": 262, "raw_timing": "00:12:02,720 --> 00:12:06,399", "text": "And from there on, we anticipate this", "audio_checked": false}
+{"id": "ENAF01-T0263", "cue": 263, "raw_timing": "00:12:06,399 --> 00:12:09,200", "text": "upco scandal to be utilized as support", "audio_checked": false}
+{"id": "ENAF01-T0264", "cue": 264, "raw_timing": "00:12:09,200 --> 00:12:11,920", "text": "moving forward.", "audio_checked": false}
+{"id": "ENAF01-T0265", "cue": 265, "raw_timing": "00:12:11,920 --> 00:12:15,360", "text": "You might wonder why would this occur?", "audio_checked": false}
+{"id": "ENAF01-T0266", "cue": 266, "raw_timing": "00:12:15,360 --> 00:12:17,600", "text": "Why would we want to see that co scandal", "audio_checked": false}
+{"id": "ENAF01-T0267", "cue": 267, "raw_timing": "00:12:17,600 --> 00:12:20,639", "text": "act as support on price? It has to do", "audio_checked": false}
+{"id": "ENAF01-T0268", "cue": 268, "raw_timing": "00:12:20,639 --> 00:12:23,040", "text": "with balance price ranges.", "audio_checked": false}
+{"id": "ENAF01-T0269", "cue": 269, "raw_timing": "00:12:23,040 --> 00:12:25,519", "text": "Balanced price ranges are the following.", "audio_checked": false}
+{"id": "ENAF01-T0270", "cue": 270, "raw_timing": "00:12:25,519 --> 00:12:27,519", "text": "They are in my opinion the most", "audio_checked": false}
+{"id": "ENAF01-T0271", "cue": 271, "raw_timing": "00:12:27,519 --> 00:12:29,920", "text": "important thing to understand when it", "audio_checked": false}
+{"id": "ENAF01-T0272", "cue": 272, "raw_timing": "00:12:29,920 --> 00:12:31,680", "text": "comes to understanding the hierarchy of", "audio_checked": false}
+{"id": "ENAF01-T0273", "cue": 273, "raw_timing": "00:12:31,680 --> 00:12:34,240", "text": "institutional order flow.", "audio_checked": false}
+{"id": "ENAF01-T0274", "cue": 274, "raw_timing": "00:12:34,240 --> 00:12:37,440", "text": "A balance price range can be understood", "audio_checked": false}
+{"id": "ENAF01-T0275", "cue": 275, "raw_timing": "00:12:37,440 --> 00:12:40,959", "text": "when you look at delivery cycles", "audio_checked": false}
+{"id": "ENAF01-T0276", "cue": 276, "raw_timing": "00:12:40,959 --> 00:12:44,160", "text": "from a seessaw perspective. So that", "audio_checked": false}
+{"id": "ENAF01-T0277", "cue": 277, "raw_timing": "00:12:44,160 --> 00:12:46,399", "text": "means you start counting how many times", "audio_checked": false}
+{"id": "ENAF01-T0278", "cue": 278, "raw_timing": "00:12:46,399 --> 00:12:49,279", "text": "each delivery cycle has occured within a", "audio_checked": false}
+{"id": "ENAF01-T0279", "cue": 279, "raw_timing": "00:12:49,279 --> 00:12:51,839", "text": "very specific price range. So if we", "audio_checked": false}
+{"id": "ENAF01-T0280", "cue": 280, "raw_timing": "00:12:51,839 --> 00:12:55,040", "text": "start counting we can see the following.", "audio_checked": false}
+{"id": "ENAF01-T0281", "cue": 281, "raw_timing": "00:12:55,040 --> 00:12:58,399", "text": "We can see that sellside delivery occurs", "audio_checked": false}
+{"id": "ENAF01-T0282", "cue": 282, "raw_timing": "00:12:58,399 --> 00:13:02,079", "text": "here. Inside of that sellside delivery a", "audio_checked": false}
+{"id": "ENAF01-T0283", "cue": 283, "raw_timing": "00:13:02,079 --> 00:13:05,839", "text": "CB gets created. The market offers buy", "audio_checked": false}
+{"id": "ENAF01-T0284", "cue": 284, "raw_timing": "00:13:05,839 --> 00:13:08,639", "text": "side into that CB", "audio_checked": false}
+{"id": "ENAF01-T0285", "cue": 285, "raw_timing": "00:13:08,639 --> 00:13:11,920", "text": "and it then offers sell side again", "audio_checked": false}
+{"id": "ENAF01-T0286", "cue": 286, "raw_timing": "00:13:11,920 --> 00:13:15,760", "text": "trading away into what into the sell", "audio_checked": false}
+{"id": "ENAF01-T0287", "cue": 287, "raw_timing": "00:13:15,760 --> 00:13:18,959", "text": "quity engineered below this row. So it", "audio_checked": false}
+{"id": "ENAF01-T0288", "cue": 288, "raw_timing": "00:13:18,959 --> 00:13:21,839", "text": "purchases that liquidity by tapping into", "audio_checked": false}
+{"id": "ENAF01-T0289", "cue": 289, "raw_timing": "00:13:21,839 --> 00:13:24,000", "text": "our point of interest and it then", "audio_checked": false}
+{"id": "ENAF01-T0290", "cue": 290, "raw_timing": "00:13:24,000 --> 00:13:26,560", "text": "reverses to the upside.", "audio_checked": false}
+{"id": "ENAF01-T0291", "cue": 291, "raw_timing": "00:13:26,560 --> 00:13:29,600", "text": "But hey what occurs here? Buyside", "audio_checked": false}
+{"id": "ENAF01-T0292", "cue": 292, "raw_timing": "00:13:29,600 --> 00:13:32,959", "text": "delivery gets delivered again. So from", "audio_checked": false}
+{"id": "ENAF01-T0293", "cue": 293, "raw_timing": "00:13:32,959 --> 00:13:35,920", "text": "there on if we start counting again we", "audio_checked": false}
+{"id": "ENAF01-T0294", "cue": 294, "raw_timing": "00:13:35,920 --> 00:13:40,560", "text": "can see sell side by side sell side by", "audio_checked": false}
+{"id": "ENAF01-T0295", "cue": 295, "raw_timing": "00:13:40,560 --> 00:13:44,079", "text": "side but there's something missing.", "audio_checked": false}
+{"id": "ENAF01-T0296", "cue": 296, "raw_timing": "00:13:44,079 --> 00:13:46,240", "text": "Why is there something missing? Because", "audio_checked": false}
+{"id": "ENAF01-T0297", "cue": 297, "raw_timing": "00:13:46,240 --> 00:13:49,760", "text": "this buy side delivery higher has made", "audio_checked": false}
+{"id": "ENAF01-T0298", "cue": 298, "raw_timing": "00:13:49,760 --> 00:13:53,360", "text": "the delivery within this price range", "audio_checked": false}
+{"id": "ENAF01-T0299", "cue": 299, "raw_timing": "00:13:53,360 --> 00:13:56,560", "text": "within this CB imbalanced. So what has", "audio_checked": false}
+{"id": "ENAF01-T0300", "cue": 300, "raw_timing": "00:13:56,560 --> 00:13:58,800", "text": "to occur is the following. The market", "audio_checked": false}
+{"id": "ENAF01-T0301", "cue": 301, "raw_timing": "00:13:58,800 --> 00:14:02,000", "text": "has to repric lower over sell side", "audio_checked": false}
+{"id": "ENAF01-T0302", "cue": 302, "raw_timing": "00:14:02,000 --> 00:14:04,720", "text": "delivery before it is allowed to expand", "audio_checked": false}
+{"id": "ENAF01-T0303", "cue": 303, "raw_timing": "00:14:04,720 --> 00:14:06,639", "text": "higher.", "audio_checked": false}
+{"id": "ENAF01-T0304", "cue": 304, "raw_timing": "00:14:06,639 --> 00:14:10,320", "text": "And that's why you will always see", "audio_checked": false}
+{"id": "ENAF01-T0305", "cue": 305, "raw_timing": "00:14:10,320 --> 00:14:15,839", "text": "a retracement form into a breaker block", "audio_checked": false}
+{"id": "ENAF01-T0306", "cue": 306, "raw_timing": "00:14:15,839 --> 00:14:19,120", "text": "and specifically into the imbalanced", "audio_checked": false}
+{"id": "ENAF01-T0307", "cue": 307, "raw_timing": "00:14:19,120 --> 00:14:21,760", "text": "price range here before it continues to", "audio_checked": false}
+{"id": "ENAF01-T0308", "cue": 308, "raw_timing": "00:14:21,760 --> 00:14:23,680", "text": "the upside.", "audio_checked": false}
+{"id": "ENAF01-T0309", "cue": 309, "raw_timing": "00:14:23,680 --> 00:14:26,480", "text": "And it's the same for mitigation block", "audio_checked": false}
+{"id": "ENAF01-T0310", "cue": 310, "raw_timing": "00:14:26,480 --> 00:14:29,680", "text": "for mitigation blocks. However, one", "audio_checked": false}
+{"id": "ENAF01-T0311", "cue": 311, "raw_timing": "00:14:29,680 --> 00:14:32,320", "text": "important thing to note is that buy side", "audio_checked": false}
+{"id": "ENAF01-T0312", "cue": 312, "raw_timing": "00:14:32,320 --> 00:14:34,240", "text": "and sell side delivery doesn't always", "audio_checked": false}
+{"id": "ENAF01-T0313", "cue": 313, "raw_timing": "00:14:34,240 --> 00:14:37,519", "text": "necessarily mean that it has to first", "audio_checked": false}
+{"id": "ENAF01-T0314", "cue": 314, "raw_timing": "00:14:37,519 --> 00:14:41,920", "text": "trade away a a lot. So, it means that", "audio_checked": false}
+{"id": "ENAF01-T0315", "cue": 315, "raw_timing": "00:14:41,920 --> 00:14:43,839", "text": "candles have to be formed outside the", "audio_checked": false}
+{"id": "ENAF01-T0316", "cue": 316, "raw_timing": "00:14:43,839 --> 00:14:46,320", "text": "price range and that it then retraces.", "audio_checked": false}
+{"id": "ENAF01-T0317", "cue": 317, "raw_timing": "00:14:46,320 --> 00:14:48,720", "text": "That's a possible scenario. However,", "audio_checked": false}
+{"id": "ENAF01-T0318", "cue": 318, "raw_timing": "00:14:48,720 --> 00:14:50,320", "text": "another possible scenario is the", "audio_checked": false}
+{"id": "ENAF01-T0319", "cue": 319, "raw_timing": "00:14:50,320 --> 00:14:53,120", "text": "following in which there's a wick of a", "audio_checked": false}
+{"id": "ENAF01-T0320", "cue": 320, "raw_timing": "00:14:53,120 --> 00:14:57,040", "text": "candle that reprices above the high of", "audio_checked": false}
+{"id": "ENAF01-T0321", "cue": 321, "raw_timing": "00:14:57,040 --> 00:14:59,440", "text": "the breaker block. I apologize for not", "audio_checked": false}
+{"id": "ENAF01-T0322", "cue": 322, "raw_timing": "00:14:59,440 --> 00:15:01,519", "text": "having the box annotated perfectly to", "audio_checked": false}
+{"id": "ENAF01-T0323", "cue": 323, "raw_timing": "00:15:01,519 --> 00:15:04,079", "text": "the high, but I want to show it clearly", "audio_checked": false}
+{"id": "ENAF01-T0324", "cue": 324, "raw_timing": "00:15:04,079 --> 00:15:06,320", "text": "that this is the high I'm referring to.", "audio_checked": false}
+{"id": "ENAF01-T0325", "cue": 325, "raw_timing": "00:15:06,320 --> 00:15:08,639", "text": "So, the moment that a wick reprices", "audio_checked": false}
+{"id": "ENAF01-T0326", "cue": 326, "raw_timing": "00:15:08,639 --> 00:15:10,720", "text": "above that high, it's already a", "audio_checked": false}
+{"id": "ENAF01-T0327", "cue": 327, "raw_timing": "00:15:10,720 --> 00:15:12,639", "text": "confirmed change in state of delivery.", "audio_checked": false}
+{"id": "ENAF01-T0328", "cue": 328, "raw_timing": "00:15:12,639 --> 00:15:14,720", "text": "And what's possible is that the next", "audio_checked": false}
+{"id": "ENAF01-T0329", "cue": 329, "raw_timing": "00:15:14,720 --> 00:15:17,839", "text": "candle then completely shoots price", "audio_checked": false}
+{"id": "ENAF01-T0330", "cue": 330, "raw_timing": "00:15:17,839 --> 00:15:20,240", "text": "higher after opening inside of the", "audio_checked": false}
+{"id": "ENAF01-T0331", "cue": 331, "raw_timing": "00:15:20,240 --> 00:15:23,040", "text": "breaker block. Why is that allowed to", "audio_checked": false}
+{"id": "ENAF01-T0332", "cue": 332, "raw_timing": "00:15:23,040 --> 00:15:26,959", "text": "occur? Because if that open occurs and", "audio_checked": false}
+{"id": "ENAF01-T0333", "cue": 333, "raw_timing": "00:15:26,959 --> 00:15:29,040", "text": "sellside delivery occurs once more in", "audio_checked": false}
+{"id": "ENAF01-T0334", "cue": 334, "raw_timing": "00:15:29,040 --> 00:15:31,199", "text": "the form of a wick, the market has", "audio_checked": false}
+{"id": "ENAF01-T0335", "cue": 335, "raw_timing": "00:15:31,199 --> 00:15:33,680", "text": "already delivered efficiently inside", "audio_checked": false}
+{"id": "ENAF01-T0336", "cue": 336, "raw_timing": "00:15:33,680 --> 00:15:35,680", "text": "that price range and it's allowed to", "audio_checked": false}
+{"id": "ENAF01-T0337", "cue": 337, "raw_timing": "00:15:35,680 --> 00:15:39,600", "text": "expand to the upside. So therefore, a", "audio_checked": false}
+{"id": "ENAF01-T0338", "cue": 338, "raw_timing": "00:15:39,600 --> 00:15:42,160", "text": "breaker block, it's part of a balanced", "audio_checked": false}
+{"id": "ENAF01-T0339", "cue": 339, "raw_timing": "00:15:42,160 --> 00:15:44,000", "text": "price range. And your breaker blocks", "audio_checked": false}
+{"id": "ENAF01-T0340", "cue": 340, "raw_timing": "00:15:44,000 --> 00:15:45,519", "text": "form", "audio_checked": false}
+{"id": "ENAF01-T0341", "cue": 341, "raw_timing": "00:15:45,519 --> 00:15:49,360", "text": "inside of imbalanced price ranges.", "audio_checked": false}
+{"id": "ENAF01-T0342", "cue": 342, "raw_timing": "00:15:49,360 --> 00:15:51,040", "text": "So if you take a look at the mitigation", "audio_checked": false}
+{"id": "ENAF01-T0343", "cue": 343, "raw_timing": "00:15:51,040 --> 00:15:52,959", "text": "block, the mitigation block looks like", "audio_checked": false}
+{"id": "ENAF01-T0344", "cue": 344, "raw_timing": "00:15:52,959 --> 00:15:55,279", "text": "the following. A mitigation block is", "audio_checked": false}
+{"id": "ENAF01-T0345", "cue": 345, "raw_timing": "00:15:55,279 --> 00:15:58,399", "text": "when sellside delivery occurs and the", "audio_checked": false}
+{"id": "ENAF01-T0346", "cue": 346, "raw_timing": "00:15:58,399 --> 00:16:01,680", "text": "sellside delivery trades all the way", "audio_checked": false}
+{"id": "ENAF01-T0347", "cue": 347, "raw_timing": "00:16:01,680 --> 00:16:04,000", "text": "into our point of interest into the", "audio_checked": false}
+{"id": "ENAF01-T0348", "cue": 348, "raw_timing": "00:16:04,000 --> 00:16:06,079", "text": "price level where we're anticipating a", "audio_checked": false}
+{"id": "ENAF01-T0349", "cue": 349, "raw_timing": "00:16:06,079 --> 00:16:08,560", "text": "reversal to originate from. From there", "audio_checked": false}
+{"id": "ENAF01-T0350", "cue": 350, "raw_timing": "00:16:08,560 --> 00:16:12,240", "text": "on, a high gets engineered. That high", "audio_checked": false}
+{"id": "ENAF01-T0351", "cue": 351, "raw_timing": "00:16:12,240 --> 00:16:16,399", "text": "then sends price lower once more but it", "audio_checked": false}
+{"id": "ENAF01-T0352", "cue": 352, "raw_timing": "00:16:16,399 --> 00:16:19,519", "text": "does not create a lower low relative to", "audio_checked": false}
+{"id": "ENAF01-T0353", "cue": 353, "raw_timing": "00:16:19,519 --> 00:16:22,399", "text": "this low to the low that formed prior to", "audio_checked": false}
+{"id": "ENAF01-T0354", "cue": 354, "raw_timing": "00:16:22,399 --> 00:16:25,199", "text": "the high and then price expands to the", "audio_checked": false}
+{"id": "ENAF01-T0355", "cue": 355, "raw_timing": "00:16:25,199 --> 00:16:27,199", "text": "upside. The up close candle is the", "audio_checked": false}
+{"id": "ENAF01-T0356", "cue": 356, "raw_timing": "00:16:27,199 --> 00:16:29,680", "text": "mitigation block and we can apply the", "audio_checked": false}
+{"id": "ENAF01-T0357", "cue": 357, "raw_timing": "00:16:29,680 --> 00:16:32,959", "text": "same logic to see whether or not this is", "audio_checked": false}
+{"id": "ENAF01-T0358", "cue": 358, "raw_timing": "00:16:32,959 --> 00:16:35,120", "text": "a balanced price range. Now when the", "audio_checked": false}
+{"id": "ENAF01-T0359", "cue": 359, "raw_timing": "00:16:35,120 --> 00:16:37,120", "text": "market has retraced into it and expanded", "audio_checked": false}
+{"id": "ENAF01-T0360", "cue": 360, "raw_timing": "00:16:37,120 --> 00:16:39,600", "text": "to the upside we can see the creation of", "audio_checked": false}
+{"id": "ENAF01-T0361", "cue": 361, "raw_timing": "00:16:39,600 --> 00:16:41,920", "text": "this CB here", "audio_checked": false}
+{"id": "ENAF01-T0362", "cue": 362, "raw_timing": "00:16:41,920 --> 00:16:44,800", "text": "then the market retraces into that CB", "audio_checked": false}
+{"id": "ENAF01-T0363", "cue": 363, "raw_timing": "00:16:44,800 --> 00:16:46,800", "text": "into that bearish for failure gap forms", "audio_checked": false}
+{"id": "ENAF01-T0364", "cue": 364, "raw_timing": "00:16:46,800 --> 00:16:49,920", "text": "a high. So it means buy side delivery", "audio_checked": false}
+{"id": "ENAF01-T0365", "cue": 365, "raw_timing": "00:16:49,920 --> 00:16:52,959", "text": "has secured into a price range where", "audio_checked": false}
+{"id": "ENAF01-T0366", "cue": 366, "raw_timing": "00:16:52,959 --> 00:16:55,279", "text": "only sellside delivery occurred then", "audio_checked": false}
+{"id": "ENAF01-T0367", "cue": 367, "raw_timing": "00:16:55,279 --> 00:16:59,120", "text": "sell side delivery occurs out of it buy", "audio_checked": false}
+{"id": "ENAF01-T0368", "cue": 368, "raw_timing": "00:16:59,120 --> 00:17:01,279", "text": "side delivery occurs again. So you might", "audio_checked": false}
+{"id": "ENAF01-T0369", "cue": 369, "raw_timing": "00:17:01,279 --> 00:17:04,480", "text": "think oh but now we have two times sell", "audio_checked": false}
+{"id": "ENAF01-T0370", "cue": 370, "raw_timing": "00:17:04,480 --> 00:17:06,640", "text": "delivery two times buy delivery right", "audio_checked": false}
+{"id": "ENAF01-T0371", "cue": 371, "raw_timing": "00:17:06,640 --> 00:17:09,520", "text": "yeah but buy delivery by itself already", "audio_checked": false}
+{"id": "ENAF01-T0372", "cue": 372, "raw_timing": "00:17:09,520 --> 00:17:13,199", "text": "here has an imbalance inside of it", "audio_checked": false}
+{"id": "ENAF01-T0373", "cue": 373, "raw_timing": "00:17:13,199 --> 00:17:16,079", "text": "there's a BC that formed so that means", "audio_checked": false}
+{"id": "ENAF01-T0374", "cue": 374, "raw_timing": "00:17:16,079 --> 00:17:18,559", "text": "sellside has to be delivered again", "audio_checked": false}
+{"id": "ENAF01-T0375", "cue": 375, "raw_timing": "00:17:18,559 --> 00:17:20,480", "text": "before the market is allowed to expand", "audio_checked": false}
+{"id": "ENAF01-T0376", "cue": 376, "raw_timing": "00:17:20,480 --> 00:17:23,480", "text": "higher", "audio_checked": false}
+{"id": "ENAF01-T0377", "cue": 377, "raw_timing": "00:17:23,520 --> 00:17:26,000", "text": "so that is why we can look at this and", "audio_checked": false}
+{"id": "ENAF01-T0378", "cue": 378, "raw_timing": "00:17:26,000 --> 00:17:28,880", "text": "say okay well a mitigation block is", "audio_checked": false}
+{"id": "ENAF01-T0379", "cue": 379, "raw_timing": "00:17:28,880 --> 00:17:31,200", "text": "basically a failure swing there's a", "audio_checked": false}
+{"id": "ENAF01-T0380", "cue": 380, "raw_timing": "00:17:31,200 --> 00:17:33,520", "text": "failure for the market to create a lower", "audio_checked": false}
+{"id": "ENAF01-T0381", "cue": 381, "raw_timing": "00:17:33,520 --> 00:17:36,880", "text": "low after the creation of this high.", "audio_checked": false}
+{"id": "ENAF01-T0382", "cue": 382, "raw_timing": "00:17:36,880 --> 00:17:39,840", "text": "Whilst for the breaker block, a lower", "audio_checked": false}
+{"id": "ENAF01-T0383", "cue": 383, "raw_timing": "00:17:39,840 --> 00:17:42,080", "text": "low gets created and that's why we call", "audio_checked": false}
+{"id": "ENAF01-T0384", "cue": 384, "raw_timing": "00:17:42,080 --> 00:17:44,400", "text": "that a full swing. And one of the", "audio_checked": false}
+{"id": "ENAF01-T0385", "cue": 385, "raw_timing": "00:17:44,400 --> 00:17:46,720", "text": "important things to note is that when a", "audio_checked": false}
+{"id": "ENAF01-T0386", "cue": 386, "raw_timing": "00:17:46,720 --> 00:17:49,679", "text": "breaker block forms on one market, we", "audio_checked": false}
+{"id": "ENAF01-T0387", "cue": 387, "raw_timing": "00:17:49,679 --> 00:17:51,360", "text": "usually see the formation of a", "audio_checked": false}
+{"id": "ENAF01-T0388", "cue": 388, "raw_timing": "00:17:51,360 --> 00:17:53,840", "text": "mitigation block on a highly correlated", "audio_checked": false}
+{"id": "ENAF01-T0389", "cue": 389, "raw_timing": "00:17:53,840 --> 00:17:56,480", "text": "market. And that means that one creates", "audio_checked": false}
+{"id": "ENAF01-T0390", "cue": 390, "raw_timing": "00:17:56,480 --> 00:17:58,799", "text": "a lower low whilst the other creates a", "audio_checked": false}
+{"id": "ENAF01-T0391", "cue": 391, "raw_timing": "00:17:58,799 --> 00:18:02,000", "text": "higher low. And that's what we call SMT,", "audio_checked": false}
+{"id": "ENAF01-T0392", "cue": 392, "raw_timing": "00:18:02,000 --> 00:18:06,400", "text": "smart money tool or smart money", "audio_checked": false}
+{"id": "ENAF01-T0393", "cue": 393, "raw_timing": "00:18:06,400 --> 00:18:09,360", "text": "technique. There's not a real name ded", "audio_checked": false}
+{"id": "ENAF01-T0394", "cue": 394, "raw_timing": "00:18:09,360 --> 00:18:12,240", "text": "to it, but what SMT basically signals is", "audio_checked": false}
+{"id": "ENAF01-T0395", "cue": 395, "raw_timing": "00:18:12,240 --> 00:18:14,720", "text": "that smart money is actively buying this", "audio_checked": false}
+{"id": "ENAF01-T0396", "cue": 396, "raw_timing": "00:18:14,720 --> 00:18:18,320", "text": "market inside of a bullish scenario. For", "audio_checked": false}
+{"id": "ENAF01-T0397", "cue": 397, "raw_timing": "00:18:18,320 --> 00:18:20,640", "text": "the bearish thesis, for the bearish", "audio_checked": false}
+{"id": "ENAF01-T0398", "cue": 398, "raw_timing": "00:18:20,640 --> 00:18:24,320", "text": "breakers, just infer the logic and the", "audio_checked": false}
+{"id": "ENAF01-T0399", "cue": 399, "raw_timing": "00:18:24,320 --> 00:18:27,440", "text": "same for the bearish mitigation box. So", "audio_checked": false}
+{"id": "ENAF01-T0400", "cue": 400, "raw_timing": "00:18:27,440 --> 00:18:29,280", "text": "for the bearish mitigation box, you", "audio_checked": false}
+{"id": "ENAF01-T0401", "cue": 401, "raw_timing": "00:18:29,280 --> 00:18:32,400", "text": "would be looking at a high that would", "audio_checked": false}
+{"id": "ENAF01-T0402", "cue": 402, "raw_timing": "00:18:32,400 --> 00:18:35,120", "text": "form, a low that would form, then a", "audio_checked": false}
+{"id": "ENAF01-T0403", "cue": 403, "raw_timing": "00:18:35,120 --> 00:18:37,520", "text": "lower high would form relative to that", "audio_checked": false}
+{"id": "ENAF01-T0404", "cue": 404, "raw_timing": "00:18:37,520 --> 00:18:40,080", "text": "initial high that formed markets to the", "audio_checked": false}
+{"id": "ENAF01-T0405", "cue": 405, "raw_timing": "00:18:40,080 --> 00:18:42,720", "text": "downside. Then that last row is your", "audio_checked": false}
+{"id": "ENAF01-T0406", "cue": 406, "raw_timing": "00:18:42,720 --> 00:18:45,120", "text": "mitigation block. And for the breaker,", "audio_checked": false}
+{"id": "ENAF01-T0407", "cue": 407, "raw_timing": "00:18:45,120 --> 00:18:48,400", "text": "it's when a high forms a low, a higher", "audio_checked": false}
+{"id": "ENAF01-T0408", "cue": 408, "raw_timing": "00:18:48,400 --> 00:18:51,280", "text": "high forms, displacement below that low.", "audio_checked": false}
+{"id": "ENAF01-T0409", "cue": 409, "raw_timing": "00:18:51,280 --> 00:18:53,440", "text": "Now that low that formed initially,", "audio_checked": false}
+{"id": "ENAF01-T0410", "cue": 410, "raw_timing": "00:18:53,440 --> 00:18:55,600", "text": "which send price higher is your bearish", "audio_checked": false}
+{"id": "ENAF01-T0411", "cue": 411, "raw_timing": "00:18:55,600 --> 00:18:58,320", "text": "breaker. So it's just the logic shared", "audio_checked": false}
+{"id": "ENAF01-T0412", "cue": 412, "raw_timing": "00:18:58,320 --> 00:19:02,200", "text": "here but then inverted.", "audio_checked": false}
+{"id": "ENAF01-T0413", "cue": 413, "raw_timing": "00:19:03,440 --> 00:19:06,080", "text": "All right. So here we are in the real", "audio_checked": false}
+{"id": "ENAF01-T0414", "cue": 414, "raw_timing": "00:19:06,080 --> 00:19:08,880", "text": "charts and I'm going to explain to you", "audio_checked": false}
+{"id": "ENAF01-T0415", "cue": 415, "raw_timing": "00:19:08,880 --> 00:19:10,799", "text": "what I mean with a higher time frame", "audio_checked": false}
+{"id": "ENAF01-T0416", "cue": 416, "raw_timing": "00:19:10,799 --> 00:19:12,480", "text": "retracement is the left side of the", "audio_checked": false}
+{"id": "ENAF01-T0417", "cue": 417, "raw_timing": "00:19:12,480 --> 00:19:15,600", "text": "curve and that the expansion lag on this", "audio_checked": false}
+{"id": "ENAF01-T0418", "cue": 418, "raw_timing": "00:19:15,600 --> 00:19:17,360", "text": "higher time frame is the right side of", "audio_checked": false}
+{"id": "ENAF01-T0419", "cue": 419, "raw_timing": "00:19:17,360 --> 00:19:19,600", "text": "the curve within a fractal market maker", "audio_checked": false}
+{"id": "ENAF01-T0420", "cue": 420, "raw_timing": "00:19:19,600 --> 00:19:23,039", "text": "model. What we can see is the following.", "audio_checked": false}
+{"id": "ENAF01-T0421", "cue": 421, "raw_timing": "00:19:23,039 --> 00:19:25,039", "text": "We can see that there's an indecisive", "audio_checked": false}
+{"id": "ENAF01-T0422", "cue": 422, "raw_timing": "00:19:25,039 --> 00:19:27,600", "text": "candle that forms after we have seen", "audio_checked": false}
+{"id": "ENAF01-T0423", "cue": 423, "raw_timing": "00:19:27,600 --> 00:19:30,000", "text": "multiple candles to the upside right", "audio_checked": false}
+{"id": "ENAF01-T0424", "cue": 424, "raw_timing": "00:19:30,000 --> 00:19:33,120", "text": "here. What then occurs is that a high", "audio_checked": false}
+{"id": "ENAF01-T0425", "cue": 425, "raw_timing": "00:19:33,120 --> 00:19:37,840", "text": "gets created here and the market then", "audio_checked": false}
+{"id": "ENAF01-T0426", "cue": 426, "raw_timing": "00:19:37,840 --> 00:19:41,280", "text": "displaces lower or re gets repriced", "audio_checked": false}
+{"id": "ENAF01-T0427", "cue": 427, "raw_timing": "00:19:41,280 --> 00:19:44,400", "text": "lower into the high of this up close", "audio_checked": false}
+{"id": "ENAF01-T0428", "cue": 428, "raw_timing": "00:19:44,400 --> 00:19:46,960", "text": "candle here. This is what we call", "audio_checked": false}
+{"id": "ENAF01-T0429", "cue": 429, "raw_timing": "00:19:46,960 --> 00:19:49,440", "text": "immediate rebalance.", "audio_checked": false}
+{"id": "ENAF01-T0430", "cue": 430, "raw_timing": "00:19:49,440 --> 00:19:51,280", "text": "I'm going to take you with me to the", "audio_checked": false}
+{"id": "ENAF01-T0431", "cue": 431, "raw_timing": "00:19:51,280 --> 00:19:55,120", "text": "lower time frames to see how price", "audio_checked": false}
+{"id": "ENAF01-T0432", "cue": 432, "raw_timing": "00:19:55,120 --> 00:19:57,760", "text": "reactive reacted off that immediate", "audio_checked": false}
+{"id": "ENAF01-T0433", "cue": 433, "raw_timing": "00:19:57,760 --> 00:20:00,799", "text": "rebalance price level. But after that", "audio_checked": false}
+{"id": "ENAF01-T0434", "cue": 434, "raw_timing": "00:20:00,799 --> 00:20:03,120", "text": "immediate rebalance occurs, we can see", "audio_checked": false}
+{"id": "ENAF01-T0435", "cue": 435, "raw_timing": "00:20:03,120 --> 00:20:05,679", "text": "that the next candle immediately targets", "audio_checked": false}
+{"id": "ENAF01-T0436", "cue": 436, "raw_timing": "00:20:05,679 --> 00:20:10,640", "text": "the buy side engineered above this high.", "audio_checked": false}
+{"id": "ENAF01-T0437", "cue": 437, "raw_timing": "00:20:10,640 --> 00:20:13,679", "text": "So here we can see the lower time frames", "audio_checked": false}
+{"id": "ENAF01-T0438", "cue": 438, "raw_timing": "00:20:13,679 --> 00:20:17,440", "text": "and as you can see this dotted line is", "audio_checked": false}
+{"id": "ENAF01-T0439", "cue": 439, "raw_timing": "00:20:17,440 --> 00:20:20,000", "text": "the high of that previous higher time", "audio_checked": false}
+{"id": "ENAF01-T0440", "cue": 440, "raw_timing": "00:20:20,000 --> 00:20:23,840", "text": "frame candle aka the immediate rebalance", "audio_checked": false}
+{"id": "ENAF01-T0441", "cue": 441, "raw_timing": "00:20:23,840 --> 00:20:27,919", "text": "that occurs. What we see is that buy", "audio_checked": false}
+{"id": "ENAF01-T0442", "cue": 442, "raw_timing": "00:20:27,919 --> 00:20:30,480", "text": "side got engineered above these highs", "audio_checked": false}
+{"id": "ENAF01-T0443", "cue": 443, "raw_timing": "00:20:30,480 --> 00:20:32,799", "text": "here. This is our original", "audio_checked": false}
+{"id": "ENAF01-T0444", "cue": 444, "raw_timing": "00:20:32,799 --> 00:20:35,440", "text": "consolidation. Then the sell side of the", "audio_checked": false}
+{"id": "ENAF01-T0445", "cue": 445, "raw_timing": "00:20:35,440 --> 00:20:37,840", "text": "curve unfolded", "audio_checked": false}
+{"id": "ENAF01-T0446", "cue": 446, "raw_timing": "00:20:37,840 --> 00:20:40,080", "text": "here", "audio_checked": false}
+{"id": "ENAF01-T0447", "cue": 447, "raw_timing": "00:20:40,080 --> 00:20:44,000", "text": "into that price level.", "audio_checked": false}
+{"id": "ENAF01-T0448", "cue": 448, "raw_timing": "00:20:44,000 --> 00:20:46,320", "text": "After that price level was reached the", "audio_checked": false}
+{"id": "ENAF01-T0449", "cue": 449, "raw_timing": "00:20:46,320 --> 00:20:49,520", "text": "market then reversed targeting buy side", "audio_checked": false}
+{"id": "ENAF01-T0450", "cue": 450, "raw_timing": "00:20:49,520 --> 00:20:51,120", "text": "liquidity.", "audio_checked": false}
+{"id": "ENAF01-T0451", "cue": 451, "raw_timing": "00:20:51,120 --> 00:20:53,280", "text": "If we go into even a lower time frame we", "audio_checked": false}
+{"id": "ENAF01-T0452", "cue": 452, "raw_timing": "00:20:53,280 --> 00:20:55,600", "text": "can see the following. We can see our", "audio_checked": false}
+{"id": "ENAF01-T0453", "cue": 453, "raw_timing": "00:20:55,600 --> 00:20:58,559", "text": "market make a buy model in here. We can", "audio_checked": false}
+{"id": "ENAF01-T0454", "cue": 454, "raw_timing": "00:20:58,559 --> 00:20:59,840", "text": "see that there's an original", "audio_checked": false}
+{"id": "ENAF01-T0455", "cue": 455, "raw_timing": "00:20:59,840 --> 00:21:03,039", "text": "consolidation up here.", "audio_checked": false}
+{"id": "ENAF01-T0456", "cue": 456, "raw_timing": "00:21:03,039 --> 00:21:05,919", "text": "Then we can see the distribution phases", "audio_checked": false}
+{"id": "ENAF01-T0457", "cue": 457, "raw_timing": "00:21:05,919 --> 00:21:08,799", "text": "in which every retracement is being sold", "audio_checked": false}
+{"id": "ENAF01-T0458", "cue": 458, "raw_timing": "00:21:08,799 --> 00:21:11,280", "text": "by smart money.", "audio_checked": false}
+{"id": "ENAF01-T0459", "cue": 459, "raw_timing": "00:21:11,280 --> 00:21:14,880", "text": "And from there on we can see that more", "audio_checked": false}
+{"id": "ENAF01-T0460", "cue": 460, "raw_timing": "00:21:14,880 --> 00:21:18,640", "text": "bias equity gets engineered here. We", "audio_checked": false}
+{"id": "ENAF01-T0461", "cue": 461, "raw_timing": "00:21:18,640 --> 00:21:20,240", "text": "look at the equal highs that get", "audio_checked": false}
+{"id": "ENAF01-T0462", "cue": 462, "raw_timing": "00:21:20,240 --> 00:21:23,120", "text": "generated and the market keeps on this", "audio_checked": false}
+{"id": "ENAF01-T0463", "cue": 463, "raw_timing": "00:21:23,120 --> 00:21:26,240", "text": "phasing lower. expand, retrace, expand,", "audio_checked": false}
+{"id": "ENAF01-T0464", "cue": 464, "raw_timing": "00:21:26,240 --> 00:21:28,400", "text": "retrace, expand, retrace, expand,", "audio_checked": false}
+{"id": "ENAF01-T0465", "cue": 465, "raw_timing": "00:21:28,400 --> 00:21:31,840", "text": "retrace, expand, retrace until it", "audio_checked": false}
+{"id": "ENAF01-T0466", "cue": 466, "raw_timing": "00:21:31,840 --> 00:21:34,320", "text": "reaches that very specific price level", "audio_checked": false}
+{"id": "ENAF01-T0467", "cue": 467, "raw_timing": "00:21:34,320 --> 00:21:38,000", "text": "at 1:22 p.m.", "audio_checked": false}
+{"id": "ENAF01-T0468", "cue": 468, "raw_timing": "00:21:38,000 --> 00:21:40,880", "text": "And from there on, we can see that the", "audio_checked": false}
+{"id": "ENAF01-T0469", "cue": 469, "raw_timing": "00:21:40,880 --> 00:21:43,840", "text": "market begins to deliver to the upside,", "audio_checked": false}
+{"id": "ENAF01-T0470", "cue": 470, "raw_timing": "00:21:43,840 --> 00:21:48,240", "text": "targeting what? Targeting the high of", "audio_checked": false}
+{"id": "ENAF01-T0471", "cue": 471, "raw_timing": "00:21:48,240 --> 00:21:51,840", "text": "that candle, of that indecisive candle.", "audio_checked": false}
+{"id": "ENAF01-T0472", "cue": 472, "raw_timing": "00:21:51,840 --> 00:21:54,559", "text": "And if we take a look at this reversal", "audio_checked": false}
+{"id": "ENAF01-T0473", "cue": 473, "raw_timing": "00:21:54,559 --> 00:21:56,960", "text": "here, we can see our bullish breaker", "audio_checked": false}
+{"id": "ENAF01-T0474", "cue": 474, "raw_timing": "00:21:56,960 --> 00:21:58,480", "text": "formation.", "audio_checked": false}
+{"id": "ENAF01-T0475", "cue": 475, "raw_timing": "00:21:58,480 --> 00:22:00,080", "text": "Where do we see the bullish breaker", "audio_checked": false}
+{"id": "ENAF01-T0476", "cue": 476, "raw_timing": "00:22:00,080 --> 00:22:02,320", "text": "formation? We see the bullish breaker", "audio_checked": false}
+{"id": "ENAF01-T0477", "cue": 477, "raw_timing": "00:22:02,320 --> 00:22:04,559", "text": "formation inside of this up close candle", "audio_checked": false}
+{"id": "ENAF01-T0478", "cue": 478, "raw_timing": "00:22:04,559 --> 00:22:07,280", "text": "here. And the reason why this up close", "audio_checked": false}
+{"id": "ENAF01-T0479", "cue": 479, "raw_timing": "00:22:07,280 --> 00:22:11,200", "text": "candle is important is because this up", "audio_checked": false}
+{"id": "ENAF01-T0480", "cue": 480, "raw_timing": "00:22:11,200 --> 00:22:13,679", "text": "close candle", "audio_checked": false}
+{"id": "ENAF01-T0481", "cue": 481, "raw_timing": "00:22:13,679 --> 00:22:18,240", "text": "formed or this high formed after we saw", "audio_checked": false}
+{"id": "ENAF01-T0482", "cue": 482, "raw_timing": "00:22:18,240 --> 00:22:21,280", "text": "an initial leg lower a low get", "audio_checked": false}
+{"id": "ENAF01-T0483", "cue": 483, "raw_timing": "00:22:21,280 --> 00:22:24,080", "text": "engineered. Boom. Market retraces.", "audio_checked": false}
+{"id": "ENAF01-T0484", "cue": 484, "raw_timing": "00:22:24,080 --> 00:22:27,440", "text": "Retraces into what? Into this CB here.", "audio_checked": false}
+{"id": "ENAF01-T0485", "cue": 485, "raw_timing": "00:22:27,440 --> 00:22:29,840", "text": "From there on it gets utilized to send", "audio_checked": false}
+{"id": "ENAF01-T0486", "cue": 486, "raw_timing": "00:22:29,840 --> 00:22:32,799", "text": "price lower once more into our key price", "audio_checked": false}
+{"id": "ENAF01-T0487", "cue": 487, "raw_timing": "00:22:32,799 --> 00:22:35,200", "text": "level. Boom.", "audio_checked": false}
+{"id": "ENAF01-T0488", "cue": 488, "raw_timing": "00:22:35,200 --> 00:22:37,440", "text": "Some time distortion here. Don't get", "audio_checked": false}
+{"id": "ENAF01-T0489", "cue": 489, "raw_timing": "00:22:37,440 --> 00:22:40,320", "text": "fooled by that. Begin to displace to the", "audio_checked": false}
+{"id": "ENAF01-T0490", "cue": 490, "raw_timing": "00:22:40,320 --> 00:22:43,120", "text": "upside or expand to the upside.", "audio_checked": false}
+{"id": "ENAF01-T0491", "cue": 491, "raw_timing": "00:22:43,120 --> 00:22:45,679", "text": "Imbalance forms inside the breaker", "audio_checked": false}
+{"id": "ENAF01-T0492", "cue": 492, "raw_timing": "00:22:45,679 --> 00:22:48,640", "text": "retrace. Boom. Sends it higher targeting", "audio_checked": false}
+{"id": "ENAF01-T0493", "cue": 493, "raw_timing": "00:22:48,640 --> 00:22:52,640", "text": "the buy side equity above that high.", "audio_checked": false}
+{"id": "ENAF01-T0494", "cue": 494, "raw_timing": "00:22:52,640 --> 00:22:56,000", "text": "If we take a look deeper into this chart", "audio_checked": false}
+{"id": "ENAF01-T0495", "cue": 495, "raw_timing": "00:22:56,000 --> 00:22:57,679", "text": "and we zoom in on the smart money", "audio_checked": false}
+{"id": "ENAF01-T0496", "cue": 496, "raw_timing": "00:22:57,679 --> 00:23:00,720", "text": "reversal, we can see the following. We", "audio_checked": false}
+{"id": "ENAF01-T0497", "cue": 497, "raw_timing": "00:23:00,720 --> 00:23:04,480", "text": "can see that I've extended this CB all", "audio_checked": false}
+{"id": "ENAF01-T0498", "cue": 498, "raw_timing": "00:23:04,480 --> 00:23:06,640", "text": "the way to the right. And you might", "audio_checked": false}
+{"id": "ENAF01-T0499", "cue": 499, "raw_timing": "00:23:06,640 --> 00:23:08,159", "text": "wonder", "audio_checked": false}
+{"id": "ENAF01-T0500", "cue": 500, "raw_timing": "00:23:08,159 --> 00:23:10,720", "text": "why is this high not important to you?", "audio_checked": false}
+{"id": "ENAF01-T0501", "cue": 501, "raw_timing": "00:23:10,720 --> 00:23:13,280", "text": "Why not this high? Why specifically that", "audio_checked": false}
+{"id": "ENAF01-T0502", "cue": 502, "raw_timing": "00:23:13,280 --> 00:23:15,200", "text": "high?", "audio_checked": false}
+{"id": "ENAF01-T0503", "cue": 503, "raw_timing": "00:23:15,200 --> 00:23:17,039", "text": "It's because what I just outlined to", "audio_checked": false}
+{"id": "ENAF01-T0504", "cue": 504, "raw_timing": "00:23:17,039 --> 00:23:20,960", "text": "you. When a high gets formed inside of", "audio_checked": false}
+{"id": "ENAF01-T0505", "cue": 505, "raw_timing": "00:23:20,960 --> 00:23:24,080", "text": "an imbalance, the moment that that high", "audio_checked": false}
+{"id": "ENAF01-T0506", "cue": 506, "raw_timing": "00:23:24,080 --> 00:23:26,480", "text": "gets broken and the moment that that", "audio_checked": false}
+{"id": "ENAF01-T0507", "cue": 507, "raw_timing": "00:23:26,480 --> 00:23:29,600", "text": "imbalance gets broken or displaced above", "audio_checked": false}
+{"id": "ENAF01-T0508", "cue": 508, "raw_timing": "00:23:29,600 --> 00:23:32,960", "text": "if this was a CB,", "audio_checked": false}
+{"id": "ENAF01-T0509", "cue": 509, "raw_timing": "00:23:32,960 --> 00:23:34,960", "text": "what we then want to see is that we want", "audio_checked": false}
+{"id": "ENAF01-T0510", "cue": 510, "raw_timing": "00:23:34,960 --> 00:23:37,440", "text": "to see the price range of the CB and", "audio_checked": false}
+{"id": "ENAF01-T0511", "cue": 511, "raw_timing": "00:23:37,440 --> 00:23:39,919", "text": "that upross scandal gets utilized as", "audio_checked": false}
+{"id": "ENAF01-T0512", "cue": 512, "raw_timing": "00:23:39,919 --> 00:23:42,159", "text": "support going forward because a change", "audio_checked": false}
+{"id": "ENAF01-T0513", "cue": 513, "raw_timing": "00:23:42,159 --> 00:23:44,320", "text": "in the state of delivery has been", "audio_checked": false}
+{"id": "ENAF01-T0514", "cue": 514, "raw_timing": "00:23:44,320 --> 00:23:47,360", "text": "confirmed by then. It already gets", "audio_checked": false}
+{"id": "ENAF01-T0515", "cue": 515, "raw_timing": "00:23:47,360 --> 00:23:51,760", "text": "confirmed earlier, but if this occurs,", "audio_checked": false}
+{"id": "ENAF01-T0516", "cue": 516, "raw_timing": "00:23:51,760 --> 00:23:54,640", "text": "it's so sweet and you will see it so", "audio_checked": false}
+{"id": "ENAF01-T0517", "cue": 517, "raw_timing": "00:23:54,640 --> 00:23:58,559", "text": "many times in your charts. And I have", "audio_checked": false}
+{"id": "ENAF01-T0518", "cue": 518, "raw_timing": "00:23:58,559 --> 00:24:01,840", "text": "dopped this pattern in which there's a", "audio_checked": false}
+{"id": "ENAF01-T0519", "cue": 519, "raw_timing": "00:24:01,840 --> 00:24:04,559", "text": "CB that gets formed, a high that gets", "audio_checked": false}
+{"id": "ENAF01-T0520", "cue": 520, "raw_timing": "00:24:04,559 --> 00:24:06,400", "text": "formed", "audio_checked": false}
+{"id": "ENAF01-T0521", "cue": 521, "raw_timing": "00:24:06,400 --> 00:24:09,440", "text": "in that CB followed by a displacement", "audio_checked": false}
+{"id": "ENAF01-T0522", "cue": 522, "raw_timing": "00:24:09,440 --> 00:24:12,159", "text": "rack above that high as the market", "audio_checked": false}
+{"id": "ENAF01-T0523", "cue": 523, "raw_timing": "00:24:12,159 --> 00:24:14,799", "text": "structure shift pattern. But there's one", "audio_checked": false}
+{"id": "ENAF01-T0524", "cue": 524, "raw_timing": "00:24:14,799 --> 00:24:16,559", "text": "more thing you need to note as the", "audio_checked": false}
+{"id": "ENAF01-T0525", "cue": 525, "raw_timing": "00:24:16,559 --> 00:24:20,320", "text": "following. Within the", "audio_checked": false}
+{"id": "ENAF01-T0526", "cue": 526, "raw_timing": "00:24:20,320 --> 00:24:25,840", "text": "break of this high and this CB within", "audio_checked": false}
+{"id": "ENAF01-T0527", "cue": 527, "raw_timing": "00:24:25,840 --> 00:24:28,240", "text": "the price", "audio_checked": false}
+{"id": "ENAF01-T0528", "cue": 528, "raw_timing": "00:24:28,240 --> 00:24:30,799", "text": "range that breaks through that high,", "audio_checked": false}
+{"id": "ENAF01-T0529", "cue": 529, "raw_timing": "00:24:30,799 --> 00:24:32,880", "text": "there has to be an imbalance. There has", "audio_checked": false}
+{"id": "ENAF01-T0530", "cue": 530, "raw_timing": "00:24:32,880 --> 00:24:35,360", "text": "to be a BC. This doesn't necessarily", "audio_checked": false}
+{"id": "ENAF01-T0531", "cue": 531, "raw_timing": "00:24:35,360 --> 00:24:39,679", "text": "mean that the BC has to be created above", "audio_checked": false}
+{"id": "ENAF01-T0532", "cue": 532, "raw_timing": "00:24:39,679 --> 00:24:43,520", "text": "this high, but it just means that in the", "audio_checked": false}
+{"id": "ENAF01-T0533", "cue": 533, "raw_timing": "00:24:43,520 --> 00:24:46,159", "text": "sequence of candles that breaks through", "audio_checked": false}
+{"id": "ENAF01-T0534", "cue": 534, "raw_timing": "00:24:46,159 --> 00:24:48,720", "text": "that high, there should be an imbalance", "audio_checked": false}
+{"id": "ENAF01-T0535", "cue": 535, "raw_timing": "00:24:48,720 --> 00:24:52,480", "text": "that we can utilize to buy from going", "audio_checked": false}
+{"id": "ENAF01-T0536", "cue": 536, "raw_timing": "00:24:52,480 --> 00:24:54,320", "text": "forward. And that's what we call the", "audio_checked": false}
+{"id": "ENAF01-T0537", "cue": 537, "raw_timing": "00:24:54,320 --> 00:24:58,279", "text": "market structure shift pattern.", "audio_checked": false}
+{"id": "ENAF01-T0538", "cue": 538, "raw_timing": "00:24:58,799 --> 00:25:02,240", "text": "So here's the final delivery where again", "audio_checked": false}
+{"id": "ENAF01-T0539", "cue": 539, "raw_timing": "00:25:02,240 --> 00:25:07,559", "text": "the bar quity above here got showcased.", "audio_checked": false}
+{"id": "ENAF01-T0540", "cue": 540, "raw_timing": "00:25:07,919 --> 00:25:11,279", "text": "So let's take a look at another chart.", "audio_checked": false}
+{"id": "ENAF01-T0541", "cue": 541, "raw_timing": "00:25:11,279 --> 00:25:14,480", "text": "As you can see here we are on a another", "audio_checked": false}
+{"id": "ENAF01-T0542", "cue": 542, "raw_timing": "00:25:14,480 --> 00:25:16,880", "text": "chart for those of you are that are", "audio_checked": false}
+{"id": "ENAF01-T0543", "cue": 543, "raw_timing": "00:25:16,880 --> 00:25:19,200", "text": "wondering what chart this is. This is", "audio_checked": false}
+{"id": "ENAF01-T0544", "cue": 544, "raw_timing": "00:25:19,200 --> 00:25:23,679", "text": "the door index chart and then the morphy", "audio_checked": false}
+{"id": "ENAF01-T0545", "cue": 545, "raw_timing": "00:25:23,679 --> 00:25:26,640", "text": "chart. What we see is the following. We", "audio_checked": false}
+{"id": "ENAF01-T0546", "cue": 546, "raw_timing": "00:25:26,640 --> 00:25:29,440", "text": "can see that the market consolidated", "audio_checked": false}
+{"id": "ENAF01-T0547", "cue": 547, "raw_timing": "00:25:29,440 --> 00:25:32,640", "text": "here. It purged sales so liquidity below", "audio_checked": false}
+{"id": "ENAF01-T0548", "cue": 548, "raw_timing": "00:25:32,640 --> 00:25:36,480", "text": "these lows then reverted higher or it", "audio_checked": false}
+{"id": "ENAF01-T0549", "cue": 549, "raw_timing": "00:25:36,480 --> 00:25:42,000", "text": "retraced into this CB here. This is a CB", "audio_checked": false}
+{"id": "ENAF01-T0550", "cue": 550, "raw_timing": "00:25:42,000 --> 00:25:43,919", "text": "because there's a lack of buy side", "audio_checked": false}
+{"id": "ENAF01-T0551", "cue": 551, "raw_timing": "00:25:43,919 --> 00:25:46,240", "text": "delivery inside of the price range", "audio_checked": false}
+{"id": "ENAF01-T0552", "cue": 552, "raw_timing": "00:25:46,240 --> 00:25:49,279", "text": "between this low right here to this", "audio_checked": false}
+{"id": "ENAF01-T0553", "cue": 553, "raw_timing": "00:25:49,279 --> 00:25:52,559", "text": "high. the market retraces and it then", "audio_checked": false}
+{"id": "ENAF01-T0554", "cue": 554, "raw_timing": "00:25:52,559 --> 00:25:55,600", "text": "begins to fall over begins to expand to", "audio_checked": false}
+{"id": "ENAF01-T0555", "cue": 555, "raw_timing": "00:25:55,600 --> 00:25:58,640", "text": "the downside.", "audio_checked": false}
+{"id": "ENAF01-T0556", "cue": 556, "raw_timing": "00:25:58,640 --> 00:26:00,720", "text": "What I want you to understand is that by", "audio_checked": false}
+{"id": "ENAF01-T0557", "cue": 557, "raw_timing": "00:26:00,720 --> 00:26:02,960", "text": "looking at this chart we can see the", "audio_checked": false}
+{"id": "ENAF01-T0558", "cue": 558, "raw_timing": "00:26:02,960 --> 00:26:06,159", "text": "following. We can see that by side", "audio_checked": false}
+{"id": "ENAF01-T0559", "cue": 559, "raw_timing": "00:26:06,159 --> 00:26:10,799", "text": "delivery occurs here or a retracement.", "audio_checked": false}
+{"id": "ENAF01-T0560", "cue": 560, "raw_timing": "00:26:10,799 --> 00:26:15,520", "text": "But within a lower time frame, we will", "audio_checked": false}
+{"id": "ENAF01-T0561", "cue": 561, "raw_timing": "00:26:15,520 --> 00:26:17,919", "text": "be able to see that that buy side", "audio_checked": false}
+{"id": "ENAF01-T0562", "cue": 562, "raw_timing": "00:26:17,919 --> 00:26:20,799", "text": "delivery is the left side of the curve", "audio_checked": false}
+{"id": "ENAF01-T0563", "cue": 563, "raw_timing": "00:26:20,799 --> 00:26:23,840", "text": "within a market maker sell model.", "audio_checked": false}
+{"id": "ENAF01-T0564", "cue": 564, "raw_timing": "00:26:23,840 --> 00:26:27,919", "text": "This expansion lag lower from net CB is", "audio_checked": false}
+{"id": "ENAF01-T0565", "cue": 565, "raw_timing": "00:26:27,919 --> 00:26:31,039", "text": "what we call the right side of the curve", "audio_checked": false}
+{"id": "ENAF01-T0566", "cue": 566, "raw_timing": "00:26:31,039 --> 00:26:33,360", "text": "or the cells set of the curve within a", "audio_checked": false}
+{"id": "ENAF01-T0567", "cue": 567, "raw_timing": "00:26:33,360 --> 00:26:36,159", "text": "market maker cell model.", "audio_checked": false}
+{"id": "ENAF01-T0568", "cue": 568, "raw_timing": "00:26:36,159 --> 00:26:39,679", "text": "And what we see is that if we zoom in", "audio_checked": false}
+{"id": "ENAF01-T0569", "cue": 569, "raw_timing": "00:26:39,679 --> 00:26:42,000", "text": "onto the weekly chart, we can see that", "audio_checked": false}
+{"id": "ENAF01-T0570", "cue": 570, "raw_timing": "00:26:42,000 --> 00:26:45,200", "text": "this was the buy side delivery. Boom.", "audio_checked": false}
+{"id": "ENAF01-T0571", "cue": 571, "raw_timing": "00:26:45,200 --> 00:26:47,679", "text": "Market consolidated a bit and then fell", "audio_checked": false}
+{"id": "ENAF01-T0572", "cue": 572, "raw_timing": "00:26:47,679 --> 00:26:51,039", "text": "over. [snorts] What we see is that", "audio_checked": false}
+{"id": "ENAF01-T0573", "cue": 573, "raw_timing": "00:26:51,039 --> 00:26:53,760", "text": "inside of that sellside delivery there", "audio_checked": false}
+{"id": "ENAF01-T0574", "cue": 574, "raw_timing": "00:26:53,760 --> 00:26:57,679", "text": "are multiple retracements that occur. So", "audio_checked": false}
+{"id": "ENAF01-T0575", "cue": 575, "raw_timing": "00:26:57,679 --> 00:26:59,919", "text": "you have an expansion leg lower retrace", "audio_checked": false}
+{"id": "ENAF01-T0576", "cue": 576, "raw_timing": "00:26:59,919 --> 00:27:02,240", "text": "expansion leg lower retrace expansion", "audio_checked": false}
+{"id": "ENAF01-T0577", "cue": 577, "raw_timing": "00:27:02,240 --> 00:27:04,640", "text": "leg lower.", "audio_checked": false}
+{"id": "ENAF01-T0578", "cue": 578, "raw_timing": "00:27:04,640 --> 00:27:06,720", "text": "And the reason why I'm sharing this with", "audio_checked": false}
+{"id": "ENAF01-T0579", "cue": 579, "raw_timing": "00:27:06,720 --> 00:27:08,799", "text": "you is the following.", "audio_checked": false}
+{"id": "ENAF01-T0580", "cue": 580, "raw_timing": "00:27:08,799 --> 00:27:10,720", "text": "If we think back to what was shared with", "audio_checked": false}
+{"id": "ENAF01-T0581", "cue": 581, "raw_timing": "00:27:10,720 --> 00:27:14,720", "text": "you and we understand that a", "audio_checked": false}
+{"id": "ENAF01-T0582", "cue": 582, "raw_timing": "00:27:14,720 --> 00:27:18,400", "text": "retracement on this time frame is the", "audio_checked": false}
+{"id": "ENAF01-T0583", "cue": 583, "raw_timing": "00:27:18,400 --> 00:27:21,360", "text": "left side of the curve within a lower", "audio_checked": false}
+{"id": "ENAF01-T0584", "cue": 584, "raw_timing": "00:27:21,360 --> 00:27:24,320", "text": "time frame or fractal marked maker cell", "audio_checked": false}
+{"id": "ENAF01-T0585", "cue": 585, "raw_timing": "00:27:24,320 --> 00:27:27,120", "text": "model. We already know that if we would", "audio_checked": false}
+{"id": "ENAF01-T0586", "cue": 586, "raw_timing": "00:27:27,120 --> 00:27:30,480", "text": "zoom in deep enough or low enough on the", "audio_checked": false}
+{"id": "ENAF01-T0587", "cue": 587, "raw_timing": "00:27:30,480 --> 00:27:34,640", "text": "time frames note this is a weekly chart.", "audio_checked": false}
+{"id": "ENAF01-T0588", "cue": 588, "raw_timing": "00:27:34,640 --> 00:27:37,840", "text": "we will see sub modals all over the", "audio_checked": false}
+{"id": "ENAF01-T0589", "cue": 589, "raw_timing": "00:27:37,840 --> 00:27:41,200", "text": "place. So if we know that the order flow", "audio_checked": false}
+{"id": "ENAF01-T0590", "cue": 590, "raw_timing": "00:27:41,200 --> 00:27:43,919", "text": "on the highest possible time frames has", "audio_checked": false}
+{"id": "ENAF01-T0591", "cue": 591, "raw_timing": "00:27:43,919 --> 00:27:47,440", "text": "shifted bearishly or has been bearish", "audio_checked": false}
+{"id": "ENAF01-T0592", "cue": 592, "raw_timing": "00:27:47,440 --> 00:27:50,799", "text": "then what we can see is that if we go", "audio_checked": false}
+{"id": "ENAF01-T0593", "cue": 593, "raw_timing": "00:27:50,799 --> 00:27:53,600", "text": "into lower time frames can see that from", "audio_checked": false}
+{"id": "ENAF01-T0594", "cue": 594, "raw_timing": "00:27:53,600 --> 00:27:57,279", "text": "those higher time frame price levels", "audio_checked": false}
+{"id": "ENAF01-T0595", "cue": 595, "raw_timing": "00:27:57,279 --> 00:28:00,080", "text": "smart money reversals occur breaker", "audio_checked": false}
+{"id": "ENAF01-T0596", "cue": 596, "raw_timing": "00:28:00,080 --> 00:28:02,080", "text": "block and mitigation block formations", "audio_checked": false}
+{"id": "ENAF01-T0597", "cue": 597, "raw_timing": "00:28:02,080 --> 00:28:05,679", "text": "occur and from there on reversals occur", "audio_checked": false}
+{"id": "ENAF01-T0598", "cue": 598, "raw_timing": "00:28:05,679 --> 00:28:08,720", "text": "that gets utilized be before price is", "audio_checked": false}
+{"id": "ENAF01-T0599", "cue": 599, "raw_timing": "00:28:08,720 --> 00:28:11,679", "text": "allowed to expand higher or lower in", "audio_checked": false}
+{"id": "ENAF01-T0600", "cue": 600, "raw_timing": "00:28:11,679 --> 00:28:15,279", "text": "this case. If we zoom in on that", "audio_checked": false}
+{"id": "ENAF01-T0601", "cue": 601, "raw_timing": "00:28:15,279 --> 00:28:18,159", "text": "reversal point above here, we can see", "audio_checked": false}
+{"id": "ENAF01-T0602", "cue": 602, "raw_timing": "00:28:18,159 --> 00:28:23,200", "text": "the following. We can see that a high", "audio_checked": false}
+{"id": "ENAF01-T0603", "cue": 603, "raw_timing": "00:28:23,200 --> 00:28:25,600", "text": "gets created here.", "audio_checked": false}
+{"id": "ENAF01-T0604", "cue": 604, "raw_timing": "00:28:25,600 --> 00:28:27,520", "text": "Low,", "audio_checked": false}
+{"id": "ENAF01-T0605", "cue": 605, "raw_timing": "00:28:27,520 --> 00:28:30,240", "text": "higher high. The moment that this row", "audio_checked": false}
+{"id": "ENAF01-T0606", "cue": 606, "raw_timing": "00:28:30,240 --> 00:28:32,399", "text": "gets broken,", "audio_checked": false}
+{"id": "ENAF01-T0607", "cue": 607, "raw_timing": "00:28:32,399 --> 00:28:35,039", "text": "it's already a sign of oh, it's a change", "audio_checked": false}
+{"id": "ENAF01-T0608", "cue": 608, "raw_timing": "00:28:35,039 --> 00:28:37,200", "text": "in state of delivery", "audio_checked": false}
+{"id": "ENAF01-T0609", "cue": 609, "raw_timing": "00:28:37,200 --> 00:28:38,720", "text": "potentially.", "audio_checked": false}
+{"id": "ENAF01-T0610", "cue": 610, "raw_timing": "00:28:38,720 --> 00:28:41,360", "text": "Why? Because this low formed inside of", "audio_checked": false}
+{"id": "ENAF01-T0611", "cue": 611, "raw_timing": "00:28:41,360 --> 00:28:43,760", "text": "this CB.", "audio_checked": false}
+{"id": "ENAF01-T0612", "cue": 612, "raw_timing": "00:28:43,760 --> 00:28:47,600", "text": "But what do we know then?", "audio_checked": false}
+{"id": "ENAF01-T0613", "cue": 613, "raw_timing": "00:28:47,600 --> 00:28:52,000", "text": "We see that consolidation takes place.", "audio_checked": false}
+{"id": "ENAF01-T0614", "cue": 614, "raw_timing": "00:28:52,000 --> 00:28:54,000", "text": "Why? Because it was not the right time", "audio_checked": false}
+{"id": "ENAF01-T0615", "cue": 615, "raw_timing": "00:28:54,000 --> 00:28:56,640", "text": "yet for the market to reverse.", "audio_checked": false}
+{"id": "ENAF01-T0616", "cue": 616, "raw_timing": "00:28:56,640 --> 00:29:00,559", "text": "So what then occurs is that within this", "audio_checked": false}
+{"id": "ENAF01-T0617", "cue": 617, "raw_timing": "00:29:00,559 --> 00:29:02,320", "text": "down coast scandal which is a bearish", "audio_checked": false}
+{"id": "ENAF01-T0618", "cue": 618, "raw_timing": "00:29:02,320 --> 00:29:06,480", "text": "raker here", "audio_checked": false}
+{"id": "ENAF01-T0619", "cue": 619, "raw_timing": "00:29:06,480 --> 00:29:08,399", "text": "there's another bearish breaker that", "audio_checked": false}
+{"id": "ENAF01-T0620", "cue": 620, "raw_timing": "00:29:08,399 --> 00:29:10,159", "text": "forms", "audio_checked": false}
+{"id": "ENAF01-T0621", "cue": 621, "raw_timing": "00:29:10,159 --> 00:29:12,799", "text": "inside that consolidation", "audio_checked": false}
+{"id": "ENAF01-T0622", "cue": 622, "raw_timing": "00:29:12,799 --> 00:29:15,120", "text": "because what we see is that a high gets", "audio_checked": false}
+{"id": "ENAF01-T0623", "cue": 623, "raw_timing": "00:29:15,120 --> 00:29:20,720", "text": "engineered here a low and that low gets", "audio_checked": false}
+{"id": "ENAF01-T0624", "cue": 624, "raw_timing": "00:29:20,720 --> 00:29:23,679", "text": "utilized to then send price higher", "audio_checked": false}
+{"id": "ENAF01-T0625", "cue": 625, "raw_timing": "00:29:23,679 --> 00:29:27,440", "text": "taking out the buyers equity above Here", "audio_checked": false}
+{"id": "ENAF01-T0626", "cue": 626, "raw_timing": "00:29:27,440 --> 00:29:29,600", "text": "what then occurs is that displacement", "audio_checked": false}
+{"id": "ENAF01-T0627", "cue": 627, "raw_timing": "00:29:29,600 --> 00:29:32,399", "text": "occurs below that low below that down", "audio_checked": false}
+{"id": "ENAF01-T0628", "cue": 628, "raw_timing": "00:29:32,399 --> 00:29:35,440", "text": "close candle. Market has to retrace.", "audio_checked": false}
+{"id": "ENAF01-T0629", "cue": 629, "raw_timing": "00:29:35,440 --> 00:29:37,760", "text": "Why? Because smart money bought this", "audio_checked": false}
+{"id": "ENAF01-T0630", "cue": 630, "raw_timing": "00:29:37,760 --> 00:29:40,320", "text": "down close candle and they need to", "audio_checked": false}
+{"id": "ENAF01-T0631", "cue": 631, "raw_timing": "00:29:40,320 --> 00:29:43,919", "text": "mitigate their losses.", "audio_checked": false}
+{"id": "ENAF01-T0632", "cue": 632, "raw_timing": "00:29:43,919 --> 00:29:46,159", "text": "So the market gets offered higher", "audio_checked": false}
+{"id": "ENAF01-T0633", "cue": 633, "raw_timing": "00:29:46,159 --> 00:29:49,039", "text": "retrace boom gets utilized to send price", "audio_checked": false}
+{"id": "ENAF01-T0634", "cue": 634, "raw_timing": "00:29:49,039 --> 00:29:51,679", "text": "lower. And what I want you to understand", "audio_checked": false}
+{"id": "ENAF01-T0635", "cue": 635, "raw_timing": "00:29:51,679 --> 00:29:55,200", "text": "again is that within this retracement w", "audio_checked": false}
+{"id": "ENAF01-T0636", "cue": 636, "raw_timing": "00:29:55,200 --> 00:29:57,679", "text": "higher there's a fractal market make a", "audio_checked": false}
+{"id": "ENAF01-T0637", "cue": 637, "raw_timing": "00:29:57,679 --> 00:30:00,399", "text": "sell model that formed", "audio_checked": false}
+{"id": "ENAF01-T0638", "cue": 638, "raw_timing": "00:30:00,399 --> 00:30:03,200", "text": "buy side of the curve", "audio_checked": false}
+{"id": "ENAF01-T0639", "cue": 639, "raw_timing": "00:30:03,200 --> 00:30:05,520", "text": "into a price level where we can", "audio_checked": false}
+{"id": "ENAF01-T0640", "cue": 640, "raw_timing": "00:30:05,520 --> 00:30:07,440", "text": "anticipate a smart money reversal to", "audio_checked": false}
+{"id": "ENAF01-T0641", "cue": 641, "raw_timing": "00:30:07,440 --> 00:30:10,640", "text": "occur from followed by the sell side of", "audio_checked": false}
+{"id": "ENAF01-T0642", "cue": 642, "raw_timing": "00:30:10,640 --> 00:30:13,799", "text": "the curve.", "audio_checked": false}
+{"id": "ENAF01-T0643", "cue": 643, "raw_timing": "00:30:14,000 --> 00:30:17,520", "text": "The same occurs here where we see a low", "audio_checked": false}
+{"id": "ENAF01-T0644", "cue": 644, "raw_timing": "00:30:17,520 --> 00:30:19,120", "text": "form", "audio_checked": false}
+{"id": "ENAF01-T0645", "cue": 645, "raw_timing": "00:30:19,120 --> 00:30:23,200", "text": "here. Two equal lows. Market retraces", "audio_checked": false}
+{"id": "ENAF01-T0646", "cue": 646, "raw_timing": "00:30:23,200 --> 00:30:26,080", "text": "into the CB. Institutional order for", "audio_checked": false}
+{"id": "ENAF01-T0647", "cue": 647, "raw_timing": "00:30:26,080 --> 00:30:28,960", "text": "entry drill takes place. Boom. Price", "audio_checked": false}
+{"id": "ENAF01-T0648", "cue": 648, "raw_timing": "00:30:28,960 --> 00:30:31,840", "text": "gets sent lower taking out the sell", "audio_checked": false}
+{"id": "ENAF01-T0649", "cue": 649, "raw_timing": "00:30:31,840 --> 00:30:34,559", "text": "quity below here. And what I want you to", "audio_checked": false}
+{"id": "ENAF01-T0650", "cue": 650, "raw_timing": "00:30:34,559 --> 00:30:37,360", "text": "understand is that within a lower time", "audio_checked": false}
+{"id": "ENAF01-T0651", "cue": 651, "raw_timing": "00:30:37,360 --> 00:30:40,080", "text": "frame, a market maker sell model is", "audio_checked": false}
+{"id": "ENAF01-T0652", "cue": 652, "raw_timing": "00:30:40,080 --> 00:30:42,399", "text": "present here. Again,", "audio_checked": false}
+{"id": "ENAF01-T0653", "cue": 653, "raw_timing": "00:30:42,399 --> 00:30:45,679", "text": "buy side of the curve, sell side of the", "audio_checked": false}
+{"id": "ENAF01-T0654", "cue": 654, "raw_timing": "00:30:45,679 --> 00:30:47,520", "text": "curve.", "audio_checked": false}
+{"id": "ENAF01-T0655", "cue": 655, "raw_timing": "00:30:47,520 --> 00:30:53,919", "text": "It happens in every single market stage.", "audio_checked": false}
+{"id": "ENAF01-T0656", "cue": 656, "raw_timing": "00:30:53,919 --> 00:30:57,120", "text": "All you need to do is go into low enough", "audio_checked": false}
+{"id": "ENAF01-T0657", "cue": 657, "raw_timing": "00:30:57,120 --> 00:30:59,120", "text": "time frames and you will see the market", "audio_checked": false}
+{"id": "ENAF01-T0658", "cue": 658, "raw_timing": "00:30:59,120 --> 00:31:02,480", "text": "make a sell models occur. It's simple as", "audio_checked": false}
+{"id": "ENAF01-T0659", "cue": 659, "raw_timing": "00:31:02,480 --> 00:31:04,159", "text": "that.", "audio_checked": false}
+{"id": "ENAF01-T0660", "cue": 660, "raw_timing": "00:31:04,159 --> 00:31:06,559", "text": "So, let's now take a look at time frame", "audio_checked": false}
+{"id": "ENAF01-T0661", "cue": 661, "raw_timing": "00:31:06,559 --> 00:31:09,039", "text": "synchronization.", "audio_checked": false}
+{"id": "ENAF01-T0662", "cue": 662, "raw_timing": "00:31:09,039 --> 00:31:10,799", "text": "Before we can use time frame", "audio_checked": false}
+{"id": "ENAF01-T0663", "cue": 663, "raw_timing": "00:31:10,799 --> 00:31:13,200", "text": "synchronization to determine the drawing", "audio_checked": false}
+{"id": "ENAF01-T0664", "cue": 664, "raw_timing": "00:31:13,200 --> 00:31:16,159", "text": "liquidity, we need to first know how to", "audio_checked": false}
+{"id": "ENAF01-T0665", "cue": 665, "raw_timing": "00:31:16,159 --> 00:31:18,799", "text": "spot institutional order flow. It is", "audio_checked": false}
+{"id": "ENAF01-T0666", "cue": 666, "raw_timing": "00:31:18,799 --> 00:31:21,039", "text": "crucial that you understand this because", "audio_checked": false}
+{"id": "ENAF01-T0667", "cue": 667, "raw_timing": "00:31:21,039 --> 00:31:22,399", "text": "without an understanding of", "audio_checked": false}
+{"id": "ENAF01-T0668", "cue": 668, "raw_timing": "00:31:22,399 --> 00:31:24,640", "text": "institutional order flow and or", "audio_checked": false}
+{"id": "ENAF01-T0669", "cue": 669, "raw_timing": "00:31:24,640 --> 00:31:27,279", "text": "narrative, you will get caught up in", "audio_checked": false}
+{"id": "ENAF01-T0670", "cue": 670, "raw_timing": "00:31:27,279 --> 00:31:29,360", "text": "chasing price patterns for the sake of", "audio_checked": false}
+{"id": "ENAF01-T0671", "cue": 671, "raw_timing": "00:31:29,360 --> 00:31:31,840", "text": "chasing price patterns.", "audio_checked": false}
+{"id": "ENAF01-T0672", "cue": 672, "raw_timing": "00:31:31,840 --> 00:31:34,480", "text": "It will make you just a new retail miner", "audio_checked": false}
+{"id": "ENAF01-T0673", "cue": 673, "raw_timing": "00:31:34,480 --> 00:31:36,720", "text": "trader. It would just make you a bull", "audio_checked": false}
+{"id": "ENAF01-T0674", "cue": 674, "raw_timing": "00:31:36,720 --> 00:31:40,159", "text": "flag or whatever flag or whatever animal", "audio_checked": false}
+{"id": "ENAF01-T0675", "cue": 675, "raw_timing": "00:31:40,159 --> 00:31:44,159", "text": "pattern you might use trader.", "audio_checked": false}
+{"id": "ENAF01-T0676", "cue": 676, "raw_timing": "00:31:44,159 --> 00:31:46,000", "text": "That doesn't matter. It doesn't matter", "audio_checked": false}
+{"id": "ENAF01-T0677", "cue": 677, "raw_timing": "00:31:46,000 --> 00:31:48,960", "text": "that the pattern occurs. What occur what", "audio_checked": false}
+{"id": "ENAF01-T0678", "cue": 678, "raw_timing": "00:31:48,960 --> 00:31:51,679", "text": "matters is that the pattern occurs at a", "audio_checked": false}
+{"id": "ENAF01-T0679", "cue": 679, "raw_timing": "00:31:51,679 --> 00:31:55,200", "text": "very specific point of interest at the", "audio_checked": false}
+{"id": "ENAF01-T0680", "cue": 680, "raw_timing": "00:31:55,200 --> 00:31:58,720", "text": "right point in time during a time of", "audio_checked": false}
+{"id": "ENAF01-T0681", "cue": 681, "raw_timing": "00:31:58,720 --> 00:32:00,720", "text": "interest.", "audio_checked": false}
+{"id": "ENAF01-T0682", "cue": 682, "raw_timing": "00:32:00,720 --> 00:32:04,279", "text": "That's what matters.", "audio_checked": false}
+{"id": "ENAF01-T0683", "cue": 683, "raw_timing": "00:32:05,039 --> 00:32:07,120", "text": "So how do we determine order flow and", "audio_checked": false}
+{"id": "ENAF01-T0684", "cue": 684, "raw_timing": "00:32:07,120 --> 00:32:09,600", "text": "narrative really?", "audio_checked": false}
+{"id": "ENAF01-T0685", "cue": 685, "raw_timing": "00:32:09,600 --> 00:32:11,679", "text": "First of all, we can look at the news", "audio_checked": false}
+{"id": "ENAF01-T0686", "cue": 686, "raw_timing": "00:32:11,679 --> 00:32:14,480", "text": "and the general market sentiment. We", "audio_checked": false}
+{"id": "ENAF01-T0687", "cue": 687, "raw_timing": "00:32:14,480 --> 00:32:17,919", "text": "know that when markets are going higher", "audio_checked": false}
+{"id": "ENAF01-T0688", "cue": 688, "raw_timing": "00:32:17,919 --> 00:32:20,799", "text": "and when the news is becoming very", "audio_checked": false}
+{"id": "ENAF01-T0689", "cue": 689, "raw_timing": "00:32:20,799 --> 00:32:24,080", "text": "bullish, euphoric so to say, we should", "audio_checked": false}
+{"id": "ENAF01-T0690", "cue": 690, "raw_timing": "00:32:24,080 --> 00:32:26,159", "text": "be cautious because we know that that", "audio_checked": false}
+{"id": "ENAF01-T0691", "cue": 691, "raw_timing": "00:32:26,159 --> 00:32:28,799", "text": "you news gets utilized or that leg", "audio_checked": false}
+{"id": "ENAF01-T0692", "cue": 692, "raw_timing": "00:32:28,799 --> 00:32:31,279", "text": "higher gets utilized for smart money to", "audio_checked": false}
+{"id": "ENAF01-T0693", "cue": 693, "raw_timing": "00:32:31,279 --> 00:32:33,919", "text": "over open short positions against to", "audio_checked": false}
+{"id": "ENAF01-T0694", "cue": 694, "raw_timing": "00:32:33,919 --> 00:32:36,159", "text": "sell against.", "audio_checked": false}
+{"id": "ENAF01-T0695", "cue": 695, "raw_timing": "00:32:36,159 --> 00:32:38,480", "text": "So when the news turns bullish and price", "audio_checked": false}
+{"id": "ENAF01-T0696", "cue": 696, "raw_timing": "00:32:38,480 --> 00:32:42,240", "text": "is near or at premium race, premium race", "audio_checked": false}
+{"id": "ENAF01-T0697", "cue": 697, "raw_timing": "00:32:42,240 --> 00:32:45,760", "text": "being premium breakers, premium", "audio_checked": false}
+{"id": "ENAF01-T0698", "cue": 698, "raw_timing": "00:32:45,760 --> 00:32:47,200", "text": "mitigation blocks, premium", "audio_checked": false}
+{"id": "ENAF01-T0699", "cue": 699, "raw_timing": "00:32:47,200 --> 00:32:50,000", "text": "inefficiencies, premium balance price", "audio_checked": false}
+{"id": "ENAF01-T0700", "cue": 700, "raw_timing": "00:32:50,000 --> 00:32:52,480", "text": "ranges, premium volume and balance, etc.", "audio_checked": false}
+{"id": "ENAF01-T0701", "cue": 701, "raw_timing": "00:32:52,480 --> 00:32:55,360", "text": "Premium liquidity pools. We should be", "audio_checked": false}
+{"id": "ENAF01-T0702", "cue": 702, "raw_timing": "00:32:55,360 --> 00:32:59,519", "text": "warned because we know that they use", "audio_checked": false}
+{"id": "ENAF01-T0703", "cue": 703, "raw_timing": "00:32:59,519 --> 00:33:03,840", "text": "that news for manipulation purposes.", "audio_checked": false}
+{"id": "ENAF01-T0704", "cue": 704, "raw_timing": "00:33:03,840 --> 00:33:06,240", "text": "When the news turns bearish and price is", "audio_checked": false}
+{"id": "ENAF01-T0705", "cue": 705, "raw_timing": "00:33:06,240 --> 00:33:08,799", "text": "near or at discounter race, we should", "audio_checked": false}
+{"id": "ENAF01-T0706", "cue": 706, "raw_timing": "00:33:08,799 --> 00:33:11,600", "text": "also be warned. Discount arrays coming", "audio_checked": false}
+{"id": "ENAF01-T0707", "cue": 707, "raw_timing": "00:33:11,600 --> 00:33:14,000", "text": "in the form of for example discount", "audio_checked": false}
+{"id": "ENAF01-T0708", "cue": 708, "raw_timing": "00:33:14,000 --> 00:33:16,480", "text": "balance price ranges, discount breakers,", "audio_checked": false}
+{"id": "ENAF01-T0709", "cue": 709, "raw_timing": "00:33:16,480 --> 00:33:18,880", "text": "discount mitigation blocks, discount", "audio_checked": false}
+{"id": "ENAF01-T0710", "cue": 710, "raw_timing": "00:33:18,880 --> 00:33:22,159", "text": "imbalances, bcies to be precise", "audio_checked": false}
+{"id": "ENAF01-T0711", "cue": 711, "raw_timing": "00:33:22,159 --> 00:33:24,960", "text": "and we know that they utilize that news", "audio_checked": false}
+{"id": "ENAF01-T0712", "cue": 712, "raw_timing": "00:33:24,960 --> 00:33:27,919", "text": "for manipulation purposes again. So when", "audio_checked": false}
+{"id": "ENAF01-T0713", "cue": 713, "raw_timing": "00:33:27,919 --> 00:33:30,159", "text": "the markets are dropping, we want to be", "audio_checked": false}
+{"id": "ENAF01-T0714", "cue": 714, "raw_timing": "00:33:30,159 --> 00:33:33,279", "text": "looking for signs to justify looking for", "audio_checked": false}
+{"id": "ENAF01-T0715", "cue": 715, "raw_timing": "00:33:33,279 --> 00:33:35,919", "text": "buy signals if the higher time frame", "audio_checked": false}
+{"id": "ENAF01-T0716", "cue": 716, "raw_timing": "00:33:35,919 --> 00:33:39,559", "text": "order is bullish.", "audio_checked": false}
+{"id": "ENAF01-T0717", "cue": 717, "raw_timing": "00:33:41,039 --> 00:33:42,640", "text": "So let's take a look at the same", "audio_checked": false}
+{"id": "ENAF01-T0718", "cue": 718, "raw_timing": "00:33:42,640 --> 00:33:44,799", "text": "schematic again, but let's now add", "audio_checked": false}
+{"id": "ENAF01-T0719", "cue": 719, "raw_timing": "00:33:44,799 --> 00:33:47,519", "text": "another variable to the sequence. The", "audio_checked": false}
+{"id": "ENAF01-T0720", "cue": 720, "raw_timing": "00:33:47,519 --> 00:33:49,279", "text": "variable that we've now added is the", "audio_checked": false}
+{"id": "ENAF01-T0721", "cue": 721, "raw_timing": "00:33:49,279 --> 00:33:53,679", "text": "following news. As we can see during the", "audio_checked": false}
+{"id": "ENAF01-T0722", "cue": 722, "raw_timing": "00:33:53,679 --> 00:33:56,159", "text": "sell side of the curve, news gets", "audio_checked": false}
+{"id": "ENAF01-T0723", "cue": 723, "raw_timing": "00:33:56,159 --> 00:34:00,000", "text": "released. This news get utilized to send", "audio_checked": false}
+{"id": "ENAF01-T0724", "cue": 724, "raw_timing": "00:34:00,000 --> 00:34:03,679", "text": "price lower into our point of interest", "audio_checked": false}
+{"id": "ENAF01-T0725", "cue": 725, "raw_timing": "00:34:03,679 --> 00:34:06,880", "text": "during our time of interest. This news", "audio_checked": false}
+{"id": "ENAF01-T0726", "cue": 726, "raw_timing": "00:34:06,880 --> 00:34:09,520", "text": "gets utilized for the final repricing", "audio_checked": false}
+{"id": "ENAF01-T0727", "cue": 727, "raw_timing": "00:34:09,520 --> 00:34:12,560", "text": "lower before the real move is allowed to", "audio_checked": false}
+{"id": "ENAF01-T0728", "cue": 728, "raw_timing": "00:34:12,560 --> 00:34:15,200", "text": "occur. And that's something that a lot", "audio_checked": false}
+{"id": "ENAF01-T0729", "cue": 729, "raw_timing": "00:34:15,200 --> 00:34:18,639", "text": "of people seem to", "audio_checked": false}
+{"id": "ENAF01-T0730", "cue": 730, "raw_timing": "00:34:18,639 --> 00:34:22,079", "text": "not get. Many people that have been", "audio_checked": false}
+{"id": "ENAF01-T0731", "cue": 731, "raw_timing": "00:34:22,079 --> 00:34:25,599", "text": "trading and they have been investing,", "audio_checked": false}
+{"id": "ENAF01-T0732", "cue": 732, "raw_timing": "00:34:25,599 --> 00:34:27,040", "text": "they have been active in the stock", "audio_checked": false}
+{"id": "ENAF01-T0733", "cue": 733, "raw_timing": "00:34:27,040 --> 00:34:31,679", "text": "market etc. We ask ask them the question", "audio_checked": false}
+{"id": "ENAF01-T0734", "cue": 734, "raw_timing": "00:34:31,679 --> 00:34:35,119", "text": "what usually happens when positive news", "audio_checked": false}
+{"id": "ENAF01-T0735", "cue": 735, "raw_timing": "00:34:35,119 --> 00:34:37,040", "text": "comes out.", "audio_checked": false}
+{"id": "ENAF01-T0736", "cue": 736, "raw_timing": "00:34:37,040 --> 00:34:40,399", "text": "What follows? Well, usually they say the", "audio_checked": false}
+{"id": "ENAF01-T0737", "cue": 737, "raw_timing": "00:34:40,399 --> 00:34:43,679", "text": "price begins to start dropping.", "audio_checked": false}
+{"id": "ENAF01-T0738", "cue": 738, "raw_timing": "00:34:43,679 --> 00:34:46,879", "text": "So what happens when bad news comes out?", "audio_checked": false}
+{"id": "ENAF01-T0739", "cue": 739, "raw_timing": "00:34:46,879 --> 00:34:49,919", "text": "Well, usually the price begins to start", "audio_checked": false}
+{"id": "ENAF01-T0740", "cue": 740, "raw_timing": "00:34:49,919 --> 00:34:53,760", "text": "rising after a period of time.", "audio_checked": false}
+{"id": "ENAF01-T0741", "cue": 741, "raw_timing": "00:34:53,760 --> 00:34:56,960", "text": "So that means that initially there can", "audio_checked": false}
+{"id": "ENAF01-T0742", "cue": 742, "raw_timing": "00:34:56,960 --> 00:35:00,960", "text": "be if the news is bearish a lag lower.", "audio_checked": false}
+{"id": "ENAF01-T0743", "cue": 743, "raw_timing": "00:35:00,960 --> 00:35:05,920", "text": "But that leg lower follows", "audio_checked": false}
+{"id": "ENAF01-T0744", "cue": 744, "raw_timing": "00:35:05,920 --> 00:35:10,720", "text": "that higher time frame order flow into", "audio_checked": false}
+{"id": "ENAF01-T0745", "cue": 745, "raw_timing": "00:35:10,720 --> 00:35:12,800", "text": "that price level that we've been waiting", "audio_checked": false}
+{"id": "ENAF01-T0746", "cue": 746, "raw_timing": "00:35:12,800 --> 00:35:16,160", "text": "for. And from there on a buy program", "audio_checked": false}
+{"id": "ENAF01-T0747", "cue": 747, "raw_timing": "00:35:16,160 --> 00:35:19,440", "text": "unfolds, sending price higher. And it's", "audio_checked": false}
+{"id": "ENAF01-T0748", "cue": 748, "raw_timing": "00:35:19,440 --> 00:35:22,160", "text": "funny to realize that because then it", "audio_checked": false}
+{"id": "ENAF01-T0749", "cue": 749, "raw_timing": "00:35:22,160 --> 00:35:24,320", "text": "makes sense how the whole smart money", "audio_checked": false}
+{"id": "ENAF01-T0750", "cue": 750, "raw_timing": "00:35:24,320 --> 00:35:27,520", "text": "paradigm sets you free from all retail", "audio_checked": false}
+{"id": "ENAF01-T0751", "cue": 751, "raw_timing": "00:35:27,520 --> 00:35:30,240", "text": "minded traders their beliefs because", "audio_checked": false}
+{"id": "ENAF01-T0752", "cue": 752, "raw_timing": "00:35:30,240 --> 00:35:33,040", "text": "they look after the fact why something", "audio_checked": false}
+{"id": "ENAF01-T0753", "cue": 753, "raw_timing": "00:35:33,040 --> 00:35:35,920", "text": "has happened. We look on the right side", "audio_checked": false}
+{"id": "ENAF01-T0754", "cue": 754, "raw_timing": "00:35:35,920 --> 00:35:38,560", "text": "of the charts that blank area that no", "audio_checked": false}
+{"id": "ENAF01-T0755", "cue": 755, "raw_timing": "00:35:38,560 --> 00:35:41,920", "text": "one has ever seen or touched. That's our", "audio_checked": false}
+{"id": "ENAF01-T0756", "cue": 756, "raw_timing": "00:35:41,920 --> 00:35:45,839", "text": "goal as smart money-minded traders.", "audio_checked": false}
+{"id": "ENAF01-T0757", "cue": 757, "raw_timing": "00:35:45,839 --> 00:35:49,200", "text": "If we take a look at the mark maker cell", "audio_checked": false}
+{"id": "ENAF01-T0758", "cue": 758, "raw_timing": "00:35:49,200 --> 00:35:51,839", "text": "model schematic that I've been utilizing", "audio_checked": false}
+{"id": "ENAF01-T0759", "cue": 759, "raw_timing": "00:35:51,839 --> 00:35:55,760", "text": "with you so far, we can see that there's", "audio_checked": false}
+{"id": "ENAF01-T0760", "cue": 760, "raw_timing": "00:35:55,760 --> 00:35:59,760", "text": "a lag higher and near the end of that", "audio_checked": false}
+{"id": "ENAF01-T0761", "cue": 761, "raw_timing": "00:35:59,760 --> 00:36:03,040", "text": "lag near or the reaching of a point of", "audio_checked": false}
+{"id": "ENAF01-T0762", "cue": 762, "raw_timing": "00:36:03,040 --> 00:36:06,640", "text": "interest, news gets released during a", "audio_checked": false}
+{"id": "ENAF01-T0763", "cue": 763, "raw_timing": "00:36:06,640 --> 00:36:11,440", "text": "time of interest that sends price higher", "audio_checked": false}
+{"id": "ENAF01-T0764", "cue": 764, "raw_timing": "00:36:11,440 --> 00:36:13,599", "text": "into that price level that we've been", "audio_checked": false}
+{"id": "ENAF01-T0765", "cue": 765, "raw_timing": "00:36:13,599 --> 00:36:17,880", "text": "anticipating and waiting. waiting for", "audio_checked": false}
+{"id": "ENAF01-T0766", "cue": 766, "raw_timing": "00:36:20,560 --> 00:36:23,680", "text": "and from there on a sale program begins", "audio_checked": false}
+{"id": "ENAF01-T0767", "cue": 767, "raw_timing": "00:36:23,680 --> 00:36:26,880", "text": "and price is distributed lower. So", "audio_checked": false}
+{"id": "ENAF01-T0768", "cue": 768, "raw_timing": "00:36:26,880 --> 00:36:30,240", "text": "again, the function of the news was to", "audio_checked": false}
+{"id": "ENAF01-T0769", "cue": 769, "raw_timing": "00:36:30,240 --> 00:36:34,320", "text": "send price higher once more, trap retail", "audio_checked": false}
+{"id": "ENAF01-T0770", "cue": 770, "raw_timing": "00:36:34,320 --> 00:36:36,880", "text": "mined buyers into believing that the", "audio_checked": false}
+{"id": "ENAF01-T0771", "cue": 771, "raw_timing": "00:36:36,880 --> 00:36:39,599", "text": "markets were going to continue to rise.", "audio_checked": false}
+{"id": "ENAF01-T0772", "cue": 772, "raw_timing": "00:36:39,599 --> 00:36:42,000", "text": "Boom. Lower time frame break or", "audio_checked": false}
+{"id": "ENAF01-T0773", "cue": 773, "raw_timing": "00:36:42,000 --> 00:36:44,400", "text": "mitigation block formation", "audio_checked": false}
+{"id": "ENAF01-T0774", "cue": 774, "raw_timing": "00:36:44,400 --> 00:36:46,880", "text": "during the right time. And there it", "audio_checked": false}
+{"id": "ENAF01-T0775", "cue": 775, "raw_timing": "00:36:46,880 --> 00:36:51,119", "text": "goes. Smart money universal confirmed.", "audio_checked": false}
+{"id": "ENAF01-T0776", "cue": 776, "raw_timing": "00:36:51,119 --> 00:36:54,000", "text": "And here's an example of that. As we can", "audio_checked": false}
+{"id": "ENAF01-T0777", "cue": 777, "raw_timing": "00:36:54,000 --> 00:36:57,200", "text": "see this is an article of Ruters or", "audio_checked": false}
+{"id": "ENAF01-T0778", "cue": 778, "raw_timing": "00:36:57,200 --> 00:37:00,800", "text": "Ruters however you pronounce it and what", "audio_checked": false}
+{"id": "ENAF01-T0779", "cue": 779, "raw_timing": "00:37:00,800 --> 00:37:04,560", "text": "we can see that on the September 20th", "audio_checked": false}
+{"id": "ENAF01-T0780", "cue": 780, "raw_timing": "00:37:04,560 --> 00:37:07,920", "text": "2023 they wrote an article saying the", "audio_checked": false}
+{"id": "ENAF01-T0781", "cue": 781, "raw_timing": "00:37:07,920 --> 00:37:10,560", "text": "door index on the verge of forming a", "audio_checked": false}
+{"id": "ENAF01-T0782", "cue": 782, "raw_timing": "00:37:10,560 --> 00:37:13,599", "text": "bullish golden cross the bank of America", "audio_checked": false}
+{"id": "ENAF01-T0783", "cue": 783, "raw_timing": "00:37:13,599 --> 00:37:17,200", "text": "says so the bank of America is a pretty", "audio_checked": false}
+{"id": "ENAF01-T0784", "cue": 784, "raw_timing": "00:37:17,200 --> 00:37:20,000", "text": "substantial bank within America and they", "audio_checked": false}
+{"id": "ENAF01-T0785", "cue": 785, "raw_timing": "00:37:20,000 --> 00:37:23,680", "text": "said that the door index was likely to", "audio_checked": false}
+{"id": "ENAF01-T0786", "cue": 786, "raw_timing": "00:37:23,680 --> 00:37:27,985", "text": "form a very bullish retail minded", "audio_checked": false}
+{"id": "ENAF01-T0787", "cue": 787, "raw_timing": "00:37:27,985 --> 00:37:31,119", "text": "[snorts] pattern so to say. If we take a", "audio_checked": false}
+{"id": "ENAF01-T0788", "cue": 788, "raw_timing": "00:37:31,119 --> 00:37:34,480", "text": "look at the door chart in a bit and see", "audio_checked": false}
+{"id": "ENAF01-T0789", "cue": 789, "raw_timing": "00:37:34,480 --> 00:37:37,760", "text": "when this news article was released", "audio_checked": false}
+{"id": "ENAF01-T0790", "cue": 790, "raw_timing": "00:37:37,760 --> 00:37:41,119", "text": "relative to where door was at and we", "audio_checked": false}
+{"id": "ENAF01-T0791", "cue": 791, "raw_timing": "00:37:41,119 --> 00:37:43,119", "text": "look at this from the perspective that", "audio_checked": false}
+{"id": "ENAF01-T0792", "cue": 792, "raw_timing": "00:37:43,119 --> 00:37:45,520", "text": "I'm teaching you to look at the markets", "audio_checked": false}
+{"id": "ENAF01-T0793", "cue": 793, "raw_timing": "00:37:45,520 --> 00:37:50,000", "text": "from a light bulb moment should go off", "audio_checked": false}
+{"id": "ENAF01-T0794", "cue": 794, "raw_timing": "00:37:50,000 --> 00:37:54,079", "text": "at September 20th. that article came out", "audio_checked": false}
+{"id": "ENAF01-T0795", "cue": 795, "raw_timing": "00:37:54,079 --> 00:37:55,920", "text": "from muttors.", "audio_checked": false}
+{"id": "ENAF01-T0796", "cue": 796, "raw_timing": "00:37:55,920 --> 00:37:59,440", "text": "It was inside of this candle here on", "audio_checked": false}
+{"id": "ENAF01-T0797", "cue": 797, "raw_timing": "00:37:59,440 --> 00:38:02,160", "text": "this day that that article came out.", "audio_checked": false}
+{"id": "ENAF01-T0798", "cue": 798, "raw_timing": "00:38:02,160 --> 00:38:05,280", "text": "Notice that afterwards", "audio_checked": false}
+{"id": "ENAF01-T0799", "cue": 799, "raw_timing": "00:38:05,280 --> 00:38:07,359", "text": "there were only", "audio_checked": false}
+{"id": "ENAF01-T0800", "cue": 800, "raw_timing": "00:38:07,359 --> 00:38:11,520", "text": "about 10 candles that were still inside", "audio_checked": false}
+{"id": "ENAF01-T0801", "cue": 801, "raw_timing": "00:38:11,520 --> 00:38:13,680", "text": "of an uptrend.", "audio_checked": false}
+{"id": "ENAF01-T0802", "cue": 802, "raw_timing": "00:38:13,680 --> 00:38:17,680", "text": "And from there on a monthly CB gets", "audio_checked": false}
+{"id": "ENAF01-T0803", "cue": 803, "raw_timing": "00:38:17,680 --> 00:38:21,599", "text": "reached that CB that we discussed. And", "audio_checked": false}
+{"id": "ENAF01-T0804", "cue": 804, "raw_timing": "00:38:21,599 --> 00:38:24,240", "text": "from there on the sell side of the curve", "audio_checked": false}
+{"id": "ENAF01-T0805", "cue": 805, "raw_timing": "00:38:24,240 --> 00:38:27,119", "text": "unfolds. And what I'm trying to prove to", "audio_checked": false}
+{"id": "ENAF01-T0806", "cue": 806, "raw_timing": "00:38:27,119 --> 00:38:29,599", "text": "you here is the following. The moment", "audio_checked": false}
+{"id": "ENAF01-T0807", "cue": 807, "raw_timing": "00:38:29,599 --> 00:38:35,760", "text": "that so to say legitimate sources or", "audio_checked": false}
+{"id": "ENAF01-T0808", "cue": 808, "raw_timing": "00:38:35,760 --> 00:38:40,160", "text": "reliable sources or governments come out", "audio_checked": false}
+{"id": "ENAF01-T0809", "cue": 809, "raw_timing": "00:38:40,160 --> 00:38:43,200", "text": "and they say something", "audio_checked": false}
+{"id": "ENAF01-T0810", "cue": 810, "raw_timing": "00:38:43,200 --> 00:38:45,839", "text": "that is", "audio_checked": false}
+{"id": "ENAF01-T0811", "cue": 811, "raw_timing": "00:38:45,839 --> 00:38:48,480", "text": "against our higher time frame idea of", "audio_checked": false}
+{"id": "ENAF01-T0812", "cue": 812, "raw_timing": "00:38:48,480 --> 00:38:51,359", "text": "what should occur. It's the best", "audio_checked": false}
+{"id": "ENAF01-T0813", "cue": 813, "raw_timing": "00:38:51,359 --> 00:38:53,920", "text": "confirmation tool that we can utilize", "audio_checked": false}
+{"id": "ENAF01-T0814", "cue": 814, "raw_timing": "00:38:53,920 --> 00:38:55,760", "text": "because we know that they manipulate", "audio_checked": false}
+{"id": "ENAF01-T0815", "cue": 815, "raw_timing": "00:38:55,760 --> 00:38:58,000", "text": "these markets and they utilize the news", "audio_checked": false}
+{"id": "ENAF01-T0816", "cue": 816, "raw_timing": "00:38:58,000 --> 00:39:02,000", "text": "for repricing purposes. So therefore, I", "audio_checked": false}
+{"id": "ENAF01-T0817", "cue": 817, "raw_timing": "00:39:02,000 --> 00:39:04,560", "text": "suggest you to just go into your own", "audio_checked": false}
+{"id": "ENAF01-T0818", "cue": 818, "raw_timing": "00:39:04,560 --> 00:39:07,359", "text": "charts and see when certain things were", "audio_checked": false}
+{"id": "ENAF01-T0819", "cue": 819, "raw_timing": "00:39:07,359 --> 00:39:11,040", "text": "set and what was followed. Because if we", "audio_checked": false}
+{"id": "ENAF01-T0820", "cue": 820, "raw_timing": "00:39:11,040 --> 00:39:15,680", "text": "think about what occurred in 2020 when", "audio_checked": false}
+{"id": "ENAF01-T0821", "cue": 821, "raw_timing": "00:39:15,680 --> 00:39:19,359", "text": "the C virus came out, I'm not going to", "audio_checked": false}
+{"id": "ENAF01-T0822", "cue": 822, "raw_timing": "00:39:19,359 --> 00:39:21,200", "text": "say that out loud because then this", "audio_checked": false}
+{"id": "ENAF01-T0823", "cue": 823, "raw_timing": "00:39:21,200 --> 00:39:24,400", "text": "mentorship platform might be", "audio_checked": false}
+{"id": "ENAF01-T0824", "cue": 824, "raw_timing": "00:39:24,400 --> 00:39:25,839", "text": "shadowbanned or something like that. I'm", "audio_checked": false}
+{"id": "ENAF01-T0825", "cue": 825, "raw_timing": "00:39:25,839 --> 00:39:27,520", "text": "not too worried to be fair because it's", "audio_checked": false}
+{"id": "ENAF01-T0826", "cue": 826, "raw_timing": "00:39:27,520 --> 00:39:29,359", "text": "our own platform etc. We're not", "audio_checked": false}
+{"id": "ENAF01-T0827", "cue": 827, "raw_timing": "00:39:29,359 --> 00:39:31,920", "text": "depending on any sources. But still, I'm", "audio_checked": false}
+{"id": "ENAF01-T0828", "cue": 828, "raw_timing": "00:39:31,920 --> 00:39:34,160", "text": "being careful with uh saying that", "audio_checked": false}
+{"id": "ENAF01-T0829", "cue": 829, "raw_timing": "00:39:34,160 --> 00:39:36,079", "text": "because we know how it goes on the", "audio_checked": false}
+{"id": "ENAF01-T0830", "cue": 830, "raw_timing": "00:39:36,079 --> 00:39:38,000", "text": "internet nowadays.", "audio_checked": false}
+{"id": "ENAF01-T0831", "cue": 831, "raw_timing": "00:39:38,000 --> 00:39:41,599", "text": "Because that seafirus came out, we saw", "audio_checked": false}
+{"id": "ENAF01-T0832", "cue": 832, "raw_timing": "00:39:41,599 --> 00:39:43,760", "text": "the markets drop for a few months. There", "audio_checked": false}
+{"id": "ENAF01-T0833", "cue": 833, "raw_timing": "00:39:43,760 --> 00:39:45,680", "text": "was panic there. People were like, \"Huh,", "audio_checked": false}
+{"id": "ENAF01-T0834", "cue": 834, "raw_timing": "00:39:45,680 --> 00:39:48,160", "text": "what's happening?\" And blah blah blah", "audio_checked": false}
+{"id": "ENAF01-T0835", "cue": 835, "raw_timing": "00:39:48,160 --> 00:39:50,800", "text": "all that stuff. However, what followed", "audio_checked": false}
+{"id": "ENAF01-T0836", "cue": 836, "raw_timing": "00:39:50,800 --> 00:39:53,359", "text": "was one of the most explosive bull", "audio_checked": false}
+{"id": "ENAF01-T0837", "cue": 837, "raw_timing": "00:39:53,359 --> 00:39:56,960", "text": "markets or higher repricing events that", "audio_checked": false}
+{"id": "ENAF01-T0838", "cue": 838, "raw_timing": "00:39:56,960 --> 00:40:00,079", "text": "occurred in the past decades.", "audio_checked": false}
+{"id": "ENAF01-T0839", "cue": 839, "raw_timing": "00:40:00,079 --> 00:40:02,960", "text": "So what we can take away from that again", "audio_checked": false}
+{"id": "ENAF01-T0840", "cue": 840, "raw_timing": "00:40:02,960 --> 00:40:05,520", "text": "is that the news gets utilized for", "audio_checked": false}
+{"id": "ENAF01-T0841", "cue": 841, "raw_timing": "00:40:05,520 --> 00:40:09,599", "text": "repricing purposes and therefore we can", "audio_checked": false}
+{"id": "ENAF01-T0842", "cue": 842, "raw_timing": "00:40:09,599 --> 00:40:12,000", "text": "anticipate news as well to come by", "audio_checked": false}
+{"id": "ENAF01-T0843", "cue": 843, "raw_timing": "00:40:12,000 --> 00:40:14,640", "text": "simply looking at the charts. what", "audio_checked": false}
+{"id": "ENAF01-T0844", "cue": 844, "raw_timing": "00:40:14,640 --> 00:40:18,320", "text": "happens is already priced in and the", "audio_checked": false}
+{"id": "ENAF01-T0845", "cue": 845, "raw_timing": "00:40:18,320 --> 00:40:21,119", "text": "news comes after the fact and I'll let", "audio_checked": false}
+{"id": "ENAF01-T0846", "cue": 846, "raw_timing": "00:40:21,119 --> 00:40:23,040", "text": "you think about what that really means", "audio_checked": false}
+{"id": "ENAF01-T0847", "cue": 847, "raw_timing": "00:40:23,040 --> 00:40:25,440", "text": "about how controlled and engineered the", "audio_checked": false}
+{"id": "ENAF01-T0848", "cue": 848, "raw_timing": "00:40:25,440 --> 00:40:28,400", "text": "world really is. Secondly, to spot", "audio_checked": false}
+{"id": "ENAF01-T0849", "cue": 849, "raw_timing": "00:40:28,400 --> 00:40:30,480", "text": "institutional order flow, we will be", "audio_checked": false}
+{"id": "ENAF01-T0850", "cue": 850, "raw_timing": "00:40:30,480 --> 00:40:32,800", "text": "looking at the relationship of the PD", "audio_checked": false}
+{"id": "ENAF01-T0851", "cue": 851, "raw_timing": "00:40:32,800 --> 00:40:35,520", "text": "arrays that get created and act as", "audio_checked": false}
+{"id": "ENAF01-T0852", "cue": 852, "raw_timing": "00:40:35,520 --> 00:40:41,359", "text": "support or resistance or fail to do so.", "audio_checked": false}
+{"id": "ENAF01-T0853", "cue": 853, "raw_timing": "00:40:41,359 --> 00:40:43,839", "text": "Within bullish order row, our eye is", "audio_checked": false}
+{"id": "ENAF01-T0854", "cue": 854, "raw_timing": "00:40:43,839 --> 00:40:47,839", "text": "drawn to a blue shaded box here on the", "audio_checked": false}
+{"id": "ENAF01-T0855", "cue": 855, "raw_timing": "00:40:47,839 --> 00:40:50,240", "text": "left side of the curve on the sell of", "audio_checked": false}
+{"id": "ENAF01-T0856", "cue": 856, "raw_timing": "00:40:50,240 --> 00:40:53,040", "text": "the curve. Inside of that blue shaded", "audio_checked": false}
+{"id": "ENAF01-T0857", "cue": 857, "raw_timing": "00:40:53,040 --> 00:40:56,079", "text": "box are inefficiencies, CBS to be", "audio_checked": false}
+{"id": "ENAF01-T0858", "cue": 858, "raw_timing": "00:40:56,079 --> 00:40:58,720", "text": "precise.", "audio_checked": false}
+{"id": "ENAF01-T0859", "cue": 859, "raw_timing": "00:40:58,720 --> 00:41:00,960", "text": "The market reprices into our point of", "audio_checked": false}
+{"id": "ENAF01-T0860", "cue": 860, "raw_timing": "00:41:00,960 --> 00:41:03,359", "text": "interest into our price level during our", "audio_checked": false}
+{"id": "ENAF01-T0861", "cue": 861, "raw_timing": "00:41:03,359 --> 00:41:06,800", "text": "time of interest. Boom. Market responds", "audio_checked": false}
+{"id": "ENAF01-T0862", "cue": 862, "raw_timing": "00:41:06,800 --> 00:41:10,560", "text": "to the upside. And because these CBS are", "audio_checked": false}
+{"id": "ENAF01-T0863", "cue": 863, "raw_timing": "00:41:10,560 --> 00:41:13,520", "text": "failing to act as resistance on price,", "audio_checked": false}
+{"id": "ENAF01-T0864", "cue": 864, "raw_timing": "00:41:13,520 --> 00:41:15,599", "text": "meaning the market doesn't retrace into", "audio_checked": false}
+{"id": "ENAF01-T0865", "cue": 865, "raw_timing": "00:41:15,599 --> 00:41:18,720", "text": "that CB and then continues lower because", "audio_checked": false}
+{"id": "ENAF01-T0866", "cue": 866, "raw_timing": "00:41:18,720 --> 00:41:21,920", "text": "it fails to occur because those CBS", "audio_checked": false}
+{"id": "ENAF01-T0867", "cue": 867, "raw_timing": "00:41:21,920 --> 00:41:24,880", "text": "fails fail to act as resistance on", "audio_checked": false}
+{"id": "ENAF01-T0868", "cue": 868, "raw_timing": "00:41:24,880 --> 00:41:28,480", "text": "price. It's a sign to us that a change", "audio_checked": false}
+{"id": "ENAF01-T0869", "cue": 869, "raw_timing": "00:41:28,480 --> 00:41:30,880", "text": "in the state of delivery is occurring or", "audio_checked": false}
+{"id": "ENAF01-T0870", "cue": 870, "raw_timing": "00:41:30,880 --> 00:41:34,960", "text": "has occured. Because if we take a look", "audio_checked": false}
+{"id": "ENAF01-T0871", "cue": 871, "raw_timing": "00:41:34,960 --> 00:41:37,440", "text": "at or if we think back to the example", "audio_checked": false}
+{"id": "ENAF01-T0872", "cue": 872, "raw_timing": "00:41:37,440 --> 00:41:39,920", "text": "that was shared prior with you with", "audio_checked": false}
+{"id": "ENAF01-T0873", "cue": 873, "raw_timing": "00:41:39,920 --> 00:41:41,920", "text": "regards to the market make a buy model", "audio_checked": false}
+{"id": "ENAF01-T0874", "cue": 874, "raw_timing": "00:41:41,920 --> 00:41:44,319", "text": "on NASDAQ.", "audio_checked": false}
+{"id": "ENAF01-T0875", "cue": 875, "raw_timing": "00:41:44,319 --> 00:41:47,920", "text": "And we think back to that CB that got", "audio_checked": false}
+{"id": "ENAF01-T0876", "cue": 876, "raw_timing": "00:41:47,920 --> 00:41:50,240", "text": "created. Then a high formed inside of", "audio_checked": false}
+{"id": "ENAF01-T0877", "cue": 877, "raw_timing": "00:41:50,240 --> 00:41:54,560", "text": "that CB. Market was sent lower. After", "audio_checked": false}
+{"id": "ENAF01-T0878", "cue": 878, "raw_timing": "00:41:54,560 --> 00:41:56,079", "text": "reaching our point of interest, the", "audio_checked": false}
+{"id": "ENAF01-T0879", "cue": 879, "raw_timing": "00:41:56,079 --> 00:41:58,319", "text": "market traded above that CB. And now the", "audio_checked": false}
+{"id": "ENAF01-T0880", "cue": 880, "raw_timing": "00:41:58,319 --> 00:42:00,800", "text": "CB began to act as support on price", "audio_checked": false}
+{"id": "ENAF01-T0881", "cue": 881, "raw_timing": "00:42:00,800 --> 00:42:02,800", "text": "moving forward.", "audio_checked": false}
+{"id": "ENAF01-T0882", "cue": 882, "raw_timing": "00:42:02,800 --> 00:42:04,800", "text": "The reason why that's important to note", "audio_checked": false}
+{"id": "ENAF01-T0883", "cue": 883, "raw_timing": "00:42:04,800 --> 00:42:06,480", "text": "is because if the market would be", "audio_checked": false}
+{"id": "ENAF01-T0884", "cue": 884, "raw_timing": "00:42:06,480 --> 00:42:09,280", "text": "bearish that CB would not get broken. It", "audio_checked": false}
+{"id": "ENAF01-T0885", "cue": 885, "raw_timing": "00:42:09,280 --> 00:42:11,760", "text": "would not get violated. So if it does", "audio_checked": false}
+{"id": "ENAF01-T0886", "cue": 886, "raw_timing": "00:42:11,760 --> 00:42:15,839", "text": "get broken as we can see occure then we", "audio_checked": false}
+{"id": "ENAF01-T0887", "cue": 887, "raw_timing": "00:42:15,839 --> 00:42:18,400", "text": "can say okay now buy side is likely to", "audio_checked": false}
+{"id": "ENAF01-T0888", "cue": 888, "raw_timing": "00:42:18,400 --> 00:42:21,040", "text": "be the draw next", "audio_checked": false}
+{"id": "ENAF01-T0889", "cue": 889, "raw_timing": "00:42:21,040 --> 00:42:24,000", "text": "but only if our point of interest has", "audio_checked": false}
+{"id": "ENAF01-T0890", "cue": 890, "raw_timing": "00:42:24,000 --> 00:42:26,560", "text": "been reached during a time of interest", "audio_checked": false}
+{"id": "ENAF01-T0891", "cue": 891, "raw_timing": "00:42:26,560 --> 00:42:28,800", "text": "and we see the confirmation size that we", "audio_checked": false}
+{"id": "ENAF01-T0892", "cue": 892, "raw_timing": "00:42:28,800 --> 00:42:32,240", "text": "will be looking for.", "audio_checked": false}
+{"id": "ENAF01-T0893", "cue": 893, "raw_timing": "00:42:32,240 --> 00:42:35,040", "text": "And here's another example. What we can", "audio_checked": false}
+{"id": "ENAF01-T0894", "cue": 894, "raw_timing": "00:42:35,040 --> 00:42:37,440", "text": "see is that there's a CB on the left", "audio_checked": false}
+{"id": "ENAF01-T0895", "cue": 895, "raw_timing": "00:42:37,440 --> 00:42:40,160", "text": "side of the curve that got created here.", "audio_checked": false}
+{"id": "ENAF01-T0896", "cue": 896, "raw_timing": "00:42:40,160 --> 00:42:43,520", "text": "A high formed inside of that CB. This is", "audio_checked": false}
+{"id": "ENAF01-T0897", "cue": 897, "raw_timing": "00:42:43,520 --> 00:42:47,280", "text": "that same price example. Again, by the", "audio_checked": false}
+{"id": "ENAF01-T0898", "cue": 898, "raw_timing": "00:42:47,280 --> 00:42:49,920", "text": "way, but annotated a bit differently.", "audio_checked": false}
+{"id": "ENAF01-T0899", "cue": 899, "raw_timing": "00:42:49,920 --> 00:42:52,079", "text": "What we see is that that high gets", "audio_checked": false}
+{"id": "ENAF01-T0900", "cue": 900, "raw_timing": "00:42:52,079 --> 00:42:55,040", "text": "created inside of that CB. price gets", "audio_checked": false}
+{"id": "ENAF01-T0901", "cue": 901, "raw_timing": "00:42:55,040 --> 00:42:57,920", "text": "sent lower afterwards, purchasing the", "audio_checked": false}
+{"id": "ENAF01-T0902", "cue": 902, "raw_timing": "00:42:57,920 --> 00:43:00,319", "text": "low that was utilized to even create the", "audio_checked": false}
+{"id": "ENAF01-T0903", "cue": 903, "raw_timing": "00:43:00,319 --> 00:43:03,119", "text": "high in the first place. Then the market", "audio_checked": false}
+{"id": "ENAF01-T0904", "cue": 904, "raw_timing": "00:43:03,119 --> 00:43:06,079", "text": "revers and from there on a buy program", "audio_checked": false}
+{"id": "ENAF01-T0905", "cue": 905, "raw_timing": "00:43:06,079 --> 00:43:08,400", "text": "begins. But what confirms the buy", "audio_checked": false}
+{"id": "ENAF01-T0906", "cue": 906, "raw_timing": "00:43:08,400 --> 00:43:12,160", "text": "program? Well, if we take a look at this", "audio_checked": false}
+{"id": "ENAF01-T0907", "cue": 907, "raw_timing": "00:43:12,160 --> 00:43:16,480", "text": "price action and we see this CB, this is", "audio_checked": false}
+{"id": "ENAF01-T0908", "cue": 908, "raw_timing": "00:43:16,480 --> 00:43:19,280", "text": "the most significant CB inside of the", "audio_checked": false}
+{"id": "ENAF01-T0909", "cue": 909, "raw_timing": "00:43:19,280 --> 00:43:22,079", "text": "final leg lower to my eye because this", "audio_checked": false}
+{"id": "ENAF01-T0910", "cue": 910, "raw_timing": "00:43:22,079 --> 00:43:24,800", "text": "high formed inside of it. So, the moment", "audio_checked": false}
+{"id": "ENAF01-T0911", "cue": 911, "raw_timing": "00:43:24,800 --> 00:43:27,440", "text": "that price breaks above that high, I", "audio_checked": false}
+{"id": "ENAF01-T0912", "cue": 912, "raw_timing": "00:43:27,440 --> 00:43:29,920", "text": "want to see the candle of that high be", "audio_checked": false}
+{"id": "ENAF01-T0913", "cue": 913, "raw_timing": "00:43:29,920 --> 00:43:33,040", "text": "utilized as support moving forward. And", "audio_checked": false}
+{"id": "ENAF01-T0914", "cue": 914, "raw_timing": "00:43:33,040 --> 00:43:36,319", "text": "the fact that price broke above this CB", "audio_checked": false}
+{"id": "ENAF01-T0915", "cue": 915, "raw_timing": "00:43:36,319 --> 00:43:38,720", "text": "signals to me, okay, there's a", "audio_checked": false}
+{"id": "ENAF01-T0916", "cue": 916, "raw_timing": "00:43:38,720 --> 00:43:40,560", "text": "willingness for the market to now move", "audio_checked": false}
+{"id": "ENAF01-T0917", "cue": 917, "raw_timing": "00:43:40,560 --> 00:43:42,800", "text": "higher. And if we take a look at all of", "audio_checked": false}
+{"id": "ENAF01-T0918", "cue": 918, "raw_timing": "00:43:42,800 --> 00:43:46,880", "text": "the CBS that followed afterwards, or I", "audio_checked": false}
+{"id": "ENAF01-T0919", "cue": 919, "raw_timing": "00:43:46,880 --> 00:43:49,839", "text": "mean the CBS that got broken afterwards,", "audio_checked": false}
+{"id": "ENAF01-T0920", "cue": 920, "raw_timing": "00:43:49,839 --> 00:43:53,119", "text": "we can see a CB here fails to act as", "audio_checked": false}
+{"id": "ENAF01-T0921", "cue": 921, "raw_timing": "00:43:53,119 --> 00:43:56,319", "text": "resist resistance on price. Price breaks", "audio_checked": false}
+{"id": "ENAF01-T0922", "cue": 922, "raw_timing": "00:43:56,319 --> 00:43:58,720", "text": "through it. Boom. Begins to act as", "audio_checked": false}
+{"id": "ENAF01-T0923", "cue": 923, "raw_timing": "00:43:58,720 --> 00:44:02,800", "text": "support on price. Next CB up here. Price", "audio_checked": false}
+{"id": "ENAF01-T0924", "cue": 924, "raw_timing": "00:44:02,800 --> 00:44:05,200", "text": "breaks through it", "audio_checked": false}
+{"id": "ENAF01-T0925", "cue": 925, "raw_timing": "00:44:05,200 --> 00:44:08,079", "text": "here. Boom. CB begins to act as support", "audio_checked": false}
+{"id": "ENAF01-T0926", "cue": 926, "raw_timing": "00:44:08,079 --> 00:44:12,000", "text": "on price. Next CB here.", "audio_checked": false}
+{"id": "ENAF01-T0927", "cue": 927, "raw_timing": "00:44:12,000 --> 00:44:14,319", "text": "Price spends a bit of time in it but", "audio_checked": false}
+{"id": "ENAF01-T0928", "cue": 928, "raw_timing": "00:44:14,319 --> 00:44:16,640", "text": "eventually breaks through it. And then", "audio_checked": false}
+{"id": "ENAF01-T0929", "cue": 929, "raw_timing": "00:44:16,640 --> 00:44:18,640", "text": "that CB begins to act as support on", "audio_checked": false}
+{"id": "ENAF01-T0930", "cue": 930, "raw_timing": "00:44:18,640 --> 00:44:21,599", "text": "price. So what I'm showcasing to you is", "audio_checked": false}
+{"id": "ENAF01-T0931", "cue": 931, "raw_timing": "00:44:21,599 --> 00:44:23,440", "text": "that we need to look at the left side of", "audio_checked": false}
+{"id": "ENAF01-T0932", "cue": 932, "raw_timing": "00:44:23,440 --> 00:44:26,160", "text": "the curve in order to determine how the", "audio_checked": false}
+{"id": "ENAF01-T0933", "cue": 933, "raw_timing": "00:44:26,160 --> 00:44:28,480", "text": "right side of the curve is likely to", "audio_checked": false}
+{"id": "ENAF01-T0934", "cue": 934, "raw_timing": "00:44:28,480 --> 00:44:32,000", "text": "deliver. I will go more on depth in this", "audio_checked": false}
+{"id": "ENAF01-T0935", "cue": 935, "raw_timing": "00:44:32,000 --> 00:44:34,079", "text": "later because we will specifically look", "audio_checked": false}
+{"id": "ENAF01-T0936", "cue": 936, "raw_timing": "00:44:34,079 --> 00:44:35,920", "text": "at the left side of the curve to also", "audio_checked": false}
+{"id": "ENAF01-T0937", "cue": 937, "raw_timing": "00:44:35,920 --> 00:44:38,800", "text": "justify entries and trade management.", "audio_checked": false}
+{"id": "ENAF01-T0938", "cue": 938, "raw_timing": "00:44:38,800 --> 00:44:40,800", "text": "However, for now, it's important to note", "audio_checked": false}
+{"id": "ENAF01-T0939", "cue": 939, "raw_timing": "00:44:40,800 --> 00:44:42,720", "text": "that the moment that the imbalances on", "audio_checked": false}
+{"id": "ENAF01-T0940", "cue": 940, "raw_timing": "00:44:42,720 --> 00:44:45,359", "text": "the left side of the curve begin to fail", "audio_checked": false}
+{"id": "ENAF01-T0941", "cue": 941, "raw_timing": "00:44:45,359 --> 00:44:47,920", "text": "to act as resistance from price, we need", "audio_checked": false}
+{"id": "ENAF01-T0942", "cue": 942, "raw_timing": "00:44:47,920 --> 00:44:50,800", "text": "to be warned and we need to anticipate", "audio_checked": false}
+{"id": "ENAF01-T0943", "cue": 943, "raw_timing": "00:44:50,800 --> 00:44:54,960", "text": "higher prices to occur next.", "audio_checked": false}
+{"id": "ENAF01-T0944", "cue": 944, "raw_timing": "00:44:54,960 --> 00:44:58,079", "text": "So if we're to taking a look at bearish", "audio_checked": false}
+{"id": "ENAF01-T0945", "cue": 945, "raw_timing": "00:44:58,079 --> 00:45:00,079", "text": "orderflow or the market make a sell", "audio_checked": false}
+{"id": "ENAF01-T0946", "cue": 946, "raw_timing": "00:45:00,079 --> 00:45:04,000", "text": "model, our eye is drawn to pieces that", "audio_checked": false}
+{"id": "ENAF01-T0947", "cue": 947, "raw_timing": "00:45:04,000 --> 00:45:06,960", "text": "form inside of that final PL final leg", "audio_checked": false}
+{"id": "ENAF01-T0948", "cue": 948, "raw_timing": "00:45:06,960 --> 00:45:09,440", "text": "higher targeting", "audio_checked": false}
+{"id": "ENAF01-T0949", "cue": 949, "raw_timing": "00:45:09,440 --> 00:45:12,800", "text": "or price level or point of interest. The", "audio_checked": false}
+{"id": "ENAF01-T0950", "cue": 950, "raw_timing": "00:45:12,800 --> 00:45:15,520", "text": "moment that those imbalances get broken,", "audio_checked": false}
+{"id": "ENAF01-T0951", "cue": 951, "raw_timing": "00:45:15,520 --> 00:45:18,480", "text": "get violated, we will be looking for a", "audio_checked": false}
+{"id": "ENAF01-T0952", "cue": 952, "raw_timing": "00:45:18,480 --> 00:45:20,640", "text": "change in the state of delivery to have", "audio_checked": false}
+{"id": "ENAF01-T0953", "cue": 953, "raw_timing": "00:45:20,640 --> 00:45:23,280", "text": "occurred and therefore sell side", "audio_checked": false}
+{"id": "ENAF01-T0954", "cue": 954, "raw_timing": "00:45:23,280 --> 00:45:25,920", "text": "delivery is likely to be next because if", "audio_checked": false}
+{"id": "ENAF01-T0955", "cue": 955, "raw_timing": "00:45:25,920 --> 00:45:28,079", "text": "the market was going to continue higher,", "audio_checked": false}
+{"id": "ENAF01-T0956", "cue": 956, "raw_timing": "00:45:28,079 --> 00:45:30,800", "text": "it would retrace into those BCs and then", "audio_checked": false}
+{"id": "ENAF01-T0957", "cue": 957, "raw_timing": "00:45:30,800 --> 00:45:34,520", "text": "continue higher.", "audio_checked": false}
+{"id": "ENAF01-T0958", "cue": 958, "raw_timing": "00:45:34,640 --> 00:45:37,040", "text": "Here we are again on the dollar chart", "audio_checked": false}
+{"id": "ENAF01-T0959", "cue": 959, "raw_timing": "00:45:37,040 --> 00:45:38,480", "text": "and what I've done is that I've", "audio_checked": false}
+{"id": "ENAF01-T0960", "cue": 960, "raw_timing": "00:45:38,480 --> 00:45:41,200", "text": "annotated all the BCs and extended them", "audio_checked": false}
+{"id": "ENAF01-T0961", "cue": 961, "raw_timing": "00:45:41,200 --> 00:45:43,839", "text": "to the right. [snorts] All the BCes that", "audio_checked": false}
+{"id": "ENAF01-T0962", "cue": 962, "raw_timing": "00:45:43,839 --> 00:45:46,800", "text": "are significant to my eye", "audio_checked": false}
+{"id": "ENAF01-T0963", "cue": 963, "raw_timing": "00:45:46,800 --> 00:45:50,880", "text": "and that are easily spotted by you. What", "audio_checked": false}
+{"id": "ENAF01-T0964", "cue": 964, "raw_timing": "00:45:50,880 --> 00:45:53,040", "text": "we can see is that the highest BC here", "audio_checked": false}
+{"id": "ENAF01-T0965", "cue": 965, "raw_timing": "00:45:53,040 --> 00:45:55,280", "text": "got broken through. And notice that all", "audio_checked": false}
+{"id": "ENAF01-T0966", "cue": 966, "raw_timing": "00:45:55,280 --> 00:45:57,520", "text": "the bodies closed inside their price", "audio_checked": false}
+{"id": "ENAF01-T0967", "cue": 967, "raw_timing": "00:45:57,520 --> 00:46:00,079", "text": "range. There were a few wicks above it,", "audio_checked": false}
+{"id": "ENAF01-T0968", "cue": 968, "raw_timing": "00:46:00,079 --> 00:46:02,000", "text": "but the wigs do the damage and the", "audio_checked": false}
+{"id": "ENAF01-T0969", "cue": 969, "raw_timing": "00:46:02,000 --> 00:46:04,960", "text": "bodies tell the story.", "audio_checked": false}
+{"id": "ENAF01-T0970", "cue": 970, "raw_timing": "00:46:04,960 --> 00:46:08,480", "text": "What we then see is that this BC is also", "audio_checked": false}
+{"id": "ENAF01-T0971", "cue": 971, "raw_timing": "00:46:08,480 --> 00:46:11,920", "text": "relevant. Why this BC specifically is", "audio_checked": false}
+{"id": "ENAF01-T0972", "cue": 972, "raw_timing": "00:46:11,920 --> 00:46:14,480", "text": "because we can see that a real", "audio_checked": false}
+{"id": "ENAF01-T0973", "cue": 973, "raw_timing": "00:46:14,480 --> 00:46:17,119", "text": "significant row formed inside of that.", "audio_checked": false}
+{"id": "ENAF01-T0974", "cue": 974, "raw_timing": "00:46:17,119 --> 00:46:22,520", "text": "Same can be said about this BC here.", "audio_checked": false}
+{"id": "ENAF01-T0975", "cue": 975, "raw_timing": "00:46:22,640 --> 00:46:26,160", "text": "Next BC is here.", "audio_checked": false}
+{"id": "ENAF01-T0976", "cue": 976, "raw_timing": "00:46:26,160 --> 00:46:30,079", "text": "And notice how price is first finding", "audio_checked": false}
+{"id": "ENAF01-T0977", "cue": 977, "raw_timing": "00:46:30,079 --> 00:46:35,040", "text": "support in or at those VCs, retrace,", "audio_checked": false}
+{"id": "ENAF01-T0978", "cue": 978, "raw_timing": "00:46:35,040 --> 00:46:38,480", "text": "boom, gets broken, gets broken.", "audio_checked": false}
+{"id": "ENAF01-T0979", "cue": 979, "raw_timing": "00:46:38,480 --> 00:46:42,400", "text": "This BC again market trades into it but", "audio_checked": false}
+{"id": "ENAF01-T0980", "cue": 980, "raw_timing": "00:46:42,400 --> 00:46:45,839", "text": "completely overshoots it. Market trades", "audio_checked": false}
+{"id": "ENAF01-T0981", "cue": 981, "raw_timing": "00:46:45,839 --> 00:46:50,640", "text": "into a lower BC as well. This is where", "audio_checked": false}
+{"id": "ENAF01-T0982", "cue": 982, "raw_timing": "00:46:50,640 --> 00:46:52,880", "text": "short-term low gets created. Market", "audio_checked": false}
+{"id": "ENAF01-T0983", "cue": 983, "raw_timing": "00:46:52,880 --> 00:46:55,440", "text": "retraces. Look at the bodies closing", "audio_checked": false}
+{"id": "ENAF01-T0984", "cue": 984, "raw_timing": "00:46:55,440 --> 00:46:58,640", "text": "below 50% of that invers inverted fair", "audio_checked": false}
+{"id": "ENAF01-T0985", "cue": 985, "raw_timing": "00:46:58,640 --> 00:47:01,920", "text": "failure gap. Boom. Sends lower. And the", "audio_checked": false}
+{"id": "ENAF01-T0986", "cue": 986, "raw_timing": "00:47:01,920 --> 00:47:03,839", "text": "reason why I'm showcasing this to you is", "audio_checked": false}
+{"id": "ENAF01-T0987", "cue": 987, "raw_timing": "00:47:03,839 --> 00:47:06,079", "text": "because of the following. I want you to", "audio_checked": false}
+{"id": "ENAF01-T0988", "cue": 988, "raw_timing": "00:47:06,079 --> 00:47:08,800", "text": "see how price is moving through those", "audio_checked": false}
+{"id": "ENAF01-T0989", "cue": 989, "raw_timing": "00:47:08,800 --> 00:47:10,960", "text": "imbalances on the left side of the curve", "audio_checked": false}
+{"id": "ENAF01-T0990", "cue": 990, "raw_timing": "00:47:10,960 --> 00:47:13,359", "text": "and how it's referring to those", "audio_checked": false}
+{"id": "ENAF01-T0991", "cue": 991, "raw_timing": "00:47:13,359 --> 00:47:15,119", "text": "imbalances on the right side of the", "audio_checked": false}
+{"id": "ENAF01-T0992", "cue": 992, "raw_timing": "00:47:15,119 --> 00:47:16,720", "text": "curve.", "audio_checked": false}
+{"id": "ENAF01-T0993", "cue": 993, "raw_timing": "00:47:16,720 --> 00:47:18,960", "text": "This is what we mean when we say that", "audio_checked": false}
+{"id": "ENAF01-T0994", "cue": 994, "raw_timing": "00:47:18,960 --> 00:47:21,040", "text": "the left side of the curve influences", "audio_checked": false}
+{"id": "ENAF01-T0995", "cue": 995, "raw_timing": "00:47:21,040 --> 00:47:24,400", "text": "the right side of the curve.", "audio_checked": false}
+{"id": "ENAF01-T0996", "cue": 996, "raw_timing": "00:47:24,400 --> 00:47:26,160", "text": "And this is how we can gouge", "audio_checked": false}
+{"id": "ENAF01-T0997", "cue": 997, "raw_timing": "00:47:26,160 --> 00:47:29,520", "text": "institutional orderflow.", "audio_checked": false}
+{"id": "ENAF01-T0998", "cue": 998, "raw_timing": "00:47:29,520 --> 00:47:32,560", "text": "So we have come to the end of the order", "audio_checked": false}
+{"id": "ENAF01-T0999", "cue": 999, "raw_timing": "00:47:32,560 --> 00:47:34,960", "text": "flow lecture. I want to give you some", "audio_checked": false}
+{"id": "ENAF01-T1000", "cue": 1000, "raw_timing": "00:47:34,960 --> 00:47:37,760", "text": "homework. I want you to go into your own", "audio_checked": false}
+{"id": "ENAF01-T1001", "cue": 1001, "raw_timing": "00:47:37,760 --> 00:47:40,800", "text": "charts and study all of the times price", "audio_checked": false}
+{"id": "ENAF01-T1002", "cue": 1002, "raw_timing": "00:47:40,800 --> 00:47:44,400", "text": "reached a POI that you deemed to be", "audio_checked": false}
+{"id": "ENAF01-T1003", "cue": 1003, "raw_timing": "00:47:44,400 --> 00:47:48,160", "text": "relevant and PD race began to fail to", "audio_checked": false}
+{"id": "ENAF01-T1004", "cue": 1004, "raw_timing": "00:47:48,160 --> 00:47:51,359", "text": "act as resistance or support on price.", "audio_checked": false}
+{"id": "ENAF01-T1005", "cue": 1005, "raw_timing": "00:47:51,359 --> 00:47:53,359", "text": "If you are looking at market maker buy", "audio_checked": false}
+{"id": "ENAF01-T1006", "cue": 1006, "raw_timing": "00:47:53,359 --> 00:47:55,680", "text": "models, your eye should be drawn to the", "audio_checked": false}
+{"id": "ENAF01-T1007", "cue": 1007, "raw_timing": "00:47:55,680 --> 00:47:58,160", "text": "CBS on the left side of the curve to see", "audio_checked": false}
+{"id": "ENAF01-T1008", "cue": 1008, "raw_timing": "00:47:58,160 --> 00:47:59,680", "text": "whether or not they're acting as", "audio_checked": false}
+{"id": "ENAF01-T1009", "cue": 1009, "raw_timing": "00:47:59,680 --> 00:48:02,319", "text": "resistance on price going forward. If", "audio_checked": false}
+{"id": "ENAF01-T1010", "cue": 1010, "raw_timing": "00:48:02,319 --> 00:48:04,319", "text": "you're studying marked make cell models,", "audio_checked": false}
+{"id": "ENAF01-T1011", "cue": 1011, "raw_timing": "00:48:04,319 --> 00:48:07,359", "text": "your eye should be drawn to the BCS that", "audio_checked": false}
+{"id": "ENAF01-T1012", "cue": 1012, "raw_timing": "00:48:07,359 --> 00:48:09,920", "text": "form inside of the left side of the", "audio_checked": false}
+{"id": "ENAF01-T1013", "cue": 1013, "raw_timing": "00:48:09,920 --> 00:48:13,920", "text": "curve and their unwillingness to be", "audio_checked": false}
+{"id": "ENAF01-T1014", "cue": 1014, "raw_timing": "00:48:13,920 --> 00:48:16,560", "text": "utilized as support before being sent", "audio_checked": false}
+{"id": "ENAF01-T1015", "cue": 1015, "raw_timing": "00:48:16,560 --> 00:48:19,560", "text": "higher.", "audio_checked": false}
+{"id": "ENAF01-T1016", "cue": 1016, "raw_timing": "00:48:20,960 --> 00:48:23,760", "text": "You should study at what time or what", "audio_checked": false}
+{"id": "ENAF01-T1017", "cue": 1017, "raw_timing": "00:48:23,760 --> 00:48:27,119", "text": "time interval this reversal period", "audio_checked": false}
+{"id": "ENAF01-T1018", "cue": 1018, "raw_timing": "00:48:27,119 --> 00:48:30,079", "text": "occurs in which the imbalances begin to", "audio_checked": false}
+{"id": "ENAF01-T1019", "cue": 1019, "raw_timing": "00:48:30,079 --> 00:48:32,400", "text": "fail to act as support or resistance on", "audio_checked": false}
+{"id": "ENAF01-T1020", "cue": 1020, "raw_timing": "00:48:32,400 --> 00:48:34,400", "text": "price and the market begins to show", "audio_checked": false}
+{"id": "ENAF01-T1021", "cue": 1021, "raw_timing": "00:48:34,400 --> 00:48:37,280", "text": "signs of reversing. I want you to", "audio_checked": false}
+{"id": "ENAF01-T1022", "cue": 1022, "raw_timing": "00:48:37,280 --> 00:48:40,319", "text": "collect at least 30 plus charts that", "audio_checked": false}
+{"id": "ENAF01-T1023", "cue": 1023, "raw_timing": "00:48:40,319 --> 00:48:43,200", "text": "have been annotated in depth before", "audio_checked": false}
+{"id": "ENAF01-T1024", "cue": 1024, "raw_timing": "00:48:43,200 --> 00:48:46,000", "text": "watching the next lecture of the model", "audio_checked": false}
+{"id": "ENAF01-T1025", "cue": 1025, "raw_timing": "00:48:46,000 --> 00:48:49,000", "text": "series.", "audio_checked": false}
+{"id": "ENAF01-T1026", "cue": 1026, "raw_timing": "00:48:50,559 --> 00:48:53,440", "text": "The next lecture will be about point of", "audio_checked": false}
+{"id": "ENAF01-T1027", "cue": 1027, "raw_timing": "00:48:53,440 --> 00:48:54,960", "text": "interests.", "audio_checked": false}
+{"id": "ENAF01-T1028", "cue": 1028, "raw_timing": "00:48:54,960 --> 00:48:57,680", "text": "We will create this mechanical rulebased", "audio_checked": false}
+{"id": "ENAF01-T1029", "cue": 1029, "raw_timing": "00:48:57,680 --> 00:49:01,359", "text": "model step by step. I want to thank you", "audio_checked": false}
+{"id": "ENAF01-T1030", "cue": 1030, "raw_timing": "00:49:01,359 --> 00:49:04,000", "text": "for watching this lecture. Be safe and I", "audio_checked": false}
+{"id": "ENAF01-T1031", "cue": 1031, "raw_timing": "00:49:04,000 --> 00:49:06,079", "text": "look forward to welcoming you within the", "audio_checked": false}
+{"id": "ENAF01-T1032", "cue": 1032, "raw_timing": "00:49:06,079 --> 00:49:08,559", "text": "next one", "audio_checked": false}

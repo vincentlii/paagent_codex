@@ -1,0 +1,218 @@
+{
+  "schema_version": "ict_conditional_experience_candidate_v1",
+  "id": "CAND-AP06-C05-NOCHART-20261030",
+  "title": "午餐扫上午高后的向下交付未到FVG，方向与目标完成必须分别记",
+  "status": "candidate_pending_new_release_and_review",
+  "basis": "researcher_source_synthesis_after_local_caption_and_selected_frame_review",
+  "knowledge_use": "conditional_teaching_experience",
+  "candidate_processing_state": "reviewed_with_explicit_limits_pending_new_release",
+  "new_visual_review": true,
+  "source_manifest_sha256": "c1b10b8fa76270724c2a08c2d880ebc8c9a2ef2587337793754a6fbd9c82cfa6",
+  "source_case_id": "AP06-C05",
+  "source_case_sha256": "0cd4ba9f15df7e96496026e553eadfa79bc3528be2dadd2bd9e54c280420f06c",
+  "source_family": "AP06-NQ-2025-04-01",
+  "prior_refinement_status": "source_archive_not_distilled",
+  "source_unit_ids": [
+    "AP06-K15"
+  ],
+  "additional_context_unit_ids": [
+    "AP06-K02",
+    "AP04-K02",
+    "AP05-K11",
+    "AP02-K12",
+    "AP06-K16"
+  ],
+  "requires_unit_ids": [
+    "AP01-K02",
+    "AP02-K01",
+    "AP02-K04",
+    "AP02-K12",
+    "AP03-K01",
+    "AP04-K01",
+    "AP04-K02",
+    "AP05-K01",
+    "AP05-K02",
+    "AP05-K11",
+    "AP06-K02",
+    "AP06-K15",
+    "AP06-K16"
+  ],
+  "source_unit_sha256": {
+    "AP01-K02": "0251d7dc76408cab2242645130d5d39ed93803e82f1e44a3f5f1e1fd6f860824",
+    "AP02-K01": "ec7b9adec2dd606855d046e67df46a593cb2ed05bbd3eb710d01defc7e853e83",
+    "AP02-K04": "e1b309423417613a8f57f098437372a7ffe7d7e22ade6650ec73044b88f8cd9e",
+    "AP02-K12": "1240cd64281e1f9142e11ae62a46745ccb8a1f867ef101ed0fdb0c3e0606fbc8",
+    "AP03-K01": "438e5818b6e3f63ba32f9c625c1c080b5f41b6992437c55adc83e2f863687c7f",
+    "AP04-K01": "461f35caeb5809608a5a94b11f762bdde82a06b5c0937e3f202d9cc2e0513810",
+    "AP04-K02": "0eabf1f924c81102217f1ef833d114fd8f4e94757ba2d50f6c38b0973fa64e85",
+    "AP05-K01": "9c4f150cd5f106f5d9fc12dfe32e1dc4eabfe93a55ddb4a1a663f98541d38285",
+    "AP05-K02": "4d1dbeb56a3e0ce984677d27b683fcb03ac0be4ccb74a0fe9ff4bb4e0a79769d",
+    "AP05-K11": "7753303e53e34b10ce9d82ceab831151d3f22bc479b1a605ba107a6b366fa8cc",
+    "AP06-K02": "5d5884a5bc278a2bc7de464c09e23e9f50c9b2a324d60af3abaeef1cb945c1d0",
+    "AP06-K15": "341e079dc7703fd5dd9220ea77878cf51ec701330aea587eb7f2516116f98961",
+    "AP06-K16": "d168967e67d12e24d1a26a7a0669b3f285be038e389145426ea37910c132491e"
+  },
+  "source_review": {
+    "video_id": "AP06-VIDEO-LOCAL",
+    "video_sha256": "406f3c6cb72caa72963e1d263f79900f8b044ac3eac9722e1ff2742648997124",
+    "video_hash_scope": "frozen_source_record_only_not_rehashed_or_continuously_watched_this_round",
+    "subtitle_source_id": "AP06-SUB-ZH",
+    "subtitle_source_sha256": "17c1c40678bb4c5d7dcbd673f8b8f41f605777d64ab9a82b1a0a2ce9f462e678",
+    "subtitle_source_library_path": "source_snapshot/source_archive/courses/evidence/ap06/raw/zh.original.srt",
+    "subtitle_index_library_path": "source_snapshot/source_archive/courses/evidence/ap06/transcript_index.jsonl",
+    "subtitle_index_sha256": "06dc43bc59c6d16a15367e65e0255f7f76815b48b33b38035b4f3a9af501dbcf",
+    "subtitle_cue_range": [
+      528,
+      554
+    ],
+    "subtitle_cues_read": 27,
+    "ambiguous_timing_cues_in_read_range": [
+      "AP06-T0528",
+      "AP06-T0529",
+      "AP06-T0530",
+      "AP06-T0531",
+      "AP06-T0536",
+      "AP06-T0537",
+      "AP06-T0538",
+      "AP06-T0539",
+      "AP06-T0540",
+      "AP06-T0541",
+      "AP06-T0542",
+      "AP06-T0544",
+      "AP06-T0545",
+      "AP06-T0546",
+      "AP06-T0550",
+      "AP06-T0551",
+      "AP06-T0552",
+      "AP06-T0553"
+    ],
+    "actual_viewed_frames": [
+      {
+        "id": "AP06-F1510",
+        "library_path": "source_snapshot/source_archive/courses/evidence/ap06/frames/f1510.jpg",
+        "sha256": "4a7cb77c19000b01893b1aa8f42485571612a2f31532cf5e314f090010803574",
+        "video_time_ms": 1510000,
+        "actual_viewed_original_resolution": true
+      }
+    ],
+    "audio_checked": false,
+    "continuous_video_watched": false,
+    "original_equivalence_certified": false,
+    "review_note": "Main thread read AP06 all 581 translated cues (497 case cues and 84 shared cues), all 16 effective unit bodies/conditions/limits/misuse, six audits and one claim boundary; viewed all five original case frames. No new audio/continuous video or prior English correction-evidence certification."
+  },
+  "context_and_object_identity": [
+    "1510秒15M、10:00—11:30上午末90分钟高、11:30午餐及下方蓝失衡；与C03/04同日。"
+  ],
+  "observed_source_sequence": [
+    "标最后90分钟高点为上午高点",
+    "11:30后清算高点并转下",
+    "到深折价而未到下方FVG"
+  ],
+  "author_interpretation_basis": "按cue定位的研究者转述，非逐字原话；可见图与作者解释分开。",
+  "author_interpretation": [
+    {
+      "cue_range": [
+        528,
+        554
+      ],
+      "claim": "11:30后取上午高并触小时SIBI转下，只达既有范围深折价，作者明确下方FVG未到。"
+    }
+  ],
+  "confirmation_and_alternatives": [
+    "上午高兼最后90分钟高须具体形成时间，午餐到钟不代表自动空。",
+    "此处hourly SIBI有局部确认，不当日线或新ROECB术语；目标未到如实保留。"
+  ],
+  "invalidation_and_management": [
+    "回落方向正确不能算TP成交或完整盈利；没有原始OHLC和实际价单。"
+  ],
+  "transferable_conditions": [
+    "上午高兼最后90分钟高须具体形成时间，午餐到钟不代表自动空。",
+    "此处hourly SIBI有局部确认，不当日线或新ROECB术语；目标未到如实保留。",
+    "回落方向正确不能算TP成交或完整盈利；没有原始OHLC和实际价单。"
+  ],
+  "no_chart_fact_requirements": [
+    "同源15M/小时、当前已形成上午高与末90框身份/可知时间、小时SIBI、实际最远触及与未达目标分别记录。"
+  ],
+  "unrecoverable_from_source": [
+    "缺原始OHLC和入场/保护订单，replay未验收",
+    "没有原始OHLC、真实事前cutoff、标注最早可知时间或完整账户执行记录；未来图不作因果回放。"
+  ],
+  "audit_and_revision": {
+    "current_audit_ids": [
+      "AP01-X01",
+      "AP01-X02",
+      "AP01-X03",
+      "AP01-X90",
+      "AP01-X91",
+      "AP02-X01",
+      "AP02-X02",
+      "AP02-X03",
+      "AP02-X04",
+      "AP02-X90",
+      "AP02-X91",
+      "AP03-X01",
+      "AP03-X02",
+      "AP03-X03",
+      "AP03-X04",
+      "AP03-X90",
+      "AP03-X91",
+      "AP04-X01",
+      "AP04-X02",
+      "AP04-X03",
+      "AP04-X90",
+      "AP04-X91",
+      "AP05-X01",
+      "AP05-X02",
+      "AP05-X03",
+      "AP05-X04",
+      "AP05-X05",
+      "AP05-X91",
+      "AP06-X01",
+      "AP06-X02",
+      "AP06-X03",
+      "AP06-X04",
+      "AP06-X05",
+      "AP06-X91"
+    ],
+    "intersecting_unresolved_claim_ids": [],
+    "reading_update_ids": [
+      "READ-AP06-K15"
+    ],
+    "no_status_upgrade": "AP06现有未决与载体问题不关闭，不认证原音、账户与跨市场同步。",
+    "claim_boundaries": []
+  },
+  "researcher_counterexamples": [
+    {
+      "basis": "authored_counterfactual_not_historical",
+      "changed_condition": "午餐后确有下跌，但实际最低仍在指定FVG上方。",
+      "reasoning_effect": "只记方向及实际交付进度，不能将未达FVG计目标完成或TP成交。"
+    }
+  ],
+  "excluded_inferences": [
+    "不将深折价写成FVG已补，不造模拟成交/MFE/收益。"
+  ],
+  "runtime_ready": false,
+  "trade_authorization": false,
+  "empirical_trade_evidence": false,
+  "causal_reconstruction_verified": false,
+  "candidate_changes_published_coverage": false,
+  "additional_context_basis": "complete_daily_background_scoped_time_and_explicit_not_yet_entry_stage",
+  "professional_review": {
+    "date": "2026-10-30",
+    "reviewer": "independent_assigned_ICT_review_AI_not_human_certification",
+    "status": "reviewed_with_explicit_source_limits_not_runtime_acceptance",
+    "actual_whole_lesson_cue_count": 581,
+    "actual_case_cue_range": [
+      528,
+      554
+    ],
+    "actual_case_cue_count": 27,
+    "actual_viewed_frame_ids": [
+      "AP06-F1510"
+    ],
+    "scope": "independent_full_lesson_cues_16_effective_units_selected_complete_dependencies_current_audits_and_all_5_case_original_frames",
+    "original_audio_checked": false,
+    "continuous_video_watched": false,
+    "independent_engineering_review_required": true
+  }
+}
