@@ -8,6 +8,8 @@ V03已在`bc9bb2b`复核三品种同批常驻调度记录。XAU与BTC等待、ET
 
 V02按两条自然完整链的本轮条件完成，已有三条实际完整链。标准性能统计仍待足量，BTC本窗资格分母0与实际完成一条分别记载。[收窗回执](evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json)
 
+V01手动补测已证明市价止损实际成交。五笔真实Demo入场均全成、同量保护、触发止损并排空。限价止盈和部分成交保护仍待现场事实。[逐笔回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json)
+
 ## 审查报告73个子项
 
 ### PA/VPA知识体系

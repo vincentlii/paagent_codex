@@ -1,0 +1,44 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "environment": "okx_demo",
+  "production_entry_enabled": false,
+  "approved_max_entries": 6,
+  "approved_max_per_scenario": 2,
+  "approved_max_notional_simulated_usdt": 50,
+  "initial_harness_sha256": "0a5391fa1689d95c7295a0cadb7a7ed4220756fcb1cd795b9795fdb0ad664933",
+  "initial_round": {
+    "entry_requests_sent": 1,
+    "preflight_refused_without_submit": 4,
+    "first_stop_case": {
+      "case": "v01-bc9bb2b-manual-sl-1",
+      "instrument": "BTC-USDT-SWAP",
+      "notional_usdt": "6.126117",
+      "entry_filled": "0.01",
+      "protected_quantity": "0.01",
+      "exit_type": "market",
+      "parent_actual_side": "sl",
+      "parent_exchange_id": "4148155498753277952",
+      "child_exchange_id": "4148155532027461632",
+      "exit_reduce_only": true,
+      "exit_filled": "0.01",
+      "exit_avg_price": "61212.94",
+      "flat": true,
+      "receipt_sha256": "04643d89891801e0330ff825ff7a8efe26e6e437fa02188fe77eb6f8734093d8"
+    }
+  },
+  "read_only_preflight_reproduction": {"tp": "net_rr_failed", "partial": "net_rr_failed"},
+  "followup_harness_sha256": "34ce910b390849e8eeb7fe5d1c6100872c7640e71450b1adcccb3b9069730e5c",
+  "followup_uses_unspent_entry_slots_only": true,
+  "followup_actual_entry_count": 4,
+  "followup_cases": [
+    {"case": "v01-bc9bb2b-manual-tp-1-net-rr", "notional_usdt": "6.127463", "filled_and_protected": "0.01", "actual_exit": "sl_market", "exit_average_price": "61200", "exit_order_id": "4148167810298773504"},
+    {"case": "v01-bc9bb2b-manual-tp-2-net-rr", "notional_usdt": "6.12703", "filled_and_protected": "0.01", "actual_exit": "sl_market", "exit_average_price": "61205", "exit_order_id": "4148171046825066496"},
+    {"case": "v01-bc9bb2b-manual-partial-1-net-rr", "notional_usdt": "12.256506", "filled_and_protected": "0.02", "actual_exit": "sl_market", "exit_average_price": "61232.49", "exit_order_id": "4148172908827607040"},
+    {"case": "v01-bc9bb2b-manual-partial-2-net-rr", "notional_usdt": "12.24906", "filled_and_protected": "0.02", "actual_exit": "sl_market", "exit_average_price": "61200", "exit_order_id": "4148174080514818048"}
+  ],
+  "all_five_entries_fully_filled_and_market_stop_exited": true,
+  "take_profit_fill_observed": false,
+  "partial_entry_with_matched_protection_observed": false,
+  "per_scenario_entry_slots_remaining": {"sl": 1, "tp": 0, "partial": 0},
+  "post_round": {"demo_worker_restored": true, "demo_entry_enabled": false, "positions": 0, "outside_orders": 0, "active_plans": 0, "reconciliation_dimensions": 7}
+}
