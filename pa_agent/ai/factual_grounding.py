@@ -80,6 +80,8 @@ _WINDOW_LOW_EXTREME_RE = re.compile(
     r"(?:\u7a97\u53e3|\u533a\u95f4|\u524d\u7a97)(?:\u5185|\u7684)?(?:\u6700\u4f4e\u70b9|\u4f4e\u70b9)",
     re.IGNORECASE,
 )
+_LOCAL_BAR = r"(?:[本该](?:根|棒|K线)?|自身)"
+_NONLOCAL_CLOSE_REFERENCE = r"窗口|区间|前窗|K\s*\d|[前后上下](?:一)?(?:根|棒|K线)|高低点|低高点"
 _LOCAL_CLOSE_POSITION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
     "high": (
         re.compile(
@@ -90,9 +92,8 @@ _LOCAL_CLOSE_POSITION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         re.compile(
             r"(?:\u6536\u76d8(?:\u4ef7|\u4f4d\u7f6e)?|\u6536\u4e8e|\u6536\u5728).{0,28}?"
             r"(?:(?:\u63a5\u8fd1|\u9760\u8fd1|\u8d34\u8fd1|\u90bb\u8fd1)"
-            r"(?:(?!\u7a97\u53e3|\u533a\u95f4|\u524d\u7a97|K\s*\d).){0,10}?"
-            r"(?:\u672c(?:\u6839|\u68d2|K\u7ebf)?|\u8be5(?:\u6839|\u68d2|K\u7ebf)?|\u81ea\u8eab)?"
-            r"(?:\u6700\u9ad8\u70b9|\u9ad8\u70b9)|"
+            rf"(?:(?!{_NONLOCAL_CLOSE_REFERENCE}).){{0,10}}?"
+            rf"(?:{_LOCAL_BAR}?(?:最高点|高点)|{_LOCAL_BAR}高位)|"
             r"(?:\u672c(?:\u6839|\u68d2|K\u7ebf)?|\u8be5(?:\u6839|\u68d2|K\u7ebf)?|\u81ea\u8eab)"
             r"(?:\u6700\u9ad8\u70b9|\u9ad8\u70b9).{0,6}?(?:\u9644\u8fd1|\u4e00\u5e26))",
             re.IGNORECASE,
@@ -122,9 +123,8 @@ _LOCAL_CLOSE_POSITION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         re.compile(
             r"(?:\u6536\u76d8(?:\u4ef7|\u4f4d\u7f6e)?|\u6536\u4e8e|\u6536\u5728).{0,28}?"
             r"(?:(?:\u63a5\u8fd1|\u9760\u8fd1|\u8d34\u8fd1|\u90bb\u8fd1)"
-            r"(?:(?!\u7a97\u53e3|\u533a\u95f4|\u524d\u7a97|K\s*\d).){0,10}?"
-            r"(?:\u672c(?:\u6839|\u68d2|K\u7ebf)?|\u8be5(?:\u6839|\u68d2|K\u7ebf)?|\u81ea\u8eab)?"
-            r"(?:\u6700\u4f4e\u70b9|\u4f4e\u70b9)|"
+            rf"(?:(?!{_NONLOCAL_CLOSE_REFERENCE}).){{0,10}}?"
+            rf"(?:{_LOCAL_BAR}?(?:最低点|低点)|{_LOCAL_BAR}低位)|"
             r"(?:\u672c(?:\u6839|\u68d2|K\u7ebf)?|\u8be5(?:\u6839|\u68d2|K\u7ebf)?|\u81ea\u8eab)"
             r"(?:\u6700\u4f4e\u70b9|\u4f4e\u70b9).{0,6}?(?:\u9644\u8fd1|\u4e00\u5e26))",
             re.IGNORECASE,

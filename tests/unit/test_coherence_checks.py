@@ -488,6 +488,21 @@ def test_local_close_position_parser_does_not_cross_clause_boundary() -> None:
     assert not any("local close position" in item for item in warnings)
 
 
+@pytest.mark.parametrize(("location", "warns"), [("高位", False), ("低位", True)])
+def test_local_close_location_does_not_bind_previous_bar_extrema(location, warns) -> None:
+    frame = make_mixed_frame()
+    k4 = replace(frame.bars[3], open=3652.72, high=3657.24, low=3643.28, close=3656.86)
+    frame = replace(frame, bars=(*frame.bars[:3], k4, *frame.bars[4:]))
+    stage1 = copy.deepcopy(VALID_STAGE1)
+    stage1["bar_by_bar_summary"][3]["reason"] = (
+        f"K4收盘靠近本棒{location}并抬高前棒高低点，改善多头结构；但随后K3未能保持收盘推进。"
+    )
+
+    warnings = collect_stage1_quality_warnings(stage1, kline_frame=frame)
+
+    assert any("local close position" in item and "PA.BAR.K4" in item for item in warnings) is warns
+
+
 def test_negated_bar_close_location_is_checked_as_a_negation() -> None:
     frame = make_mixed_frame()
     k5 = replace(frame.bars[4], open=4073.0, high=4080.0, low=4070.0, close=4076.86)

@@ -1,0 +1,56 @@
+{
+  "candidate": "bc9bb2bfd5416e06ebe6c988276fbdb515ed3e59",
+  "profile_fingerprint": "eb2391942c00cc19f1336c58b100a2fc6b949851cd8ca65684cfe1354f42527b",
+  "source_close_utc": "2026-12-01T11:00:00Z",
+  "admission_origin": "scheduled",
+  "source_close_precedes_v02_start": true,
+  "eligible_for_v02_count": false,
+  "validated_role_order": ["stage1", "vpa_evidence", "stage2"],
+  "higher_timeframes": ["4h", "1d"],
+  "source_bars_per_sample": 100,
+  "samples": [
+    {
+      "symbol": "XAUUSDT",
+      "run_id": "dfa8a2738f844c5fb6003dfb183d9c9b",
+      "record_sha256": "6b838715af90597d9b1e42242bf904e814a42be1d844e9cfccb8cb862cd735e6",
+      "execution_seconds": 214.869,
+      "role_baseline_bytes_matched": [215373, 90128, 423679],
+      "joint_mandatory_modules": 15,
+      "vpa_background_relation": "neutral",
+      "terminal": "wait",
+      "checked_price_facts": {"k1_close": 3659.56, "k2_high": 3665.36, "k4_high": 3657.24, "k4_low": 3643.28, "k4_close": 3656.86, "k4_close_position_rounded": 0.973},
+      "quality_warning_counts": {"stage1": 2, "vpa_evidence": 4},
+      "local_close_false_positive_reproduced": true
+    },
+    {
+      "symbol": "BTCUSDT",
+      "run_id": "47fc9c127eee4f66b71edfde1fb81d1d",
+      "record_sha256": "f9e58db25448fd912a9c59e77fba1be10963015badacd5fa73380edbed5542b9",
+      "execution_seconds": 204.917,
+      "role_baseline_bytes_matched": [207194, 88788, 427569],
+      "joint_mandatory_modules": 16,
+      "vpa_background_relation": "neutral",
+      "terminal": "wait",
+      "checked_price_facts": {"k1_close": 61272.1, "k2_high": 61270.0},
+      "quality_warning_counts": {"stage1": 5, "vpa_evidence": 2}
+    },
+    {
+      "symbol": "ETHUSDT",
+      "run_id": "9c8255da84e04bec8d219d7e73eb2896",
+      "record_sha256": "a905f6b6c9a242000d013971bb42059f0d2a76066c75274c1e0876c3bf6538df",
+      "execution_seconds": 255.09,
+      "role_baseline_bytes_matched": [215773, 88359, 424317],
+      "joint_mandatory_modules": 15,
+      "vpa_background_relation": "neutral",
+      "terminal": "trade",
+      "candidate_execution_status": "eligible",
+      "candidate_prices": {"entry_limit": 1693.36, "stop": 1688.0, "target": 1717.04, "net_rr_rounded": 3.1167, "uncalibrated_prior_percent": 54},
+      "checked_price_facts": {"k1_high": 1712.84, "k1_close": 1710.8, "k2_high": 1717.04, "k3_low": 1693.36, "k5_low": 1688.88, "k7_low": 1693.34, "k8_low": 1688.0},
+      "quality_warning_counts": {"stage1": 2, "vpa_evidence": 3}
+    }
+  ],
+  "all_joint_handoffs_complete": true,
+  "all_completed_with_warnings": true,
+  "demo_entry_enabled": false,
+  "formal_forward_started": false
+}
