@@ -45,7 +45,7 @@ verification_scope:
 | V02自然采样 | `d5b8826`的独立窗因Codex额度耗尽关闭。9次自然尝试有7条完整链，XAU 3/3、BTC和ETH各2/3。全链用时p50/p95为197.176/207.480秒，样本7/20和覆盖77.8%未达验收条件。BTC Stage 1超时独立于ETH额度耗尽，两次均缺供应方用量。`96d918f`修正整数值浮点收盘时点的读取，原窗由对应wheel复算。[时钟修复](../quality/evidence/pa_vpa_v1_v02_first_two_closes.json) [收窗统计](../quality/evidence/pa_vpa_v1_v02_d5b8826_closed.json) |
 | I07超时诊断 | `dab0e3e`在主进程等待Worker回执到期时记录独立阶段，Worker进程预算超时沿原分类。修补已安装，新的现场失败样本尚未观察。BTC原超时原因仍未知。[阶段核对](../quality/pa_vpa_v1_implementation.md#i07-等待-worker-回执超时的诊断) |
 | V03文字校验 | `dab0e3e` 的两条XAU与一条BTC手动分析完成并排空。首条XAU的区间极值被误绑到K1，`55b9e25` 只读复放原稿由1条硬错误降到0，错误极值价格和位置仍拒绝。修复已随现装版安装，ETH及新版自然样本尚待收集。[固定候选回执](../quality/evidence/pa_vpa_v1_v03_55b9e25_candidate.json) |
-| 下一阶段 | V01的12个订单组合已有真实成交、同量保护和排空证据，现场自然SL/TP成交和部分成交未观察。`bc9bb2b` 已在第103代开启独立禁入分析窗，20条自然完整链独立计数。V03已有新版XAU和ETH等待，BTC手动锚点发生VPA停止，继续核查自然样本。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) [新版自然窗](../quality/evidence/pa_vpa_v1_v02_bc9bb2b_window_open.json) |
+| 下一阶段 | `bc9bb2b` 首个自然收盘发生三次额度耗尽，完整链0/20，覆盖0/3，已收窗并恢复第104代暂停。Demo禁入、空仓空单。V03已有新版XAU和ETH手动等待，BTC完整联合和自然专业样本待验。V01的12组现场成交、保护和排空证据保留，现场自然SL/TP及部分成交未观察。旧DeepSeek密钥已撤销，退役文件已移除。V04连续28天Demo及依赖它的V05结论后置。[收窗回执](../quality/evidence/pa_vpa_v1_v02_bc9bb2b_window_closed.json) [逐笔补测](../quality/evidence/pa_vpa_v1_v01_d5b8826_trigger_rechecks.json) |
 
 逐阶段证据见[v1阶段台账](../quality/pa_vpa_v1_implementation.md)，逐问题进度见[完成核对表](../quality/pa_vpa_v1_completion_audit.md)，三次运行见[隔离试跑回执](../quality/evidence/pa_vpa_v1_v02_high_isolated_trial.json)。
 
