@@ -1,0 +1,60 @@
+{
+  "local_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "candidate": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "environment": "okx_demo",
+  "instrument": "BTC-USDT-SWAP",
+  "harness_sha256": "8ef691e88f3964be0ac95a9901826af8386a6d27fea63c5f18baebcb36538513",
+  "max_entry_requests": 2,
+  "max_notional_per_entry_simulated_usdt": 50,
+  "cases": [
+    {
+      "case": "v01-73d8bc7-manual-partial-9-offset",
+      "entry_offset_bps": 4,
+      "entry_side": "sell",
+      "limit": "60664.25",
+      "notional_usdt": "48.531400",
+      "entry_requests": 1,
+      "passive_at_last_book_read": true,
+      "requested": "0.08",
+      "filled": "0.08",
+      "protected": "0.08",
+      "cleanup_filled": "0.08",
+      "protective_parent_final_state": "canceled",
+      "flat": true,
+      "receipt_sha256": "8f23c8c04ce09c0df8710c432e5c720ff6b3fbb583a8d96c95d65ee551e5613a"
+    },
+    {
+      "case": "v01-73d8bc7-manual-partial-10-offset",
+      "entry_offset_bps": 7,
+      "entry_side": "sell",
+      "limit": "60741.09",
+      "notional_usdt": "48.592872",
+      "entry_requests": 1,
+      "passive_at_last_book_read": true,
+      "requested": "0.08",
+      "filled": "0.08",
+      "protected": "0.08",
+      "cleanup_filled": "0.08",
+      "protective_parent_final_state": "canceled",
+      "flat": true,
+      "receipt_sha256": "33f530df526d5899cfc1021d951a9ecb7daa5cc2abb444aa59e6e738b8ca22cd"
+    }
+  ],
+  "real_partial_entry_with_matching_protection_observed": false,
+  "unused_partial_entry_requests": 0,
+  "after_round": {
+    "host_state": "paused",
+    "control_generation": 106,
+    "host_queued_running_unfinished": [0, 0, 0],
+    "demo_worker_active": true,
+    "demo_entry_enabled": false,
+    "mixed_exit_registry_present": false,
+    "demo_positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "reconciliation_dimensions_complete": 7,
+    "projection_ages_ms_host_reconciliation": [5036, 3103],
+    "formal_forward_registry_present": false
+  }
+}
