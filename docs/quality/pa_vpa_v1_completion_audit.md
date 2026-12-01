@@ -26,7 +26,7 @@
 | A2 限价SL与OCO拒绝 | I02/E09。新协议市价SL、限价TP，拒绝码及计划归属已实现。12组实际确认保护单及同量排空，旧XAU经原Worker结案。[普通限价][limit-matrix] [突破补测][trigger-rechecks] [XAU现场恢复](evidence/pa_vpa_v1_i02_authorized_xau_recovery.json) [PH-30取证](evidence/pa_vpa_v1_ph30_vps_archive_and_okx.json) | PH-30原错误码仍未知，外盘卷未挂载。自然SL/TP触发成交现场未观察。 |
 | A3 未校准p闸门 | I03/E06。F3a拒绝把任意p/编号引入新费用门槛；收益与净RR独立计算。[门槛回归][qualify] | B01毛Trader Equation，D06拟合及概率参与执行。 |
 | A4 VPA单点 | I01/I07。联合失败、有效无增量与市场等待走不同记录路径。[完整记录][golden] [运行失败回归][runtime] | D02无VPA降级执行。V02统计真实影响。 |
-| A5 吞吐和可用性 | I05/I07/E13。提交、启动、重试时效和耗尽/短限流/未知分类经测试。V02同版自然窗7/9，分列BTC超时和ETH额度耗尽。[运行回归][runtime] [覆盖回归][coverage] [收窗][v02-closed] | 20条及95%覆盖参考未达。BTC超时根因未知，D01只解释有回执的配额，D02降级后置。 |
+| A5 吞吐和可用性 | I05/I07/E13。提交、启动、重试时效和耗尽/短限流/未知分类经测试。`d5b8826`自然覆盖7/9，分别记录BTC超时和ETH额度耗尽。`bc9bb2b`自然覆盖0/3，三条均为供应方额度耗尽，另有手动BTC重复取证已复放。[覆盖回归][coverage] [旧窗][v02-closed] [新版收窗][v02-current-closed] [手动取证][v02-current-open] | 20条及95%覆盖参考未达。旧BTC超时根因未知，D01只解释有回执的配额，D02降级后置。 |
 | A6 主周期写死 | I04/B04。1h主周期，4h和日线原始事实、指标、冻结身份与记录往返。[多HTF回归][htf] | D07周线/任意主周期。V01现场交付。 |
 | A7 跨所执行 | I04/I08。F3b–F3d冻结双报价、提交前报价、分位和单边触价；Demo真实、公共路径和反事实分别查询。[跨所回归][basis] [复盘集成][review] | V01/V04真实两边路径。D07切源，D09实盘配对；仍有客观路径差。 |
 | A8 复杂度影响迭代 | I06。F1b–F1e划分请求、角色调用、阶段记录，隔离旧VPA角色并清理五个孤儿模块。六类[完整记录][golden]、`8fd6136`双平台工程、跨版本报表读取及同版暂停安装均有回执。[暂停安装][latest-installed] [双平台候选][latest-candidate] [维护演练][latest-drill] | B06兼容，D10活跃历史路径与独立ICT迁包。 |
@@ -69,7 +69,7 @@
 
 | 子项 | 本轮可核对的结果 | 剩余范围 |
 | --- | --- | --- |
-| O1 16.3%时段无结果 | I07。应有时段、登记、暂停、停机与首次失败分别入账。已收窗V02覆盖7/9，XAU 3/3、BTC和ETH各2/3。[覆盖回归][coverage] [收窗][v02-closed] | V02低于95%覆盖参考，D01只归因一项。V04正式分母后置。 |
+| O1 16.3%时段无结果 | I07。应有时段、登记、暂停、停机与首次失败分别入账。`d5b8826`覆盖7/9，XAU 3/3、BTC和ETH各2/3。`bc9bb2b`覆盖0/3，三个品种各1个时段，三条额度失败均已归档。[覆盖回归][coverage] [旧窗][v02-closed] [新版收窗][v02-current-closed] | 两窗分别低于95%覆盖参考。D01解释已分类的额度失败，V04正式分母后置。 |
 | O2 Stage1全部proceed | I06。Gate含义为可分析，完整记录验证停止、失败与决策不同。[完整记录][golden] [报表回归][report] | V03查真实Gate，是否全proceed依实际样本。 |
 | O3 107次wait均Stage2停止 | I01/I08。候选冲突与等待理由可核对，原结果按时段和Gate进入统计。[角色回归][trader] [报表回归][report] | V03真实等待；D08强制反事实候选。 |
 | O4 唯一BTC限价未成 | I01/I02/I04。可达性权衡、合法stop-limit及两边路径提供可核对事实。[突破回归][stop] [复盘集成][review] | V04未来成交事实，D04立即市价。 |
@@ -178,10 +178,14 @@ I05/I07、R8/S9的本地缺口由I09a/I09b补齐，合入e8f663b候选。原[正
 
 `55b9e25` 后续获准准备V02禁入窗。XAU与BTC手动锚点实际完成，分别为可执行限价候选和等待，六个角色基线的实际MCP字节与冻结原件复算一致。XAU意图被Demo静态禁入拦住，未提交，但仍列为活动本地记录，验收保护因而中止；BTC在途任务随后完成。ETH未发起，V02登记库未创建。该反馈归I02/I07和V02/V03，修复与现场验收分开。[锚点中止回执](evidence/pa_vpa_v1_v02_55b9e25_anchor_interruption.json)
 
+`bc9bb2b` 已安装，在目标VPS独立重放原XAU未提交意图，修复版以 `entry_disabled` 结案。新版手动XAU、ETH有可复核的联合等待及完整交付。新版手动BTC在VPA阶段停止，重复读取和调用预算见离线复放。首个自然时段三品种均在Stage 1因供应方额度耗尽终止，账本完整，收窗后恢复暂停。V03新版BTC完整联合和自然样本、V02覆盖与成功链耗时仍待验。[新版安装](evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json) [手动样本][v02-current-open] [自然窗终态][v02-current-closed]
+
 [audit]: ../../PA+VPA+交易机器人全面审查报告.pdf
 [guide]: ../../PA+VPA+交易机器人优化与改造实施指南.pdf
 [v1]: ../../实施指南简化.md
 [v02-closed]: evidence/pa_vpa_v1_v02_d5b8826_closed.json
+[v02-current-open]: evidence/pa_vpa_v1_v02_bc9bb2b_window_open.json
+[v02-current-closed]: evidence/pa_vpa_v1_v02_bc9bb2b_window_closed.json
 [phases]: pa_vpa_v1_implementation.md
 [artifact]: evidence/pa_vpa_v1_i12_artifact.json
 [junit]: evidence/pa_vpa_v1_i12_windows.xml
