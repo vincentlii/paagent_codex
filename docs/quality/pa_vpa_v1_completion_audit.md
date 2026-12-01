@@ -1,6 +1,6 @@
 # PA/VPA v1逐项验收核对
 
-原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS已安装 `bc9bb2b`，通过双平台、暂停安装和两套备份恢复演练。V01–V03待验及V04/V05后置状态见[当前状态](../knowledge/current-status.md)。[新版暂停安装](evidence/pa_vpa_v1_i12_bc9bb2b_paused_install.json) [上一版公开行情][latest-installed] [订单矩阵][trigger-rechecks]
+原始[审查报告][audit]第6–16页逐章节列问题，汇总表跨第15–16页。[完整实施指南][guide]第6–41页给出42项实施要求。[简化v1][v1]定义本轮选定变量、明确后置与验收条件。最初逐项核对以 `cf88099` 为准，三份源文件摘要、历史回归及后续差异见[交付回执][artifact]、[Windows JUnit][junit]和[阶段台账][phases]。当前VPS已安装 `73d8bc7`，通过双平台验收、两套备份及五个库的独立恢复，启动后暂停且正式Demo禁入。V02和V03按本轮条件完成，V01还缺实际部分成交同量保护。V04/V05按约定后置。[新版暂停安装](evidence/pa_vpa_v1_i12_73d8bc7_paused_install.json) [上一版公开行情][latest-installed] [订单矩阵][trigger-rechecks]
 
 2026-12-01后续验收采用两条自然完整链的本轮收窗目标，标准性能门槛及先前窗口按原口径。V01可从隔离Demo手动发起同版执行计划，取证实际止损、止盈和部分成交保护。下表中的20条标准和原现场未观察事实均为既有口径及证据。[本轮调整](../../实施指南简化.md#2026-12-01-本轮现场验收调整)
 
@@ -8,7 +8,7 @@ V03已在`bc9bb2b`复核三品种同批常驻调度记录。XAU与BTC等待、ET
 
 V02按两条自然完整链的本轮条件完成，已有三条实际完整链。标准性能统计仍待足量，BTC本窗资格分母0与实际完成一条分别记载。[收窗回执](evidence/pa_vpa_v1_v02_bc9bb2b_two_chains_closed.json)
 
-V01手动补测已证明市价止损实际成交。首轮五笔与深度筛选后两笔真实Demo入场均全成、同量保护、触发止损并排空。深度筛选后的四个部分成交场景均在提交前拒绝，现场仍需限价止盈实际成交及部分成交后同量保护回执。[首轮逐笔回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [盘口补测回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_depth.json)
+V01手动补测已取得市价止损和限价止盈实际成交。最后两笔部分成交场景各全成及保护0.08张，受控退出并完成对账，部分成交后同量保护仍缺真实回执，两笔现场名额已用完。[止损回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_sl.json) [止盈回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) [最后两笔部分成交场景](evidence/pa_vpa_v1_v01_73d8bc7_partial_offset.json)
 
 ## 审查报告73个子项
 
@@ -122,7 +122,7 @@ V01手动补测已证明市价止损实际成交。首轮五笔与深度筛选�
 | 原指南 | v1采用与候选证据 | 边界或下一项必验 |
 | --- | --- | --- |
 | P0.1 密钥卫生 | I11核验Windows ACL、本地Git历史和标准profile；用户确认旧值已撤销，退役文件已移除，暂不配置替代密钥。[ACL回执][acl] [阶段台账][phases] | X02平台差异。 |
-| P0.2 触发市价止损 | E09选择市价SL＋限价TP。V01真实核对保护类型、全成后的同量保护、实际市价止损成交及受控排空。部分成交由本地执行回归覆盖。[执行回归][demo] [市价止损现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_depth.json) | 限价止盈实际成交及部分成交后同量保护待现场验证。X01历史错误码。 |
+| P0.2 触发市价止损 | E09选择市价SL＋限价TP。V01真实核对保护类型、全成后的同量保护、实际市价止损和限价止盈成交及受控排空。部分成交由本地执行回归覆盖。[执行回归][demo] [市价止损现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_manual_depth.json) [限价止盈现场回执](evidence/pa_vpa_v1_v01_bc9bb2b_tp_and_passive_partial.json) | 部分成交后同量保护待现场验证。X01历史错误码。 |
 | P0.3 账户熔断与上限 | I02维持计划内既有保护与配置名义。[候选回归][candidate] [执行回归][demo] | D03亏损熔断及账户风险主体。 |
 | P0.4 告警和Fast | E01关Fast，I07增加安全分类、WARN和横幅。[候选回归][candidate] [运行回归][runtime] | D01配额。V02真实覆盖；告警渠道为日志及看板。 |
 | P0.5 治理文档 | I06短根入口、专项导航、编号及状态核对。[治理回执][governance] | X02核对独立ICT路径；保持当前状态标注。 |
