@@ -187,15 +187,6 @@ def _effective_api_model(settings: AIProviderSettings) -> str:
     return settings.model
 
 
-def _workbuddy_agent_request_extra(settings: AIProviderSettings) -> dict[str, Any]:
-    """Add WorkBuddy-specific request parameters.
-
-    Returns empty dict if not using WorkBuddy agent route.
-    WorkBuddy uses the same tool_choice: none strategy as QClaw.
-    """
-    return _openclaw_agent_request_extra(settings)
-
-
 def _is_kkai_openai_proxy(base_url: str) -> bool:
     """KKAI (api.kkone.vip) OpenAI-compatible gateway."""
     url = (base_url or "").lower()

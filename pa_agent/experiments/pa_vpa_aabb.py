@@ -17,7 +17,6 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
 
-from pa_agent.ai.higher_timeframe import serialize_higher_timeframe_context
 from pa_agent.ai.vpa_measurements import (
     build_vpa_evidence_catalog,
     validate_frozen_vpa_catalog,
@@ -25,7 +24,7 @@ from pa_agent.ai.vpa_measurements import (
 )
 from pa_agent.data.base import KlineFrame
 from pa_agent.data.instrument import InstrumentSpec
-from pa_agent.data.snapshot_bundle import compact_snapshot_context, serialize_frame_bars
+from pa_agent.data.snapshot_bundle import serialize_frame_bars
 from pa_agent.data.snapshot_identity import (
     LEGACY_SNAPSHOT_HASH_ALGORITHM,
     SNAPSHOT_HASH_ALGORITHM,

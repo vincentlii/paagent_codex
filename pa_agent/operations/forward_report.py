@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from pa_agent.ai.provider_failures import RUNTIME_COVERAGE_REASONS
-from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, DemoReceipt, digest
+from pa_agent.execution.demo_contracts import DemoIntent, DemoOrderRequest, DemoReceipt
 from pa_agent.operations.demo_plan_view import order_ids, plan_view
 from pa_agent.operations.forward_costs import market_stop_deviation, public_market_stop_deviation
 from pa_agent.operations.forward_coverage import read_forward_coverage

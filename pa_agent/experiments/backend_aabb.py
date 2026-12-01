@@ -7,16 +7,14 @@ import hashlib
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
 
-from pa_agent.ai.higher_timeframe import serialize_higher_timeframe_context
 from pa_agent.ai.pa_provider_contracts import schema_for_provider_draft
 from pa_agent.ai.role_contracts import JOINT_DECISION_SCHEMA, VPA_EVIDENCE_SCHEMA
 from pa_agent.ai.vpa_measurements import validate_frozen_vpa_catalog
 from pa_agent.data.instrument import InstrumentSpec
-from pa_agent.data.snapshot_bundle import compact_snapshot_context, serialize_frame_bars
+from pa_agent.data.snapshot_bundle import serialize_frame_bars
 from pa_agent.data.snapshot_identity import SNAPSHOT_HASH_ALGORITHM, canonical_market_snapshot_hash
 from pa_agent.experiments.pa_vpa_aabb import classify_first_pass, decision_signature
 from pa_agent.records.schema import AnalysisRecord

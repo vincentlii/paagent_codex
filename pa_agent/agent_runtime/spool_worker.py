@@ -454,7 +454,7 @@ class CodexSpoolService:
             if isinstance(exc, CodexWorkerStopped):
                 envelope["role_stop"] = exc.stop.model_dump(mode="json")
                 envelope["acceptance_key"] = job.manifest.acceptance_key
-        except (JobIntegrityError, ValueError, TypeError, UnicodeError, json.JSONDecodeError) as exc:
+        except (JobIntegrityError, ValueError, TypeError, UnicodeError, json.JSONDecodeError):
             envelope = {
                 "schema_version": 1,
                 "request_id": request_id,

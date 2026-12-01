@@ -438,12 +438,6 @@ def _get_workbuddy_info() -> tuple[str, str] | None:
     return endpoint, token
 
 
-def _get_workbuddy_api_base() -> str:
-    """Get the full API base URL for WorkBuddy's OpenAI-compatible endpoint."""
-    endpoint = _get_workbuddy_endpoint()
-    return f"{endpoint.rstrip('/')}{_WORKBUDDY_API_PATH}"
-
-
 def workbuddy_provider_settings(
     model: str | None = None,
     thinking: bool = True,

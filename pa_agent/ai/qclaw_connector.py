@@ -211,10 +211,6 @@ def _fetch_public_gateway_models(base_url: str, token: str, *, timeout: float = 
         return []
 
 
-def _probe_public_gateway(base_url: str, token: str, *, timeout: float = 2.0) -> bool:
-    return bool(_fetch_public_gateway_models(base_url, token, timeout=timeout))
-
-
 def _pick_public_gateway_model(model_ids: list[str]) -> str:
     """Prefer the bare ``openclaw`` Agent alias on the public gateway."""
     if _PUBLIC_GATEWAY_MODEL in model_ids:
