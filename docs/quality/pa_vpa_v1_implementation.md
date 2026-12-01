@@ -207,6 +207,12 @@ PA与VPA复核盘口只评价隔离场景的可观测性。架构复核使用公
 
 PA/VPA核对价位仅用于验收。架构核对零发单预检、实际笔数、逐笔排空、成交归属和保护母单撤销。正式Worker复位，第106代分析暂停、正式Demo禁入，空仓空单、活动计划零、七项对账完整，正式前向未登记。[逐笔回执](evidence/pa_vpa_v1_v01_73d8bc7_xau_partial.json)
 
+### V01 Demo 公共推送可行性核查
+
+对照简化v1 I02/V01、完整指南P0.2/P2.5和审查报告A2/S5。OKX官方文档列出Demo独立公共推送地址和普通限价订单部分成交状态，未找到能为同版普通限价预置部分成交的公开接口。VPS现装Python环境无WebSocket客户端，使用已有Node 22的内置客户端，收到三个品种各自 `books5`、`trades` 六项确认。约27秒窗口内，50模拟USDT以内的可用浅档在同价持续达到500毫秒的片段为BTC 5、ETH 7、XAU 0；低于该名义额的公开逐笔数分别为737、103和0。
+
+PA与VPA复核统计限于隔离试验选点，架构复核采样未使用凭据、未发单、未改线上依赖。推送只用于识别值得准备的窗口，累计可成交量、价格带、冻结订单量、部分成交与同量保护仍须由原执行入口及交易所回报核验。若继续补测，本样本支持优先复查ETH或BTC，保留公开推送观察和发单前最后盘口验证。现场名额仍需新增授权。[采样回执](evidence/pa_vpa_v1_v01_demo_public_ws_depth.json) [Demo连接](https://www.okx.com/docs-v5/en/#overview-demo-trading-services) [盘口推送](https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-order-book-channel) [订单状态](https://my.okx.com/docs-v5/trick_en/)
+
 ### I07 等待 Worker 回执超时的诊断
 
 对照简化v1 I07/V02、完整指南P4.4及审查报告A5、R9、R12、O1。BTC原记录只有通用执行超时，其Stage 1墙钟与300秒角色预算加15秒回执等待相近。该时长支持排查主进程回执等待，但原记录缺少区分所需的诊断，仍保留根因未知。

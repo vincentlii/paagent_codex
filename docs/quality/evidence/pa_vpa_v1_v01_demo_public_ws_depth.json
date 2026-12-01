@@ -1,0 +1,23 @@
+{
+  "environment": "okx_demo_public_websocket",
+  "endpoint": "wss://wspap.okx.com/ws/v5/public",
+  "channels": ["books5", "trades"],
+  "started_at_utc": "2026-12-01T17:08:28.488Z",
+  "ended_at_utc": "2026-12-01T17:08:55.499Z",
+  "subscriptions_acknowledged": 6,
+  "errors": [],
+  "credentials_used": false,
+  "entry_requests_sent": 0,
+  "cap_simulated_usdt": 50,
+  "accepted_message_age_ms": [-300, 1500],
+  "shallow_episode_min_duration_ms": 500,
+  "shallow_episode_max_frame_gap_ms": 1500,
+  "shallow_definition": "Positive top-level quantity below the maximum order quantity within the cap, observed at the same price for the episode",
+  "public_trade_definition": "Number of returned trades and subset whose individual contract notional was strictly below the cap",
+  "products": {
+    "BTC-USDT-SWAP": {"book_frames": 116, "top_updates_including_initial": 84, "trades": 1444, "trades_below_cap": 737, "buy_shallow_frames": 41, "sell_shallow_frames": 44, "buy_episodes": 3, "sell_episodes": 2},
+    "ETH-USDT-SWAP": {"book_frames": 67, "top_updates_including_initial": 47, "trades": 301, "trades_below_cap": 103, "buy_shallow_frames": 20, "sell_shallow_frames": 21, "buy_episodes": 3, "sell_episodes": 4},
+    "XAU-USDT-SWAP": {"book_frames": 3, "top_updates_including_initial": 3, "trades": 1, "trades_below_cap": 0, "buy_shallow_frames": 0, "sell_shallow_frames": 0, "buy_episodes": 0, "sell_episodes": 0}
+  },
+  "evidence_limit": "Public market data and limited sample. A qualifying episode cannot prove own-order fills or protection; any order still requires REST contract, price, policy, depth and account verification."
+}
