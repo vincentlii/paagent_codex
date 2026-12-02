@@ -47,6 +47,16 @@ VPS系统盘清理前可用1,661,542,400字节，`df`显示98%已用。`/var/bac
 
 现场读回`73d8bc7`，四应用及备份timer均为active，分析暂停第106代，Demo禁入、ready、七项对账覆盖为真，持仓、账户外挂单和活动计划均为0。自动全量备份的生效参数为`--keep 3`，本轮没有修改定时策略。发布备份目录和同机压缩归档独立于该自动轮换，仍占用系统盘。
 
+## 2026-12-02 VPS 冷数据迁移至 Google Drive
+
+本轮按用户授权迁移历史低频数据，PerpetualBot 范围排除。启动前可用约4.50 GiB。目录为 Google Drive 私有的 [VPS Cold Storage 2026-12-02](https://drive.google.com/drive/folders/1Duu5MioaWlRouEcMZ7KApkSTVI85ALJl)。独立 OAuth 客户端使用 `drive.file`，既有其他项目的传输配置不参与本轮。旧共享客户端 API 限流，专用客户端上传成功。批次通过云盘网页归入总目录，连接器读回了父目录和仅所有者访问的权限。
+
+回收以云端对象完整重读的 SHA-256 和源未变为条件。目录包同时校验所有成员的路径、权限、属主和内容，并记录来源和恢复目标。Fomo 历史日报共54份，压缩包 97,952,379 字节，SHA-256 为 `b79f3e6deec45d01d34c7c681b6b2adf05f6c9bef659f372d2cc45dfd6eed206`。恢复日报时先解包到隔离目录，校验文件清单，再复制所需日期文件。恢复 SQLite 时将归档的主库和 sidecar 作为同一恢复点，在隔离目录检查数据库，与现行运行库分开。旧 PA Host 全量恢复先执行项目的 `pa_agent.operations.backup --verify`。
+
+六个批次均完成。云端26个对象共3,988,894,160字节，含25份数据归档或历史备份和原备份索引。Fomo 包含54份日报和2份历史数据库备份。PA 包含3份已压缩 Host 全量、1份展开转归档的 Host 全量、4份旧发布 Host 恢复包、9份旧 Demo 备份、3份已收窗观察数据和1份登记基线。Polymarket 仅归档 `pre-v6-20260810/runtime` 的历史数据。逐项来源、恢复目标、字节数、云端对象 ID 和摘要见[恢复索引](https://drive.google.com/file/d/1bP1asL5A7OAaEg7Dl9oagSRHpJAjpijW/view?usp=drivesdk)，该索引上传后经过逐字节回读。VPS 的本地回执在 `/home/ubuntu/vps-cold-storage-20261202.99Ah6Lu6/migration-index-20261202.json`。
+
+最终可用12,857,249,792字节，约11.97 GiB，较迁移前增加7.47 GiB，`df`使用率79%。PA/VPA 复核保留运行数据、冻结分析的原始语义及当前交易控制。架构复核隔离旧备份、逐批重读、保留私有配置、最近2份 Host 和3份 Demo 本地恢复点。末次读回四个 PA 运行服务、Fomo 和 PerpetualBot 均为 active，PA 暂停第106代，Demo 禁入且空仓空单。本次通过完整对象和归档成员校验，实际灾备切换未执行。TRAC 正在写入的日志、Polymarket 部署挂载数据、工具环境和程序回滚包留本机。
+
 ## I12 `dab0e3e` 的空间清理、暂停安装与现场行情核验
 
 对照简化v1 I04、I10/I11/I12和V01，完整指南P0.2及P4.6–P4.8，以及审查报告A2、A6–A8、R17和S5。清理旧隔离测试产物后，另对四份唯一的历史Host恢复树逐文件核验并保留私有压缩归档，原63个测试证据文件摘要不变。空间清理净释放3838 MiB。新维护沿用完整备份恢复，在第94代暂停、禁入、空仓空单和所有在途队列清空后停写。Host与Demo两套备份各核对6482、940个成员，五个实际数据库独立恢复后逻辑一致，纳入前向观察库。保留原始备份、恢复清单和回滚归档后，回收本次独立恢复临时副本，可用4290 MiB。[空间清理回执](evidence/pa_vpa_v1_i12_vps_space_cleanup.json)
