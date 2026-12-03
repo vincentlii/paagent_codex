@@ -507,3 +507,40 @@ def test_spool_binds_and_forwards_pa_resume_identity(tmp_path: Path) -> None:
     assert worker.run.call_args.kwargs["resume_thread_id"] == "thread-pa-0001"
     assert worker.run.call_args.kwargs["parent_job_digest"] == stage1.name
     assert worker.run.call_args.kwargs["persist_session"] is False
+
+
+
+@pytest.mark.parametrize("from_environment", [False, True])
+def test_default_spool_claims_all_three_requests_on_first_poll(tmp_path, monkeypatch, from_environment):
+    from types import SimpleNamespace
+
+    class StopAfterFirstPoll(Exception):
+        pass
+
+    def stop(_seconds):
+        raise StopAfterFirstPoll
+
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    for name in ("xau", "btc", "eth"):
+        (inbox / f"{name}.json").write_text("{}", encoding="utf-8")
+    config = CodexSpoolConfig(tmp_path / "jobs", inbox, tmp_path / "results")
+    if from_environment:
+        monkeypatch.setenv("PA_AGENT_CODEX_STATE_DIR", str(tmp_path))
+        monkeypatch.delenv("PA_AGENT_CODEX_MAX_WORKERS", raising=False)
+        service = spool_module._service_from_environment()
+    else:
+        service = CodexSpoolService(spool=config, worker=MagicMock())
+    barrier = threading.Barrier(3, timeout=5)
+    completed = []
+
+    def execute(claimed):
+        barrier.wait()
+        completed.append(claimed.stem)
+
+    monkeypatch.setattr(service, "_execute", execute)
+    monkeypatch.setattr(service, "_publish_health", lambda: None)
+    monkeypatch.setattr(spool_module, "time", SimpleNamespace(monotonic=time.monotonic, time=time.time, sleep=stop))
+    with pytest.raises(StopAfterFirstPoll):
+        service.serve_forever()
+    assert set(completed) == {"xau", "btc", "eth"}

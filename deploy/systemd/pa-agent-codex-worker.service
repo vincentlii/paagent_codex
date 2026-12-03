@@ -16,8 +16,8 @@ ExecStart=/opt/miniconda3/envs/pa-agent/bin/pa-agent-codex-worker
 Restart=on-failure
 RestartSec=10s
 UMask=0007
-MemoryMax=1G
-CPUQuota=200%
+MemoryMax=2G
+CPUQuota=300%
 # Counts threads as well as processes: budget for three CLI/MCP stacks plus Worker.
 TasksMax=256
 LimitNOFILE=1024

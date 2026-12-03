@@ -209,6 +209,9 @@ class CodexSpoolClient:
             ) from exc
 
 
+DEFAULT_SPOOL_WORKERS = 3
+
+
 class CodexSpoolService:
     """Execute dispatches as the dedicated Codex Unix user."""
 
@@ -217,7 +220,7 @@ class CodexSpoolService:
         *,
         spool: CodexSpoolConfig,
         worker: CodexCliWorker,
-        max_workers: int = 2,
+        max_workers: int = DEFAULT_SPOOL_WORKERS,
         runtime_identity_provider: Callable[[], dict[str, Any]] | None = None,
         idle_maintenance: Callable[[], dict[str, Any]] | None = None,
     ) -> None:
@@ -665,7 +668,7 @@ def _service_from_environment() -> CodexSpoolService:
         spool=spool,
         worker=worker,
         idle_maintenance=lambda: worker.prune_idle_sessions(spool.inbox_root),
-        max_workers=int(os.environ.get("PA_AGENT_CODEX_MAX_WORKERS", "2")),
+        max_workers=int(os.environ.get("PA_AGENT_CODEX_MAX_WORKERS", str(DEFAULT_SPOOL_WORKERS))),
         runtime_identity_provider=lambda: codex_runtime_identity(
             model=model,
             reasoning_effort=effort,

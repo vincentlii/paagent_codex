@@ -4,7 +4,7 @@ title: Agent 接力板
 status: active
 owner_track: pa
 last_verified_at: 2026-12-03
-verified_commit: 4d0481a
+verified_commit: 6300c5d
 ---
 
 # Agent 接力板
@@ -19,11 +19,11 @@ PA 工作树 D:/new_paagent_pa，分支 pa/v1-forward-dev。起点 14d58a7，保
 
 ## 3. 最近阶段
 
-N0 的分支/工作树、Vault 和路径门禁验收完成。[路线与进度](02_ROADMAP_AND_PROGRESS.md)
+N1 的三档候选、idle 切换、市场取数与 Worker 槽位本地验收完成。[路线与进度](02_ROADMAP_AND_PROGRESS.md)
 
 ## 4. 下一步执行入口
 
-N1 从 operations/forward_candidate.py、monitoring/headless.py、agent_runtime/spool_worker.py 与部署样例开始。验收候选 1／2／3 及看板 idle 应用后两池容量、同资产 FIFO 和多资产隔离；运行 test_forward_candidate.py、test_multi_asset_scheduler.py、test_forward_runtime.py、test_codex_spool_worker.py、test_pa_vault_governance.py。
+N2 从 forward_report.py、forward_costs.py、forward_counterfactual.py、forward_unsubmitted.py 与既有报告测试开始。实现五层等待归因，复用 F3i 与冻结回放证据，跑 test_forward_wait_attribution.py、test_forward_report.py、看板和 Vault 回归。
 
 先读 [规则](01_RULES_AND_INVARIANTS.md) 和 [进度](02_ROADMAP_AND_PROGRESS.md)，再读当轮源码、测试和契约。
 

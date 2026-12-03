@@ -235,3 +235,50 @@ def test_restarted_host_closes_previously_active_but_disabled_scope(tmp_path):
                 clock.wall_ms,'disabled')
     finally:
         monitor.shutdown()
+
+
+
+def test_applied_three_asset_profile_starts_three_market_fetches_before_any_returns(tmp_path):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    from queue import Queue
+
+    from pa_agent.operations.analysis_profile import AnalysisProfile
+    from tests.unit.test_headless_monitor import _BinanceSource, _monitor, _settings
+
+    started = Queue()
+    release = threading.Event()
+
+    class BlockingSource(_BinanceSource):
+        def latest_snapshot(self, count):
+            started.put(self.symbol)
+            if not release.wait(10):
+                raise TimeoutError("market fixture was not released")
+            return super().latest_snapshot(count)
+
+    settings = _settings()
+    settings.monitoring.max_concurrency = settings.monitoring.max_data_concurrency = 1
+    settings.monitoring.assets = [settings.monitoring.assets[0].model_copy(update={
+        "source": "binance_usdm", "exchange": "BINANCE", "symbol": "XAUUSDT",
+    })]
+    monitor, _, _, _, _ = _monitor(tmp_path, settings=settings, source_factory=lambda _: BlockingSource())
+    try:
+        profile = AnalysisProfile(symbols=("XAUUSDT", "BTCUSDT", "ETHUSDT"), max_concurrency=3)
+        control = monitor._control_store.set_analysis_profile(profile, expected_generation=0, actor="test")
+        assert monitor._apply_control(control) == (False, None)
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            cycle = executor.submit(monitor.poll_once)
+            try:
+                assert {started.get(timeout=5) for _ in range(3)} == set(profile.symbols)
+            finally:
+                release.set()
+            assert cycle.result(timeout=10).accepted == 3
+        for next_limit in (2, 1):
+            profile = profile.model_copy(update={"max_concurrency": next_limit})
+            control = monitor._control_store.set_analysis_profile(
+                profile, expected_generation=control.generation, actor="test",
+            )
+            assert monitor._apply_control(control) == (False, None)
+            assert settings.monitoring.max_data_concurrency == next_limit
+    finally:
+        monitor.shutdown()
