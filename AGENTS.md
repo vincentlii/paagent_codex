@@ -1,19 +1,21 @@
-# AGENTS
+# 双项目开发约定
 
-- 回复与长期文档优先中文。工作前读 `.agents/skills/paagent-change-guardrails/SKILL.md`、`docs/knowledge/README.md`，按改动类型读 `docs/knowledge/task-entry-reference.md` 的适用专项契约及其源码、测试、ADR；索引不替代原始证据。
-- 当前PA/VPA以根 `实施指南简化.md` 的v1契约及 `docs/architecture/ADR-0029-integrated-forward-candidate.md` 为实施范围。旧 `docs/superpowers/plans/2026-11-06-pa-vpa-forward-release.md` 与C1–C6仅为旧候选证据。每阶段核对简化v1、完整指南与审查报告，逐问题记录实现、后置、三角色判断、验证和偏离，未归属后置的缺口必须本轮闭环。
-- Codex Backend、Dashboard、Runtime、Skills和部署先读 `docs/knowledge/codex-analysis-north-star.md`；改PA/VPA融合先读 `CONTEXT.md`、`docs/wyckoff_vpa_integration.md` 及相关ADR。长期不变量优先，历史状态不能覆盖新授权。
-- 独立Zeussy ICT先读 `ict_bot/AGENTS.md`、`ict_bot/IMPLEMENTATION_PLAN.md`、`ict_bot/DOCUMENTATION.md`，采用ICT专业＋软件工程审阅；它与PA+ICT辅助研究分属不同范围，不据一方状态否定或扩大另一方权限。用户已有ICT改动必须保留。
-- 程序拥有确定性事实、引用范围、Schema、订单数学和执行安全；LLM拥有背景、周期、Setup、位置、结构失效、信号与量价解释。Brooks Router唯一，`pa_provider_contracts.py`是唯一Draft v2物化器；normalizer不得补市场语义或价格。
-- 普通PA Stage1/2保持price-only；VPA独立解释Evidence，唯一交接为 `compile_pa_handoff(...)`。显式 `analysis_pipeline_v1:pa_vpa_joint` 是VPA前置联合Stage2；旧off/shadow/soft与研究Arbiter隔离，不互相替代或静默降级。
-- 新协议显式冻结入新任务/cohort；旧Frozen Job、intent、订单、hash、历史结果不迁移不重写。off不泄漏VPA；修复比较Draft对Draft，pointer权限和原数组身份不得扩大。
-- Codex只产生Draft；首次Prompt仅身份/角色/Evidence索引，其余经digest-bound只读MCP完整交付。保留全窗口、全部HTF、mandatory知识原文/案例/反证；不可为省token摘要或省略。跨快照独立会话，PA续接仅Host验证首稿且同快照；VPA/Joint/repair独立。
-- Runtime只读用户不得读生产DB/凭据、写源码或交易状态。availability fallback只可重跑完整Direct链；Schema/事实/权限/预算失败不触发回退。身份、来源与cutoff必须真实且因果，失败/缺失/未知不能计成功或零收益。
-- 结构SL由LLM判断，不以固定tick/ATR/比例替代或凑RR；TP2可空不影响TP1；原始p未经校准。佣金与执行价格只进入execution_disposition，消费者使用effective语义；未知费用不补零。
-- 新前向政策：市价SL/限价TP、净RR、stop-limit、真实tick与最坏价均按冻结政策执行；mixed-exit/trigger独立现场验收，不能复用旧证书。ACK/触发不等成交，partial先保护，unknown不补发，退出数量只归属本计划。
-- 维护先暂停并排空；SIGTERM只停止新入场，Worker持续持锁管理原计划直至新鲜完整对账且空仓空单。正常TTL/partial/禁入仍生效；不直接停服留下可成交无人管理的订单；新协议reader未排空前不可回退。
-- 实际成交、人工核验、闭盘OHLC反事实、研究账户及simulation version分开；柱内顺序不明、缺失、冲突保持unknown/ambiguous。历史已消费OHLC按ADR-0012审计隔离，不加容差、不改历史结果。
-- 多资产只排冻结Snapshot，同资产FIFO单飞、并发和队列有界、每任务独立client；任务绑定source/venue/symbol/timeframe/snapshot/cohort。Headless不导入Qt，可写状态仅PA_AGENT_HOME；prompt_dir依赖注入必须统一。
-- 发布依赖uv.lock；非琐碎改动保留原PA、off/shadow、研究、HTF、订单数学与records/audit必要回归。最终Windows/Linux not-live、静态与wheel资源验收按 `docs/quality/acceptance.md` 和 `config/quality_contract.toml`；测试通过不等于发布或收益改善。
-- 保留用户无关修改，不擅删活跃状态或有调用者代码；清理本次临时产物。完成前同步知识库、阶段核对和未验证边界，每个实现Phase独立提交，仅纳入本任务文件。
-- Qt线程保持强引用、协作取消、延迟销毁，业务信号不覆盖QThread.finished，禁止terminate运行线程。冻结分析暂停刷新；DeepSeek参数使用其原生语义。
+回复和长期文档优先使用中文。先确认当前 Git 分支及工作树，保留既有改动，按下表读取任务契约与涉及的源码、测试和 ADR。
+
+| 轨道 | 常驻工作树 | 修改入口与归属 |
+| --- | --- | --- |
+| `main` | `D:/new_paagent_codex_vnext` | 接收受控合并、标签和发布构建。PA 与 ICT 双轨非实盘验收通过后合入。 |
+| `pa/*`、`hotfix/pa-*` | `D:/new_paagent_pa` | PA/VPA、Runtime、Demo、部署。先读 `docs/vault/05_AGENT_HANDOFF.md` 和 `docs/vault/01_RULES_AND_INVARIANTS.md`，再查 [PA 知识库入口](docs/knowledge/README.md) 与权威来源。切换前的检出从知识库入口起步。 |
+| `ict/*` | `D:/new_paagent_ict` | 独立 Zeussy ICT。先读 `ict_bot/vault/05_AGENT_HANDOFF.md`。尚未建立时依次读 [ICT 开发约定](ict_bot/AGENTS.md)、[实施计划](ict_bot/IMPLEMENTATION_PLAN.md) 和 [文档规范](ict_bot/DOCUMENTATION.md)。 |
+| `shared/*` | 主工作树临时分支 | 根 `AGENTS.md`、`README.md`、`.gitignore`、`pyproject.toml`、`uv.lock` 与共享治理技能。双轨回归后合入，再同步 PA 和 ICT 工作树。 |
+
+- `pa/*` 保留 `ict_bot/**`、`pa_agent/ict_bot/**`、`tests/**/test_ict_*` 和共享依赖锁，保留 Dashboard 的 `/ict` 路由。独立 ICT 只改其对应路径，PA+ICT 辅助研究另按 PA 契约。
+- PA 先读 [变更护栏](.agents/skills/paagent-change-guardrails/SKILL.md) 与 [知识库入口](docs/knowledge/README.md)。PA/VPA 融合按 [领域上下文](CONTEXT.md)、[VPA 集成规范](docs/wyckoff_vpa_integration.md) 和 [集成候选 ADR](docs/architecture/ADR-0029-integrated-forward-candidate.md) 复核。
+- 程序拥有确定性事实、时间/来源、引用、Schema、订单数学及执行安全。交易背景、周期、Setup、位置、结构失效、信号与量价解释归 LLM。Brooks Router 唯一，`pa_provider_contracts.py` 是唯一 Draft v2 物化器。
+- 普通 PA 保持 price-only，VPA 只通过 `compile_pa_handoff(...)` 接收 PA。显式前置联合 Stage 2、旧 off/shadow/soft 和隔离研究各守原协议。修复比较 Draft 对 Draft，保留原数组身份与 pointer 权限。
+- Codex 只产 Draft。首次 Prompt 只交付身份、角色与 Evidence 索引，全部窗口、HTF、必读教材原文和案例由摘要绑定的只读 MCP 交付。跨快照使用独立会话，PA 仅在同快照且 Host 验证首稿后续接，VPA、Joint 与 repair 独立。
+- Runtime 用户只读授权证据。完整 Direct 回退仅处理 availability。新协议冻结到新任务/cohort，历史 Frozen Job、intent、订单、hash 与结果保留。失败、缺证、未知与柱内歧义分开报告。
+- 结构 SL 由 LLM 决定，TP2 可空，原始概率未校准。执行只读有效处置，未知费用保持未知。混合退出和 stop-limit 使用独立现场证据与冻结政策。ACK 与触发分别对账，partial 优先保护，unknown 保留原幂等身份。
+- 暂停新入场并排空后再维护。SIGTERM 后仍持锁管理原计划直至新鲜完整对账、空仓空单。新协议未排空时保留兼容 reader。
+- 多资产只排冻结 Snapshot，同资产 FIFO 单飞，全局有界，每任务独立 client。Headless 保持无 Qt，状态写入 `PA_AGENT_HOME`，`prompt_dir` 由依赖注入统一。
+- 每个实现阶段按 [质量验收](docs/quality/acceptance.md) 和 [机器阈值](config/quality_contract.toml) 完成 TDD、PA/VPA/架构三重自检、相关离线回归、知识进度和独立提交。发布用 `uv.lock`，核验 Windows/Linux 非实盘、关键静态与 wheel 资源。

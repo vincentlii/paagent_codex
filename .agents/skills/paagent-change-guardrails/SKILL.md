@@ -11,7 +11,7 @@ description: Use when modifying, debugging, optimizing, reviewing, validating, o
 
 ## Read First
 
-1. 阅读 `AGENTS.md`、`CONTEXT.md`、`docs/wyckoff_vpa_integration.md`。
+1. 读取 `AGENTS.md`，核对分支及工作树。PA 按 `docs/vault/05_AGENT_HANDOFF.md` → `docs/vault/01_RULES_AND_INVARIANTS.md` → `docs/vault/02_ROADMAP_AND_PROGRESS.md` 接手。旧检出从 `docs/knowledge/README.md` 进入。阅读 `CONTEXT.md`、`docs/wyckoff_vpa_integration.md` 与本任务对应的专项来源。
 2. 阅读与改动相关的 `docs/architecture/ADR-0001` 至 `ADR-0009`。
 3. 检查 branch、工作区和最新 record/log；不得覆盖不属于本任务的变更。
 4. Bug 修复使用 `superpowers:systematic-debugging`；实现使用 `superpowers:test-driven-development`；完成前使用 `superpowers:verification-before-completion`。
