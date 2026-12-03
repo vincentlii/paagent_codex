@@ -21,13 +21,21 @@ def read_tasks(db, *, limit):
     return tasks
 
 
-def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=None,
-                          expected_groups=None,dependency_windows=(),coverage_start_ms=None,truncated=False):
-    """Use only bound canonical records; legacy gross assumptions stay separate."""
+def read_official_counterfactual_outcomes(db):
     db.row_factory = sqlite3.Row
     found = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='counterfactual_outcomes'").fetchone()
-    by_run = {r['run_id']:dict(r) for r in db.execute('SELECT * FROM counterfactual_outcomes '
-        + ("WHERE arm='official'" if 'arm' in {r[1] for r in db.execute('PRAGMA table_info(counterfactual_outcomes)')} else ''))} if found else {}
+    if not found:
+        return {}
+    columns = {r[1] for r in db.execute('PRAGMA table_info(counterfactual_outcomes)')}
+    where = " WHERE arm='official'" if "arm" in columns else ""
+    return {row['run_id']: dict(row) for row in db.execute('SELECT * FROM counterfactual_outcomes' + where)}
+
+
+def counterfactual_groups(db, tasks, analyses, *, bootstrap_samples=1000,now_ms=None,
+                          expected_groups=None,dependency_windows=(),coverage_start_ms=None,truncated=False,
+                          outcomes_by_run=None):
+    """Use only bound canonical records; legacy gross assumptions stay separate."""
+    by_run = read_official_counterfactual_outcomes(db) if outcomes_by_run is None else outcomes_by_run
     groups = defaultdict(list)
     selections=defaultdict(list)
     unknown_source_scopes=set()

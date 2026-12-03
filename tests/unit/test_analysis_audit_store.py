@@ -129,7 +129,7 @@ def _record(
         stage2_response=None,
         stage2_decision={
             "decision": decision,
-            "terminal": {"outcome": "wait" if order_type == "no_trade" else "trade"},
+            "terminal": {"outcome": "wait" if order_type == "no_trade" else "trade", "node_id": "10.3"},
         },
         pa_baseline_stage2={"decision": {"order_type": "limit"}},
         joint_stage2={"decision": {"order_type": order_type}},
@@ -320,6 +320,7 @@ def test_audit_store_indexes_official_run_and_manual_outcome(tmp_path: Path) -> 
     review = json.loads(run["review_context_json"])
     assert review["pa_evidence"]["fact_refs"] == ["PA.WINDOW.K5", "PA.BAR.K1"]
     assert review["vpa_impact"]["decision_effect"] == "prefer_retest"
+    assert review["decision_review"]["terminal"] == {"node_id": "10.3"}
     assert json.loads(run["authority_violations_json"]) == []
     call = store.get_calls("run-audit-test")[0]
     assert call["cached_prompt_tokens"] == 25

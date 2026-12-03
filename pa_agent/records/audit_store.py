@@ -1181,6 +1181,8 @@ class AnalysisAuditStore:
                 "invalidation_condition",
             )
         }
+        if isinstance(terminal.get("node_id"), str):
+            decision_review["terminal"] = {"node_id": terminal["node_id"]}
         review_context = {
             "pa_evidence": pa_evidence,
             "entry_setup": stage1.get("entry_setup"),

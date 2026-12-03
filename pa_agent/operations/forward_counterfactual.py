@@ -79,7 +79,20 @@ def registered_counterfactual_groups(selections, analyses, outcomes, *, windows,
     return output,claimed
 
 
-def _project_outcome(analysis,outcome,asset,*,source_close_ms,completed_at_ms,now_ms,cost_outcome):
+def project_suppressed_outcome(analysis, outcome, asset, *, source_close_ms, now_ms, cost_outcome):
+    """Project pre-existing OHLC rows without changing the official no-order outcome."""
+    if outcome is None:
+        return dict(reason="counterfactual_result_missing")
+    row = _project_outcome(analysis, outcome, asset, source_close_ms=source_close_ms,
+                           completed_at_ms=None, now_ms=now_ms, cost_outcome=cost_outcome,
+                           include_suppressed=True)
+    if row.get("status") == "unsupported" and str(row.get("reason")).startswith(("unsupported", "invalid")):
+        row["reason"] = "unsupported_replay"
+    return row
+
+
+def _project_outcome(analysis,outcome,asset,*,source_close_ms,completed_at_ms,now_ms,cost_outcome,
+                     include_suppressed=False):
     order = analysis.get('order_type')
     if order in ('不下单','no_trade'):
         return dict(status='no_trade',net_r='0',fee_r='0',dependency_end_ms=source_close_ms,
@@ -108,7 +121,8 @@ def _project_outcome(analysis,outcome,asset,*,source_close_ms,completed_at_ms,no
         if not isinstance(candidate,dict):
             return dict(reason='invalid_frozen_counterfactual_context')
         qualification = accounting.get('qualification') or {}
-        if isinstance(qualification,dict) and (qualification.get('status'),qualification.get('effective_order_type'))==('suppressed','不下单'):
+        if (not include_suppressed and isinstance(qualification,dict)
+                and (qualification.get('status'),qualification.get('effective_order_type'))==('suppressed','不下单')):
             return dict(status='no_trade',net_r='0',fee_r='0',dependency_end_ms=source_close_ms,
                 outcome_known_at_ms=completed_at_ms,component_version='no_order_v1',reason='effective_execution_suppressed')
         if replay.get('protocol_version')!=version or replay.get('bar_duration_ms')!=HOUR:
@@ -135,6 +149,8 @@ def _project_outcome(analysis,outcome,asset,*,source_close_ms,completed_at_ms,no
                 and entry_status=='expired'):
             observed_expiry = through is not None and expires <= through+HOUR <= known
             if observed_expiry or status=='entry_expired_before_available' and expires<=available:
+                if include_suppressed:
+                    base['gross_r'] = '0'
                 return base|dict(status='entry_not_filled',net_r='0',fee_r='0',
                     dependency_end_ms=expires,reason=None)
             return base|dict(reason='entry_expiry_path_missing_or_not_known')
@@ -144,12 +160,19 @@ def _project_outcome(analysis,outcome,asset,*,source_close_ms,completed_at_ms,no
             if entry_ms<available or entry_ms+HOUR>expires:
                 return base|dict(status='ambiguous',reason='entry_bar_outside_complete_delivery_window')
             exit_ms = _bar_open_ms(outcome['exit_bar_ts'])+HOUR
+            if include_suppressed:
+                base.update(hypothetical_entry_filled=True, gross_r=outcome.get('realized_return_r'))
             return base|cost_outcome(accounting,outcome)|dict(status='closed',tp_first_label=label,tp_first_label_known_at_ms=label_known,
                 dependency_end_ms=dependency_end_ms(source_close_ms,'closed',expires=expires,exit_ms=exit_ms),
                 reason=None)
         if status.startswith(('invalid','unsupported')):
             return base|dict(status='unsupported',reason=status)
-        return base|dict(status='open' if entry_status=='filled' and status in ('pending_exit','horizon_reached')
-                        else 'ambiguous',reason=reason)
+        if entry_status == 'filled' and status in ('pending_exit','horizon_reached'):
+            entry_ms = _bar_open_ms(outcome.get('entry_bar_ts'))
+            if (include_suppressed and entry_ms is not None
+                    and available <= entry_ms and entry_ms + HOUR <= min(expires, known)):
+                base['hypothetical_entry_filled'] = True
+            return base|dict(status='open',reason=reason)
+        return base|dict(status='ambiguous',reason=reason)
     except (KeyError,TypeError,ValueError,ArithmeticError):
         return dict(reason='invalid_frozen_counterfactual_context')
