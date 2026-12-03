@@ -73,15 +73,37 @@ MAC*.txt
 .superpowers/
 **/.obsidian/workspace*.json
 **/.obsidian/plugins/
+**/.obsidian/community-plugins.json
 **/.obsidian/cache/
+**/.obsidian/*.cache
 !**/.obsidian/app.json
+!**/.obsidian/graph.json
 
-# ── ICT 本地媒体与研究产物（已跟踪的验收证据继续保留）────────────────────────
+# ── 本地运行状态库（统一落在仓外 PA_AGENT_HOME，禁止入库）────────────────────
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# ── ICT 本地媒体、大打包产物与旧迭代镜像（权威文档、archive/research 与活跃证据摘要显式纳管）──
 /ict_bot/ict_video/
 /ict_bot/knowledge_base/incoming_subtitles/
 /ict_bot/knowledge_base/work/
+/ict_bot/knowledge_base/samples/
 /ict_bot/knowledge_base/releases/*.zip
+/ict_bot/knowledge_base/releases/0.1.0-public-text/
+/ict_bot/knowledge_base/releases/0.1.0-public-text.zip.sha256
+/ict_bot/knowledge_base/releases/0.2.0-foundations-local/
+/ict_bot/knowledge_base/releases/0.2.0-foundations-local.zip.sha256
+/ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge/
+/ict_bot/knowledge_base/releases/0.3.0-ict-domain-knowledge.zip.sha256
+/ict_bot/knowledge_base/releases/0.4.0-three-layer-research/
+/ict_bot/knowledge_base/releases/0.4.0-three-layer-research.zip.sha256
+/ict_bot/knowledge_base/releases/0.6.0-curated-teaching-research/
+/ict_bot/knowledge_base/releases/0.6.0-curated-teaching-research.zip.sha256
 /ict_bot/work/
+/ict_bot/work/**/*.zip
+/ict_bot/work/*/*.raw.*
+/ict_bot/work/*/tmp*/
 
 # ── tools 目录下的本地诊断输出（保留 .py 脚本本身）──────────────────────────
 tools/_pending_order_report.txt
