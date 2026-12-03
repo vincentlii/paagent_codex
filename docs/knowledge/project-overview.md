@@ -19,6 +19,8 @@ PA Agent对同一份冻结行情快照进行Brooks Price Action分析。显式`p
 
 权威领域定义见 [CONTEXT.md](../../CONTEXT.md)。
 
+仓库另有[独立Zeussy ICT bot](../../ict_bot/README.md)，共用看板但保持单独策略、知识、任务和本地状态；其[架构](../../ict_bot/ARCHITECTURE.md)与[进度](../../ict_bot/IMPLEMENTATION_PLAN.md)分别维护。当前本地Paper准备完成，真实前向/性能/专业及Demo仍未验收；不扩大上述PA主链权限。
+
 ## 项目目标
 
 1. 对多资产、多周期行情生成可审计的 PA 分析、候选订单与风险建议。

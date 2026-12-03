@@ -15,6 +15,8 @@ verification_scope: local
 
 本页是组件与决策入口，不定义字段级契约。当前行为以所链接的源码、[CONTEXT.md](../../CONTEXT.md) 和 [ADR](../architecture/) 为准。
 
+独立Zeussy ICT的公共行情→冻结知识/事实→单ICT判断→唯一ICT物化/Paper资格→journal保护→同看板链路见[当前ICT架构](../../ict_bot/ARCHITECTURE.md)。它不经过Brooks Router或冒用PA/VPA身份；[当前进度](../../ict_bot/IMPLEMENTATION_PLAN.md)和[文档维护规则](../../ict_bot/DOCUMENTATION.md)另有唯一入口，本图以下PA/VPA结构保持自身范围。
+
 旧Qt桌面端于2026-10-21按用户授权本地退役，见[清理与恢复](../quality/desktop_retirement_20261021.md)。
 当前入口为Headless与网页Dashboard；下方旧Paper/研究图示的权限仍须对照后续ADR及当前状态。
 

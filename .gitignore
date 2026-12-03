@@ -71,6 +71,17 @@ MAC*.txt
 .cursor/
 .kiro/
 .superpowers/
+**/.obsidian/workspace*.json
+**/.obsidian/plugins/
+**/.obsidian/cache/
+!**/.obsidian/app.json
+
+# ── ICT 本地媒体与研究产物（已跟踪的验收证据继续保留）────────────────────────
+/ict_bot/ict_video/
+/ict_bot/knowledge_base/incoming_subtitles/
+/ict_bot/knowledge_base/work/
+/ict_bot/knowledge_base/releases/*.zip
+/ict_bot/work/
 
 # ── tools 目录下的本地诊断输出（保留 .py 脚本本身）──────────────────────────
 tools/_pending_order_report.txt

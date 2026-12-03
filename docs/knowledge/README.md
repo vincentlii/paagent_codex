@@ -34,6 +34,8 @@ PA/VPA当前实施与维护先读[简化方案v1](../../实施指南简化.md)�
 - [问题历史](problem-history.md)：跨样本根因、错误修法、正确原则和复发检查。
 - [运行与排障](operations-and-debugging.md)：GUI、Headless、Dashboard、Provider、数据和持久化排查。
 - [研究与评价](research-and-evaluation.md)：Shadow、Joint、A/A/B/B、Paper 和晋级标准。
+- [ICT 辅助可行性评估](../quality/pa_ict_auxiliary_feasibility_20261012.md)：PA+VPA / PA+ICT 的辅助研究提案，未实现、未授权发布。
+- [独立Zeussy ICT](../../ict_bot/README.md)：另行实施的独立本地Paper研究链；[当前架构](../../ict_bot/ARCHITECTURE.md)、[唯一进度](../../ict_bot/IMPLEMENTATION_PLAN.md)、[文档维护](../../ict_bot/DOCUMENTATION.md)。不将本地工程当真实前向或Demo。
 - [当前状态](current-status.md)：当前能力、证据范围、风险和下一步。
 - [Codex Analysis North Star](codex-analysis-north-star.md)：Codex/Direct Backend、Frozen Evidence、角色 authority、Analysis Profile 与评价口径的长期约束。
 - [术语索引](glossary.md)：项目术语的别名、缩写和权威定义入口。

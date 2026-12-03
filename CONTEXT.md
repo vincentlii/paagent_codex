@@ -2,6 +2,13 @@
 
 本地集成前向候选（2026-11-06，未发布）见[ADR-0029](docs/architecture/ADR-0029-integrated-forward-candidate.md)及[阶段核对基线](docs/superpowers/plans/2026-11-06-pa-vpa-forward-release.md)。Fast关闭；新政策采用混合退出、净RR和stop-limit，历史任务原样处理。以下带日期发布记录仍仅证明其对应旧版本。
 
+独立Zeussy ICT模块见[当前架构](ict_bot/ARCHITECTURE.md)、[唯一进度](ict_bot/IMPLEMENTATION_PLAN.md)与[文档维护规则](ict_bot/DOCUMENTATION.md)。其单ICT角色、状态与本地Paper契约独立，运行无图；本地工程准备不等真实前向、性能/专业验收或交易所Demo。PA+ICT辅助旧提案仍是另一研究范围，本文PA/VPA authority不变。
+
+VPS备份保留、外盘归档或历史恢复前读[备份外盘归档规则](docs/quality/backup_archive_20261029.md)：
+仅历史备份区可迁移，生产Frozen/records/DB及恢复状态不动。外盘完整校验后才可删源；
+已核验迁移20.4万原文件后删除38旧目录、释放约14.88 GB；VPS Host保留3份的drop-in生效，
+旧恢复点需用外盘校验及恢复脚本重建。生产数据不迁出，最终恢复/保留边界见该文。
+
 分析最新发布后的低频、未成交或反复等待前读[43小时只读归因](docs/quality/post_release_low_trade_audit_20261028.md)：
 129个品种小时仅108个有完整结果，成功记录含同小时修订/seasonality更新/配置变更，不能重复计机会；
 128wait/1limit且0suppressed。唯一BTC限价正常到期未触价，Demo/实盘路径必须分开。确认要求
