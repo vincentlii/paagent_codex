@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+      "sha256": "d9f8a19699059075d7369c65fd8eb842b64eb045e2f99275575b03367f324437",
+      "downloaded_at_utc": "2026-11-27T06:31:46.253096+00:00"
+    },
+    {
+      "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/specification-index.md",
+      "sha256": "b58e63c9e8a026d899e7ede43df766e0aa5dbed7c2471b2a0940f52c3434e527",
+      "downloaded_at_utc": "2026-11-27T06:31:46.479433+00:00"
+    }
+  ],
+  "observed_futures_holiday_entries": 13,
+  "all_2026_entries_match_frozen_code": true,
+  "observed_2027_futures_trading_schedule": false,
+  "markets": {
+    "xyz:XYZ100": {
+      "weekly_open_et": "Sunday 18:00",
+      "weekly_close_et": "Friday 17:00",
+      "maintenance_et": "Monday–Thursday 17:00–18:00",
+      "holiday_class": "futures"
+    },
+    "xyz:SP500": {
+      "weekly_open_et": "Sunday 18:00",
+      "weekly_close_et": "Friday 17:00",
+      "maintenance_et": "Monday–Thursday 17:00–18:00",
+      "holiday_class": "futures"
+    }
+  },
+  "2026-11-27_ny": {
+    "early_close": "13:15",
+    "calendar_opening": "08:45",
+    "calendar_flatten_deadline": "13:05"
+  }
+}

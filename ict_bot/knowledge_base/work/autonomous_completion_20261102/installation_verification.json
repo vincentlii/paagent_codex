@@ -1,0 +1,12 @@
+{
+  "scope": "isolated_current_worktree_wheel_extraction_import_not_deployment",
+  "wheel_sha256": "3c32bec365679d410cce8e879603606bd00b5fe9b2bc43b6406e8c31b24544cf",
+  "ict_modules_byte_identical": 36,
+  "installed_application_manifest": "28cfb3ced2a6e15affdea80a62d0c33951df41293c2eae3337bd906168ead229",
+  "runtime_sha256": "f15569b86f33e67e34d00a2fd369cc6e7c74da06d338be472ac773a381ade2bf",
+  "installed_ak_read": true,
+  "qt_imported": false,
+  "model_calls": 0,
+  "exchange_orders": 0,
+  "build_temp_policy": "workspace_owned_scratch_after_default_temp_permission_error"
+}

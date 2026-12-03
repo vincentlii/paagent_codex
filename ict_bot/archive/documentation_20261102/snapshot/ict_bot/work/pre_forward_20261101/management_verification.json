@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-01",
+  "scope": "step7_low_frequency_management_engineering",
+  "checks": {
+    "main_passed": 102,
+    "main_seconds": 55.86,
+    "final_publish_related_passed": 5,
+    "final_publish_seconds": 3.44,
+    "ruff": "passed",
+    "javascript_syntax": "node --check passed",
+    "git_diff_check": "passed"
+  },
+  "runtime_sha256": "82305599bcfbe0468171728f2620474af5e1c5559ff94417aeda2896470123a0",
+  "files": {
+    "pa_agent/ict_bot/managed_wake.py": "bf3bf457babec254177efe5a3071f39e7f7a257dfc2983b49caf9980b53bf1b1",
+    "pa_agent/ict_bot/wake.py": "9d7a72bfe6c964d48825707ad238dde6900cdb4c1e7a8f015b57656228eed59a",
+    "pa_agent/ict_bot/service.py": "4e906a6b8771bbcd302b040d160785cd041070146e638fe994133df658b8cd6a",
+    "pa_agent/ict_bot/study.py": "5ad4b6a113d23518c6f74c081225bc0961c08cd588a71e659b90ab97798012c0",
+    "pa_agent/ict_bot/curated_session.py": "36253cbc211999701bb46c4c4e9a1ba83421399671d150eba1aed8880ca63c87",
+    "pa_agent/ict_bot/curated_decision.py": "ae45b8cf2c2e04e9cc2a8b06326d9ab38a26efbb7aa4216dcc1eb4b690af287b",
+    "pa_agent/ict_bot/presentation.py": "35c528c46b04d7f061233c73ca9b38c7fda402824a6a60d32e36bb17ce4f87a9",
+    "pa_agent/ict_bot/page.py": "8f6abab1e750fce2859b245bb4f7de120a0bcf2526b012a018dbd6e13274ff70",
+    "tests/unit/test_ict_managed_wake.py": "8be8f6d870a22459b0dfa02e4c6de33db9f7ac5f202577459efcb398d1cf4538",
+    "tests/unit/test_ict_managed_host.py": "d59ea15987d2143216960e7c6cb3114068aaf6144167922640605970ce1ea23e"
+  },
+  "review": "MANAGEMENT_REVIEW.md",
+  "paid_calls": 0,
+  "orders": 0,
+  "deployment": false,
+  "runtime_ready": false,
+  "not_verified": [
+    "actual model reasoning",
+    "actual frequency",
+    "latency/token/cost",
+    "market sufficiency",
+    "forward readiness"
+  ]
+}

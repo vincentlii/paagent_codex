@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-01",
+  "scope": "pre_forward_steps_1_2_only",
+  "support_sha256": "273486d6c9b57afeefddbc98489565e0ae9c374b4e7e3630bbb6b32d87c05e98",
+  "source_sha256": {
+    "pa_agent/ict_bot/support.py": "32a59293ddfbf1202268d1ab2eef0f30559bea45423196ae1a0f24d4fd5e84d6",
+    "ict_bot/application/build_support.py": "c02da2c15e20c71cd613366c88a1f1d8fde24930fcf90dc3e1715c282cbc7073",
+    "ict_bot/application/support_scope.json": "273486d6c9b57afeefddbc98489565e0ae9c374b4e7e3630bbb6b32d87c05e98",
+    "tests/unit/test_ict_support_scope.py": "cf0b9be9335434bd1daae27a5da37709d92b48df041ad6868b8222a465b6e82e"
+  },
+  "runtime_digest": "868554f4a59e2bac9df3cfe77896b3ebd6b3c3cb1b9976e4571337e090014943",
+  "focused_checks": {
+    "passed": 20,
+    "seconds": 1.03,
+    "files": [
+      "tests/unit/test_ict_support_scope.py",
+      "tests/unit/test_ict_model_catalog.py"
+    ]
+  },
+  "runtime_binding": false,
+  "model_called": false,
+  "exchange_execution": false,
+  "overall_plan_complete": false
+}

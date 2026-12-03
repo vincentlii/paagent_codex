@@ -20,8 +20,8 @@
 ## 阅读入口
 
 - [统一条件UK正文](releases/0.6.1-curated-teaching-research/UNIFIED_CONDITIONS.md)、[场景与管理组合](releases/0.6.1-curated-teaching-research/SCENARIO_USE.md)、[未决用途](releases/0.6.1-curated-teaching-research/UNRESOLVED_USE.md)。
-- [0.6.1文字/结构化ZIP](releases/0.6.1-curated-teaching-research.zip)及[SHA](releases/0.6.1-curated-teaching-research.zip.sha256)；图像/字幕来源审计仍需父版，不复制视频。
-- [0.5完整父版ZIP](releases/0.5.0-experience-and-claim-boundaries.zip)、[SHA](releases/0.5.0-experience-and-claim-boundaries.zip.sha256)、[经验原文](releases/0.5.0-experience-and-claim-boundaries/experience/EXPERIENCES.md)、[主张边界](releases/0.5.0-experience-and-claim-boundaries/ambiguity/CLAIM_BOUNDARIES.md)。
+- [0.6.1文字/结构化目录](releases/0.6.1-curated-teaching-research/README.md)（本地打包产物 `releases/0.6.1-curated-teaching-research.zip` 由 `.gitignore` 排除）及[SHA](releases/0.6.1-curated-teaching-research.zip.sha256)；图像/字幕来源审计仍需父版，不复制视频。
+- [0.5完整父版目录](releases/0.5.0-experience-and-claim-boundaries/README.md)（本地打包产物 `releases/0.5.0-experience-and-claim-boundaries.zip` 由 `.gitignore` 排除）、[SHA](releases/0.5.0-experience-and-claim-boundaries.zip.sha256)、[经验原文](releases/0.5.0-experience-and-claim-boundaries/experience/EXPERIENCES.md)、[主张边界](releases/0.5.0-experience-and-claim-boundaries/ambiguity/CLAIM_BOUNDARIES.md)。
 - [当前支持范围](../application/SUPPORT_SCOPE.md)、[自动生成案例用途](../application/generated/CASE_COVERAGE.md)及[应用契约](../application/README.md)。导航不替代完整来源。
 
 ## 读取与增补
@@ -38,7 +38,7 @@
 
 后续不再依赖用户供料，项目自主寻找公开证据；[自主补全评估](../research/autonomous_knowledge_completion_20261102.md)区分作者补证、概念综合及仍不可恢复的历史细节，具体工序以制作规范为准。
 
-本轮已将该路线落实为0.7应用版。机器人可按需读完整AK及必要AK依赖；原材料用于离线追溯，不要求每次回看。62项均有可用机制、依赖条件、禁止推断及对应AK，原62来源状态仍保留；5例由独立条件例说明机制，原缺证案例不升级。机器正文见[knowledge.json](releases/0.7.0-applied-knowledge/knowledge.json)，可下载[应用版ZIP](releases/0.7.0-applied-knowledge.zip)及[SHA](releases/0.7.0-applied-knowledge.zip.sha256)；该补充包不包含基础来源或视频。过程和验证见[本轮完成记录](work/autonomous_completion_20261102/README.md)。
+本轮已将该路线落实为0.7应用版。机器人可按需读完整AK及必要AK依赖；原材料用于离线追溯，不要求每次回看。62项均有可用机制、依赖条件、禁止推断及对应AK，原62来源状态仍保留；5例由独立条件例说明机制，原缺证案例不升级。机器正文见[knowledge.json](releases/0.7.0-applied-knowledge/knowledge.json)与[应用版目录](releases/0.7.0-applied-knowledge/README.md)（本地打包产物 `releases/0.7.0-applied-knowledge.zip` 由 `.gitignore` 排除）及[SHA](releases/0.7.0-applied-knowledge.zip.sha256)；该补充包不包含基础来源或视频。过程和验证见[本轮完成记录](work/autonomous_completion_20261102/README.md)。
 
 ## 历史与证据
 

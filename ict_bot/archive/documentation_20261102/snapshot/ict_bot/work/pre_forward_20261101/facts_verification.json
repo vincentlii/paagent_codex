@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-01",
+  "scope": "N3_generic_exact_fact_interfaces_only",
+  "focused_checks": {
+    "passed": 25,
+    "seconds": 0.43
+  },
+  "files_sha256": {
+    "pa_agent/ict_bot/facts.py": "7dd28ffa16d8554906963fc10c5331fe51ecd8008902e6ffd4bda85d367f91ea",
+    "tests/unit/test_ict_exact_facts.py": "3636b71b0d96f27807e77a24b08457ad8a3d3b36f7af016d7ef9887aa57e5c92"
+  },
+  "runtime_digest": "b31cbfab34c4cfbbf6d02c1af0c6faed4d1def2203ed42ad2c6bda807e947911",
+  "new_tool_binding": false,
+  "fresh_market_input_sufficiency": false,
+  "model_called": false,
+  "exchange_execution": false
+}

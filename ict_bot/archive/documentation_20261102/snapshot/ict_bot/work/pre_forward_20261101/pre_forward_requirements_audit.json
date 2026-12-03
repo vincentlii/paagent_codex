@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-02",
+  "audit_scope": "pre-forward local-Paper requirements; engineering evidence is not professional or trading validation",
+  "runtime_sha256": "873fd935fe877ca0fdac534eeb0cb5db471774125bcd389ec5ff515c37af7bb0",
+  "identities_current_and_consistent": true,
+  "archived_history_raw_proofs_current": true,
+  "requirements": [
+    {
+      "requirement": "knowledge_support_and_source_scope",
+      "status": "implemented_with_explicit_source_limits",
+      "evidence": [
+        {
+          "path": "ict_bot/application/SUPPORT_SCOPE.md",
+          "sha256": "0eec666705fe57c703a30c8b99af6fd6bbe65d4cf9d562043bd32c46d842d56f"
+        },
+        {
+          "path": "ict_bot/knowledge_base/work/application_acceptance_20261031/README.md",
+          "sha256": "c244f3810cb8fa4a359bb3636b784d8ec02af5ad6ab44fa4d658f8c760a527ed"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/support_verification.json",
+          "sha256": "be717c77165c0f888c7626dd539eca62b5b29ed23be1633faaca4dfbea83888f"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "exact_no_chart_facts",
+      "status": "local_engineering_verified",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/facts.py",
+          "sha256": "7dd28ffa16d8554906963fc10c5331fe51ecd8008902e6ffd4bda85d367f91ea"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/facts_verification.json",
+          "sha256": "0b810916240d125d13215832e6f7f1a4d06c69d6e77b4100e120985272b39f7c"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "complete_transport_discovery_and_audit",
+      "status": "local_engineering_verified",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/curated_session.py",
+          "sha256": "d67e90f3589d9e0a6dd2ff2e6ba60dccfc3f7aa3d6d0486b0b928da294c707d1"
+        },
+        {
+          "path": "pa_agent/ict_bot/discovery.py",
+          "sha256": "291dd0349ec071ec26950d4e25ea644c8b5b8edcfce6c3359ee46fdfb2eac3fa"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/scoped_delivery_verification.json",
+          "sha256": "63309687291ac0c32d172d786a7ff6507f03ae93c1cf3388676fd73e1ce907ff"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "decision_handoff_and_recovery",
+      "status": "local_engineering_verified",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/curated_decision.py",
+          "sha256": "42b18118c20a17a0df57a23027a944af75e4b6970feceeed40006bab95cea4ef"
+        },
+        {
+          "path": "pa_agent/ict_bot/service.py",
+          "sha256": "06ab04e5c3aef08e344f3fd0249cd8b1909399d5ef92df06572789a38dff1e4b"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/decision_verification.json",
+          "sha256": "7a973d1b603f14e57257d690cbe41a7c2637c5d9609e4c3ce36df3d662a67e98"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "low_frequency_management",
+      "status": "local_engineering_verified_not_forward_frequency",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/managed_wake.py",
+          "sha256": "ace36a265182aee89fd34fd8589cfeef26e90a31b78fa71d4eafb9fb5409c9f6"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/management_verification.json",
+          "sha256": "ca617e5608dad0d3032ed9faa8a39369cb673317b4c4205a0bebc9c9fb5a9867"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "market_profile_and_local_paper",
+      "status": "local_engineering_verified_with_unknown_pairing_costs",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/market_context.py",
+          "sha256": "3dfd6e405c564fb80132ec43166a61bed5f33b419f81c99fd46dda5f31c69475"
+        },
+        {
+          "path": "pa_agent/ict_bot/paper.py",
+          "sha256": "3055604c3790c2ed0c5f958686cd28a58b048b6c108687f51c8361bb73b0e6a5"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/market_verification.json",
+          "sha256": "857105d05ea972db20d22cf8add878a73e30662d48934d15ed8d6d21b930e88e"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/paper_verification.json",
+          "sha256": "fb0eec227c1098f8c22365ab1f41edc7ae1f7811d6b3cb720d030bdb7bc0761d"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "budget_batch_and_readonly_preflight",
+      "status": "current_runtime_bound_local_verification",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/research_budget.py",
+          "sha256": "0e56ebbdc8e351faabe062b015e2b6dfd2ea1b31a050a4d16d27883547fce195"
+        },
+        {
+          "path": "pa_agent/ict_bot/research_batch.py",
+          "sha256": "1520d75b3a804fc70f23b82da170725130b74ef605a7a0105596597354e8f56f"
+        },
+        {
+          "path": "pa_agent/ict_bot/preflight.py",
+          "sha256": "2f51b138532e47eccab00a03e4184e06bec4f6220517a7fcb346e3907b6b671d"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/budget_preflight_verification.json",
+          "sha256": "cfeea7b29dfa6bf6d8a563b93516fe8872bb9c57aa45bdf75a50450e8907aa09"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "metrics_capacity_and_install",
+      "status": "current_35_module_install_verified_capacity_limited",
+      "evidence": [
+        {
+          "path": "pa_agent/ict_bot/metrics.py",
+          "sha256": "f3a63b60d3166a26347ecf43752b5f5661949b2a23e1ffe0fc2d0a50cef1c4bf"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/journal_capacity_20261102.json",
+          "sha256": "9625cc443525631a9cf7b2260a0ac64fb4aff033525995c1f0aa7b0b2854ad9c"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/batch_final_install_verification.json",
+          "sha256": "f851a2556ff6d9442c7e4066dca31a69eec31429958fbb4f85af935359707542"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "documentation_and_plan",
+      "status": "current_scope_synchronized",
+      "evidence": [
+        {
+          "path": "ict_bot/IMPLEMENTATION_PLAN.md",
+          "sha256": "30f4194749946636d126de29d0ec61098c382e1274ef4d0e17287159aecaf8c9"
+        },
+        {
+          "path": "ict_bot/AGENTS.md",
+          "sha256": "90ceba53217b6c5a93ddb82fb53dee1daaecb46858d43538c1f858a87019e4c5"
+        },
+        {
+          "path": "pa_agent/ict_bot/AGENTS.md",
+          "sha256": "0c15060cef19bf90d88965721b81bf9f32ab846a3e19941ca533278e56a19471"
+        },
+        {
+          "path": "pa_agent/ict_bot/README.md",
+          "sha256": "5aa57dcf40e2d6a018d733b2d8c1b634f3e18d66ea3f17c31127d23c11baf225"
+        },
+        {
+          "path": "ict_bot/application/RESEARCH_BATCH_AND_PREFLIGHT.md",
+          "sha256": "82a320fd2d4b560f8223ba3ff91b630c88fcb9bae49eab21a393f35d14d0681f"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "cleanup",
+      "status": "completed_after_explicit_user_approval",
+      "evidence": [
+        {
+          "path": "ict_bot/work/pre_forward_20261101/budget_preflight_cleanup.json",
+          "sha256": "b7c7517829fe278a8889220efb7f5d9109ad6456c943ed00f6f7c0319c7c2ab1"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/restricted_cleanup_approval.json",
+          "sha256": "cd3b688d884797b3c2b5b557e56b0ea7fbb6db3ac34a271196db7ebc664a4767"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/restricted_cleanup_admin_result.json",
+          "sha256": "9223ba676033f942d38ad5d18cbda5ffbb8fed9851d41081e3b701989a35ba21"
+        }
+      ],
+      "required_for_current_pre_forward_stage": true
+    },
+    {
+      "requirement": "actual_forward_model_and_quality",
+      "status": "not_started_requires_fresh_input_and_explicit_batch_authorization",
+      "evidence": [
+        {
+          "path": "ict_bot/application/forward_batch_candidate.json",
+          "sha256": "8087c0e9e78007d0c6d6b7a1bb3917bc8fe420e979b221fff88e34b18886b977"
+        },
+        {
+          "path": "ict_bot/work/pre_forward_20261101/candidate_preflight_20261102.json",
+          "sha256": "6ae4c0bd47a2a06f6915580538beae7810f61de971f0fb154be6cbbe73e13f6d"
+        }
+      ],
+      "required_for_current_pre_forward_stage": false
+    },
+    {
+      "requirement": "exchange_demo",
+      "status": "unimplemented_separate_route_not_local_paper_prerequisite",
+      "evidence": [
+        {
+          "path": "ict_bot/IMPLEMENTATION_PLAN.md",
+          "sha256": "30f4194749946636d126de29d0ec61098c382e1274ef4d0e17287159aecaf8c9"
+        },
+        {
+          "path": "ict_bot/application/PAPER_ROUTE.md",
+          "sha256": "c75aeaf682f6f0066faee4e00065b4da197568352a67fa5fc3cdb1b8ce7a3355"
+        }
+      ],
+      "required_for_current_pre_forward_stage": false
+    }
+  ],
+  "restricted_directories": [],
+  "all_required_work_complete": true,
+  "blocking_action": null,
+  "real_models_or_orders_started": false,
+  "tests_rerun": false,
+  "new_temp_or_cache_created": false,
+  "completion_scope": "current local-Paper pre-forward engineering/preparation and explicitly authorized cleanup only",
+  "actual_forward_or_exchange_demo_complete": false,
+  "cleanup_result": "restricted_cleanup_admin_result.json"
+}

@@ -1,0 +1,43 @@
+{
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "runtime_sha256": "77fd78f2f7d9859b22ec72ba049a3bedf261e67f05af48dd324f2579b6673047",
+  "exact_ict_sources": 98,
+  "asset_files": 1021,
+  "asset_manifest_sha256": "771879a5917200dccb9db28cf55fd613b9d92b6678df166363d4d3d25a9f9278",
+  "codex_archive_sha256": "0d03a09fab9e6d44ae59b9030a02925f5c7d9c8a121dd6003c11217f87a48811",
+  "mcp_sdk_version": "2.1.1",
+  "actual_cli": {
+    "cli_version": "codex-cli 0.171.0-alpha.13.2",
+    "binary_sha256": "13f4960291147ba63dca2508920962f97dccf8710e11cb931125048b5436e9b2",
+    "runtime_sha256": "77fd78f2f7d9859b22ec72ba049a3bedf261e67f05af48dd324f2579b6673047",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "xhigh",
+    "empty_file_login_status": "not_logged_in",
+    "servers_before_isolation": [
+      "engineering_fixture"
+    ],
+    "servers_after_isolation": [
+      "ict_playbook"
+    ],
+    "cloud_model_calls": 0,
+    "account_queries": 0,
+    "orders": 0
+  },
+  "local_credential_checks": {
+    "regular_file_accepted": true,
+    "symlink_rejected": true,
+    "hardlink_rejected": true
+  },
+  "local_stdio": {
+    "tools": [
+      "get_context",
+      "list_facts",
+      "read_facts"
+    ],
+    "full_context_bytes": 56475,
+    "request_sha256": "2a3b938a584b1140dd042593ddc9c917ba2459cc2e68f70bb8152cb40b85f486",
+    "response_sha256": "1ee9e2061a120f77e94c3477bbc9d10aee2c95d193b6ab886d8e89ae293a4417",
+    "original_context_verified": true
+  }
+}

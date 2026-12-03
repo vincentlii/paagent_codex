@@ -1,24 +1,29 @@
 # ICT 文档职责与更新规则
 
-本页是独立ICT部分唯一文档维护规范，继承根AGENTS及项目维护规则。后续文档/架构/能力变更先读本页和[总计划](IMPLEMENTATION_PLAN.md)。本规范不授予模型、账户、发布或交易权限。
+本页是独立ICT部分唯一文档维护规范，继承根AGENTS及项目维护规则。`ict_bot/` 直接作为单一事实源 Obsidian Vault 根目录打开（团队共享配置位于 `.obsidian/app.json` 与 `.obsidian/graph.json`，强制使用标准 Markdown 相对链接并禁用非标准 Wikilinks）。所有人类维护者与 Agent 接手任务的首读入口为 [Vault 总入口](vault/00_HOME_MOC.md) 与 [Agent 交接协议板](vault/05_AGENT_HANDOFF.md)。后续文档/架构/能力变更先读本页和 [总计划](IMPLEMENTATION_PLAN.md)。本规范不授予模型、账户、发布或交易权限。
 
 ## 谁维护哪类内容
 
 | 文档 | 唯一职责 | 更新触发 |
 |---|---|---|
+| [00_HOME_MOC](vault/00_HOME_MOC.md) | Vault 总入口、当前生效版本指纹、双层目录与 3-Worktree 速查 | 顶层入口、活跃协议版本或子域边界变化时 |
+| [01_RULES_AND_INVARIANTS](vault/01_RULES_AND_INVARIANTS.md) | 核心红线、代码 vs LLM 边界、风控硬闸门与双项目对称分支规范 | 架构不变量、分支协作规则、安全边界或风控红线调整时 |
+| [02_ROADMAP_AND_PROGRESS](vault/02_ROADMAP_AND_PROGRESS.md) | 七维验收口径下的 Phase 0–6 实时里程碑看板、阻塞与审阅偏离登记 | 任一 Phase 状态推进、验收结果更新或新阻塞出现时（与 [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) 单一源联动） |
+| [03_OPERATOR_RUNBOOK](vault/03_OPERATOR_RUNBOOK.md) | 环境搭建、门禁套件、盘前预检、复盘、断点恢复与 `SIGTERM` 排空 SOP | CLI 参数、操作流程、恢复命令或部署方式变更时 |
+| [04_ISSUES_AND_FIX_LOG](vault/04_ISSUES_AND_FIX_LOG.md) | 审阅缺陷与实盘问题追踪修复台账（ID/定位/状态/Commit/回归路径） | 新发现缺陷、完成修复或补充回归测试时 |
+| [05_AGENT_HANDOFF](vault/05_AGENT_HANDOFF.md) | 跨 Agent / 团队冷启动交接协议板（工作树、分支、必读清单、禁止路径、起步命令，`<= 120` 行） | 每次 Phase 提交收口、暂停任务或切换负责 Agent 前必须更新 |
 | [README](README.md) | 导航、定位与权威入口 | 入口或文档归属改变；不复制待办表 |
-| [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) | 当前完成/未完成、顺序与前向目标 | 能力、证据范围、阻塞或下一步变化；是唯一当前进度表 |
+| [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) | P0–P2 工程底座细项证据、历史验收范围与兼容边界 | P0–P2 细项证据或前向授权范围变化；与 [02 实时进度看板](vault/02_ROADMAP_AND_PROGRESS.md) 分工联动 |
 | [ARCHITECTURE](ARCHITECTURE.md) | 当前组件、数据流、代码/LLM权限与长期取舍 | 架构或责任边界变化；不写任务流水 |
 | [KNOWLEDGE_PLAN](KNOWLEDGE_PLAN.md) | 来源取得、加工、补证、纠错和发行工序 | 来源/Schema/制作规则改变 |
 | [知识入口](knowledge_base/README.md) | 当前版本、覆盖、限制与读取入口 | 新发行或来源覆盖变化；版本状态不能冒充运行晋级 |
 | [应用入口](application/README.md) | 本次任务应读哪个契约 | 契约职责、生成目录或入口改变 |
+| [剧本契约](application/PLAYBOOK_P0.md) / [操作手册](application/PLAYBOOK_HANDBOOK.md) | XYZ100/SP500 主路线 P0–P2 活跃契约与操作手册 | 剧本引擎、DSL、调度、成本、复盘或执行契约变化 |
 | [支持范围](application/SUPPORT_SCOPE.md) | 知识用途、场景/管理支持和未支持边界 | 支持范围或固定元数据解释变化 |
-| [交付契约](application/CURATED_TRANSPORT.md) | 冻结、发现、完整读取、引用、复用和调查预算 | 交付协议、工具或引用权限改变 |
 | [事实契约](application/EXACT_FACTS.md) / [市场范围](application/MARKET_DATA_SCOPE.md) | 无图信息/事实接口，以及源市场/Profile/参照和成本边界 | 相应接口、数据来源或供给范围变化 |
-| [判断契约](application/CURATED_DECISION.md) / [Paper契约](application/PAPER_ROUTE.md) | 模型交接与唯一物化，以及本地执行资格/成交假设 | 输出、校验、状态或执行语义变化 |
-| [调度契约](application/MANAGED_SCHEDULING.md) | watch、重臂、生命周期与连续管理 | 唤醒、通知、期限或恢复策略改变 |
 | [批次与预检](application/RESEARCH_BATCH_AND_PREFLIGHT.md) | 额度、登记、唯一启动、停止与无写入预检 | 批次/历史额度/入场停止规则改变 |
 | [指标与准备](application/METRICS_AND_READINESS.md) | 指标定义和证据入口 | 测量口径或新的安装/容量证据；不重复详细批次规则 |
+| 退休旧 `curated` 契约（`status: legacy_readonly`）：[交付](application/CURATED_TRANSPORT.md) / [判断](application/CURATED_DECISION.md) / [Paper](application/PAPER_ROUTE.md) / [调度](application/MANAGED_SCHEDULING.md) | 已退休 OKX `curated` 路线历史协议、恢复与只读审计边界 | 退出日常高频维护，仅在旧恢复兼容变更时审慎修订 |
 | [运行说明](../pa_agent/ict_bot/README.md) | 实际命令、外部资产与恢复操作 | CLI或安装/操作方式变化 |
 
 AGENTS只写必须遵守的边界和上述入口，不复制完整教程、阶段日志或长期状态表。嵌套AGENTS按其局部源码/知识范围适用，不把旧工作集指令当当前运行策略。
@@ -52,4 +57,4 @@ AGENTS只写必须遵守的边界和上述入口，不复制完整教程、阶�
 .venv/Scripts/python.exe -B ict_bot/tools/check_documentation.py
 ```
 
-检查当前链接/退休路径、生成视图、归档和历史audit闭包。本次迁移另加--preservation核对全部受保护原件身份；后续有意升级运行/知识身份时单独建立对应验证，不回写旧迁移基线。仅生成器修改再跑相关文档/目录检查；纯文档不重跑交易模型、收益回测或无关全量测试。修改共享交易代码时按根AGENTS扩大验证。本次整理证据见[文档迁移档案](archive/README.md)。
+检查当前链接/退休路径、`ict_bot/vault/` 6 张核心枢纽卡 YAML Frontmatter、退休旧 `curated` 契约 `status: legacy_readonly` 标记、禁用非标准 Wikilinks、`.obsidian/app.json` 相对链接锁定、ICT 轨道路径隔离、生成视图、归档和历史 audit 闭包。主工作树另加 `--preservation` 核对全部 3,082 项受保护原件身份（干净独立 Worktree 可配合 `--originals-root <主工作树路径>` 复核仓外历史原件）；后续有意升级运行/知识身份时单独建立对应验证，不回写旧迁移基线。仅生成器修改再跑相关文档/目录检查；纯文档不重跑交易模型、收益回测或无关全量测试。修改共享交易代码时按根 AGENTS 扩大验证。本次整理证据见 [文档迁移档案](archive/README.md)。

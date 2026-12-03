@@ -1,3 +1,10 @@
+---
+doc_type: legacy_contract
+status: legacy_readonly
+owner_scope: ict
+updated: 2026-12-03
+---
+
 # 来源知识与应用补充的冻结和传输
 
 本页维护当前curated研究链的交付契约，合并旧交付设计与发现说明。具体进度统一见[总计划](../IMPLEMENTATION_PLAN.md)，旧方案/阶段验收见[归档索引](../archive/README.md)。

@@ -1,0 +1,22 @@
+{
+  "fixture": "two markets, 2000 original synthetic 1m bars each; 2026-11-05 15:50 New York",
+  "fixture_bars": 4000,
+  "fixture_snapshot": "926e2ef0c9823a68cf9e1c3ee34e0d556652da624a85fb06378440d68c3fe681",
+  "full_json_bytes": 1149594,
+  "full_json_tokens": 436788,
+  "compact_json_bytes": 62059,
+  "compact_json_tokens": 29196,
+  "compact_projection_ms": 10.0,
+  "candidate_count": 326,
+  "candidate_details_count": 326,
+  "teaching_units": 17,
+  "complete_teaching_tokens": 49721,
+  "request_input_tokens": 78935,
+  "complete_request_bytes": 280152,
+  "complete_request_json_tokens": 91078,
+  "tokenizer": "o200k_base; actual provider usage unknown",
+  "performance_scope": "single synthetic fixture; no real-day p95 or model-quality conclusion",
+  "quality_policy": "No hard 12000-token target. Preserve individual candidate histories, availability, volume, clock distinctions and complete mandatory knowledge.",
+  "provider_called": false,
+  "compact_source_sha256": "675becb95637c53e7e1ed8e13fe4c1193f558cb66460e15e20a7bf5b2fb4b88f"
+}

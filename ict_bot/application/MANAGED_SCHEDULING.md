@@ -1,3 +1,10 @@
+---
+doc_type: legacy_contract
+status: legacy_readonly
+owner_scope: ict
+updated: 2026-12-03
+---
+
 # 低频唤醒与连续管理
 
 2026-11-01。`ict_managed_wake_v1`是新curated Host显式冻结的工程策略；旧任务按原策略恢复，不迁移旧记录。没有每棒LLM基线、ICT形态评分或自动确认交易。

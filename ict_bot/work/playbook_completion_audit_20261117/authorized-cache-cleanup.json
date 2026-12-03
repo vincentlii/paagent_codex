@@ -1,0 +1,47 @@
+{
+  "administrator": true,
+  "results": [
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-public-capture-final",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    },
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-public-capture-verified",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    },
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-arrival-risk-final",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    },
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-fee-green",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    },
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-fence-green",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    },
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-late-green",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    },
+    {
+      "path": "D:\\new_paagent_codex_vnext\\.ict-risk-boundaries",
+      "existed": true,
+      "remaining": false,
+      "failure": null
+    }
+  ]
+}

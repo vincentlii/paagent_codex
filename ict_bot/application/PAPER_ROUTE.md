@@ -1,3 +1,10 @@
+---
+doc_type: legacy_contract
+status: legacy_readonly
+owner_scope: ict
+updated: 2026-12-03
+---
+
 # 首轮本地Paper执行路线
 
 2026-11-02。依据本轮既有“只读行情＋本地模拟、不下交易所Demo/实盘单”范围，前向前第9步选择`local_paper_v1`。交易所Demo是后续另一条路线，不能把本地OHLC触价、构造订单或代码通过冒充Demo成交；其N9账户/数量/费用/部分成交/保护对账适配仍未实现或启用。

@@ -1,6 +1,6 @@
 # 独立 Zeussy ICT bot 实施计划
 
-更新于 2026-12-01。本页是唯一当前进度表。规则由[架构](ARCHITECTURE.md)、[剧本契约](application/PLAYBOOK_P0.md)及各专项契约维护。旧日期报告只证明其绑定版本。
+更新于 2026-12-03。本页维护 P0–P2 工程底座细项与历史验收证据；Phase 0–6 优化演进的实时进度看板见 [02 路线图与进度看板](vault/02_ROADMAP_AND_PROGRESS.md)，跨 Agent 交接见 [05 Agent 交接协议板](vault/05_AGENT_HANDOFF.md)。规则由[架构](ARCHITECTURE.md)、[剧本契约](application/PLAYBOOK_P0.md)及各专项契约维护。旧日期报告只证明其绑定版本。
 
 ## 目标、范围与状态口径
 
@@ -61,7 +61,7 @@
 
 | 项目 | 当前状态 | 下一步及证明条件 |
 |---|---|---|
-| 本地独立安装与配置 | [当前安装包](work/playbook_reference_roll_20261201/install-bundle.zip)修正 CME 换月时的旧点位交互及其模型视图，包含首轮 Paper 跨日退出修复 | [Windows 隔离安装核对](work/playbook_reference_roll_20261201/README.md)绑定当前包摘要。Trade.xyz 最近成功读取的[官方时段](work/playbook_linux_venue_grid_20261127/calendar-source-recheck.json)核实了 2026 年。11 月 28 日重查页面返回 403，2027 年时段继续待核。[公开复查](work/playbook_handoff_20261129/public-market-recheck.json) |
+| 本地独立安装与配置 | 当前本地安装包（`work/playbook_reference_roll_20261201/install-bundle.zip`，仓外打包产物由 `.gitignore` 排除）修正 CME 换月时的旧点位交互及其模型视图，包含首轮 Paper 跨日退出修复 | [Windows 隔离安装核对](work/playbook_reference_roll_20261201/README.md)绑定当前包摘要。Trade.xyz 最近成功读取的[官方时段](work/playbook_linux_venue_grid_20261127/calendar-source-recheck.json)核实了 2026 年。11 月 28 日重查页面返回 403，2027 年时段继续待核。[公开复查](work/playbook_handoff_20261129/public-market-recheck.json) |
 | Linux安装 | 当前换月修复包在 Ubuntu 24.04.5／CPython 3.12.3 通过全新安装、锁定依赖检查、源码与资产核对及 Linux Codex CLI 隔离，与 Windows 安装身份一致。[当前 Ubuntu 回执](work/playbook_reference_roll_20261201/ubuntu/vm-result.json) · [安装探针](work/playbook_reference_roll_20261201/ubuntu/probe.json) | VPS 专用登录和持续运行随实际部署验收 |
 | 公共连续供给 | [纽约上午短测](work/playbook_morning_pair_20261127/README.md)在 Paper 入场窗口核对两个市场各 5 根分钟棒，收盘后 1.291 至 4.372 秒进入宿主，11:20 收盘后 2.937 秒双市场 5m 数据齐备且 15m 背景可读。[真实停机补采](work/playbook_public_restart_20261127/README.md)用原版本与资料路径为两市场各补 28 根并保留旧记录，当前版本可从同一公开归档另开会话 | 按用户要求长时间观察留到 VPS，继续核验上午持续覆盖、断线恢复及日历供给。短测使用公开行情，模型、账户和订单均未启用 |
 | 首轮 Paper 成本 | [已实采纽约上午三次](work/playbook_morning_cost_20261127/README.md)，两标的 Growth Mode 开启，XYZ100 价差 1–2 点。按公开费率复算 0.1R 闸门，其中 2 次资金费情景 Paper 需 42–53 点，P2 IOC 需 47–59 点 | 采样为提前收市日。盘前依核实的公开费率及经审核的滑点、资金费假设绑定政策。宿主在实际运行时采集当日报价并复核场所费率参数，在接纳模型答复时再次查价。真实账户费率与滑点另行核验。[首轮操作顺序](application/PLAYBOOK_P0.md#一次性首轮-paper) |

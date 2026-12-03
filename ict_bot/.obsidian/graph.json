@@ -1,0 +1,51 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:vault",
+      "color": {
+        "a": 1,
+        "rgb": 2588365
+      }
+    },
+    {
+      "query": "path:application/PLAYBOOK",
+      "color": {
+        "a": 1,
+        "rgb": 1081523
+      }
+    },
+    {
+      "query": "path:archive OR path:research OR path:work",
+      "color": {
+        "a": 1,
+        "rgb": 8421504
+      }
+    },
+    {
+      "query": "[\"status\":legacy_readonly]",
+      "color": {
+        "a": 1,
+        "rgb": 10526880
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 220,
+  "scale": 1,
+  "close": true
+}

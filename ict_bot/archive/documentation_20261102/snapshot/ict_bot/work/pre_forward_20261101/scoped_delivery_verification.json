@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-01",
+  "scope": "step5_delivery_engineering_not_model_or_cost_acceptance",
+  "result": "23 passed",
+  "tests": [
+    "test_ict_curated_session.py",
+    "test_ict_discovery.py",
+    "test_ict_claim_delivery.py"
+  ],
+  "runtime_sha256_after_format": "fa9e9439fed019f11bf271ee7cd06c82418c0210bd0bfea6c8593857cf52884f",
+  "files": {
+    "pa_agent/ict_bot/curated_session.py": "047abe92fdad435e66f77533f7c22911cd2a1f543586a66f0d2efc4cbf90ddcd",
+    "pa_agent/ict_bot/discovery.py": "291dd0349ec071ec26950d4e25ea644c8b5b8edcfce6c3359ee46fdfb2eac3fa",
+    "tests/unit/test_ict_curated_session.py": "82e038e7f9848d2801fcf9752937e48f4ca64fc86419accf8febc49ac6829bc7",
+    "tests/unit/test_ict_discovery.py": "01dfe1919a18defbaf7eb9d1a2af1c183774a69ba7520a14f7e52c4a837a4513"
+  },
+  "static": "ruff and git diff --check passed",
+  "independent_review": {
+    "role": "ICT and software engineering",
+    "finding": "request serialization occurred outside SDK boundary",
+    "resolution": "observed NaN regression RED; controlled fallback request-id digest; focused suite GREEN"
+  },
+  "environment": "restricted asyncio socketpair blocked; bounded stack trace located local event loop creation; interrupted both stuck checks, local checks completed with permitted loopback",
+  "not_verified": [
+    "actual model understanding",
+    "actual token cost and latency",
+    "runner integration",
+    "forward trading"
+  ],
+  "authority": {
+    "paid_calls": 0,
+    "exchange_orders": 0,
+    "deployment": false,
+    "runtime_ready": false
+  }
+}

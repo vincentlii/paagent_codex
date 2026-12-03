@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-02",
+  "scope": "constructed_single_plan_capacity_not_strategy_backtest",
+  "results": [
+    {
+      "bars": 1000,
+      "advance_batch_ms": 31.964,
+      "single_summary_ms": 24.962,
+      "notification_rebuild_ms": 12.842,
+      "notification_count": 1,
+      "journal_bytes": 323960
+    },
+    {
+      "bars": 10000,
+      "advance_batch_ms": 299.099,
+      "single_summary_ms": 249.854,
+      "notification_rebuild_ms": 154.303,
+      "notification_count": 1,
+      "journal_bytes": 3221960
+    }
+  ],
+  "pnl_or_strategy_evidence": false,
+  "model_calls": 0,
+  "orders": 0,
+  "limit": 100000,
+  "interpretation": "single local engineering observation; no persistent-state performance guarantee"
+}

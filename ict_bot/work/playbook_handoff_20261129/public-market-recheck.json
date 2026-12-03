@@ -1,0 +1,110 @@
+{
+  "checked_utc": "2026-11-28T17:50:19.263685+00:00",
+  "results": {
+    "holiday": {
+      "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+      "received_utc": "2026-11-28T17:50:18.353450+00:00",
+      "query": null,
+      "error": "HTTPError",
+      "http_status": 403
+    },
+    "specification": {
+      "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/specification-index.md",
+      "received_utc": "2026-11-28T17:50:18.127717+00:00",
+      "query": null,
+      "error": "HTTPError",
+      "http_status": 403
+    },
+    "testnet_meta": {
+      "url": "https://api.hyperliquid-testnet.xyz/info",
+      "effective_url": "https://api.hyperliquid-testnet.xyz/info",
+      "received_utc": "2026-11-28T17:50:18.485083+00:00",
+      "http_status": 200,
+      "sha256": "ad47fc5a2a31bb8cf6cca01a30e712ac7f381458d03b9228ee4b21964acd97c9",
+      "bytes": 15552,
+      "query": {
+        "type": "meta",
+        "dex": "xyz"
+      },
+      "markets": {
+        "xyz:XYZ100": {
+          "present": true,
+          "is_delisted": false,
+          "size_decimals": 4
+        },
+        "xyz:SP500": {
+          "present": true,
+          "is_delisted": true,
+          "size_decimals": 3
+        }
+      }
+    },
+    "xyz:XYZ100": {
+      "url": "https://api.hyperliquid-testnet.xyz/info",
+      "effective_url": "https://api.hyperliquid-testnet.xyz/info",
+      "received_utc": "2026-11-28T17:50:18.971645+00:00",
+      "http_status": 200,
+      "sha256": "95efe5c128aecedc200ff0d304d74b2a06a9b4e1cf464511ceef30d12967b636",
+      "bytes": 168,
+      "query": {
+        "type": "l2Book",
+        "coin": "xyz:XYZ100"
+      },
+      "book": {
+        "coin": "xyz:XYZ100",
+        "time": 1795888218178,
+        "levels": [
+          [
+            {
+              "px": "24095.0",
+              "sz": "0.0006",
+              "n": 1
+            },
+            {
+              "px": "22000.0",
+              "sz": "0.0005",
+              "n": 1
+            }
+          ],
+          [
+            {
+              "px": "33000.0",
+              "sz": "0.0004",
+              "n": 1
+            }
+          ]
+        ]
+      },
+      "bid_levels": 2,
+      "ask_levels": 1,
+      "best_bid": "24095.0",
+      "best_ask": "33000.0",
+      "spread_points": "8905.0"
+    },
+    "xyz:SP500": {
+      "url": "https://api.hyperliquid-testnet.xyz/info",
+      "effective_url": "https://api.hyperliquid-testnet.xyz/info",
+      "received_utc": "2026-11-28T17:50:18.373450+00:00",
+      "http_status": 200,
+      "sha256": "50ff4f24c6832e9918ab48bbc7ea494eb053465872b2ca99bf051265627806d5",
+      "bytes": 58,
+      "query": {
+        "type": "l2Book",
+        "coin": "xyz:SP500"
+      },
+      "book": {
+        "coin": "xyz:SP500",
+        "time": 1795888217608,
+        "levels": [
+          [],
+          []
+        ]
+      },
+      "bid_levels": 0,
+      "ask_levels": 0
+    }
+  },
+  "accounts_queried": 0,
+  "orders": 0,
+  "model_calls": 0
+}

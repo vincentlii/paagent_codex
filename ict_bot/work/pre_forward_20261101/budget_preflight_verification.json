@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-02",
+  "scope": "historical_budget_explicit_batch_readonly_preflight_local_paper_engineering",
+  "runtime_sha256": "873fd935fe877ca0fdac534eeb0cb5db471774125bcd389ec5ff515c37af7bb0",
+  "files": {
+    "research_budget.py": "0e56ebbdc8e351faabe062b015e2b6dfd2ea1b31a050a4d16d27883547fce195",
+    "research_batch.py": "1520d75b3a804fc70f23b82da170725130b74ef605a7a0105596597354e8f56f",
+    "preflight.py": "2f51b138532e47eccab00a03e4184e06bec4f6220517a7fcb346e3907b6b671d",
+    "managed_wake.py": "ace36a265182aee89fd34fd8589cfeef26e90a31b78fa71d4eafb9fb5409c9f6",
+    "runtime.py": "5b34d6f8014c559e3e28096a1cb03dd5d2b354fb8b249500b8457012078c01fe",
+    "service.py": "06ab04e5c3aef08e344f3fd0249cd8b1909399d5ef92df06572789a38dff1e4b",
+    "paper.py": "3055604c3790c2ed0c5f958686cd28a58b048b6c108687f51c8361bb73b0e6a5",
+    "presentation.py": "8da5f8e9576edacc23da8c554bd446dc2fd38bc98975a78a15013372cef989b3",
+    "page.py": "97203e5e3ccd195ba7eb75ae5cefa7ac5c2b064730494cbdb4a634af5c65f206",
+    "study.py": "8499ab71ac4c869edbe6d4bd222611ae3780533bae5e5e6f7b71f675b21026f8"
+  },
+  "historical_slots": 7,
+  "recorded_historical_model_calls": 6,
+  "historical_startup_failure_slots": 1,
+  "raw_history_proofs_verified_by_readonly_preflight": true,
+  "no_old_record_or_history_database_rewritten": true,
+  "checks": [
+    {
+      "scope": "preexisting budget and Host chain",
+      "passed": 22,
+      "seconds": 9.35
+    },
+    {
+      "scope": "initial history/batch/preflight",
+      "passed": 20,
+      "seconds": 6.62
+    },
+    {
+      "scope": "budget/preflight/managed Host/service/metrics/dashboard",
+      "passed": 47,
+      "seconds": 21.61
+    },
+    {
+      "scope": "final spawn deadline/runtime/metrics",
+      "passed": 29,
+      "seconds": 3.62
+    },
+    {
+      "scope": "management degradation projection",
+      "passed": 1,
+      "seconds": 0.63
+    },
+    {
+      "scope": "final frozen allocation and rejected receipt recovery",
+      "passed": 2,
+      "seconds": 7.89
+    }
+  ],
+  "check_counts_are_overlapping_not_independent_samples": true,
+  "ruff": "passed",
+  "python_ast_modules": 35,
+  "page_js_syntax": "passed",
+  "scoped_git_diff_check": "passed",
+  "review": {
+    "scope": "ICT and software perspective, one read-only subagent plus main implementation review",
+    "resolved": [
+      "legacy protocol real-call bypass",
+      "moved runs root/repeated original task starts",
+      "current DB batch/task admission and durable claim",
+      "unknown timing stop",
+      "rejected entry preserved after receipt-before-journal crash",
+      "batch stop/degraded management disclosure",
+      "command preparation can cross earliest job/reply/batch deadline"
+    ],
+    "final_review": "no remaining blocking engineering defect found within reviewed local-Paper scope; not professional or performance certification"
+  },
+  "candidate": "../../application/forward_batch_candidate.json",
+  "candidate_approved": false,
+  "candidate_preflight": "candidate_preflight_20261102.json",
+  "final_install": "batch_final_install_verification.json",
+  "cleanup": "budget_preflight_cleanup.json",
+  "remaining": [
+    "actual current input and explicitly authorized model batch at launch",
+    "forward professional, latency/token/frequency, management and simulation evaluation",
+    "exchange Demo is a separate unimplemented route"
+  ],
+  "real_model_calls_in_this_work": 0,
+  "account_reads": 0,
+  "exchange_orders": 0,
+  "deployment": false,
+  "commit": false,
+  "runtime_ready": false,
+  "cleanup_completed": true,
+  "cleanup_evidence": "restricted_cleanup_admin_result.json"
+}

@@ -1,0 +1,80 @@
+{
+  "checked_ny": "2026-11-30T11:59:56.257275-05:00",
+  "url": "https://api.hyperliquid-testnet.xyz/info",
+  "results": {
+    "meta": {
+      "query": {
+        "type": "meta",
+        "dex": "xyz"
+      },
+      "received_utc": "2026-11-30T16:59:55.469416+00:00",
+      "response_sha256": "ad47fc5a2a31bb8cf6cca01a30e712ac7f381458d03b9228ee4b21964acd97c9",
+      "markets": {
+        "xyz:XYZ100": {
+          "szDecimals": 4,
+          "name": "xyz:XYZ100",
+          "maxLeverage": 30,
+          "marginTableId": 30,
+          "growthMode": "enabled",
+          "lastFeeScaleChangeTime": "2025-11-23T17:21:40.390706535",
+          "deployerFeeScale": "1.0"
+        },
+        "xyz:SP500": {
+          "szDecimals": 3,
+          "name": "xyz:SP500",
+          "maxLeverage": 50,
+          "marginTableId": 50,
+          "onlyIsolated": true,
+          "isDelisted": true,
+          "marginMode": "strictIsolated",
+          "growthMode": "enabled",
+          "lastFeeScaleChangeTime": "2026-05-03T17:15:18.955769777",
+          "deployerFeeScale": "1.0"
+        }
+      }
+    },
+    "xyz:XYZ100": {
+      "query": {
+        "type": "l2Book",
+        "coin": "xyz:XYZ100"
+      },
+      "received_utc": "2026-11-30T16:59:56.234271+00:00",
+      "response_sha256": "1c9bd595e1d8b5465564fc670fed7966e1f477f687f1e56cb5fe55f6b1eba661",
+      "book_clock_ms": 1796057995766,
+      "levels": [
+        2,
+        2
+      ],
+      "bid": {
+        "px": "24095.0",
+        "sz": "0.0006",
+        "n": 1
+      },
+      "ask": {
+        "px": "28208.0",
+        "sz": "0.0045",
+        "n": 1
+      },
+      "spread_points": "4113.0"
+    },
+    "xyz:SP500": {
+      "query": {
+        "type": "l2Book",
+        "coin": "xyz:SP500"
+      },
+      "received_utc": "2026-11-30T16:59:55.166909+00:00",
+      "response_sha256": "e49a906976faa609eaa339b273a6c8d0693b4f085e7c892677de14b0daf547f0",
+      "book_clock_ms": 1796057994744,
+      "levels": [
+        0,
+        0
+      ],
+      "bid": null,
+      "ask": null,
+      "spread_points": null
+    }
+  },
+  "account_queries": 0,
+  "orders": 0,
+  "model_calls": 0
+}

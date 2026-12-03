@@ -1,6 +1,8 @@
 # ICT bot 开发与审阅指引
 
-后续非琐碎任务依次读取`IMPLEMENTATION_PLAN.md`、`DOCUMENTATION.md`和本次涉及的application契约，再读源码与原始证据。架构以`ARCHITECTURE.md`为当前入口，日期work报告只在本次取证需要时读取。旧日期记录仅证明原版本，不能覆盖当前状态。
+所有人类维护者与 Agent 接手独立 ICT 任务时，必须优先从 Obsidian 单一事实源枢纽 [Vault 总入口](vault/00_HOME_MOC.md) 与 [Agent 交接协议板](vault/05_AGENT_HANDOFF.md) 冷启动，再核对 [规则与双项目不变量](vault/01_RULES_AND_INVARIANTS.md)、[实时进度看板](vault/02_ROADMAP_AND_PROGRESS.md)、[运维手册](vault/03_OPERATOR_RUNBOOK.md) 与 [问题台账](vault/04_ISSUES_AND_FIX_LOG.md)。随后依次读取 [实施计划](IMPLEMENTATION_PLAN.md)、[文档维护规范](DOCUMENTATION.md) 和本次涉及的 `application/` 契约，再读源码与原始证据。架构以 [架构说明](ARCHITECTURE.md) 为当前入口，日期 work 报告只在本次取证需要时读取。旧日期记录仅证明原版本，不能覆盖当前状态。
+
+ICT 轨道开发固定在专属工作树 `D:/new_paagent_ict`（集成线 `ict/v0.8-dev` 与短分支 `ict/phase<N>-<slug>`），严禁触碰 PA/VPA 生产代码、`docs/`、`prompt_engineering/` 或共享依赖锁文件。
 
 ## 固定约定
 

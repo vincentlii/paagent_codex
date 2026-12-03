@@ -1,0 +1,48 @@
+{
+  "scope": "step8_market_data_and_unknown_cost_engineering",
+  "date": "2026-11-01",
+  "runtime_sha256": "05e3442d98bc4b2f23ea012d17532fd9017df8d27b5d581feda9dc0a782a275b",
+  "files": {
+    "pa_agent/ict_bot/market_context.py": "83aeb2bb0c3c3c7faa6ce9d97493b3150897a4a120c7cff54427903f38b94210",
+    "pa_agent/ict_bot/market.py": "6d324826c834e5788e17e0040cd2bbded1f25aa303bb5bb49cd4ca0c0262dca0",
+    "pa_agent/ict_bot/snapshot.py": "f897055780d50c97198bb8116259448fb2be55a85f11d63937a266dcb32e5dcf",
+    "pa_agent/ict_bot/study.py": "33b45bf9bb068a1a4a44488d85db184cdda41cc5967e5bdf56c93182fdbf3b2e",
+    "pa_agent/ict_bot/service.py": "43daac05541cd3d1462d6b3c0c844c999ffe4f38b3df32b4a67580b7c82eddab",
+    "pa_agent/ict_bot/curated_session.py": "330a5c67a68695c212beed881cd5592ccf0179c6d449e180d793b7549f97f71e",
+    "tests/unit/test_ict_market_context.py": "5bd5ca19e8332b0709a2460f69724839f48d4439db11a223e7e205b073546544",
+    "tests/unit/test_ict_curated_session.py": "4b7a18dbf1ecbbdb990c1f53ca89cb978f95736677745ca0eaa24c103fa23e0e",
+    "ict_bot/examples/forward_windows.json": "1696b810cd2e9a11be903a8ed70f07cb24e33e7f8ac134cdaa401291607d2998"
+  },
+  "validation": {
+    "final_direct_related_passed": 46,
+    "final_direct_seconds": 20.89,
+    "study_and_profile_followup_passed": 16,
+    "study_followup_seconds": 34.12,
+    "static": "ruff and git diff --check passed"
+  },
+  "intermediate_verification": {
+    "failure": "one duplicate-observation check saw different runtime_digest because source was edited between observations while suite was running",
+    "resolution": "no runtime code changes during final verification; affected study group rerun 16 passed; final delivery group 46 passed",
+    "not_a_model_failure": true
+  },
+  "public_evidence": [
+    "market_observation_20261101.json",
+    "structured_public_capture_20261101.json",
+    "market_capture_verification.json",
+    "market_observation_verification.json",
+    "market_delivery_final_integrity.json"
+  ],
+  "professional_review": "MARKET_SOURCE_REVIEW.md",
+  "source_gaps_unchanged": true,
+  "unknown": [
+    "account_commission",
+    "slippage",
+    "full_funding_cost",
+    "pair_transfer_applicability",
+    "actual_model_quality",
+    "actual_token_latency_cost"
+  ],
+  "paid_calls": 0,
+  "exchange_orders": 0,
+  "runtime_ready": false
+}

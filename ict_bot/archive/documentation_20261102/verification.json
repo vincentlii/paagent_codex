@@ -1,0 +1,82 @@
+{
+  "schema_version": "ict_documentation_migration_verification_v1",
+  "date": "2026-11-02",
+  "status": "passed",
+  "scope": "documentation and offline views only; not trading or forward validation",
+  "related_tests": {
+    "passed": 17,
+    "seconds": 0.94,
+    "scope": "documentation generator and source-bound catalogue"
+  },
+  "no_models_account_orders_deployment_or_commit": true,
+  "runtime_sha256": "873fd935fe877ca0fdac534eeb0cb5db471774125bcd389ec5ff515c37af7bb0",
+  "original_pre_forward_audit_unchanged": true,
+  "historical_proof_resolution": "snapshot with original repository-relative paths",
+  "retired_active_files": 9,
+  "generated_views": 3,
+  "temporary_directory_removed": true,
+  "current_progress_authority": "ict_bot/IMPLEMENTATION_PLAN.md",
+  "maintenance_authority": "ict_bot/DOCUMENTATION.md",
+  "documentation_check": {
+    "active_documents": 27,
+    "local_links_checked": 172,
+    "archived_files": 67,
+    "generated_views": 3,
+    "protected_originals_checked": 3082,
+    "errors": [],
+    "state_written": false
+  },
+  "runtime_identity_unchanged": true,
+  "independent_review": "ICT/software bounded review: no blocking issue found; historical meaning and scope preserved",
+  "root_byte_scope_review": {
+    "AGENTS.md": {
+      "removed_lines": 1,
+      "added_lines": 3,
+      "only_ict_scope": true
+    },
+    "CONTEXT.md": {
+      "removed_lines": 0,
+      "added_lines": 2,
+      "only_ict_scope": true
+    },
+    "docs/knowledge/README.md": {
+      "removed_lines": 1,
+      "added_lines": 2,
+      "only_ict_scope": true
+    },
+    "docs/knowledge/current-status.md": {
+      "removed_lines": 1,
+      "added_lines": 1,
+      "only_ict_scope": true
+    },
+    "docs/knowledge/project-overview.md": {
+      "removed_lines": 0,
+      "added_lines": 2,
+      "only_ict_scope": true
+    },
+    "docs/knowledge/architecture-map.md": {
+      "removed_lines": 0,
+      "added_lines": 2,
+      "only_ict_scope": true
+    }
+  },
+  "unchanged_catalogue_functions": [
+    "rows",
+    "sha",
+    "digest",
+    "span",
+    "case_span",
+    "make_catalog"
+  ],
+  "scoped_git_diff_check": "passed",
+  "cleanup": {
+    "owned_test_directory_remaining": false,
+    "no_model_or_build_cache_created_by_this_task": true
+  },
+  "full_bot_forward_or_demo_complete": false,
+  "current_source_sha256": {
+    "ict_bot/application/build_catalog.py": "6b89d3de68198db1174a5095165fffe20619355d0c4dbb4e47b17849da218aa0",
+    "ict_bot/tools/check_documentation.py": "89d61316925f62f9d7d1f81c45d3e7ead07625449266a3a043d3a010a9069c84",
+    "ict_bot/DOCUMENTATION.md": "a4ab4bf8e1582056a9e142edd82f7b3c914f9959659fbbc1b2d44d3e44bf4e71"
+  }
+}

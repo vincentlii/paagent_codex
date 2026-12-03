@@ -1,3 +1,10 @@
+---
+doc_type: legacy_contract
+status: legacy_readonly
+owner_scope: ict
+updated: 2026-12-03
+---
+
 # 当前知识到ICT决策的交接
 
 2026-11-01。对应前向前第6步的本地工程链。新版为显式`ict_decision_draft_v2`，旧Draft/任务不迁移；当前仍`runtime_ready=false`，没有交易所下单权限。

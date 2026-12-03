@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-01",
+  "scope": "step6_local_curated_v2_chain",
+  "tests": {
+    "passed": 78,
+    "files": [
+      "test_ict_curated_host.py",
+      "test_ict_curated_decision.py",
+      "test_ict_decision.py",
+      "test_ict_runtime.py",
+      "test_ict_service.py",
+      "test_ict_study.py",
+      "test_ict_curated_session.py"
+    ],
+    "live": false,
+    "real_model": false,
+    "historical_profit_backtest": false
+  },
+  "static": "ruff and git diff --check passed",
+  "runtime_sha256": "14861897369173d70742fb9b7bb637eee1ab16d5765ca97c01d51a9cb1b4a3d7",
+  "source_sha256": {
+    "pa_agent/ict_bot/curated_decision.py": "643703ccee9f2ffd4a7b0cb82e4153e5e4b0e73550aaf21aaa0ff24ff60e47bd",
+    "pa_agent/ict_bot/decision.py": "41711e995b6375bdf2186e53ef2a101be83ddf7ca3ecb3c16b989b143469d359",
+    "pa_agent/ict_bot/curated_session.py": "139ab968086b3381d717bc97da8d0e1baab7f2750dc78fbd41d5f4c10fe8d986",
+    "pa_agent/ict_bot/runtime.py": "78197166b0b2b2dbda0f0c42fc96d0562b9096e2809a60713026c8b231084e73",
+    "pa_agent/ict_bot/service.py": "96cbe22beb7a118c7ad1287020a814fdada1c394b89cf7293e2b81132ab8a07c",
+    "pa_agent/ict_bot/study.py": "82634be5061f8961eb4b17b76ee19445500f09766fe90b1b6bab152302432bc8",
+    "pa_agent/ict_bot/delivery.py": "a980f9cd0bc9e3a3a4c91fa616b309dfc4c3332b14a32ae895a91f2d6156148b",
+    "tests/unit/test_ict_curated_decision.py": "01a77ca25d323edb6a0e85268bb2ff8d8d5b4bbe36058bb61af0097073353158",
+    "tests/unit/test_ict_curated_host.py": "53b75dd0f17d44206604475f92b06959991dcadf49aaebd6bf904175a118b51c",
+    "tests/unit/test_ict_curated_session.py": "d7084e0184ea2f56d33167d741e89f5fecaf850ffb38726805da169b92461d88"
+  },
+  "review": "DECISION_REVIEW.md",
+  "not_verified": [
+    "actual model reasoning",
+    "actual latency/token/cost",
+    "deadline scheduling",
+    "continuous low-frequency management",
+    "market/fees",
+    "forward readiness"
+  ],
+  "paid_model_calls": 0,
+  "exchange_orders": 0,
+  "deployment": false,
+  "commit": false,
+  "runtime_ready": false
+}

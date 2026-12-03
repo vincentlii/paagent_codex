@@ -1,0 +1,66 @@
+{
+  "verified_at": 1793883847981,
+  "prior_source_and_causal_evidence": "verification.json",
+  "prior_evidence_sha256": "d6ff65a6e3540b6903908b47901e0080f0b1a221a6a5cfd5a78fbf0433ee7782",
+  "goal_complete": false,
+  "scope": "Economic source and Host/P2 integration, plus background-worker transient database failure recovery",
+  "changes_since_prior_evidence": [
+    "Completed failed background task is cleared before propagating its error. Known transient failures reschedule within one minute without refreshing old source observations.",
+    "New failure-recovery check plus original 46 checks pass. Test permits background work to finish before poll returns; no timing-dependent pending-state assumption."
+  ],
+  "checks": {
+    "full_focused_suite": {
+      "passed": 47,
+      "failed": 0,
+      "runtime_seconds": 5.06,
+      "command": "python -B -m pytest -o addopts= -q -p no:cacheprovider --basetemp .ict-economic-recovery tests/unit/test_ict_economic.py tests/unit/test_ict_scenarios.py tests/unit/test_ict_playbook_p0.py --tb=short"
+    },
+    "final_test_only_adjustment": "Recovered task may complete before poll returns; targeted worker recovery recheck passed. Implementation unchanged.",
+    "ruff": "passed"
+  },
+  "live_calendar_automatic_refresh_verified": false,
+  "BLS_limit": "Direct download HTTP 403 remains. Reviewed official-page captures retain original observation age; no original BLS HTML bytes claimed.",
+  "not_performed": [
+    "paid model call",
+    "venue order",
+    "CME historical strategy acceptance",
+    "continuous forward Paper",
+    "VPS deployment"
+  ],
+  "source_sha256": {
+    "pa_agent/ict_bot/playbook/account.py": "a4f4e89766ca4ec3df1ade0cb9628b0206c7b8b5c0fe7f3dbc562c016eb0f5db",
+    "pa_agent/ict_bot/playbook/baselines.py": "d9f06c6b03a741efdb1a7ed3e3f53f5f2986ff84e0bb8250e08cb082185d9190",
+    "pa_agent/ict_bot/playbook/calendar.py": "517eeda50550475eda16b27d6c42332bcb784df6e77397bb758b3bd9c9e15b80",
+    "pa_agent/ict_bot/playbook/cashbook.py": "3d87fec852beb4f87f4932910dd315f318ed7f6819564b096cfebbbce0a21173",
+    "pa_agent/ict_bot/playbook/compact.py": "675becb95637c53e7e1ed8e13fe4c1193f558cb66460e15e20a7bf5b2fb4b88f",
+    "pa_agent/ict_bot/playbook/cost.py": "a4f836ed6f5a6bcf568908b025a550d777c22b0cb22717c48054a630339717fa",
+    "pa_agent/ict_bot/playbook/diagnostics.py": "b6c046d48deb774864b9c2171dc46fac6f3ccf5aaa00369dd40bb7aa19137164",
+    "pa_agent/ict_bot/playbook/economic.py": "0184db5aa9ff5ab377e24ad55c94b3ccbd197b96b058b897d69f0710fab8df1f",
+    "pa_agent/ict_bot/playbook/execution.py": "8ce703c752f9f63f34d7b820eac885a66aa6a8cb249f3e1f9f526eda5eccceda",
+    "pa_agent/ict_bot/playbook/execution_host.py": "aee94d13bd5c46b56aca3564c676a3118d59e96bd7e5487a3ce199d4150da7f3",
+    "pa_agent/ict_bot/playbook/execution_service.py": "7056dc9a6b8c5e286524ecc14ebe99ba769f203d163c4bfbc0e0793c1257e429",
+    "pa_agent/ict_bot/playbook/host.py": "7c2a32a1237840dde98e9834de30435f4e6587d955b841da1cdefe155237b127",
+    "pa_agent/ict_bot/playbook/measurements.py": "4c63684c270ae42ecc1a837d1916f1652aef329d941da086354a9f9806851a69",
+    "pa_agent/ict_bot/playbook/model.py": "07430b41166da467c58735370716b511f65a1d92017a3d3fd0312a26deaf0b61",
+    "pa_agent/ict_bot/playbook/paper_risk.py": "5ad5b07191d294d61b76602b20f369f1ec1ba1b464aec05b1bc5adf8b65e814f",
+    "pa_agent/ict_bot/playbook/playbook_market.py": "cabee251fed1d42a8ab4ca5a8eeb817aea80fe5218ec8820154e67a739d8015f",
+    "pa_agent/ict_bot/playbook/playbook_paper.py": "8fb785ef561b7dbec4cf9e2ba584715070cabb4dcea7d0cd4c8acb03aca25055",
+    "pa_agent/ict_bot/playbook/replay_model.py": "72d5af59d3053bd389b2dbade8a5541c73f6a4fae0e98be57a3bd65a8e794f08",
+    "pa_agent/ict_bot/playbook/replay_source.py": "fd1f7df9a87aea86c23622539bcc5d32ac62f1d2cec917bf9610a1a7e78efb09",
+    "pa_agent/ict_bot/playbook/research.py": "8d643b2d414a54c45ca467715456881119e2f644cd307344ed29c398374e2000",
+    "pa_agent/ict_bot/playbook/research_calls.py": "a778af173ef741c6d6c27f1109784af76b90d6419d9e99a01abe37b21ce457f6",
+    "pa_agent/ict_bot/playbook/research_cli.py": "27bd4b870468bd028d7e8a09e187fc7a49be4c9f6ff3e14703001a01f1316da7",
+    "pa_agent/ict_bot/playbook/risk.py": "cbb6f3a9ff79bc6c98228ee313ad283de65cb1b75f2be914e143fdff7cd96939",
+    "pa_agent/ict_bot/playbook/runner.py": "5574ba57793488aba8d1cb6a903adeafb3c3049dd89eee7ca7148ad6a9543337",
+    "pa_agent/ict_bot/playbook/scenarios.py": "71b36887e65b2630769355ce8e0f1940fc5d7bedcf2dea9ac987e233e443e9dc",
+    "pa_agent/ict_bot/playbook/scenario_engine.py": "16c944dc17713f7f231a5f123dfd243edf3bae2aa06dd488548b2067fdba6e91",
+    "pa_agent/ict_bot/playbook/supervisor.py": "775d39cac172be0c7045871f028d138777d9e6e1a34802bb60264e9944418e0d",
+    "pa_agent/ict_bot/playbook/teaching.py": "dc4bd08ce955b6b467a24bcc15ed84da61b19cbc480ded0e5be470aec10951b2",
+    "pa_agent/ict_bot/playbook/venue.py": "47c934a6756eca9723420c7a2bad7b1bd1ce929b06bb8b6e9fa771d8098beff2",
+    "pa_agent/ict_bot/playbook/__init__.py": "5fad2e1f17695b14c7af570a3e59c17a2df355a144d17b31db4c2485853be034",
+    "pa_agent/ict_bot/playbook/__main__.py": "27a44ea730347f7f069599adbb3ed5ff82c80a733bae75d832d01248f2f2f8b9",
+    "tests/unit/test_ict_economic.py": "895e8aaf0ec155d176981d9cc2f6a7982f1d3a850c458bc330d4fcf90b744b6e",
+    "tests/unit/test_ict_scenarios.py": "06f931f19112513a48fc0aa9962bcff8dfbc150617b70b856a5fbf17cd8bde33",
+    "tests/unit/test_ict_playbook_p0.py": "c25b44aaec96b1d3c450e58238f1f680bed9f1cc68e7dc429757a628625632a4"
+  }
+}

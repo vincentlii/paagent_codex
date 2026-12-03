@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-02",
+  "wheel_sha256": "5e76de287f9510d9fa234f9101e98657db0467ab65fd8500ba11ac0a42a7c728",
+  "modules_byte_identical": 32,
+  "isolated_install_import": true,
+  "external_pinned_knowledge_loaded": "9cd7c01f315413b0071a03bd1ddc2e52064e4ddafd49c4e0f919bf4dbd5049db",
+  "new_freeze_and_manifest": true,
+  "wire_event_guard_verified": true,
+  "qt_imported": false,
+  "runtime_sha256": "80256bab2f3bfcff6900ccaff5a4806698fc23d921e3cdabe9d95cdd1dfec2db",
+  "real_model_called": false,
+  "exchange_orders": false
+}

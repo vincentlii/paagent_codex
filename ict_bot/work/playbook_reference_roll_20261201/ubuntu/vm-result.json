@@ -1,0 +1,9 @@
+{
+  "bundle_sha256": "2d4af1b000e8e81f875656daa6eb8b331adcc72da9777947eab3b5b616988655",
+  "vm_exit_code": 0,
+  "elapsed_seconds": 424.937,
+  "base_image_unchanged": true,
+  "normal_shutdown": true,
+  "guest_evidence_failure": null,
+  "accepted": true
+}

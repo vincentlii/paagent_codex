@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-02",
+  "scope": "step9_local_paper_only",
+  "route": "local_paper_v1",
+  "verification": {
+    "direct_related_passed": 42,
+    "seconds": 22.13,
+    "ruff": "passed",
+    "page_javascript_syntax": "passed",
+    "diff_check": "passed"
+  },
+  "runtime_sha256": "37889105aa64318081262cdf33653b738264720bc92e4ba1af73d9f46a6ea140",
+  "files": {
+    "pa_agent/ict_bot/paper.py": "120b87b7135852206d8c440642b14b186c5a36cc14df3c2a470583501c64ac87",
+    "pa_agent/ict_bot/curated_session.py": "d67e90f3589d9e0a6dd2ff2e6ba60dccfc3f7aa3d6d0486b0b928da294c707d1",
+    "pa_agent/ict_bot/curated_decision.py": "42b18118c20a17a0df57a23027a944af75e4b6970feceeed40006bab95cea4ef",
+    "pa_agent/ict_bot/managed_wake.py": "1a44882d9155e8ae32e947b4428193dca5558ef23d0ee1ab263d53cf3153e0cc",
+    "pa_agent/ict_bot/presentation.py": "c2bab0572b5b0848e6905ed73087ff27e2737228e3c74a796f964ab799b5bccd",
+    "pa_agent/ict_bot/page.py": "0176f95170c834b78661404b1c075dc93accb981374f06b6ad5b4d8e310a3889",
+    "tests/unit/test_ict_curated_decision.py": "349b09a179fe8ec1ab2b1af06e30dddbc9c3f3fe124ac6e5d8ec6355570f4958",
+    "tests/unit/test_ict_dashboard.py": "517578f9783885d35ef0c61a544c20adc8a64d676b7d94dfadfcbd320e3807d6"
+  },
+  "review_scope": "ICT and software engineering",
+  "money_sizing": "not_implemented_normalized_fraction_only",
+  "exchange_demo_adapter": "not_implemented_not_authorized_to_activate",
+  "actual_model_quality": "not_verified",
+  "paid_model_calls": 0,
+  "exchange_orders": 0,
+  "runtime_ready": false
+}

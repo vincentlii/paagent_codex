@@ -1,0 +1,41 @@
+{
+  "schema_version": "ict_readonly_preflight_v1",
+  "checked_at_ms": 1793597321136,
+  "configuration_valid": true,
+  "model_start_permitted": false,
+  "batch_id": "ict-local-paper-20261102-candidate01",
+  "batch_sha256": "e91e35c01280bfc4935ceee342d598f7d7814e84a73ecf96d08aebd6e472cd1a",
+  "execution_route": "local_paper_v1",
+  "budget": {
+    "inherited_task_slots": 7,
+    "current_state_tasks": 0,
+    "global_slots_remaining": 13,
+    "daily_slots_remaining": 20,
+    "batch_slots_remaining": 3,
+    "new_opportunity_slots_remaining": 1,
+    "management_slots_remaining": 3,
+    "history_sha256": "a34175d302ef380d7704e5e5cfe5ad45c54304aa52ee34e4726d9be23f1a541b",
+    "historical_slots_are_not_new_permission": true
+  },
+  "input": null,
+  "blockers": [
+    "approval_required",
+    "outside_batch_window",
+    "fresh_input_required"
+  ],
+  "warnings": [],
+  "limits": {
+    "source_body_gaps": 5,
+    "unresolved_claims": 62,
+    "pairing": "unverified",
+    "costs": "unknown_not_zero",
+    "supported_execution": "local_paper_only",
+    "evidence_budget_policy": "mandatory_page_and_sdk_receipts_plus_128_investigation_events_v1"
+  },
+  "state_written": false,
+  "tasks_reserved": 0,
+  "models_started": 0,
+  "exchange_execution_enabled": false,
+  "runtime_ready": false,
+  "note": "Readiness snapshot only; no model-call approval, credential check or authorization is created by this report."
+}

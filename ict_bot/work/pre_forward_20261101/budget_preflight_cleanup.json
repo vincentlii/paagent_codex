@@ -1,0 +1,166 @@
+[
+  {
+    "name": ".ict-test-batch-chain-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-batch-dashboard-final-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-batch-green-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-batch-preflight-chain-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-batch-red-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-budget-history-green-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-budget-history-red-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-curated-sdk-boundary-green-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-curated-sdk-boundary-red-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-market-context-chain-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-market-final-scope-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-market-profile-final-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-market-profile-red-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-paper-route-red-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-preflight-red-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-price-table-green-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-price-table-red-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-scoped-delivery-green-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-scoped-delivery-red-20261101",
+    "remaining": false,
+    "failure": null,
+    "prior_remaining": true,
+    "prior_failure": "UnauthorizedAccessException",
+    "resolution": "explicitly_user_approved_target_only_admin_cleanup",
+    "resolution_evidence": "restricted_cleanup_admin_result.json"
+  },
+  {
+    "name": ".ict-test-start-deadline-green-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-start-deadline-red-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-test-batch-final-context-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": ".ict-package-batch-final-20261102",
+    "remaining": false,
+    "failure": null
+  },
+  {
+    "name": "pa_agent/ict_bot/__pycache__",
+    "remaining": false,
+    "failure": null
+  }
+]

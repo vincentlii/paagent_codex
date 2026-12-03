@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-11-05T05:51:04.092906+00:00",
+  "scope": "2026 XYZ100/SP500 forward calendar source snapshot",
+  "year_basis": "month/day table assigned to current 2026, consistent with US holiday weekdays",
+  "sources": [
+    {
+      "file": "specification-index.md",
+      "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/specification-index.md",
+      "sha256": "b7b8cb6b7eda8a294f56252c559d58d0491a322d6f7a09ca17c4db9a0edc6be2"
+    },
+    {
+      "file": "holiday-closures.md",
+      "url": "https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md",
+      "sha256": "a258b50819c5db613f3a02994a91843aa6b199cfae75d28898edd8b6b5d856db"
+    },
+    {
+      "file": "us-equity-indices.md",
+      "url": "https://docs.trade.xyz/perpetuals/markets/equity-indices/us.md",
+      "sha256": "92ca0bdff551d2eea8a87f816b3a1cff49ecf8a35c243b7ef7ccff1c7a74253b"
+    }
+  ]
+}

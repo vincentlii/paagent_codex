@@ -1,5 +1,9 @@
-# Preserve byte identities for ICT knowledge, manifests, and replay fixtures.
+# Preserve byte identities for ICT knowledge, manifests, archives, and replay fixtures.
 /application/** -text
+/archive/** -text
+/work/** -text
+/research/** -text
 /knowledge_base/releases/** -text
-/knowledge_base/work/application_acceptance_20261031/** -text
+/knowledge_base/work/** -text
+/knowledge_base/samples/** -text
 /examples/** -text

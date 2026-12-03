@@ -1,0 +1,29 @@
+{
+  "action": "administrator ownership/ACL recovery then deletion of exactly 11 restricted ICT test directories",
+  "status": "explicitly_approved_executed_completed",
+  "reason": "explicit user approval required for target-only persistent ownership/ACL modifications",
+  "risk": "If later deletion fails, target directory ownership or ACL changes may remain. No project source, trading state or broader directory permissions are included.",
+  "proposal": "restricted_cleanup_proposal.ps1",
+  "pending_explicit_user_approval": false,
+  "prior_auto_review_status": "auto_review_rejected_not_executed",
+  "user_approval": "批准，仅限这11个目录",
+  "proposal_sha256": "ba00c037d29f4c88013fee86279b3bcdd67358d4ac45eedf22271c953cd00b86",
+  "target_directories": [
+    ".ict-test-curated-sdk-boundary-green-20261101",
+    ".ict-test-curated-sdk-boundary-red-20261101",
+    ".ict-test-market-context-chain-20261101",
+    ".ict-test-market-final-scope-20261101",
+    ".ict-test-market-profile-final-20261101",
+    ".ict-test-market-profile-red-20261101",
+    ".ict-test-paper-route-red-20261101",
+    ".ict-test-price-table-green-20261101",
+    ".ict-test-price-table-red-20261101",
+    ".ict-test-scoped-delivery-green-20261101",
+    ".ict-test-scoped-delivery-red-20261101"
+  ],
+  "administrator_result": "restricted_cleanup_admin_result.json",
+  "removed_directories": 11,
+  "remaining_directories": 0,
+  "executed_proposal_source": "# Reviewable proposal only. Do not execute until the user explicitly approves\n# target-only administrator ownership/ACL recovery and deletion of these 11 dirs.\nparam([Parameter(Mandatory=$true)][string]$WorkspaceRoot)\n$ErrorActionPreference = 'Stop'\nSet-StrictMode -Version Latest\n$root = (Resolve-Path -LiteralPath $WorkspaceRoot).Path\n$expectedScript = [IO.Path]::GetFullPath((Join-Path $root 'ict_bot/work/pre_forward_20261101/restricted_cleanup_proposal.ps1'))\nif ($expectedScript -ne $PSCommandPath -or -not (Test-Path -LiteralPath (Join-Path $root 'ict_bot/application/research_history.json'))) {\n    throw 'Unexpected cleanup workspace'\n}\n$principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())\nif (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {\n    throw 'Explicit user approval and Windows administrator authorization required'\n}\nif ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Use the existing PowerShell 7 for literal-path link-safe cleanup' }\n$names = @(\n    '.ict-test-curated-sdk-boundary-green-20261101',\n    '.ict-test-curated-sdk-boundary-red-20261101',\n    '.ict-test-market-context-chain-20261101',\n    '.ict-test-market-final-scope-20261101',\n    '.ict-test-market-profile-final-20261101',\n    '.ict-test-market-profile-red-20261101',\n    '.ict-test-paper-route-red-20261101',\n    '.ict-test-price-table-green-20261101',\n    '.ict-test-price-table-red-20261101',\n    '.ict-test-scoped-delivery-green-20261101',\n    '.ict-test-scoped-delivery-red-20261101'\n)\n$results = foreach ($name in $names) {\n    $target = [IO.Path]::GetFullPath((Join-Path $root $name))\n    if ((Split-Path -Parent $target) -ne $root -or -not $name.StartsWith('.ict-test-')) {\n        throw 'Unexpected cleanup target'\n    }\n    $failure = $null\n    try {\n        if (Test-Path -LiteralPath $target) {\n            $entry = Get-Item -LiteralPath $target -Force\n            if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {\n                throw 'Refuse reparse-point cleanup target'\n            }\n            $null = & takeown.exe /F $target /A /R /D Y /SKIPSL 2>&1\n            if ($LASTEXITCODE -ne 0) { throw 'Target-only ownership recovery failed' }\n            $null = & icacls.exe $target /reset /T /C /L 2>&1\n            if ($LASTEXITCODE -ne 0) { throw 'Target-only inherited ACL recovery failed' }\n            $null = & icacls.exe $target /grant '*S-1-5-32-544:(OI)(CI)F' /T /C /L 2>&1\n            if ($LASTEXITCODE -ne 0) { throw 'Target-only administrator access recovery failed' }\n            Remove-Item -LiteralPath $target -Recurse -Force\n        }\n    } catch { $failure = $_.Exception.Message }\n    [pscustomobject]@{name=$name;remaining=(Test-Path -LiteralPath $target);failure=$failure}\n}\n$report = Join-Path $root 'ict_bot/work/pre_forward_20261101/restricted_cleanup_admin_result.json'\n$results | ConvertTo-Json | Set-Content -LiteralPath $report -Encoding utf8\nif (@($results | Where-Object remaining).Count -gt 0) { exit 2 }\n",
+  "proposal_removed_after_success": true
+}
