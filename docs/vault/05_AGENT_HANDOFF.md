@@ -4,7 +4,7 @@ title: Agent 接力板
 status: active
 owner_track: pa
 last_verified_at: 2026-12-03
-verified_commit: d0918a7
+verified_commit: c6666b6
 ---
 
 # Agent 接力板
@@ -19,11 +19,11 @@ PA 工作树 D:/new_paagent_pa，分支 pa/v1-forward-dev。起点 14d58a7，保
 
 ## 3. 最近阶段
 
-N2 的五层归因、终态审计投影和被抑制候选闭盘诊断本地验收完成。[路线与进度](02_ROADMAP_AND_PROGRESS.md)
+N3 的 12 组合、市场 SL、限价 TP、BTC 部分成交和白名单编译离线验收完成。候选交付附全量回归、wheel 与摘要。[路线与进度](02_ROADMAP_AND_PROGRESS.md)
 
 ## 4. 下一步执行入口
 
-N3 读取 quality/evidence 下的现场回执，复用 DemoConfig 校验固定 12 组合并核对 BTC 部分成交。实现 compile_v01_capability_allowlist.py，跑相应单测、突破、独立保护和 Vault 回归。
+停在 N4 前。另行授权后按 [运维手册](03_OPERATOR_RUNBOOK.md) 预检、暂停排空、安装固定候选，验证 Ubuntu 三并发禁入自然窗口和 V03 三品种锚点。白名单用 python tools/compile_v01_capability_allowlist.py --verify-git-execution-unchanged-since 73d8bc7 复算，N5 才装入配置。
 
 先读 [规则](01_RULES_AND_INVARIANTS.md) 和 [进度](02_ROADMAP_AND_PROGRESS.md)，再读当轮源码、测试和契约。
 
