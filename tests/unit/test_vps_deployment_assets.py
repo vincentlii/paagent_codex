@@ -157,7 +157,9 @@ def test_vps_environment_keeps_codex_disabled_until_explicit_authentication() ->
     assert "PA_AGENT_CODEX_MODEL=" in environment
     assert "PA_AGENT_CODEX_BINARY=/usr/local/bin/codex" in environment
     assert "PA_AGENT_CODEX_STATE_DIR=/var/lib/pa-agent-codex" in environment
-    assert "PA_AGENT_CODEX_MAX_WORKERS=1" in environment
+    assert "PA_AGENT_CODEX_MAX_WORKERS=3" in environment
+    joint = (root / "deploy/systemd/pa-agent-codex-joint.env.example").read_text("utf-8")
+    assert "PA_AGENT_CODEX_MAX_WORKERS=3" in joint
 
 
 def test_vps_provider_environment_matches_the_default_dashboard_profile() -> None:
@@ -179,8 +181,8 @@ def test_codex_worker_has_bounded_task_capacity_for_three_analyses() -> None:
     )
     # Tasks include threads: three CLI/MCP stacks need room beyond one 64-task budget.
     assert 3 * 64 + 16 <= int(fields["TasksMax"]) <= 256
-    assert fields["MemoryMax"] == "1G"
-    assert fields["CPUQuota"] == "200%"
+    assert fields["MemoryMax"] == "2G"
+    assert fields["CPUQuota"] == "300%"
 
 
 def test_installer_rejects_active_services_before_mutating_the_release() -> None:

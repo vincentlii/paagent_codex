@@ -35,3 +35,34 @@ def test_candidate_can_preserve_existing_notional_and_ttl_without_writing_contro
     assert result['execution_settings_source'] == 'provided_control'
     assert result['demo_config_template']['entry_enabled'] is False
     assert list(tmp_path.iterdir()) == []
+
+
+
+def test_candidate_concurrency_preserves_single_asset_fifo_and_separates_cohorts():
+    from pa_agent.operations.analysis_profile import profile_fingerprint
+
+    profiles = []
+    for concurrency, pending in ((1, 3), (2, 4), (3, 6)):
+        value = candidate_definition(joint_stage2_effort="high", max_concurrency=concurrency)
+        monitoring = Settings.model_validate(value["settings"]).monitoring
+        profile = AnalysisProfile.model_validate(value["runtime_control"]["analysis_profile"])
+        assert monitoring.max_concurrency == monitoring.max_data_concurrency == profile.max_concurrency == concurrency
+        assert monitoring.max_pending_jobs == pending and monitoring.max_pending_per_asset == 1
+        assert {item.timeframe for item in monitoring.assets} == {"1h"}
+        assert profile.role_reasoning_effort.stage2 == "high"
+        assert value["demo_config_template"]["entry_enabled"] is False
+        profiles.append(profile_fingerprint(profile))
+    assert len(set(profiles)) == 3
+
+
+def test_candidate_cli_emits_all_three_workers(monkeypatch, capsys):
+    import json
+    import sys
+
+    from pa_agent.operations.forward_candidate import main
+
+    monkeypatch.setattr(sys, "argv", ["prepare_forward_candidate", "--max-concurrency", "3"])
+    main()
+    output = json.loads(capsys.readouterr().out)
+    assert output["runtime_control"]["analysis_profile"]["max_concurrency"] == 3
+    assert output["settings"]["monitoring"]["max_data_concurrency"] == 3

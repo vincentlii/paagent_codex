@@ -504,17 +504,32 @@ class HeadlessMonitor:
 
     def _apply_profile_runtime(self, profile: AnalysisProfile) -> None:
         """Caller guarantees idle; existing clients and frozen tasks stay intact."""
-        if self._scheduler_concurrency != profile.max_concurrency:
-            previous = self._settings.monitoring.max_concurrency
-            self._settings.monitoring.max_concurrency = profile.max_concurrency
+        monitoring = self._settings.monitoring
+        concurrency = profile.max_concurrency
+        if self._scheduler_concurrency != concurrency:
+            previous_concurrency = monitoring.max_concurrency
+            previous_pending = monitoring.max_pending_jobs
+            monitoring.max_concurrency = concurrency
+            monitoring.max_pending_jobs = max(previous_pending, concurrency)
             try:
                 candidate = self._service_factory(self.handle_completion)
             except Exception:
-                self._settings.monitoring.max_concurrency = previous
+                monitoring.max_concurrency = previous_concurrency
+                monitoring.max_pending_jobs = previous_pending
                 raise
             self._service.shutdown(wait=True)
             self._service = candidate
-            self._scheduler_concurrency = profile.max_concurrency
+            self._scheduler_concurrency = concurrency
+        if monitoring.max_data_concurrency != concurrency:
+            replacement = ThreadPoolExecutor(
+                max_workers=concurrency,
+                thread_name_prefix="pa-market-data",
+            )
+            with self._lock:
+                previous_executor = self._data_executor
+                self._data_executor = replacement
+                monitoring.max_data_concurrency = concurrency
+            previous_executor.shutdown(wait=True)
         if self._profile_market_scope:
             for state in self._states:
                 state.config.enabled = state.config.symbol in profile.enabled_symbols

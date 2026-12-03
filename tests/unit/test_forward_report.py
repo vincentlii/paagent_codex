@@ -440,3 +440,24 @@ def test_preaccept_expiry_keeps_a_review_after_spool_cleanup(runtime,tmp_path):
     assert actual['zero_entry_confirmed'] is True
     assert actual['zero_entry_known_at_ms'] == ex.now
     assert report['formal_groups'][0]['summary']['status_counts']=={'entry_not_filled':1}
+
+
+
+def test_public_funnel_uses_bound_canonical_terminal_without_execution_ledger(tmp_path):
+    from pa_agent.operations.forward_report import public_forward_summary
+
+    p = plan()
+    analysis, monitoring = indices(tmp_path, p)
+    with sqlite3.connect(analysis) as db:
+        db.execute("ALTER TABLE analysis_runs ADD COLUMN review_context_json TEXT")
+        db.execute("UPDATE analysis_runs SET order_type='不下单', review_context_json=?, snapshot_latest_ts_open=?", (
+            json.dumps({"decision_review": {"terminal": {"node_id": "14"}, "reasoning": "private-text"}}),
+            (p.source_bar_ms // 3_600_000) * 3_600_000,
+        ))
+    report = read_forward_report(tmp_path / "absent.db", analysis, monitoring, now_ms=p.generated_at_ms + 3_600_000)
+    public = public_forward_summary(report)
+    [group] = public["decision_funnel_groups"]
+    assert group["buckets"]["stage2_policy_prohibition_wait"] == 1
+    assert group["policy_prohibition_nodes"] == {"14": 1}
+    assert "private-text" not in json.dumps(public)
+    assert public_forward_summary(public)["decision_funnel_groups"] == public["decision_funnel_groups"]

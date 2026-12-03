@@ -113,6 +113,7 @@ def _record_zero_clock(output, *, generated_at, known_at, now_ms):
 
 
 def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote=None, now_ms=None):
+    report_ms = int(time.time()*1000) if now_ms is None else now_ms
     output = {'task_id': intent.task_id, 'run_id': intent.run_id, 'symbol': intent.inst_id,
         'intent_digest':intent.content_digest,
         'source_identity': intent.source_identity,
@@ -152,6 +153,9 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
     output['cross_venue_touches']=cross_venue_touches(intent,observations,
         now_ms=int(time.time()*1000) if now_ms is None else now_ms)
     if not row['request']:
+        known_pre_submit = row.get('zero_entry_known_at_ms')
+        if row['trade_state'] == 'rejected' and type(known_pre_submit) is int:
+            output['pre_submit_reject_known_at_ms'] = known_pre_submit
         from pa_agent.execution.demo_contracts import client_id
         pinned = db.execute("SELECT value FROM metadata WHERE key='account'").fetchone()
         legs = db.execute('SELECT 1 FROM legs WHERE intent_id=? LIMIT 1',(intent.content_digest,)).fetchone()
@@ -168,6 +172,9 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
                             == (intent.content_digest,intent.task_id,intent.cutover_id)):
                         known_at = receipt.accepted_at_ms
                 _record_zero_clock(output, generated_at=intent.generated_at_ms, known_at=known_at, now_ms=now_ms)
+                if row['reason']:
+                    output['pre_submit_reject_known_at_ms'] = output['zero_entry_known_at_ms']
+                    output['pre_submit_reject_clock_unknown'] = known_at is None
         return output
     request = DemoOrderRequest.model_validate_json(row['request'])
     legs = [dict(r) for r in db.execute('SELECT * FROM legs WHERE intent_id=?', (intent.content_digest,))]
@@ -181,6 +188,22 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
     from pa_agent.operations.forward_review_projection import fact_review, observed_fills
     ownership_verified = view.get('owned_fills_reconciled',False)
     received = observed_fills(db,fills) if ownership_verified else []
+    entry_responses = [json.loads(leg['response']) for leg in legs if leg['leg'] == 'entry']
+    entry_ids = {value['ordId'] for value in entry_responses if value.get('ordId')}
+    output['exchange_submitted'] = bool(entry_ids or any(value.get('algoId') for value in entry_responses))
+    if Decimal(row['filled']) > 0 and ownership_verified:
+        clocks = []
+        for fill in received:
+            seen = fill.get('observed_at_ms')
+            try:
+                fill_ms = int(fill.get('fillTime') or fill.get('ts') or 0)
+            except (TypeError, ValueError):
+                continue
+            if (fill.get('ordId') in entry_ids and type(seen) is int
+                    and intent.generated_at_ms <= fill_ms <= seen <= report_ms and Decimal(fill['fillSz']) > 0):
+                clocks.append(seen)
+        if clocks:
+            output['entry_fill_known_at_ms'] = min(clocks)
     output['review']=fact_review(intent,legs,children,received,observations=observations,
         now_ms=int(time.time()*1000) if now_ms is None else now_ms,
         ownership_verified=ownership_verified)
@@ -192,6 +215,16 @@ def _actual_plan(db, row, intent, analysis, *, observations=None, snapshot_quote
         if Decimal(row.get('terminal_filled') or 'NaN') == 0:
             _record_zero_clock(output, generated_at=intent.generated_at_ms,
                                known_at=row.get('terminal_at_ms'), now_ms=now_ms)
+    if (output['exchange_submitted'] and row['trade_state'] == 'closed'
+            and row['entry_state'] == 'canceled' and Decimal(row['filled']) == 0
+            and Decimal(row.get('terminal_filled') or 'NaN') == 0):
+        closed = db.execute("SELECT MAX(at_ms) FROM events WHERE intent_id=? "
+            "AND kind='plan_terminal_observed_v1' AND json_extract(payload,'$.entered')='0' "
+            "AND json_extract(payload,'$.exited')='0'", (intent.content_digest,)).fetchone()[0]
+        if output['zero_entry_confirmed'] or type(closed) is int:
+            at_ms = row.get('terminal_at_ms')
+            if type(at_ms) is int and intent.generated_at_ms <= at_ms <= report_ms:
+                output['submitted_zero_entry_known_at_ms'] = max(at_ms, closed or at_ms)
     if row['trade_state'] != 'closed' or view['display_status'] != 'closed' or not ownership_verified:
         return output
     terminal = db.execute("SELECT MAX(at_ms) FROM events WHERE intent_id=? AND kind='plan_terminal_observed_v1'",
@@ -241,6 +274,7 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
     report = {'protocol': "pa_vpa_forward_report_v1", 'status': "unavailable", 'actual_groups': [],
         'actual_status':'unavailable','formal_groups':[],'counterfactual_statistics':[],
         'reviews':[],'freeze_windows':[],'basis_groups':[],'basis_touch_groups':[],'expected_cost_groups':[],
+        'decision_funnel_groups':[], 'suppressed_candidate_counterfactuals':[],
         'counterfactual_groups': [], 'coverage': read_forward_coverage(monitoring_db,limit=limit,
             now_ms=now_ms,lookback_hours=lookback_hours),
         'costs_uncovered': ["plan_allocated_funding"],
@@ -279,6 +313,7 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
         except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
             report['snapshot_quote_status']='unavailable'
     plans,rows=[],[]
+    unsubmitted_plans=[]
     spool_incomplete=False
     try:
         with _reader(execution_db) as db:
@@ -294,12 +329,21 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                 unsubmitted,spool_incomplete=unsubmitted_intents(db,spool_paths,now_ms=now_ms,limit=limit)
                 for intent,row in unsubmitted:
                     analysis=analyses.get(intent.task_id)
-                    plans.append(_actual_plan(db,row,intent,analysis if _is_bound(intent,analysis) else None,
+                    unsubmitted_plans.append(_actual_plan(db,row,intent,analysis if _is_bound(intent,analysis) else None,
                         observations=observations,snapshot_quote=snapshot_quotes.get(intent.task_id),now_ms=now_ms))
         report['actual_status']='available'
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, ArithmeticError):
         # Partial enumeration cannot certify absence or a zero outcome.
-        plans=[]
+        plans,unsubmitted_plans=[],[]
+    from pa_agent.operations.forward_wait_attribution import build_decision_funnel, suppressed_candidate_counterfactuals
+    report['decision_funnel_groups'] = build_decision_funnel(
+        tasks, analyses, plans, unsubmitted_plans, now_ms=now_ms,
+    )
+    report['decision_funnel_status'] = (
+        'partial' if tasks_truncated or len(rows)>limit or spool_incomplete or report['actual_status']!='available'
+        else 'available'
+    )
+    plans.extend(unsubmitted_plans)
     from pa_agent.operations.forward_basis import basis_touch_groups
     report['basis_touch_groups'] = basis_touch_groups(plans, now_ms=now_ms)
     groups = defaultdict(list)
@@ -325,8 +369,12 @@ def read_forward_report(execution_db, analysis_db, monitoring_db, *, limit=20000
                 'SELECT m.cohort_id,c.assumption_version,c.status,c.outcome,COUNT(*) AS count '
                 'FROM counterfactual_outcomes c JOIN (SELECT DISTINCT cohort_id,run_id FROM monitoring.monitoring_jobs) m ON m.run_id=c.run_id '
                 'GROUP BY m.cohort_id,c.assumption_version,c.status,c.outcome')] if has_counterfactual else []
-            from pa_agent.operations.forward_ledger import counterfactual_groups
-            report['counterfactual_statistics'] = counterfactual_groups(db,tasks,analyses,
+            from pa_agent.operations.forward_ledger import counterfactual_groups, read_official_counterfactual_outcomes
+            outcomes = read_official_counterfactual_outcomes(db)
+            report['suppressed_candidate_counterfactuals'] = suppressed_candidate_counterfactuals(
+                tasks, analyses, outcomes, now_ms=now_ms,
+            )
+            report['counterfactual_statistics'] = counterfactual_groups(db,tasks,analyses,outcomes_by_run=outcomes,
                 bootstrap_samples=bootstrap_samples,now_ms=now_ms,expected_groups=report['coverage'].get('groups'),
                 dependency_windows=report['freeze_windows'],
                 coverage_start_ms=(report['coverage'].get('coverage_window') or {}).get('start_exclusive_ms'),
@@ -376,10 +424,13 @@ def public_forward_summary(report):
     if not isinstance(report, dict):
         return {'status': 'unavailable', 'actual_groups': [], 'coverage_groups': []}
     result = {k: report[k] for k in ('status', 'actual_status','formal_status','protocol', 'truncated',
-              'review_storage_status','coverage_storage_status','snapshot_quote_status','basis_status') if k in report
+              'review_storage_status','coverage_storage_status','snapshot_quote_status','basis_status',
+              'decision_funnel_status') if k in report
               and isinstance(report[k], (str, bool))}
     from pa_agent.operations.forward_costs import public_expected_cost_groups
     result['expected_cost_groups']=public_expected_cost_groups(report.get('expected_cost_groups'))
+    from pa_agent.operations.forward_wait_attribution import public_wait_attribution
+    result.update(public_wait_attribution(report))
     result['actual_groups'] = []
     result['alerts']=[{k:a[k] for k in ('code','severity','message','asset_key','cohort_id','since_ms') if k in a}
         for a in (report.get('alerts') if isinstance(report.get('alerts'),list) else [])[:100] if isinstance(a,dict)]
