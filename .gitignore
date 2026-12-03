@@ -56,7 +56,8 @@ index.js
 !/二元决策树演示图.jpg
 !/assets/**/*.png
 videoCover-*
-*_fix_*.md
+/*_fix_*.md
+!**/vault/04_ISSUES_AND_FIX_LOG.md
 remove_*.md
 tasks.json
 fix_garbage_line.py
