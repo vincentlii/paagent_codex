@@ -133,6 +133,22 @@ def test_repository_ict_documentation_and_vault_pass():
     assert result["state_written"] is False
 
 
+def test_all_six_vault_cards_are_not_gitignored():
+    import subprocess
+
+    checker = _load_checker()
+    if not (ROOT / ".git").exists():
+        pytest.skip("not inside a git checkout")
+    cards = [f"ict_bot/vault/{name}" for name in checker.VAULT_CARDS]
+    proc = subprocess.run(
+        ["git", "-C", str(ROOT), "check-ignore", *cards],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.stdout.strip() == "", f"Vault cards unexpectedly gitignored: {proc.stdout}"
+
+
 def test_ict_track_path_isolation_rejects_pa_and_shared_files():
     checker = _load_checker()
     paths = [
