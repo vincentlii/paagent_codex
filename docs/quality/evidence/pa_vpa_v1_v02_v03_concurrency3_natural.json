@@ -1,0 +1,99 @@
+{
+  "protocol": "pa_vpa_v1_v02_v03_concurrency3_natural_v1",
+  "status": "stopped_before_first_scheduled_close",
+  "source_commit": "237f740ad43f57f126f29236fcde814763f60d37",
+  "tag": "pa-v1-n4-candidate-20261204",
+  "previous_vps_source_commit": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "wheel_sha256": "ae9d55e08824b01d2cc68eeb5a6e97f13446b02d657423e26ad11ca72ad9bfaa",
+  "combined_runtime_knowledge_manifest_sha256": "96ceccaf6b7923bc6836db64a01e60c174388c1475795d9100cedefddc525b46",
+  "installation": {
+    "installer_exit_code": 0,
+    "source_and_wheel_verified_on_vps": true,
+    "restored_database_quick_check": [
+      "analysis.sqlite3",
+      "forward-observations.sqlite3",
+      "monitoring.sqlite3",
+      "paper.sqlite3",
+      "execution.sqlite3"
+    ],
+    "both_stopped_writer_backup_manifests_valid": true,
+    "runtime_permissions_audit_passed": true,
+    "public_market_probe_exit_code": 0,
+    "systemd_memory_max_bytes": 2147483648,
+    "systemd_cpu_quota_percent": 300,
+    "worker_process_max_workers": 3,
+    "candidate_live_settings": {
+      "analysis_concurrency": 3,
+      "data_concurrency": 3,
+      "max_pending_jobs": 6,
+      "max_pending_per_asset": 1,
+      "role_reasoning_effort": "high",
+      "codex_fast_mode": false,
+      "entry_enabled": false,
+      "retained_demo_limit_validity_hours": 5
+    },
+    "actual_vcpus": 2
+  },
+  "attempt": {
+    "desired_running_generation": 108,
+    "running_requested_at_ms": 1796316180787,
+    "first_planned_scheduled_close_ms": 1796317200000,
+    "guard_error": "host_control_unexpected",
+    "guard_pause_requested_at_ms": 1796316211414,
+    "failure_recorded_at_ms": 1796316211462,
+    "interrupted_before_first_close": true,
+    "scheduled_task_count": 0,
+    "full_natural_chain_count": 0,
+    "scheduled_success_coverage": null,
+    "p50_execution_ms": null,
+    "p95_execution_ms": null,
+    "freeze_id": null,
+    "decision_funnel_validated_on_natural_samples": false,
+    "v03_anchors": [],
+    "host_eligibility_intervals": [
+      {
+        "symbol": "XAUUSDT",
+        "started_at_ms": 1796316214072,
+        "closed_at_ms": 1796316214173,
+        "close_reason": "paused"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "started_at_ms": 1796316214156,
+        "closed_at_ms": 1796316214173,
+        "close_reason": "paused"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "started_at_ms": 1796316214165,
+        "closed_at_ms": 1796316214173,
+        "close_reason": "paused"
+      }
+    ],
+    "confirmed_cause": "Guard comparison combined desired state, observed state and control error in a single assertion, and the probe did not retain their triggering values.",
+    "inference": "Eligibility was first published after the pause request, consistent with the first polling round ending after the guard's 25-second startup allowance."
+  },
+  "safe_state_verification": {
+    "observed_at_ms": 1796316788494,
+    "desired_state": "paused",
+    "applied_state": "paused",
+    "applied_generation": 109,
+    "worker_auth": "healthy",
+    "open_positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "queue_running": 0,
+    "queue_queued": 0,
+    "queue_unfinished": 0,
+    "recovery_blocked_assets": [],
+    "entry_enabled": false,
+    "seven_scope_reconciliation_fresh": true,
+    "services_active": true
+  },
+  "n5": {
+    "started": false,
+    "allowlist_applied": false,
+    "new_cutover_issued": false,
+    "formal_observation_started": false
+  }
+}
