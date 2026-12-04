@@ -1,0 +1,63 @@
+{
+  "protocol": "pa_vpa_v1_n5_v04_demo_activation_v1",
+  "status": "active",
+  "source_commit": "237f740ad43f57f126f29236fcde814763f60d37",
+  "runtime_assets_and_knowledge_manifest_sha256": "96ceccaf6b7923bc6836db64a01e60c174388c1475795d9100cedefddc525b46",
+  "n4_performance_freeze_id": "4df926c026fb6c508c523cd7102c7a80e87174188791abd30fdff0a32e63ef22",
+  "v04_freeze_id": "0bdd98c3d0455149dbe4788cbf1d3f6c85fe856dc32f73019590d81c1d707098",
+  "cutover_id": "v04-237f740-6c93bc3e088b4feaa13b103f7ef8fb69",
+  "cutover_prepared_at_ms": 1796401422246,
+  "cutover_certificate_config_digest": "0f864307dc8019d5b2cde70bd287fe7127cc7ca2c37fba31d325f4456f8a9310",
+  "profile_fingerprint": "b968ed725b2835c85ecceb28223edf9770ba4bb4a92d68a11b1ec129bb4c7720",
+  "entry_enabled": true,
+  "host_applied_generation": 112,
+  "market_profile": {
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "XAUUSDT"
+    ],
+    "timeframe": "1h",
+    "max_concurrency": 3,
+    "roles": {
+      "stage1": "high",
+      "vpa_evidence": "high",
+      "stage2": "high"
+    },
+    "fast": false
+  },
+  "execution_target": "okx_demo",
+  "fixed_observation_days": 28,
+  "started_at": "2026-12-05T00:23:53.196+08:00",
+  "first_weekly_review_at": "2026-12-12T00:23:53.196+08:00",
+  "first_28_day_review_at": "2027-01-02T00:23:53.196+08:00",
+  "verified_at": "2026-12-05T00:25:10+08:00",
+  "verification": {
+    "host_state": "running",
+    "control_error": null,
+    "open_positions": 0,
+    "exchange_orders": 0,
+    "active_plans": 0,
+    "coverage": "7/7",
+    "fresh": true,
+    "allowlist_count": 12,
+    "original_execution_code_retained": true
+  },
+  "registered_anchors": {
+    "BTCUSDT": "0c6f9373ffa8a86e5e346dec80bf6b1d47607c9ef78ceb7370a713e17ff30f31",
+    "ETHUSDT": "5b2daef1e78f53c1fc621f69393ad610f3bf5e89a90e51e985293f1993d84724",
+    "XAUUSDT": "efab6765e744aed01d8ee97bb227325c8f600821dd6281857c8172247b203152"
+  },
+  "backup": {
+    "host_manifest_verified": true,
+    "demo_manifest_verified": true,
+    "sqlite_quick_check": [
+      "analysis.sqlite3",
+      "execution.sqlite3",
+      "forward-observations.sqlite3",
+      "monitoring.sqlite3",
+      "paper.sqlite3"
+    ]
+  },
+  "remote_activation_receipt_sha256": "f340d03e5e3c4ece10688bb39d6f0a2c3c31b3aedc1cbbc825befda9450cb7fe"
+}

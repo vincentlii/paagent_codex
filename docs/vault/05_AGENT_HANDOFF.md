@@ -15,15 +15,15 @@ PA 工作树 D:/new_paagent_pa，分支 pa/v1-forward-dev。起点 14d58a7，保
 
 ## 2. 最后核验的 VPS 状态
 
-安装 237f740，标签 pa-v1-n4-candidate-20261204。N4 收口时 Host 已应用第 111 代 paused，队列为零，Demo 禁入，七维新鲜完整对账且空仓空单。三并发与 cgroup 配额已读回。[N4 现场回执](../quality/evidence/pa_vpa_v1_v02_v03_concurrency3_natural.json)
+安装 237f740，标签 pa-v1-n4-candidate-20261204。2026-12-05 00:25:10（北京时间）Host 已应用第 112 代 running，Demo 入场已启用，七维对账齐全，空仓空单。[V04 启动回执](../quality/evidence/pa_vpa_v1_v04_n5_activation_237f740.json)
 
 ## 3. 最近阶段
 
-N4 重开的 20 条自然完整链满足 V02，三品种原稿复核及原始锚点预检通过。[路线与进度](02_ROADMAP_AND_PROGRESS.md)
+N4 的 V02、V03 均已验收。N5 完成双备份、精确白名单、切换证书和正式登记。[N4 现场回执](../quality/evidence/pa_vpa_v1_v02_v03_concurrency3_natural.json)[路线与进度](02_ROADMAP_AND_PROGRESS.md)
 
 ## 4. 下一步执行入口
 
-N4 已通过并暂停收口。依 [运维手册](03_OPERATOR_RUNBOOK.md) 衔接 N5 的双备份、精确白名单及 V04。
+V04 固定 237f740、三并发、三角色 high 和 Fast 关闭。首轮周报 2026-12-12 00:23:53，28 天复盘 2027-01-02 00:23:53（北京时间）。按 [观察接口](../quality/forward_observation_usage.md) 取证。
 
 先读 [规则](01_RULES_AND_INVARIANTS.md) 和 [进度](02_ROADMAP_AND_PROGRESS.md)，再读当轮源码、测试和契约。
 
