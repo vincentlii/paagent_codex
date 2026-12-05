@@ -12,7 +12,7 @@
    python -m venv .venv
    .venv\Scripts\activate
    python -m pip install uv==0.11.19
-   uv sync --frozen --extra vps --extra tradingview --extra cursor --extra dev
+   uv sync --frozen --extra vps --extra tradingview --extra dev
    copy config\settings.example.json config\settings.json
    ```
 

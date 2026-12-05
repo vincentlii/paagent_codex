@@ -35,26 +35,12 @@ tradingview = [
 native-exchanges = [
     "curl_cffi>=0.13",
 ]
-ashare = [
-    "pandas>=2.2",
-    "requests>=2.32",
-    "curl_cffi>=0.13",
-    "akshare>=1.14",
-    "baostock>=0.8",
-    "tushare>=1.4",
-]
 yfinance = [
     "pandas>=2.2",
     "yfinance>=0.2.65",
 ]
-cursor = [
-    "cursor-sdk>=0.1.0",
-]
 notifications = [
     "requests>=2.32",
-]
-mt5 = [
-    "MetaTrader5>=5.0; sys_platform == 'win32'",
 ]
 vps = [
     "curl_cffi>=0.13",

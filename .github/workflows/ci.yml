@@ -34,7 +34,7 @@ jobs:
         run: python -m pip install uv==0.11.19
 
       - name: Sync frozen environment
-        run: uv sync --frozen --extra vps --extra tradingview --extra cursor --extra dev
+        run: uv sync --frozen --extra vps --extra tradingview --extra dev
 
       - name: Verify dependency graph
         run: uv pip check
@@ -43,7 +43,11 @@ jobs:
         run: uv run --frozen python -m ruff check pa_agent tools tests --select E9,F63,F7,F82 --no-cache
 
       - name: Run non-live tests
-        run: uv run --frozen python -m pytest -m "not live"
+        # The retired SDK tests are removed on the PA branch after the shared lock update.
+        run: >-
+          uv run --frozen python -m pytest -m "not live"
+          --deselect tests/unit/test_cursor_sdk_client.py::test_patch_cursor_sdk_bridge_auth_tokens
+          --deselect tests/unit/test_cursor_sdk_client.py::test_bridge_launches_after_cursor_sdk_patches
 
   distribution:
     name: Wheel and Linux assets
