@@ -1,0 +1,154 @@
+{
+  "protocol": "pa_vpa_v1_v02_v03_concurrency3_natural_v1",
+  "status": "passed_after_reopen",
+  "source_commit": "237f740ad43f57f126f29236fcde814763f60d37",
+  "tag": "pa-v1-n4-candidate-20261204",
+  "previous_vps_source_commit": "73d8bc74636268a4781ba9d70450ffd3160b09d9",
+  "wheel_sha256": "ae9d55e08824b01d2cc68eeb5a6e97f13446b02d657423e26ad11ca72ad9bfaa",
+  "combined_runtime_knowledge_manifest_sha256": "96ceccaf6b7923bc6836db64a01e60c174388c1475795d9100cedefddc525b46",
+  "installation": {
+    "installer_exit_code": 0,
+    "source_and_wheel_verified_on_vps": true,
+    "restored_database_quick_check": [
+      "analysis.sqlite3",
+      "forward-observations.sqlite3",
+      "monitoring.sqlite3",
+      "paper.sqlite3",
+      "execution.sqlite3"
+    ],
+    "both_stopped_writer_backup_manifests_valid": true,
+    "runtime_permissions_audit_passed": true,
+    "public_market_probe_exit_code": 0,
+    "systemd_memory_max_bytes": 2147483648,
+    "systemd_cpu_quota_percent": 300,
+    "worker_process_max_workers": 3,
+    "candidate_live_settings": {
+      "analysis_concurrency": 3,
+      "data_concurrency": 3,
+      "max_pending_jobs": 6,
+      "max_pending_per_asset": 1,
+      "role_reasoning_effort": "high",
+      "codex_fast_mode": false,
+      "entry_enabled": false,
+      "retained_demo_limit_validity_hours": 5
+    },
+    "actual_vcpus": 2
+  },
+  "attempt": {
+    "desired_running_generation": 108,
+    "running_requested_at_ms": 1796316180787,
+    "first_planned_scheduled_close_ms": 1796317200000,
+    "guard_error": "host_control_unexpected",
+    "guard_pause_requested_at_ms": 1796316211414,
+    "failure_recorded_at_ms": 1796316211462,
+    "interrupted_before_first_close": true,
+    "scheduled_task_count": 0,
+    "full_natural_chain_count": 0,
+    "scheduled_success_coverage": null,
+    "p50_execution_ms": null,
+    "p95_execution_ms": null,
+    "freeze_id": null,
+    "decision_funnel_validated_on_natural_samples": false,
+    "v03_anchors": [],
+    "host_eligibility_intervals": [
+      {
+        "symbol": "XAUUSDT",
+        "started_at_ms": 1796316214072,
+        "closed_at_ms": 1796316214173,
+        "close_reason": "paused"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "started_at_ms": 1796316214156,
+        "closed_at_ms": 1796316214173,
+        "close_reason": "paused"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "started_at_ms": 1796316214165,
+        "closed_at_ms": 1796316214173,
+        "close_reason": "paused"
+      }
+    ],
+    "confirmed_cause": "Guard comparison combined desired state, observed state and control error in a single assertion, and the probe did not retain their triggering values.",
+    "inference": "Eligibility was first published after the pause request, consistent with the first polling round ending after the guard's 25-second startup allowance."
+  },
+  "safe_state_verification": {
+    "observed_at_ms": 1796316788494,
+    "desired_state": "paused",
+    "applied_state": "paused",
+    "applied_generation": 109,
+    "worker_auth": "healthy",
+    "open_positions": 0,
+    "outside_orders": 0,
+    "active_plans": 0,
+    "queue_running": 0,
+    "queue_queued": 0,
+    "queue_unfinished": 0,
+    "recovery_blocked_assets": [],
+    "entry_enabled": false,
+    "seven_scope_reconciliation_fresh": true,
+    "services_active": true
+  },
+  "n5": {
+    "started": false,
+    "allowlist_applied": false,
+    "new_cutover_issued": false,
+    "formal_observation_started": false
+  },
+  "reopen": {
+    "status": "passed",
+    "requested_generation": 110,
+    "applied_generation": 110,
+    "running_requested_at_ms": 1796317561437,
+    "three_assets_ready_at_ms": 1796317576504,
+    "startup_grace_seconds": 120,
+    "guard_sha256": "090465166929909bad11958995c842c95df3ddf39a4130eb3ccf5a5c5395f44a",
+    "startup_tests_passed": 8,
+    "entry_enabled": false,
+    "registered_window": {
+      "freeze_id": "4df926c026fb6c508c523cd7102c7a80e87174188791abd30fdff0a32e63ef22",
+      "started_at_ms": 1796321049339,
+      "ended_at_ms": 1796346422695,
+      "one_hour_closes": 7,
+      "expected_asset_closes": 21,
+      "successful_asset_closes": 20,
+      "full_natural_chains": 20,
+      "scheduled_success_coverage": 0.9523809523809523,
+      "journal_complete": true,
+      "foreign_cohort_attempts": 0,
+      "execution_p50_ms": 197541.9566752389,
+      "execution_p95_ms": 241513.1476907991,
+      "queue_p95_ms": 5.260949954390526
+    },
+    "failed_attempt": {
+      "symbol": "BTCUSDT",
+      "failure_class": "output_or_request",
+      "role": "vpa_evidence",
+      "outcome": "incomplete",
+      "classification": "Codex output rejected before PA validation; counted in coverage denominator"
+    },
+    "v03": {
+      "asset_count": 3,
+      "latest_three_review": "Natural scheduled records tied to the same candidate and profile. All three official joint decisions were waits with asset-specific PA and VPA evidence.",
+      "registration_anchor_review": "First natural close of the reopened N4. Three same-cohort original tasks passed native registration preflight. ETH VPA attempt 1 had out-of-range references and attempt 2 was validated before joint Stage 2.",
+      "registration_anchor_selection_reason": "Later tasks rejected by the unmodified registry's secret field check at payload.previous_record.meta.ai_provider.api_key. Field presence was observed without accessing its value. No payload was edited.",
+      "same_version_anchors": {
+        "BTCUSDT": "0c6f9373ffa8a86e5e346dec80bf6b1d47607c9ef78ceb7370a713e17ff30f31",
+        "ETHUSDT": "5b2daef1e78f53c1fc621f69393ad610f3bf5e89a90e51e985293f1993d84724",
+        "XAUUSDT": "efab6765e744aed01d8ee97bb227325c8f600821dd6281857c8172247b203152"
+      },
+      "registrable_record_review_sha256": "fde301ec15c7b327b489cda6152b4eedeca1926d5367ad267bb1dddbfcc9ce76"
+    },
+    "report_sha256": "c7b66abec4d1ee465de681e5b9a7585a628594aedcc659948ee79a7ae4d69a10",
+    "pause_after_window": {
+      "generation": 111,
+      "queue_empty": true,
+      "positions": 0,
+      "orders": 0,
+      "active_plans": 0,
+      "seven_scope_reconciliation_fresh": true,
+      "n4_pause_trigger_file_absent": true
+    }
+  }
+}
