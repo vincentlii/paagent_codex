@@ -1,6 +1,6 @@
 # Zeussy ICT 知识库
 
-当前应用知识补充版是[0.7.0手册](releases/0.7.0-applied-knowledge/README.md)，基础研究正文保持[0.6.1](releases/0.6.1-curated-teaching-research/README.md)及完整[0.5来源父版](releases/0.5.0-experience-and-claim-boundaries/README.md)。新curated v2本地任务同时绑定应用版与基础来源；旧reader/旧任务保留原义。知识接入不等真实前向、专业/性能或收益验收。
+当前最新实战应用知识补充版是[0.8.0手册](releases/0.8.0-applied-knowledge/README.md)（独立发行，取代[0.7.0手册](releases/0.7.0-applied-knowledge/README.md)，零改写旧发行），基础研究正文保持[0.6.1](releases/0.6.1-curated-teaching-research/README.md)及完整[0.5来源父版](releases/0.5.0-experience-and-claim-boundaries/README.md)。新curated v2本地任务同时绑定应用版与基础来源；旧reader/旧任务保留原义。知识接入不等真实前向、专业/性能或收益验收。
 
 本页只维护知识版本、覆盖和导航。制作/补证流程见[知识规范](../KNOWLEDGE_PLAN.md)，bot当前状态看[唯一总计划](../IMPLEMENTATION_PLAN.md)，更新/归档规则看[文档规范](../DOCUMENTATION.md)。
 
@@ -8,7 +8,8 @@
 
 | 内容 | 当前范围 | 限制 |
 |---|---|---|
-| 应用补充版0.7 | 17个自足AK、17个条件例、62项应用处置、5个独立机制例、25项目录导航；关联103个旧单元及13UK | 研究者综合，未恢复含混原话/历史成交；不新增模型调用、账户或执行权限 |
+| 应用补充版0.8 | 20个自足AK（含顺势延续AK18、CISD/IFVG/MSS AK19、TP1后结构管理AK20）、62项应用处置留存离线manifest、5个独立机制例、Frank369公开英文来源索引；运行态通过`load_runtime_teaching`精炼至`<= 18k tokens` | 研究者综合与公开源核验，不宣称原片逐字音频已读或收益验证；`0.5.0–0.7.0`原字节零改动 |
+| 应用补充版0.7 | 17个自足AK、17个条件例、62项应用处置、5个独立机制例、25项目录导航；关联103个旧单元及13UK | 历史不可变基线，零字节保留供旧Frozen Job兼容核验 |
 | 核心单元与概念 | 661核心单元、20概念，保留完整前提/反例/修订与审计 | 369/C21独立研究分支不进入核心；ID/索引不等正文已读 |
 | 案例与条件 | 178例处理记录，166候选与旧经验覆盖；13UK跨课条件 | 5例只界定缺正文；全部178例缺可验证原OHLC/cutoff，不是因果交易样本 |
 | 歧义与纠错 | 200审计、27阅读修订及两项精确字段修订；62未决 | 28缺原话、19部分、15源内冲突，不能用通用ICT常识或状态清零解决 |

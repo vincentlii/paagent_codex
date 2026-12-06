@@ -522,8 +522,8 @@ def test_prepare_paper_freezes_assets_costs_release_and_bounded_unapproved_batch
 def test_operator_unknown_year_or_nonpositive_equity_creates_no_partial_profile(tmp_path):
     from pa_agent.ict_bot.playbook.operator import initialize
 
-    for equity, day in (("0", "2026-11-06"), ("10000", "2027-01-04")):
-        target = tmp_path / ("year" if day.startswith("2027") else "equity")
+    for equity, day in (("0", "2026-11-06"), ("10000", "2028-01-03")):
+        target = tmp_path / ("year" if day.startswith("2028") else "equity")
         with pytest.raises(ValueError):
             initialize(target, Path("unavailable-assets"), equity=equity, day=day)
         assert not target.exists()

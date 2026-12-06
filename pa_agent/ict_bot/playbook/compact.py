@@ -75,6 +75,7 @@ def records(data):
         data.get("reference_status", ()),
         data.get("point_facts", ()),
         data.get("weekend_gaps", ()),
+        data.get("opening_gaps", ()),
         data.get("range_context", ()),
         data.get("structure_comparisons", ()),
         data.get("archived_candidates", ()),
@@ -447,6 +448,19 @@ class FrozenCatalogue:
                 "prior_close_bar",
                 "reopen_bar",
             ]
+            view["legend"]["opening_gaps"] = [
+                "ref",
+                "gap_type",
+                "low",
+                "high",
+                "ce",
+                "prior_close_price",
+                "reopen_price",
+                "signed_move_points",
+                "known",
+                "prior_close_bar",
+                "reopen_bar",
+            ]
             view["legend"]["open_positions"] = [
                 "opening_ref",
                 "name",
@@ -793,9 +807,27 @@ class FrozenCatalogue:
                     )
                     for row in data["weekend_gaps"]
                 ]
+                view["markets"][market]["opening_gaps"] = [
+                    self._line(
+                        [
+                            self._alias(row["id"]),
+                            row["gap_type"],
+                            row["low"],
+                            row["high"],
+                            row["ce"],
+                            row["prior_close_price"],
+                            row["reopen_price"],
+                            row["signed_move_points"],
+                            self._clock(row["known"]),
+                            *(self._alias(key) for key in row["bars"]),
+                        ]
+                    )
+                    for row in data.get("opening_gaps", ())
+                ]
                 self.allowed.update(row["id"] for row in data["point_facts"])
                 self.allowed.update(row["id"] for row in data["reference_status"])
                 self.allowed.update(row["id"] for row in data["weekend_gaps"])
+                self.allowed.update(row["id"] for row in data.get("opening_gaps", ()))
             if "range_context" in data:
                 view["markets"][market]["range_context"] = [
                     self._line(

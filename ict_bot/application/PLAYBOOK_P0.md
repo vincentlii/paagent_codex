@@ -117,7 +117,9 @@ CME 回放清单可增加宿主专用 `blind` 对象，字段为 `clock_origin`�
 
 `facts <SQLite> <manifest> --asof <截止> --snapshot <摘要> --market <市场>` 可按 `--id`、`--kind` 或 `--frame` 读取同一冻结目录，最多返回 300 条。盲化清单下返回盲化事实及不透明 ID。该命令用于本地核对；正式新协议 `ict_xyz_responses_tools_v2` 已接 `read_facts` 与 `list_facts`，只读同一冻结目录。查询支持窗口和 kind/frame，导航 ID 需进一步读取才能主张未展示细节。最近两小时 1m 与开盘、首次越界来源另可查询，主结构仍为 15m。每次最多四轮提供方响应、六次工具尝试、6 万字节工具交付，结果和实际累计用量持久化。旧全目录测量保留原记录；新视图保留全部候选及其各自后续交互，质量优先于 12k，见[新测量](../work/playbook_compact_20261105/metrics.json)。
 
-`python -B -m pa_agent.ict_bot.playbook.calendar --year 2026` 输出可放入 Profile 的 `calendar`。依据当前官方规格的期货类日历，保存周日背景区间、工作日维护和假日提前收市。开盘调用为纽约 08:45，退出为 15:50 或提前收市前十分钟，以较早者为准。未知年份拒绝生成，缺日期不启动新分析。官方月日表按当前 2026 年和对应的美国节假日星期解释，核实日期与原文摘要见[源快照](../work/xyz_calendar_20261105/sources.json)。此快照用于前向配置，历史 CME 使用自身登记的日历。[指数时段规格](https://docs.trade.xyz/perpetuals/specifications-and-schedules/specification-index.md) · [假日表](https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md)
+`python -B -m pa_agent.ict_bot.playbook.calendar --year 2026` 或 `--year 2027`（以及 `--multi-year` 输出 2026–2027 连续跨年表）输出可放入 Profile 的 `calendar`。依据官方规格与 CME Group 股指期货节假日规则，保存周日背景区间、工作日维护、节假日 13:00/13:15 ET 提前休市与 2027-03-26 耶稣受难日全休。开盘调用为纽约 08:45，退出为 15:50 或提前收市前十分钟，以较早者为准；`operator doctor` 在日历覆盖到期前 14 天发出显式预警。未核验年份（如 2028+）拒绝生成，缺日期不启动新分析。历史 2026 源快照见[源快照](../work/xyz_calendar_20261105/sources.json)，历史 CME 使用自身登记的日历。[指数时段规格](https://docs.trade.xyz/perpetuals/specifications-and-schedules/specification-index.md) · [假日表](https://docs.trade.xyz/perpetuals/specifications-and-schedules/holiday-closures.md)
+
+`pricing_sessions_v2` 与 `time_map_v1` 进一步剥离周末（`internal_weekend`）、每日 17:00–18:00 ET 维护（`internal_maintenance`）及非外部定价窗口的冗余内部假候选（仅保留极简连续性状态），同时精确提取因果新周开盘缺口（`NWOG`：周五 17:00 收盘至周日 18:00 开盘）与新日开盘缺口（`NDOG`：每日 17:00 或半日市收盘至 18:00 开盘）及其精确 50% `CE` 中轴坐标。场所微观参数收敛至标准化 `VenueSpec`（含 HIP-3 费率漂移哨兵、预留 `fixed_xyz100 | smt_relative_strength` 择腿接口及零小时资金费 `CMEFuturesVenueAdapter`）。
 
 前向可在新建操作目录时使用 `operator init ... --afternoon-replan`，把 `afternoon_replan_policy=ny_1315_v1` 冻结入版本，默认关闭。宿主只在已核实的外部时段内，于纽约 13:15 起五分钟内，等待配对行情和 13:15 已闭盘的 5m 事实齐备后冻结至多一次独立判断。半日提前结束时省略下午槽位；13:15 已有 Paper 暴露或待确认时保留原执行链，并记录跳过原因。原任务在途或无额度时沿用原门禁，管理、确认和事件复查优先。模型收到完整当前事实与教学、上午首答原文及原交付时点、仍上臂剧本 ID 和 Paper 订单状态；旧观点明确作为待重评历史，不交付盈亏。答复只允许 `armed`、`observe` 或 `no_trade`，按原期限、当前保护状态和入口门禁验证。若上午剧本在答复期间触发或状态已变化，则保留原执行链。下午 `no_trade` 解除未触发的剧本，事件与真实订单撤单信号分开。
 
@@ -170,7 +172,7 @@ CME 回放清单可增加宿主专用 `blind` 对象，字段为 `clock_origin`�
 
 形态初现时用观察剧本，写明接下来需要什么证据及何时失效。若后来事实满足要求，再由 LLM 明确入场、止损、目标和计划期限。近目标空间不足、出现竞争交付、错过回撤或时段结束时，可以等待或放弃。已有保护独立于新观点，复盘只记录证据与假设。依据 AK02、AK09、AK10、AK11。
 
-本手册为来源支持的应用综合，详细前提和反例以[应用知识发行](../knowledge_base/releases/0.7.0-applied-knowledge/README.md)为准。
+本手册为来源支持的应用综合，最新双核应用前提和反例以[0.8.0 实战应用知识发行](../knowledge_base/releases/0.8.0-applied-knowledge/README.md)为准（历史基线见[0.7.0 应用知识发行](../knowledge_base/releases/0.7.0-applied-knowledge/README.md)）。运行态通过 `load_runtime_teaching` 交付精炼双核手册与 20 条 AK 核心内容（`<= 18k tokens`）。
 
 ## P1 研究记录入口
 

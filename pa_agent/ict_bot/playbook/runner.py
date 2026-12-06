@@ -28,6 +28,7 @@ from .measurements import (
     POLICY,
     PRICE_FIELDS,
     PRICING_SESSION_PROFILE,
+    PRICING_SESSION_PROFILES,
     STRUCTURE_CONTEXT_PROFILE,
     TIME_FIELDS,
     TIME_MAP_PROFILE,
@@ -61,7 +62,7 @@ from .playbook_paper import Paper, Quote, Script, admit, validate_cost_model
 from .pricing_session import internal_context, nonexternal_xyz_mode
 from .scenarios import frozen_facts, validate_scenario
 from .structure_context import paired_structure, range_context, scheduled_4h_pivots
-from .time_map import teaching_windows, time_references
+from .time_map import extract_opening_gaps, teaching_windows, time_references
 
 VERSION = "ict_playbook_paper_v1"
 MODEL_CONTRACT = """Use only this frozen brief and the complete named setup.
@@ -397,7 +398,7 @@ def brief(
     if brief_profile is not None and brief_profile not in BRIEF_PROFILES:
         raise ValueError("unknown Brief profile")
     market_header = brief_profile in MARKET_HEADER_PROFILES
-    pricing = brief_profile == PRICING_SESSION_PROFILE
+    pricing = brief_profile in PRICING_SESSION_PROFILES
     xyz_pricing = pricing and tuple(markets) == XYZ
     day_modes = (observations or {}).get("pricing_calendar_days", {})
     calendar_days = frozenset(day_modes) if xyz_pricing else None
@@ -629,7 +630,14 @@ def brief(
             },
         }
         if xyz_pricing:
-            value["markets"][market].update(internal_context(outside, asof, day_modes))
+            value["markets"][market].update(
+                internal_context(
+                    outside,
+                    asof,
+                    day_modes,
+                    include_candidates=brief_profile == PRICING_SESSION_PROFILE,
+                )
+            )
             for group in value["markets"][market]["venue_native_background"].values():
                 for record in group:
                     record["external_membership"] = (
@@ -693,11 +701,17 @@ def brief(
             opens, statuses, points, gaps, reference_source_ids = time_references(
                 rows, current, windows, asof, market
             )
+            opening_gaps, gap_statuses, gap_source_ids = extract_opening_gaps(
+                rows, asof, market, sessions=sessions
+            )
+            statuses.extend(gap_statuses)
+            reference_source_ids.update(gap_source_ids)
             current["reference_opens"].update(opens)
             current.update(
                 reference_status=statuses,
                 point_facts=points,
                 weekend_gaps=gaps,
+                opening_gaps=opening_gaps,
             )
         if structure_context:
             four_hour_run, scheduled_pivots = scheduled_4h_pivots(
@@ -869,6 +883,7 @@ def read_fact_catalog(frozen, market, *, snapshot, fact_id=None, kind=None, fram
         data.get("reference_status", ()),
         data.get("point_facts", ()),
         data.get("weekend_gaps", ()),
+        data.get("opening_gaps", ()),
         data.get("range_context", ()),
         data.get("structure_comparisons", ()),
         data.get("archived_candidates", ()),
@@ -1037,6 +1052,7 @@ def blind_brief(frozen, policy):
             "reference_status",
             "point_facts",
             "weekend_gaps",
+            "opening_gaps",
             "range_context",
             "structure_comparisons",
             "archived_candidates",

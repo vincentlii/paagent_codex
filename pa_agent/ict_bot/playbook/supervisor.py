@@ -16,7 +16,7 @@ from .host import AFTERNOON_REPLAN, AFTERNOON_REPLAN_POLICY, Host, afternoon_rep
 from .measurements import (
     BRIEF_PROFILES,
     NATIVE_HISTORY_PROFILES,
-    PRICING_SESSION_PROFILE,
+    PRICING_SESSION_PROFILES,
     VOLATILITY_LOOKBACK_DAYS,
 )
 from .model import TOOLS_PROTOCOL, ApprovedModel, Batch, ModelResult, runtime_identity
@@ -269,7 +269,7 @@ def session_settings(settings, day):
         first_day = ny_at(session_day - timedelta(days=VOLATILITY_LOOKBACK_DAYS), 0)
         manifest["brief_profile"] = settings["brief_profile"]
         manifest["sessions"] = [span for span in spans if span[1] > first_day]
-        if settings["brief_profile"] == PRICING_SESSION_PROFILE:
+        if settings["brief_profile"] in PRICING_SESSION_PROFILES:
             lower = (session_day - timedelta(days=VOLATILITY_LOOKBACK_DAYS)).isoformat()
             manifest["pricing_calendar_days"] = {
                 key: mode
@@ -602,7 +602,7 @@ def run_public(
     native_ready = {}
     pricing_calendar = (
         calendar_day_modes(settings["calendar"])
-        if settings.get("brief_profile") == PRICING_SESSION_PROFILE
+        if settings.get("brief_profile") in PRICING_SESSION_PROFILES
         else None
     )
 

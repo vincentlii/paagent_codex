@@ -14,6 +14,22 @@ RELEASE = "0.7.0-applied-knowledge"
 SOURCE_SCOPE = "ict_applied_0.7.0"
 MANIFEST_SHA256 = "28cfb3ced2a6e15affdea80a62d0c33951df41293c2eae3337bd906168ead229"
 CONTENT_SHA256 = "1f482a7f8ccc99bb2bd2778a8f4d7a0096998a93d098e8b91fa9da7a63f80150"
+RELEASE_V08 = "0.8.0-applied-knowledge"
+SOURCE_SCOPE_V08 = "ict_applied_0.8.0"
+MANIFEST_SHA256_V08 = "2455c7756c9c88d059b116cff121a33357a64f4e3cf4a6d2a3b31fa4d1579c9a"
+CONTENT_SHA256_V08 = "a5db609cc714f879e92ea0e6761532a97296567d27477e65f46754f54cba188b"
+PINNED_RELEASES = {
+    RELEASE: {
+        "source_scope": SOURCE_SCOPE,
+        "manifest_sha256": MANIFEST_SHA256,
+        "content_sha256": CONTENT_SHA256,
+    },
+    RELEASE_V08: {
+        "source_scope": SOURCE_SCOPE_V08,
+        "manifest_sha256": MANIFEST_SHA256_V08,
+        "content_sha256": CONTENT_SHA256_V08,
+    },
+}
 CONTENT_FIELDS = (
     "definition",
     "prerequisites",
@@ -34,14 +50,21 @@ def _sha(raw):
 
 def _validate(data, curated_state):
     bank = curated_state["validated"][1]
+    release_id = data.get("release_id")
     if (
         data["schema_version"] != "ict_applied_knowledge_v1"
+        or release_id not in PINNED_RELEASES
         or data["base_manifest_sha256"] != curated_state["manifest_sha256"]
         or data["base_manifest_sha256"] != EDITION_MANIFEST
         or data["runtime_ready"] is not False
         or data["trade_authorization"] is not False
     ):
         raise ValueError("application knowledge scope differs")
+    if release_id == RELEASE_V08 and (
+        data.get("supersedes") != RELEASE
+        or data.get("supersedes_manifest_sha256") != MANIFEST_SHA256
+    ):
+        raise ValueError("0.8.0 application knowledge must explicitly supersede pinned 0.7.0")
     units = {r["id"]: r for r in data["units"]}
     sources = {r["id"]: r for r in data["sources"]}
     claims = {r["id"]: r for r in bank["claim_boundaries"]}
@@ -131,17 +154,37 @@ def _validate(data, curated_state):
 class ApplicationKnowledge:
     manifest_sha256: str
     _json: str
+    release_id: str = RELEASE
+    source_scope: str = SOURCE_SCOPE
 
     @classmethod
-    def load(cls, root, *, curated_state, expected_manifest_sha256=MANIFEST_SHA256):
+    def load(
+        cls,
+        root,
+        *,
+        curated_state,
+        expected_manifest_sha256=None,
+        release_id=None,
+    ):
         root = Path(root)
+        target_release = release_id
+        if target_release is None:
+            target_release = root.name if root.name in PINNED_RELEASES else RELEASE
+        if target_release not in PINNED_RELEASES:
+            raise ValueError("unsupported application release")
+        pinned = PINNED_RELEASES[target_release]
+        expected = (
+            pinned["manifest_sha256"]
+            if expected_manifest_sha256 is None
+            else expected_manifest_sha256
+        )
         raw = (root / "manifest.json").read_bytes()
-        if _sha(raw) != expected_manifest_sha256:
+        if _sha(raw) != expected:
             raise ValueError("application manifest differs from pinned release")
         manifest = json.loads(raw)
         if (
             manifest["schema_version"] != "ict_applied_manifest_v1"
-            or manifest["release_id"] != RELEASE
+            or manifest["release_id"] != target_release
             or manifest["base_manifest_sha256"] != EDITION_MANIFEST
             or manifest["runtime_ready"] is not False
             or manifest["trade_authorization"] is not False
@@ -163,13 +206,20 @@ class ApplicationKnowledge:
             if len(content) != row["bytes"] or _sha(content) != row["sha256"]:
                 raise ValueError("application member identity differs")
             payloads[row["path"]] = content
-        if (root / "manifest.sha256").read_text().strip() != expected_manifest_sha256:
+        if (root / "manifest.sha256").read_text().strip() != expected:
             raise ValueError("application manifest sidecar differs")
         data = json.loads(payloads["knowledge.json"])
+        if data.get("release_id") != target_release:
+            raise ValueError("application knowledge release_id differs from manifest")
         if _sha(canonical(data)) != manifest["canonical_content_sha256"]:
             raise ValueError("application canonical content identity differs")
         _validate(data, curated_state)
-        return cls(expected_manifest_sha256, canonical(data).decode("utf8"))
+        return cls(
+            expected,
+            canonical(data).decode("utf8"),
+            release_id=target_release,
+            source_scope=pinned["source_scope"],
+        )
 
     def freeze(self):
         return {
@@ -180,21 +230,30 @@ class ApplicationKnowledge:
 
     @classmethod
     def from_frozen(cls, value, *, curated_state):
+        if value.get("schema_version") != "ict_applied_state_v1":
+            raise ValueError("frozen application identity differs")
+        release_id = value.get("knowledge", {}).get("release_id", RELEASE)
+        pinned = PINNED_RELEASES.get(release_id)
         if (
-            value["schema_version"] != "ict_applied_state_v1"
-            or value["manifest_sha256"] != MANIFEST_SHA256
-            or _sha(canonical(value["knowledge"])) != CONTENT_SHA256
+            pinned is None
+            or value["manifest_sha256"] != pinned["manifest_sha256"]
+            or _sha(canonical(value["knowledge"])) != pinned["content_sha256"]
         ):
             raise ValueError("frozen application identity differs")
         _validate(value["knowledge"], curated_state)
-        return cls(value["manifest_sha256"], canonical(value["knowledge"]).decode("utf8"))
+        return cls(
+            value["manifest_sha256"],
+            canonical(value["knowledge"]).decode("utf8"),
+            release_id=release_id,
+            source_scope=pinned["source_scope"],
+        )
 
     def framework(self):
         data = json.loads(self._json)
         return {
             "schema_version": "ict_applied_framework_v1",
             "manifest_sha256": self.manifest_sha256,
-            "source_scope": SOURCE_SCOPE,
+            "source_scope": self.source_scope,
             "overview": data["overview"],
             "units": [
                 {k: r[k] for k in ("id", "title", "requires", "topics")} for r in data["units"]
@@ -278,7 +337,7 @@ class ApplicationKnowledge:
             if needle in text:
                 matches.append({"kind": "application", "id": row["id"], "title": row["title"]})
         return {
-            "source_scope": SOURCE_SCOPE,
+            "source_scope": self.source_scope,
             "matches": matches[offset : offset + limit],
             "total": len(matches),
             "next_offset": offset + limit if offset + limit < len(matches) else None,

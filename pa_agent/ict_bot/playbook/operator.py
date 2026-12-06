@@ -14,7 +14,13 @@ from pathlib import Path
 
 from ..research_budget import HISTORY_SHA256
 from . import first_paper
-from .calendar import load_verified_xyz_calendar, observed_xyz_calendar
+from .calendar import (
+    VERIFIED_YEARS,
+    calendar_coverage_status,
+    load_verified_xyz_calendar,
+    observed_xyz_calendar,
+    observed_xyz_calendar_range,
+)
 from .cost import CostPolicy
 from .economic import RELAY_POLICY
 from .measurements import PRICING_SESSION_PROFILE
@@ -93,11 +99,13 @@ def initialize(
     if not amount.is_finite() or amount <= 0:
         raise ValueError("modeled account equity must be positive")
     selected = date.fromisoformat(day)
-    calendar = (
-        observed_xyz_calendar(selected.year)
-        if calendar_path is None
-        else load_verified_xyz_calendar(calendar_path, selected)
-    )
+    if calendar_path is None:
+        if selected.month <= 2 and (selected.year - 1) in VERIFIED_YEARS and selected.year in VERIFIED_YEARS:
+            calendar = observed_xyz_calendar_range((selected.year - 1, selected.year))
+        else:
+            calendar = observed_xyz_calendar(selected.year)
+    else:
+        calendar = load_verified_xyz_calendar(calendar_path, selected)
     if not calendar["days"][day] or calendar["days"][day]["opening"] is None:
         raise ValueError("selected date has no verified analysis session")
     effort_for({"reasoning_effort": reasoning})
@@ -463,8 +471,9 @@ def prepare_paper(root, *, now=None):
     return result
 
 
-def inspect(root, *, now=None, environ=None):
+def inspect(root, *, now=None, environ=None, fee_observation=None, venue_spec=None):
     from ..research_batch import state_identity
+    from .playbook_market import check_fee_drift
 
     now = clock() if now is None else now
     environ = os.environ if environ is None else environ
@@ -477,6 +486,13 @@ def inspect(root, *, now=None, environ=None):
     batch_path = root / "batch.json"
     batch = Batch.model_validate_json(batch_path.read_bytes()) if batch_path.is_file() else None
     blockers = []
+    warnings = []
+    calendar_coverage = calendar_coverage_status(
+        settings.get("calendar"), datetime.fromtimestamp(now / 1000, NY).date()
+    )
+    if calendar_coverage["warning"]:
+        warnings.append(calendar_coverage["warning"])
+    fee_sentinel_report = None
     selected = session_settings(settings, info["day"])
     observation = selected is not None
     if not observation:
@@ -495,6 +511,27 @@ def inspect(root, *, now=None, environ=None):
         )
         if now >= policy.valid_until and not review_only:
             blockers.append("cost_policy_expired")
+        if (
+            fee_observation is not None
+            or venue_spec is not None
+            or policy.max_maker_fee is not None
+            or policy.max_taker_fee is not None
+        ):
+            obs = fee_observation or {}
+            spec = policy.to_venue_spec(venue_spec) if venue_spec is None else venue_spec
+            sentinel = check_fee_drift(
+                spec,
+                observed_maker=obs.get("maker", policy.maker),
+                observed_taker=obs.get("taker", policy.taker),
+                observed_growth_mode=obs.get("growth_mode", policy.growth_mode),
+                observed_deployer_fee_scale=obs.get(
+                    "deployer_fee_scale", policy.deployer_fee_scale
+                ),
+            )
+            fee_sentinel_report = sentinel.to_dict()
+            warnings.extend(sentinel.warnings)
+            if sentinel.blocked:
+                blockers.append("fee_terms_changed")
     if settings.get(first_paper.DAY) != info.get(first_paper.DAY):
         blockers.append("operator_budget_scope_differs")
     budget_root = first_paper.budget_for(original_budget_root(), settings)
@@ -555,6 +592,9 @@ def inspect(root, *, now=None, environ=None):
         "batch_state": batch_report,
         "exchange_enabled": False,
         "blockers": blockers,
+        "warnings": warnings,
+        "calendar_coverage": calendar_coverage,
+        **({"fee_sentinel": fee_sentinel_report} if fee_sentinel_report is not None else {}),
         "budget": budget_report,
         "state": str(state),
         "profile": str(path),
