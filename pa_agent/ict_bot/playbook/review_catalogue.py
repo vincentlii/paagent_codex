@@ -210,7 +210,9 @@ class ReviewCatalogue:
 
 def catalogue_for(packet, request):
     if "review_cases" not in packet:
-        return FrozenCatalogue(packet["brief"])
+        from .model import is_cache_first_request
+
+        return FrozenCatalogue(packet["brief"], cache_first=is_cache_first_request(request))
     if request["text"]["format"]["name"] != "ict_postmortem_hypotheses":
         raise ValueError("review evidence is restricted to outcome hypotheses")
     privacy = packet.get("review_privacy", ())

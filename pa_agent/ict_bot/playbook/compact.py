@@ -7,12 +7,20 @@ from decimal import Decimal
 from pydantic import Field
 
 from .candidate_archive import ARCHIVE_FRAMES
-from .measurements import ID_FIELDS, ID_LIST_FIELDS, TIME_FIELDS
-from .playbook_market import NY
+from .measurements import (
+    ID_FIELDS,
+    ID_LIST_FIELDS,
+    RATIO_FIELDS,
+    TIME_FIELDS,
+    quantize_ratio,
+)
+from .playbook_market import MINUTE, NY
 from .playbook_paper import Contract, Script
 from .runner import canonical, digest
 
 PROTOCOL = "ict_xyz_responses_tools_v2"
+CACHE_FIRST_PROTOCOL = "ict_xyz_responses_tools_v3"
+TOOLS_PROTOCOLS = (PROTOCOL, CACHE_FIRST_PROTOCOL)
 MAX_TOOL_CALLS = 6
 MAX_PROVIDER_ROUNDS = 4
 MAX_TOOL_BYTES = 60_000
@@ -22,6 +30,194 @@ HTF_OUTER_CROSSING = {
     "local_high": "first_above",
     "local_low": "first_below",
 }
+ON_DEMAND_CANDIDATE_KINDS = frozenset(
+    {"gap_overlap", "low_high_low_close_over", "high_low_high_close_under"}
+)
+CORE_PD_ARRAY_KINDS = frozenset(
+    {"gap_up", "gap_down", "local_high", "local_low", "equal_highs", "equal_lows"}
+)
+ACTIVE_CANDIDATE_DETAIL_FIELDS = (
+    "midpoint",
+    "first_overlap",
+    "first_midpoint",
+    "first_beyond",
+    "first_close_beyond",
+    "first_above",
+    "first_below",
+    "first_close_above",
+    "first_close_below",
+    "max_penetration_from_above",
+    "max_penetration_from_below",
+    "dominated_left",
+    "dominated_right",
+    "direction",
+    "sequence_bars",
+    "overshoot_points",
+    "close_excess_points",
+    "elapsed_bars",
+)
+DIGEST_WINDOWS = frozenset(
+    {
+        "asia",
+        "london",
+        "am",
+        "am1",
+        "am2",
+        "pm",
+        "prior_day",
+        "prior_globex_day",
+        "prior_civil_day",
+        "prior_week",
+        "prior_asia",
+        "prior_london",
+        "prior_am",
+        "prior_pm",
+    }
+)
+DIGEST_OPENS = frozenset({"midnight", "07_00", "08_30", "09_30", "13_00", "week"})
+CACHE_FIRST_LEGEND = {
+    "layout": "Three-block Cache-First envelope: static (cross-day constant) -> session (same-day pre-open HTF/calendar/NWOG/NDOG/levels constant) -> dynamic (intraday snapshot & active structures).",
+    "session_times": "Session block times are exact deltas from the NY AM open anchor (07:00 ET), suffixed m or ms.",
+    "dynamic_times": "Dynamic block times are exact deltas from asof, suffixed m or ms. Full tool facts retain source milliseconds. '?' is unknown.",
+    "bar": ["ref", "start", "end", "open", "high", "low", "close", "known", "volume"],
+    "level": ["ref", "low", "high", "known"],
+    "open": ["ref", "price", "start", "known"],
+    "opening_gaps": [
+        "ref",
+        "gap_type",
+        "low",
+        "high",
+        "ce",
+        "prior_close_price",
+        "reopen_price",
+        "signed_move_points",
+        "known",
+        "prior_close_bar",
+        "reopen_bar",
+    ],
+    "weekend_gaps": [
+        "ref",
+        "prior_close_price",
+        "reopen_price",
+        "signed_move_points",
+        "known",
+        "prior_close_bar",
+        "reopen_bar",
+    ],
+    "active_candidates": "Primary market single merged table keyed by frame:kind. Focuses on active unmitigated PD Arrays and recent-window intraday structures; O(N^2) combinations (gap_overlap, low_high_low_close_over, high_low_high_close_under) and stale mitigated history stay available via list_facts/read_facts. All real prices/OHLC/CE are exact Decimals; dimensionless ratios are quantized to 4 decimals (0.0001).",
+    "paired_extremes_digest": [
+        "category",
+        "name",
+        "frame",
+        "side",
+        "formed",
+        "both_known",
+        "primary_ref",
+        "primary_state",
+        "primary_first_cross_known",
+        "primary_cross_in_ranges",
+        "paired_ref",
+        "paired_state",
+        "paired_first_cross_known",
+        "paired_cross_in_ranges",
+    ],
+    "paired_market_scope": "Paired market first view retains multi-timeframe bars, levels, opens, structure_context (range_context, latest_displacement, volatility), and synchronized paired_extremes_digest. Query secondary paired candidates/details via list_facts(market, frame, kind) and read_facts(ids).",
+    "level_map": [
+        "ref",
+        "window",
+        "side",
+        "price",
+        "distance_current_minus_level",
+        "first_cross_ref",
+        "cross_state",
+        "within_1_5_mean_daily_ranges",
+        "point_ref",
+        "first_cross_known",
+        "observed_close_cross_count",
+        "complete_close_cross_count",
+    ],
+    "volatility": [
+        "ref",
+        "kind",
+        "frame",
+        "range_through",
+        "range_points",
+        "mean_range_points",
+        "range_used_or_percentile",
+        "sample_count",
+        "required_samples",
+    ],
+    "coordinates": ["ref", "parent", "coordinate_low_to_high"],
+    "displacement": [
+        "ref",
+        "frame",
+        "body/range",
+        "range/previous_median",
+        "consecutive_body_bars",
+    ],
+    "range_context": ["ref", "name", "kind", "start", "through", "low", "high"],
+    "open_positions": ["opening_ref", "name", "current_close_ref", "distance_current_minus_open"],
+    "coverage": [
+        "window",
+        "status",
+        "expected_external_minutes",
+        "observed_minutes",
+        "missing_minutes",
+        "contracts",
+    ],
+    "candidate_archive": [
+        "tool_frame",
+        "scope",
+        "start",
+        "end",
+        "bars",
+        "expected_bars",
+        "candidates",
+    ],
+    "native_history": ["tool_frame", "observed", "first_open", "last_close", "last_known"],
+    "refs": "Aliases (F#) bind to this snapshot. Cite only facts delivered in first view or read via list_facts/read_facts.",
+    "rows": "Rows use tabs. '?' is unavailable or unobserved through horizon.",
+}
+
+
+def sort_nested(value):
+    """Recursively sort dict keys deterministically for stable ordered serialization."""
+    if isinstance(value, dict):
+        return {key: sort_nested(value[key]) for key in sorted(value)}
+    if isinstance(value, list):
+        return [sort_nested(item) for item in value]
+    if isinstance(value, tuple):
+        return [sort_nested(item) for item in value]
+    return value
+
+
+def _ordered_markets(frozen):
+    markets = list(frozen["markets"])
+    if not markets:
+        return ()
+    preferred = None
+    for candidate in ("xyz:XYZ100", "CME:NQ"):
+        if candidate in frozen["markets"]:
+            preferred = candidate
+            break
+    if preferred is None:
+        paired = frozen.get("paired_structure_markets")
+        preferred = (
+            paired[0] if paired and paired[0] in frozen["markets"] else min(markets)
+        )
+    others = [m for m in sorted(markets) if m != preferred]
+    return (preferred, *others)
+
+
+def _is_unmitigated(record):
+    kind = record.get("kind")
+    if kind in HTF_OUTER_CROSSING:
+        return record.get(HTF_OUTER_CROSSING[kind]) is None
+    if kind == "equal_highs":
+        return record.get("first_above") is None
+    if kind == "equal_lows":
+        return record.get("first_below") is None
+    return False
 
 
 class FactQuery(Contract):
@@ -94,12 +290,14 @@ def records(data):
 
 
 class FrozenCatalogue:
-    def __init__(self, frozen):
+    def __init__(self, frozen, *, cache_first=False):
         if frozen["snapshot"] != digest(
             {key: value for key, value in frozen.items() if key != "snapshot"}
         ):
             raise ValueError("compact source does not match its frozen snapshot")
         self.frozen = frozen
+        self.cache_first = bool(cache_first)
+        self.market_order = _ordered_markets(frozen)
         self.facts, self.markets = {}, {}
         for market, data in frozen["markets"].items():
             frames = {row["id"]: frame for frame, group in data["frames"].items() for row in group}
@@ -134,9 +332,25 @@ class FrozenCatalogue:
         # JSON object key order is not evidence. Re-opening a canonical packet
         # must preserve listings and delivery receipts as well as fact values.
         self.facts = dict(sorted(self.facts.items()))
-        self.aliases = {
-            identity: f"F{index}" for index, identity in enumerate(sorted(self.facts), 1)
-        }
+        windows = frozen["windows"]
+        am_open = (
+            windows["am"][0]
+            if "am" in windows
+            else min((a for a, _ in windows.values()), default=0)
+        )
+        self._session_anchor = am_open
+        self._preopen_day_cutoff = am_open - 7 * 60 * MINUTE
+        self._preopen_4h_cutoff = am_open - 60 * MINUTE
+        self._preopen_1h_cutoff = am_open + 60 * MINUTE
+        self._preopen_level_cutoff = am_open + 95 * MINUTE
+        if self.cache_first:
+            session_ids = self._collect_session_fact_ids()
+            ordered_ids = sorted(session_ids) + sorted(set(self.facts) - session_ids)
+            self.aliases = {identity: f"F{index}" for index, identity in enumerate(ordered_ids, 1)}
+        else:
+            self.aliases = {
+                identity: f"F{index}" for index, identity in enumerate(sorted(self.facts), 1)
+            }
         self.identities = {alias: identity for identity, alias in self.aliases.items()}
         self.kind_codes = {
             name: f"K{index}"
@@ -152,6 +366,721 @@ class FrozenCatalogue:
         self.calls = 0
         self.delivered_bytes = 0
         self.audit = []
+
+    def _session_slices(self, data):
+        """Deterministic pre-open HTF slices that stay byte-identical across same-day wakes."""
+        windows = self.frozen["windows"]
+        ny_day = [
+            row
+            for row in data.get("calendar_background", {}).get("globex_day", ())
+            if row["end"] <= self._preopen_day_cutoff
+        ][-18:]
+        ny_4h = [
+            row
+            for row in data.get("calendar_background", {}).get("4h", ())
+            if row["end"] <= self._preopen_4h_cutoff
+        ][-24:]
+        pre_1h = [
+            row for row in data["frames"].get("60", ()) if row["end"] <= self._preopen_1h_cutoff
+        ][-36:]
+        completed = [
+            row
+            for row in data.get("completed_sessions", ())
+            if row["end"] <= self._preopen_day_cutoff
+        ][-3:]
+        opening_gaps = [
+            row
+            for row in data.get("opening_gaps", ())
+            if row["known"] <= self._preopen_level_cutoff
+        ]
+        weekend_gaps = [
+            row
+            for row in data.get("weekend_gaps", ())
+            if row["known"] <= self._preopen_level_cutoff
+        ]
+        preopen_levels = {
+            key: row
+            for key, row in sorted(data["levels"].items())
+            if row is not None and windows.get(key, (0, 0))[1] <= self._preopen_level_cutoff
+        }
+        preopen_opens = {
+            key: row
+            for key, row in sorted(data.get("reference_opens", {}).items())
+            if row["end"] <= self._preopen_level_cutoff
+        }
+        return {
+            "ny_day": ny_day,
+            "ny_4h": ny_4h,
+            "1h": pre_1h,
+            "completed_sessions": completed,
+            "opening_gaps": opening_gaps,
+            "weekend_gaps": weekend_gaps,
+            "preopen_levels": preopen_levels,
+            "preopen_opens": preopen_opens,
+        }
+
+    def _collect_session_fact_ids(self):
+        session_ids = set()
+        primary = self.market_order[0] if self.market_order else None
+        for market in self.market_order:
+            slices = self._session_slices(self.frozen["markets"][market])
+            for group_key in ("ny_day", "ny_4h", "1h", "opening_gaps", "weekend_gaps"):
+                for row in slices[group_key]:
+                    session_ids.add(row["id"])
+                    if group_key in ("opening_gaps", "weekend_gaps"):
+                        for src in row.get("bars", ()):
+                            if src in self.facts:
+                                session_ids.add(src)
+            if market == primary:
+                for row in slices["completed_sessions"]:
+                    session_ids.add(row["id"])
+            for row in slices["preopen_levels"].values():
+                session_ids.add(row["id"])
+            for row in slices["preopen_opens"].values():
+                session_ids.add(row["id"])
+        return session_ids
+
+    def _session_clock(self, value):
+        delta = value - self._session_anchor
+        return f"{delta // 60_000}m" if delta % 60_000 == 0 else f"{delta}ms"
+
+    def _bar_line(self, record, *, clock_fn=None, grant=True):
+        alias = self.aliases[record["id"]]
+        if grant:
+            self.allowed.add(record["id"])
+        clk = self._clock if clock_fn is None else clock_fn
+        pricing_mode = [record["pricing_mode"]] if "pricing_mode" in record else []
+        return self._line(
+            [
+                alias,
+                clk(record["start"]),
+                clk(record["end"]),
+                *(str(record[k]) for k in ("o", "h", "l", "c")),
+                clk(record["known"]),
+                record.get("volume"),
+                *pricing_mode,
+            ]
+        )
+
+    def _select_active_candidates(self, data):
+        """Filter primary-market candidates to active unmitigated PD Arrays + recent intraday structures."""
+        asof = self.frozen["asof"]
+        recent_cutoff = asof - 3 * 60 * MINUTE
+        raw = [
+            row
+            for row in data["candidates"]
+            if row["kind"] not in ON_DEMAND_CANDIDATE_KINDS
+        ]
+        if "header" in self.frozen:
+            raw.extend(
+                row
+                for row in data.get("archived_candidates", ())
+                if row["kind"] not in ON_DEMAND_CANDIDATE_KINDS
+                and row["frame"] in ("ny_4h", "ny_globex_day")
+                and row["kind"] in HTF_OUTER_CROSSING
+                and row.get(HTF_OUTER_CROSSING[row["kind"]]) is None
+            )
+        selected = []
+        recent_caps = {
+            "completed_same_direction_open": 6,
+            "cross_above_reclaim": 4,
+            "cross_below_reclaim": 4,
+            "close_over_high": 4,
+            "close_under_low": 4,
+            "pivot_before_window_low": 2,
+            "pivot_before_window_high": 2,
+        }
+        recent_buckets = {}
+        seen_ids = set()
+        for row in raw:
+            if row["id"] in seen_ids:
+                continue
+            kind = row["kind"]
+            frame = row.get("frame", "-")
+            if kind in CORE_PD_ARRAY_KINDS:
+                if _is_unmitigated(row) or (
+                    frame in ("5", "15")
+                    and kind in ("gap_up", "gap_down")
+                    and row.get("formed", 0) >= recent_cutoff
+                ):
+                    selected.append(row)
+                    seen_ids.add(row["id"])
+            elif kind in recent_caps and frame in ("5", "15") and "archive_start" not in row:
+                recent_buckets.setdefault((frame, kind), []).append(row)
+        for (_frame, kind), group in sorted(recent_buckets.items()):
+            cap = recent_caps[kind]
+            ordered = sorted(group, key=lambda r: (r.get("formed", r["known"]), r["id"]))
+            for row in ordered[-cap:]:
+                if row["id"] not in seen_ids:
+                    selected.append(row)
+                    seen_ids.add(row["id"])
+        return selected
+
+    def _merged_active_candidates(self, candidates):
+        """Single deduplicated compact table replacing separate candidates + candidate_details."""
+        groups = {}
+        for record in candidates:
+            self.allowed.add(record["id"])
+            groups.setdefault((record.get("frame", "-"), record["kind"]), []).append(record)
+        result = {}
+        for (frame, kind), group in sorted(groups.items()):
+            ordered = sorted(group, key=lambda r: (r.get("formed", r["known"]), r["id"]))
+            present_extra = [
+                key
+                for key in ACTIVE_CANDIDATE_DETAIL_FIELDS
+                if any(key in row and row[key] is not None for row in ordered)
+            ]
+            # For point levels (low == high), omit redundant high/midpoint columns.
+            is_zone = any(row["low"] != row["high"] for row in ordered)
+
+            def format_extra(record, key):
+                value = record.get(key)
+                if value is None:
+                    return None
+                if key in TIME_FIELDS:
+                    return self._clock(value)
+                if key in ID_FIELDS:
+                    return self._alias(value)
+                if key in ID_LIST_FIELDS:
+                    return ",".join(self._alias(identity) for identity in value) or "-"
+                if key in RATIO_FIELDS:
+                    return quantize_ratio(value)
+                return value
+
+            cells = []
+            for row in ordered:
+                cell = {
+                    "ref": self._alias(row["id"]),
+                    "low": row["low"],
+                }
+                if is_zone:
+                    cell["high"] = row["high"]
+                cell["formed"] = self._clock(row.get("formed", row["known"]))
+                cell["known"] = self._clock(row["known"])
+                for key in present_extra:
+                    if not is_zone and key == "midpoint":
+                        continue
+                    cell[key] = format_extra(row, key)
+                cells.append(cell)
+            defaults = {
+                key: cells[0][key]
+                for key in cells[0]
+                if key not in ("ref", "low", "high")
+                and all(cell[key] == cells[0][key] for cell in cells)
+            }
+            columns = [key for key in cells[0] if key not in defaults]
+            result[f"{frame}:{self.kind_codes[kind]}"] = {
+                "defaults": defaults,
+                "columns": columns,
+                "rows": [self._line(cell[key] for key in columns) for cell in cells],
+            }
+        return result
+
+    def _paired_extremes_digest(self):
+        """Synchronized XYZ100/SP500 extremes & cross-state digest with 4-decimal ratios."""
+        frozen = self.frozen
+        if "paired_structure" not in frozen:
+            return []
+        primary = self.market_order[0] if self.market_order else None
+        pair_markets = frozen.get("paired_structure_markets", list(self.market_order))
+        swap = bool(primary and len(pair_markets) == 2 and pair_markets[0] != primary)
+        side_keys = ("right", "left") if swap else ("left", "right")
+        rows = []
+        for pair in frozen["paired_structure"]:
+            left_fact = self.facts[pair[side_keys[0]]]
+            right_fact = self.facts[pair[side_keys[1]]]
+            states = []
+            for fact in (left_fact, right_fact):
+                states.append(
+                    "crossed"
+                    if fact["crossing_observed"]
+                    else "not_crossed"
+                    if fact["absence_known"]
+                    else "unknown"
+                )
+            disagreement = states[0] != states[1] and "unknown" not in states
+            cat = pair["category"]
+            name = pair["name"] or ""
+            keep = (
+                cat == "pivot"
+                or disagreement
+                or (cat == "window" and name in DIGEST_WINDOWS)
+                or (cat == "open" and name in DIGEST_OPENS)
+            )
+            if not keep:
+                continue
+            cells = [
+                cat,
+                name or "-",
+                pair["frame"] or "-",
+                pair["side"],
+                self._clock(pair["formed"]),
+                self._clock(pair["known"]),
+            ]
+            for fact, state in zip((left_fact, right_fact), states, strict=True):
+                first_known = fact["first_cross_known"]
+                cells.extend(
+                    (
+                        self._alias(fact["id"]),
+                        state,
+                        self._clock(first_known) if first_known is not None else None,
+                        quantize_ratio(fact["crossing_distance_in_ranges"]),
+                    )
+                )
+                self.allowed.add(fact["id"])
+            rows.append(self._line(cells))
+        return rows
+
+    def _cache_first_brief(self):
+        """Build 3-part Cache-First view: static legend, same-day session block, dynamic snapshot."""
+        frozen = self.frozen
+        primary = self.market_order[0] if self.market_order else None
+        preopen_events = [
+            sort_nested(event)
+            for event in frozen.get("economic_events", ())
+            if event["known"] <= self._preopen_level_cutoff
+        ]
+        late_events = [
+            sort_nested(event)
+            for event in frozen.get("economic_events", ())
+            if event["known"] > self._preopen_level_cutoff
+        ]
+        session_markets = {}
+        for market in self.market_order:
+            data = frozen["markets"][market]
+            slices = self._session_slices(data)
+            entry = {
+                "opening_gaps": [
+                    self._line(
+                        [
+                            self._alias(row["id"]),
+                            row["gap_type"],
+                            row["low"],
+                            row["high"],
+                            row["ce"],
+                            row["prior_close_price"],
+                            row["reopen_price"],
+                            row["signed_move_points"],
+                            self._session_clock(row["known"]),
+                            *(self._alias(key) for key in row["bars"]),
+                        ]
+                    )
+                    for row in slices["opening_gaps"]
+                ],
+                "weekend_gaps": [
+                    self._line(
+                        [
+                            self._alias(row["id"]),
+                            row["prior_close_price"],
+                            row["reopen_price"],
+                            row["signed_move_points"],
+                            self._session_clock(row["known"]),
+                            *(self._alias(key) for key in row["bars"]),
+                        ]
+                    )
+                    for row in slices["weekend_gaps"]
+                ],
+                "preopen_levels": {
+                    self.window_codes[key]: self._line(
+                        [
+                            self._alias(row["id"]),
+                            row["l"],
+                            row["h"],
+                            self._session_clock(row["known"]),
+                        ]
+                    )
+                    for key, row in slices["preopen_levels"].items()
+                },
+                "preopen_opens": {
+                    key: self._line(
+                        [
+                            self._alias(row["id"]),
+                            row["low"],
+                            self._session_clock(row["start"]),
+                            self._session_clock(row["known"]),
+                        ]
+                    )
+                    for key, row in slices["preopen_opens"].items()
+                },
+                "htf_bars": {
+                    frame_key: [
+                        self._bar_line(row, clock_fn=self._session_clock)
+                        for row in slices[frame_key]
+                    ]
+                    for frame_key in ("ny_day", "ny_4h", "1h")
+                },
+            }
+            if market == primary:
+                entry["completed_sessions"] = [
+                    self._bar_line(row, clock_fn=self._session_clock)
+                    for row in slices["completed_sessions"]
+                ]
+            self.allowed.update(row["id"] for row in slices["opening_gaps"])
+            self.allowed.update(row["id"] for row in slices["weekend_gaps"])
+            self.allowed.update(row["id"] for row in slices["preopen_levels"].values())
+            self.allowed.update(row["id"] for row in slices["preopen_opens"].values())
+            session_markets[market] = entry
+
+        session_block = {
+            "weekday": frozen.get(
+                "weekday", datetime.fromtimestamp(frozen["asof"] / 1000, NY).weekday()
+            ),
+            "price_ticks": sort_nested(frozen.get("price_ticks", {})),
+            **({"entry_policy": frozen["entry_policy"]} if "entry_policy" in frozen else {}),
+            "markets_order": list(self.market_order),
+            "window_legend": {
+                self.window_codes[key]: key for key in sorted(frozen["windows"])
+            },
+            "economic_events": preopen_events,
+            "markets": session_markets,
+        }
+
+        common_coverage = {}
+        market_values = [frozen["markets"][m] for m in self.market_order]
+        if market_values:
+            for name, row in market_values[0].get("coverage", {}).items():
+                if all(data.get("coverage", {}).get(name) == row for data in market_values):
+                    common_coverage[name] = row
+
+        dynamic_markets = {}
+        windows = frozen["windows"]
+        for market in self.market_order:
+            data = frozen["markets"][market]
+            is_primary = market == primary
+            dyn_bars = {
+                "1m": data["frames"].get("1", ())[-3:],
+                "5m": data["frames"]["5"][-12:],
+                "15m": data["frames"]["15"][-12:],
+                "1h": [
+                    row for row in data["frames"]["60"] if row["end"] > self._preopen_1h_cutoff
+                ],
+                "ny_4h": [
+                    row
+                    for row in data.get("calendar_background", {}).get("4h", ())
+                    if row["end"] > self._preopen_4h_cutoff
+                ],
+            }
+            dyn_levels = {
+                self.window_codes[key]: self._line(
+                    [self._alias(row["id"]), row["l"], row["h"], self._clock(row["known"])]
+                )
+                for key, row in sorted(data["levels"].items())
+                if row is not None and windows.get(key, (0, 0))[1] > self._preopen_level_cutoff
+            }
+            for key, row in data["levels"].items():
+                if row is not None and windows.get(key, (0, 0))[1] > self._preopen_level_cutoff:
+                    self.allowed.add(row["id"])
+            dyn_opens = {
+                key: self._line(
+                    [
+                        self._alias(row["id"]),
+                        row["low"],
+                        self._clock(row["start"]),
+                        self._clock(row["known"]),
+                    ]
+                )
+                for key, row in sorted(data.get("reference_opens", {}).items())
+                if row["end"] > self._preopen_level_cutoff
+            }
+            for row in data.get("reference_opens", {}).values():
+                if row["end"] > self._preopen_level_cutoff:
+                    self.allowed.add(row["id"])
+
+            comparisons = data.get("reference_comparisons", ())
+            if len({row["normalization_range_points"] for row in comparisons}) > 1:
+                raise ValueError("paired references have inconsistent normalization ranges")
+            latest_motion = {}
+            for row in data.get("measurements", ()):
+                latest_motion[row["frame"]] = row
+            self.allowed.update(row["id"] for row in latest_motion.values())
+            latest_disp_rows = [
+                self._line(
+                    [
+                        self._alias(row["id"]),
+                        row["frame"],
+                        quantize_ratio(row["body_to_range"]),
+                        quantize_ratio(row["range_to_previous_median"]),
+                        row["consecutive_body_bars"],
+                    ]
+                )
+                for _, row in sorted(latest_motion.items())
+            ]
+            vol_rows = []
+            if "volatility" in data:
+                vol_rows = [
+                    self._line(
+                        [
+                            self.aliases[row["id"]],
+                            row["kind"],
+                            row["frame"],
+                            self._clock(row["through"]) if "through" in row else None,
+                            row["range_points"],
+                            row.get("mean_range_points"),
+                            quantize_ratio(row.get("range_used", row.get("range_percentile"))),
+                            row["sample_count"],
+                            row["required_samples"],
+                        ]
+                    )
+                    for row in data["volatility"]
+                ]
+                self.allowed.update(row["id"] for row in data["volatility"])
+            range_ctx_rows = []
+            if "range_context" in data:
+                range_ctx_rows = [
+                    self._line(
+                        [
+                            self._alias(row["id"]),
+                            row["name"],
+                            row["kind"],
+                            self._clock(row["start"]),
+                            self._clock(row["through"]),
+                            row["low"],
+                            row["high"],
+                        ]
+                    )
+                    for row in data["range_context"]
+                ]
+                self.allowed.update(row["id"] for row in data["range_context"])
+            coverage_exc = [
+                self._line(
+                    [
+                        self.window_codes[name],
+                        row["status"],
+                        row["expected_external_minutes"],
+                        row["observed_minutes"],
+                        row["missing_minutes"],
+                        row["contracts"],
+                    ]
+                )
+                for name, row in sorted(data.get("coverage", {}).items())
+                if name not in common_coverage
+            ]
+            market_view = {
+                "bars": {
+                    key: [self._bar_line(row) for row in group]
+                    for key, group in dyn_bars.items()
+                    if group or key in ("1m", "5m", "15m")
+                },
+                "levels": dyn_levels,
+                "opens": dyn_opens,
+            }
+            if is_primary:
+                active = self._select_active_candidates(data)
+                market_view["active_candidates"] = self._merged_active_candidates(active)
+                market_view["pair_range_points"] = (
+                    comparisons[0]["normalization_range_points"] if comparisons else None
+                )
+                market_view["coordinates"] = [
+                    self._line(
+                        [
+                            self._alias(row["id"]),
+                            self._alias(row["parents"][0]),
+                            quantize_ratio(row["coordinate_low_to_high"]),
+                        ]
+                    )
+                    for row in data.get("coordinates", ())
+                ]
+                self.allowed.update(row["id"] for row in data.get("coordinates", ()))
+                market_view["latest_displacement"] = latest_disp_rows
+                if vol_rows:
+                    market_view["volatility"] = vol_rows
+                    latest = next(iter(dyn_bars["1m"][-1:]), None)
+                    mean = data["volatility"][0]["mean_range_points"]
+                    radius = Decimal(mean) * Decimal("1.5") if mean is not None else None
+                    map_rows = []
+                    for row in sorted(
+                        comparisons,
+                        key=lambda fact: (Decimal(fact["low"]), fact["name"], fact["kind"]),
+                    ):
+                        price = Decimal(row["low"])
+                        distance = (
+                            Decimal(latest["c"]) - price
+                            if latest is not None and not row["coverage"].get("contract_roll")
+                            else None
+                        )
+                        state = (
+                            "crossed"
+                            if row["crossing_observed"]
+                            else "not_crossed"
+                            if row["absence_known"]
+                            else "unknown"
+                        )
+                        cells = [
+                            self._alias(row["id"]),
+                            self.window_codes[row["name"]],
+                            row["kind"].removeprefix("reference_cross_"),
+                            price,
+                            distance,
+                            self._alias(row["first_cross"]) if row["first_cross"] else None,
+                            state,
+                            int(abs(distance) <= radius)
+                            if radius is not None and distance is not None
+                            else None,
+                        ]
+                        if "point_facts" in data:
+                            first_known = row.get("first_cross_known")
+                            cells.extend(
+                                (
+                                    self._alias(row["point"]) if row.get("point") else None,
+                                    self._clock(first_known) if first_known is not None else None,
+                                    row.get("observed_close_cross_count"),
+                                    row.get("close_cross_count"),
+                                )
+                            )
+                        map_rows.append(self._line(cells))
+                    self.allowed.update(row["id"] for row in comparisons)
+                    market_view["level_map"] = map_rows
+                    market_view["level_map_current"] = (
+                        self._alias(latest["id"]) if latest is not None else None
+                    )
+                if "point_facts" in data:
+                    latest = dyn_bars["1m"][-1] if dyn_bars["1m"] else None
+                    market_view["open_positions"] = [
+                        self._line(
+                            [
+                                self._alias(row["id"]),
+                                name,
+                                self._alias(latest["id"]),
+                                Decimal(latest["c"]) - Decimal(row["low"])
+                                if not row.get("distance_unavailable")
+                                else None,
+                            ]
+                        )
+                        for name, row in sorted(data["reference_opens"].items())
+                        if latest is not None
+                        and (name in DIGEST_OPENS or name.startswith("period_"))
+                    ]
+                    unavailable_status = [
+                        self._line(
+                            [
+                                self._alias(row["id"]),
+                                row["name"],
+                                self._clock(row["start"]),
+                                self._clock(row["end"]),
+                                row["status"],
+                                row["reason"],
+                                self._alias(row["reference"]) if row["reference"] else None,
+                            ]
+                        )
+                        for row in data["reference_status"]
+                        if row["status"] != "available"
+                    ]
+                    if unavailable_status:
+                        market_view["reference_status_exceptions"] = unavailable_status
+                        self.allowed.update(
+                            row["id"]
+                            for row in data["reference_status"]
+                            if row["status"] != "available"
+                        )
+                if range_ctx_rows:
+                    market_view["range_context"] = range_ctx_rows
+                if data.get("internal_path"):
+                    market_view["internal_path"] = [
+                        self._bar_line(row) for row in data["internal_path"]
+                    ]
+                if "internal_catalog" in data:
+                    market_view["internal_catalog"] = [
+                        self._line(
+                            [
+                                row[key]
+                                for key in ("mode", "frame", "start", "end", "bars", "candidates")
+                            ]
+                        )
+                        for row in data["internal_catalog"]
+                    ]
+                market_view["geometry_policy"] = sort_nested(data.get("geometry_policy", {}))
+            else:
+                # Paired market (e.g. xyz:SP500): focused structure context only;
+                # secondary candidates/details stay on-demand via list_facts/read_facts.
+                market_view["structure_context"] = {
+                    "range_context": range_ctx_rows,
+                    "latest_displacement": latest_disp_rows,
+                    "volatility": vol_rows,
+                }
+                market_view["pair_range_points"] = (
+                    comparisons[0]["normalization_range_points"] if comparisons else None
+                )
+            if "archive_inventory" in data:
+                selectors = {frame: name for name, frame in ARCHIVE_FRAMES.items()}
+                market_view["candidate_archive"] = [
+                    self._line(
+                        [
+                            selectors[row["frame"]],
+                            row["name"],
+                            row["start"],
+                            row["end"],
+                            row["bars"],
+                            row["expected_bars"],
+                            row["candidates"],
+                        ]
+                    )
+                    for row in data["archive_inventory"]
+                ]
+            if "venue_native_history" in data:
+                market_view["native_history"] = [
+                    self._line(
+                        [
+                            f"venue_{interval}",
+                            len(rows),
+                            rows[0]["start"] if rows else None,
+                            rows[-1]["end"] if rows else None,
+                            max(row["known"] for row in rows) if rows else None,
+                        ]
+                    )
+                    for interval, rows in sorted(data["venue_native_history"].items())
+                ]
+            if coverage_exc:
+                market_view["coverage"] = coverage_exc
+            if "data_health" in data:
+                for key in ("data_health", "cost_context"):
+                    identity = data[key]["id"]
+                    market_view[key] = sort_nested(self._record(identity))
+                    self.allowed.add(identity)
+            market_view["catalog_records"] = sum(
+                value == market for value in self.markets.values()
+            )
+            dynamic_markets[market] = market_view
+
+        dynamic_block = {
+            "snapshot": frozen["snapshot"],
+            "asof": frozen["asof"],
+            "ny_time": frozen.get("ny_time"),
+            "session_mode": frozen.get("session_mode"),
+            **({"header": sort_nested(frozen["header"])} if "header" in frozen else {}),
+            "windows": {
+                self.window_codes[key]: [self._clock(a), self._clock(b)]
+                for key, (a, b) in sorted(frozen["windows"].items())
+            },
+            "kind_legend": {
+                value: key for key, value in sorted(self.kind_codes.items(), key=lambda kv: kv[1])
+            },
+            "shared_coverage": [
+                self._line(
+                    [
+                        self.window_codes[name],
+                        *(
+                            row[key]
+                            for key in (
+                                "status",
+                                "expected_external_minutes",
+                                "observed_minutes",
+                                "missing_minutes",
+                                "contracts",
+                            )
+                        ),
+                    ]
+                )
+                for name, row in sorted(common_coverage.items())
+            ],
+            **({"late_economic_events": late_events} if late_events else {}),
+            "paired_extremes_digest": self._paired_extremes_digest(),
+            "markets": dynamic_markets,
+        }
+        return {
+            "legend": CACHE_FIRST_LEGEND,
+            "session": session_block,
+            "dynamic": dynamic_block,
+        }
 
     def _alias(self, identity):
         return self.aliases.get(identity, "unavailable")
@@ -291,6 +1220,8 @@ class FrozenCatalogue:
 
     def brief(self):
         """Fixed rows with legends. Full provenance stays available through read_facts."""
+        if self.cache_first:
+            return self._cache_first_brief()
         frozen = self.frozen
         view = {
             "snapshot": frozen["snapshot"],
@@ -904,6 +1835,10 @@ class FrozenCatalogue:
         for key in ID_FIELDS:
             if row.get(key):
                 result[key] = self._alias(row[key])
+        if self.cache_first:
+            for key in RATIO_FIELDS:
+                if key in result and result[key] is not None:
+                    result[key] = quantize_ratio(result[key])
         return result
 
     def call(self, name, arguments):

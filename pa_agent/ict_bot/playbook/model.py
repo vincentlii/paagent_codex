@@ -24,12 +24,26 @@ from ..research_budget import (
 )
 from . import first_paper
 from .cli_transport import cli_dialogue, credential_ready, transport_for
-from .compact import MAX_PROVIDER_ROUNDS, FrozenCatalogue, schemas
+from .compact import (
+    CACHE_FIRST_PROTOCOL,
+    MAX_PROVIDER_ROUNDS,
+    TOOLS_PROTOCOLS,
+    FrozenCatalogue,
+    schemas,
+    sort_nested,
+)
 from .compact import PROTOCOL as TOOLS_PROTOCOL
 from .playbook_market import NY
 from .playbook_paper import Script
 from .reasoning import ReasonedContract, effort_for, request_options
-from .runner import canonical, clock, digest, transport_json, validate_frozen_script
+from .runner import (
+    canonical,
+    clock,
+    digest,
+    ordered_transport_json,
+    transport_json,
+    validate_frozen_script,
+)
 
 API = "https://api.openai.com/v1/responses"
 SHA = r"^[0-9a-f]{64}$"
@@ -64,7 +78,7 @@ class Batch(ReasonedContract):
     @model_validator(mode="after")
     def bounds(self):
         if (
-            self.protocol not in (PROTOCOL, TOOLS_PROTOCOL)
+            self.protocol not in (PROTOCOL, *TOOLS_PROTOCOLS)
             or self.history_sha256 != HISTORY_SHA256
             or not 0 < self.ends_ms - self.starts_ms <= 7 * 86_400_000
             or self.max_output_tokens > self.max_reported_tokens
@@ -151,6 +165,13 @@ def request_for(batch, packet, *, output_format=None, additional=None):
             payload["confirmation_trigger"] = packet["confirmation_trigger"]
     if additional is not None:
         payload.update(additional)
+    if batch.protocol == CACHE_FIRST_PROTOCOL:
+        return cache_first_request(
+            batch,
+            payload,
+            packet["contract"],
+            output_format=output_format,
+        )
     if batch.protocol == TOOLS_PROTOCOL:
         return tool_request(
             batch,
@@ -164,6 +185,122 @@ def request_for(batch, packet, *, output_format=None, additional=None):
         packet["contract"],
         output_format=output_format,
     )
+
+
+def is_cache_first_request(request):
+    raw = request.get("input") if isinstance(request, dict) else None
+    if not isinstance(raw, str):
+        return False
+    try:
+        parsed = json.loads(raw)
+    except ValueError:
+        return False
+    return (
+        isinstance(parsed, dict)
+        and isinstance(parsed.get("static"), dict)
+        and parsed["static"].get("protocol") == CACHE_FIRST_PROTOCOL
+    )
+
+
+def cache_first_request(batch, payload, instructions, *, output_format=None):
+    """Build a 3-block Cache-First request (static -> session -> dynamic) without top-level sort_keys."""
+    from .management import ManagementDecision
+
+    catalog = FrozenCatalogue(payload["brief"], cache_first=True)
+    compact_view = catalog.brief()
+    if output_format is None:
+        output_format = (
+            ("ict_position_management", ManagementDecision)
+            if "management" in payload
+            else ("ict_playbook_script", Script)
+        )
+    schema_name, schema = output_format
+    teaching = payload.get("teaching")
+    if isinstance(teaching, str):
+        try:
+            reading = json.loads(teaching)
+        except ValueError:
+            reading = None
+        if (
+            isinstance(reading, dict)
+            and {"handbook", "application_units", "knowledge_manifest_sha256"} <= reading.keys()
+        ):
+            teaching = reading
+    full_instructions = (
+        instructions
+        + "\nUse snapshot-local F aliases in refs and structure_ref. "
+        "Use read_facts for complete provenance and list_facts for other frozen windows, "
+        "secondary paired-market candidates, or O(N^2)/archived facts. "
+        "An alias shown only as a parent is navigation until read."
+    )
+    dynamic_tail = {
+        "brief": compact_view["dynamic"],
+        "wake": payload["wake"],
+        "deadline": payload["deadline"],
+    }
+    known_keys = {
+        "brief",
+        "teaching",
+        "wake",
+        "deadline",
+        "execution_context",
+        "replan_context",
+        "replan_history",
+        "management",
+        "management_trigger",
+        "confirmation",
+        "confirmation_trigger",
+    }
+    for extra_key in (
+        "execution_context",
+        "replan_context",
+        "replan_history",
+        "management",
+        "management_trigger",
+        "confirmation",
+        "confirmation_trigger",
+    ):
+        if extra_key in payload:
+            dynamic_tail[extra_key] = sort_nested(payload[extra_key])
+    for extra_key in sorted(set(payload) - known_keys):
+        dynamic_tail[extra_key] = sort_nested(payload[extra_key])
+
+    ordered_input = {
+        "static": {
+            "protocol": CACHE_FIRST_PROTOCOL,
+            "schema_name": schema_name,
+            "teaching": sort_nested(teaching),
+            "legend": compact_view["legend"],
+        },
+        "session": compact_view["session"],
+        "dynamic": dynamic_tail,
+    }
+    content = ordered_transport_json(ordered_input)
+    if len(content.encode("utf-8")) > batch.max_input_bytes:
+        raise ValueError("frozen input exceeds approved size")
+    request = {
+        **request_options(batch),
+        "model": batch.model,
+        "store": False,
+        "truncation": "disabled",
+        "tools": schemas(),
+        "parallel_tool_calls": False,
+        "include": ["reasoning.encrypted_content"],
+        "max_output_tokens": batch.max_output_tokens,
+        "instructions": full_instructions,
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": schema_name,
+                "strict": True,
+                "schema": project_strict_output_schema(schema.model_json_schema()),
+            }
+        },
+        "input": content,
+    }
+    if len(ordered_transport_json(request).encode("utf-8")) > batch.max_input_bytes:
+        raise ValueError("complete model request exceeds approved size")
+    return request
 
 
 def tool_request(batch, payload, instructions, *, output_format=None):
@@ -859,7 +996,7 @@ class ApprovedModel:
                 resolve_output=resolver,
             )
             called = None if result.usage is None else True
-        elif batch.protocol == TOOLS_PROTOCOL:
+        elif batch.protocol in TOOLS_PROTOCOLS:
             result = tool_dialogue(
                 batch,
                 packet,

@@ -18,12 +18,14 @@ from pa_agent.execution.demo_worker import WorkerLock
 
 from ..research_batch import state_identity
 from .cli_transport import cli_dialogue, credential_ready, transport_for
+from .compact import CACHE_FIRST_PROTOCOL, TOOLS_PROTOCOLS
 from .compact import PROTOCOL as TOOLS_PROTOCOL
 from .model import (
     MAX_INPUT_BYTES,
     REQUEST_LIMIT_FIELDS,
     SHA,
     ModelResult,
+    cache_first_request,
     measured_usage,
     parse_response,
     runtime_identity,
@@ -126,7 +128,11 @@ def blind_request(study, batch, case_id, packet, *, output_format=None):
     if confirmation:
         deadline = view["confirmation_deadline"]
     constructor = (
-        tool_request if study.profile["protocol"] == TOOLS_PROTOCOL else structured_request
+        cache_first_request
+        if study.profile["protocol"] == CACHE_FIRST_PROTOCOL
+        else tool_request
+        if study.profile["protocol"] == TOOLS_PROTOCOL
+        else structured_request
     )
     payload = {"brief": masked, "teaching": view["teaching"], "deadline": deadline}
     if "execution_context" in view:
@@ -526,7 +532,7 @@ class ReplayModel:
                             case_id, ordinal, stage, body
                         ),
                     )
-                elif self.study.profile["protocol"] == TOOLS_PROTOCOL:
+                elif self.study.profile["protocol"] in TOOLS_PROTOCOLS:
                     result = tool_dialogue(
                         self.batch,
                         self.study.model_packet(packet),

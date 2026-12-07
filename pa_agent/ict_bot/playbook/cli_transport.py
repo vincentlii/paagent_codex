@@ -14,7 +14,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .playbook_paper import Contract
-from .runner import canonical, digest, transport_json
+from .runner import canonical, digest, ordered_transport_json, transport_json
 
 
 class CliTransport(Contract):
@@ -83,6 +83,27 @@ def credential_ready(batch, key):
     return True
 
 
+def is_cache_first_binding(binding):
+    from .model import is_cache_first_request
+
+    return is_cache_first_request(binding["request"])
+
+
+def context_payload(binding):
+    """Build get_context payload. Cache-First returns native structured blocks with zero double-escaping."""
+    request = binding["request"]
+    if is_cache_first_binding(binding):
+        parsed = json.loads(request["input"])
+        return {
+            "instructions": request["instructions"],
+            "text": request["text"],
+            "static": parsed["static"],
+            "session": parsed["session"],
+            "dynamic": parsed["dynamic"] | {"request_sha256": binding["request_sha256"]},
+        }
+    return {key: request[key] for key in ("instructions", "input", "text")}
+
+
 class Gateway:
     """One immutable context and the same bounded fact catalogue as the API route."""
 
@@ -91,14 +112,25 @@ class Gateway:
         request = binding["request"]
         if digest(request) != binding["request_sha256"]:
             raise ValueError("CLI context digest differs")
+        self.cache_first = is_cache_first_binding(binding)
         from .review_catalogue import catalogue_for
 
         self.catalog = catalogue_for(binding, request)
         payload = json.loads(request["input"])
         compact = self.catalog.brief()
-        if canonical(payload["brief"]) not in (canonical(compact), canonical(binding["brief"])):
-            raise ValueError("CLI request differs from its original frozen catalogue")
-        self.compact = canonical(payload["brief"]) == canonical(compact)
+        if self.cache_first:
+            if (
+                canonical(payload.get("static", {}).get("legend")) != canonical(compact["legend"])
+                or canonical(payload.get("session")) != canonical(compact["session"])
+                or canonical(payload.get("dynamic", {}).get("brief"))
+                != canonical(compact["dynamic"])
+            ):
+                raise ValueError("CLI request differs from its original frozen catalogue")
+            self.compact = True
+        else:
+            if canonical(payload["brief"]) not in (canonical(compact), canonical(binding["brief"])):
+                raise ValueError("CLI request differs from its original frozen catalogue")
+            self.compact = canonical(payload["brief"]) == canonical(compact)
         self.audit = {
             "protocol": "ict_playbook_cli_evidence_v1",
             "request_sha256": binding["request_sha256"],
@@ -121,8 +153,7 @@ class Gateway:
         if request_sha256 != self.binding["request_sha256"] or self.audit["context_reads"] >= 2:
             self.error("context_digest_or_attempt_limit")
             raise ValueError("CLI context request rejected")
-        request = self.binding["request"]
-        value = {key: request[key] for key in ("instructions", "input", "text")}
+        value = context_payload(self.binding)
         self.audit["context_reads"] += 1
         self.audit["calls"].append(
             {"tool": "get_context", "arguments": request_sha256, "output_sha256": digest(value)}
@@ -150,7 +181,7 @@ class Gateway:
 def create_server(binding, audit_path):
     from mcp.server import MCPServer
     from mcp.server.mcpserver.exceptions import ToolError
-    from mcp.types import ToolAnnotations
+    from mcp.types import CallToolResult, TextContent, ToolAnnotations
     from pydantic import StrictInt, StrictStr
 
     gateway = Gateway(binding, audit_path)
@@ -175,10 +206,23 @@ def create_server(binding, audit_path):
         readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
     )
 
-    @server.tool(annotations=annotations)
-    def get_context(request_sha256: StrictStr) -> dict:
-        """Read the complete frozen role contract, teaching, payload and output Schema."""
-        return gateway.context(request_sha256)
+    if gateway.cache_first:
+
+        @server.tool(annotations=annotations)
+        def get_context(request_sha256: StrictStr) -> CallToolResult:
+            """Read the complete frozen role contract, teaching, payload and output Schema."""
+            value = gateway.context(request_sha256)
+            return CallToolResult(
+                content=[TextContent(type="text", text=ordered_transport_json(value))],
+                structured_content=value,
+            )
+
+    else:
+
+        @server.tool(annotations=annotations)
+        def get_context(request_sha256: StrictStr) -> dict:
+            """Read the complete frozen role contract, teaching, payload and output Schema."""
+            return gateway.context(request_sha256)
 
     @server.tool(annotations=annotations)
     def read_facts(snapshot: StrictStr, market: StrictStr, ids: list[StrictStr]) -> str:
@@ -293,13 +337,22 @@ def prepare_command(batch, binding, workspace):
         )
         + "]"
     )
-    prompt = (
-        "You are the single independent Zeussy ICT role for one frozen task. "
-        "Read get_context(request_sha256=" + binding["request_sha256"] + ") completely, "
-        "then obey its full instructions and output Schema. Context and frozen facts are "
-        "the only evidence. No outside tools or previous conversation. Task identity: "
-        + binding["request_sha256"]
-    )
+    if is_cache_first_binding(binding):
+        prompt = (
+            "You are the single independent Zeussy ICT role for one frozen task. "
+            "Read get_context completely using the task identity at the end of this prompt, "
+            "then obey its full instructions and output Schema. Context and frozen facts "
+            "from read_facts/list_facts are the only evidence. No outside tools or previous conversation.\n"
+            "Task identity: " + binding["request_sha256"]
+        )
+    else:
+        prompt = (
+            "You are the single independent Zeussy ICT role for one frozen task. "
+            "Read get_context(request_sha256=" + binding["request_sha256"] + ") completely, "
+            "then obey its full instructions and output Schema. Context and frozen facts are "
+            "the only evidence. No outside tools or previous conversation. Task identity: "
+            + binding["request_sha256"]
+        )
     command = [
         transport.binary,
         "exec",
@@ -469,7 +522,7 @@ def verify_audit(binding, path, *, client_calls):
         if row["tool"] == "get_context":
             if row["arguments"] != binding["request_sha256"]:
                 raise ValueError("context call digest differs")
-            value = {key: binding["request"][key] for key in ("instructions", "input", "text")}
+            value = context_payload(binding)
             contexts += 1
         else:
             if (
@@ -587,9 +640,14 @@ def cli_dialogue(
                 if resolve_output is not None:
                     raw = resolve_output(raw, catalogue)
                 else:
+                    parsed_input = json.loads(request["input"])
+                    is_management = "management" in parsed_input or (
+                        isinstance(parsed_input.get("dynamic"), dict)
+                        and "management" in parsed_input["dynamic"]
+                    )
                     raw = (
                         catalogue.resolve_management(raw)
-                        if "management" in json.loads(request["input"])
+                        if is_management
                         else catalogue.resolve(raw)
                     )
         except (OSError, ValueError, KeyError, TypeError):

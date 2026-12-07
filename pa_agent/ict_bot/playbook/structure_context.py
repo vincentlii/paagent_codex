@@ -142,7 +142,9 @@ def range_context(
     return result
 
 
-def paired_structure(markets, data, paths, asof, sessions, *, calendar_days=None):
+def paired_structure(
+    markets, data, paths, asof, sessions, *, calendar_days=None, quantize_ratios=False
+):
     """Match named openings and confirmed same-frame, same-time pivots."""
     anchors = []
     for market in markets:
@@ -197,6 +199,7 @@ def paired_structure(markets, data, paths, asof, sessions, *, calendar_days=None
                 calendar_days=calendar_days,
                 contract=anchor.contract,
                 latest_contract=rows[-1].contract,
+                quantize_ratios=quantize_ratios,
             )
             data[market]["structure_comparisons"].append(fact)
             evidence.append(fact["id"])

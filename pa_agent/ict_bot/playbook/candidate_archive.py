@@ -18,7 +18,14 @@ ARCHIVE_FRAMES = {
 
 
 def candidate_archive(
-    frames, background, sessions, asof, *, include_current=False, calendar_days=None
+    frames,
+    background,
+    sessions,
+    asof,
+    *,
+    include_current=False,
+    calendar_days=None,
+    quantize_ratios=False,
 ):
     day = datetime.fromtimestamp(asof / 1000, NY).date()
     dates = [day - timedelta(days=offset) for offset in range(VOLATILITY_LOOKBACK_DAYS, -2, -1)]
@@ -49,6 +56,7 @@ def candidate_archive(
             tolerance=Decimal(POLICY["equal_tolerance_points"]),
             reclaim_bars=POLICY["reclaim_bars"],
             scheduled_adjacent=adjacency,
+            quantize_ratios=quantize_ratios,
         )
         prefix = f"archive:{frame}:{start}:"
         candidates.extend(
