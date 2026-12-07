@@ -8,16 +8,27 @@ import json
 import zipfile
 from pathlib import Path
 
-from pa_agent.ict_bot.application_knowledge import CONTENT_FIELDS, RELEASE, ApplicationKnowledge
+from pa_agent.ict_bot.application_knowledge import (
+    CONTENT_FIELDS,
+    RELEASE,
+    ApplicationKnowledge,
+)
 from pa_agent.ict_bot.curated import EDITION_MANIFEST, CuratedKnowledge
 from pa_agent.ict_bot.paging import canonical
 
 
 def render_readme(data):
+    release_id = data.get("release_id", RELEASE)
+    version_tag = release_id.split("-", 1)[0]
+    supersedes_line = (
+        f"本版独立发行并声明取代 `{data['supersedes']}`（历史 `0.5.0–0.7.0` 发行目录保持零字节改写）。"
+        if data.get("supersedes")
+        else "本版是经过审阅的研究者综合与精确数学补充；依赖固定0.6.1与0.5来源档案。"
+    )
     lines = [
-        "# ICT应用知识补充版0.7.0",
+        f"# ICT应用知识补充版{version_tag}",
         "",
-        "本版是经过审阅的研究者综合与精确数学补充；依赖固定0.6.1与0.5来源档案。来源证据未决与应用解释分开记账，不伪造作者原话或历史成交。",
+        f"{supersedes_line}来源证据未决与应用解释分开记账，不伪造作者原话或历史成交。",
         "",
         "运行按需读完整AK单元及其必要AK依赖，不逐次回看视频/原文。若需要原始来源核查，使用source_refs/source_navigation；这些指针本身不授原文引用。",
         "",
@@ -127,10 +138,17 @@ def publish(reviewed, output, *, curated):
         members.append(
             {"path": path.name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
         )
+    release_id = reviewed.get("release_id", RELEASE)
     manifest = {
         "schema_version": "ict_applied_manifest_v1",
-        "release_id": RELEASE,
+        "release_id": release_id,
         "base_manifest_sha256": EDITION_MANIFEST,
+        **({"supersedes": reviewed["supersedes"]} if reviewed.get("supersedes") else {}),
+        **(
+            {"supersedes_manifest_sha256": reviewed["supersedes_manifest_sha256"]}
+            if reviewed.get("supersedes_manifest_sha256")
+            else {}
+        ),
         "canonical_content_sha256": hashlib.sha256(canonical(reviewed)).hexdigest(),
         "runtime_ready": False,
         "trade_authorization": False,
@@ -141,11 +159,15 @@ def publish(reviewed, output, *, curated):
     (output / "manifest.json").write_bytes(raw)
     (output / "manifest.sha256").write_text(digest + "\n", encoding="ascii")
     ApplicationKnowledge.load(
-        output, curated_state=curated.freeze(), expected_manifest_sha256=digest
+        output,
+        curated_state=curated.freeze(),
+        expected_manifest_sha256=digest,
+        release_id=release_id,
     )
+    zip_date = (2026, 12, 7, 0, 0, 0) if release_id != RELEASE else (2026, 11, 2, 0, 0, 0)
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as handle:
         for path in sorted(output.iterdir()):
-            info = zipfile.ZipInfo(output.name + "/" + path.name, date_time=(2026, 11, 2, 0, 0, 0))
+            info = zipfile.ZipInfo(output.name + "/" + path.name, date_time=zip_date)
             info.compress_type = zipfile.ZIP_DEFLATED
             handle.writestr(info, path.read_bytes())
     with zipfile.ZipFile(archive) as handle:

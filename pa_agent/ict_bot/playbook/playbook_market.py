@@ -3,7 +3,7 @@
 from bisect import bisect_left
 from dataclasses import dataclass
 from datetime import UTC, datetime, time, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from itertools import pairwise
 from zoneinfo import ZoneInfo
 
@@ -19,6 +19,267 @@ NATIVE_BACKFILL_INTERVALS = ("15m", "1h")
 PUBLIC_CANDLE_LIMIT = 5000
 NY = ZoneInfo("America/New_York")
 XYZ = ("xyz:XYZ100", "xyz:SP500")
+PRIMARY_SELECTION_MODES = ("fixed_xyz100", "smt_relative_strength")
+
+
+def _exact_decimal(value, *, name: str, positive: bool = False, non_negative: bool = False) -> Decimal:
+    if isinstance(value, (float, bool)) or value is None:
+        raise TypeError(f"{name} requires an exact decimal string, int, or Decimal")
+    try:
+        parsed = Decimal(value)
+    except InvalidOperation as exc:
+        raise ValueError(f"invalid decimal for {name}") from exc
+    if not parsed.is_finite():
+        raise ValueError(f"{name} must be finite")
+    if positive and parsed <= 0:
+        raise ValueError(f"{name} must be positive")
+    if non_negative and parsed < 0:
+        raise ValueError(f"{name} must be non-negative")
+    return parsed
+
+
+@dataclass(frozen=True)
+class VenueSpec:
+    """Standardized venue microstructure parameters, fee ceilings, and extension hooks."""
+
+    venue_id: str
+    primary_market: str
+    paired_market: str
+    price_tick: Decimal
+    lot_size: Decimal
+    multiplier: Decimal
+    min_notional: Decimal
+    expected_maker_fee: Decimal
+    expected_taker_fee: Decimal
+    max_maker_fee: Decimal
+    max_taker_fee: Decimal
+    expected_growth_mode: str | None = "enabled"
+    expected_deployer_fee_scale: Decimal | None = None
+    has_hourly_funding: bool = True
+    primary_selection_mode: str = "fixed_xyz100"
+
+    def __post_init__(self):
+        if not self.venue_id or not self.primary_market or not self.paired_market:
+            raise ValueError("venue_id, primary_market, and paired_market are required")
+        if self.primary_market == self.paired_market:
+            raise ValueError("primary_market and paired_market must be distinct")
+        if self.primary_selection_mode not in PRIMARY_SELECTION_MODES:
+            raise ValueError(f"unsupported primary_selection_mode: {self.primary_selection_mode}")
+        for name in ("price_tick", "lot_size", "multiplier", "min_notional"):
+            object.__setattr__(self, name, _exact_decimal(getattr(self, name), name=name, positive=True))
+        for name in ("expected_maker_fee", "expected_taker_fee", "max_maker_fee", "max_taker_fee"):
+            parsed = _exact_decimal(getattr(self, name), name=name, non_negative=True)
+            if parsed >= 1:
+                raise ValueError(f"{name} must be < 1")
+            object.__setattr__(self, name, parsed)
+        if self.expected_maker_fee > self.max_maker_fee:
+            raise ValueError("expected_maker_fee cannot exceed max_maker_fee")
+        if self.expected_taker_fee > self.max_taker_fee:
+            raise ValueError("expected_taker_fee cannot exceed max_taker_fee")
+        if self.expected_deployer_fee_scale is not None:
+            object.__setattr__(
+                self,
+                "expected_deployer_fee_scale",
+                _exact_decimal(
+                    self.expected_deployer_fee_scale,
+                    name="expected_deployer_fee_scale",
+                    non_negative=True,
+                ),
+            )
+        if type(self.has_hourly_funding) is not bool:
+            raise TypeError("has_hourly_funding must be a bool")
+
+
+@dataclass(frozen=True)
+class FeeSentinelResult:
+    """Result of checking live/configured fee terms against a frozen VenueSpec."""
+
+    venue_id: str
+    blocked: bool
+    reasons: tuple[str, ...]
+    warnings: tuple[str, ...]
+    observed_maker_fee: str | None = None
+    observed_taker_fee: str | None = None
+    observed_growth_mode: str | None = None
+    observed_deployer_fee_scale: str | None = None
+
+    def to_dict(self) -> dict:
+        return {
+            "venue_id": self.venue_id,
+            "blocked": self.blocked,
+            "reasons": list(self.reasons),
+            "warnings": list(self.warnings),
+            "observed_maker_fee": self.observed_maker_fee,
+            "observed_taker_fee": self.observed_taker_fee,
+            "observed_growth_mode": self.observed_growth_mode,
+            "observed_deployer_fee_scale": self.observed_deployer_fee_scale,
+        }
+
+
+def check_fee_drift(
+    spec: VenueSpec,
+    *,
+    observed_maker=None,
+    observed_taker=None,
+    observed_growth_mode=None,
+    observed_deployer_fee_scale=None,
+) -> FeeSentinelResult:
+    """Verify live or configured venue fees against frozen VenueSpec ceilings."""
+    reasons: list[str] = []
+    warnings: list[str] = []
+    maker_str: str | None = None
+    taker_str: str | None = None
+    scale_str: str | None = None
+
+    if (
+        spec.expected_growth_mode is not None
+        and observed_growth_mode is not None
+        and observed_growth_mode != spec.expected_growth_mode
+    ):
+        reasons.append("growth_mode_changed")
+
+    if spec.expected_deployer_fee_scale is not None and observed_deployer_fee_scale is not None:
+        try:
+            scale = _exact_decimal(
+                observed_deployer_fee_scale, name="observed_deployer_fee_scale", non_negative=True
+            )
+        except (TypeError, ValueError):
+            reasons.append("invalid_deployer_fee_scale")
+        else:
+            scale_str = str(scale)
+            if scale != spec.expected_deployer_fee_scale:
+                reasons.append("deployer_fee_scale_changed")
+
+    if observed_maker is not None:
+        try:
+            maker = _exact_decimal(observed_maker, name="observed_maker", non_negative=True)
+            if maker >= 1:
+                raise ValueError("maker fee >= 1")
+        except (TypeError, ValueError):
+            reasons.append("invalid_maker_fee_observation")
+        else:
+            maker_str = str(maker)
+            if maker > spec.max_maker_fee:
+                reasons.append("maker_fee_exceeds_ceiling")
+            elif maker > spec.expected_maker_fee:
+                warnings.append("maker_fee_drifted_above_expected")
+
+    if observed_taker is not None:
+        try:
+            taker = _exact_decimal(observed_taker, name="observed_taker", non_negative=True)
+            if taker >= 1:
+                raise ValueError("taker fee >= 1")
+        except (TypeError, ValueError):
+            reasons.append("invalid_taker_fee_observation")
+        else:
+            taker_str = str(taker)
+            if taker > spec.max_taker_fee:
+                reasons.append("taker_fee_exceeds_ceiling")
+            elif taker > spec.expected_taker_fee:
+                warnings.append("taker_fee_drifted_above_expected")
+
+    return FeeSentinelResult(
+        venue_id=spec.venue_id,
+        blocked=bool(reasons),
+        reasons=tuple(reasons),
+        warnings=tuple(warnings),
+        observed_maker_fee=maker_str,
+        observed_taker_fee=taker_str,
+        observed_growth_mode=observed_growth_mode,
+        observed_deployer_fee_scale=scale_str,
+    )
+
+
+def select_execution_market(
+    spec: VenueSpec,
+    *,
+    direction: str,
+    primary_swept: bool | None = None,
+    paired_swept: bool | None = None,
+) -> str:
+    """Resolve execution leg under fixed or SMT relative-strength selection mode."""
+    if direction not in ("long", "short"):
+        raise ValueError("direction must be 'long' or 'short'")
+    if spec.primary_selection_mode == "fixed_xyz100":
+        return spec.primary_market
+    # Under smt_relative_strength:
+    # - For long setups, prefer the resilient leg that did NOT sweep the low.
+    # - For short setups, prefer the lagging leg that did NOT sweep the high.
+    if primary_swept is None or paired_swept is None or primary_swept == paired_swept:
+        return spec.primary_market
+    return spec.paired_market if primary_swept else spec.primary_market
+
+
+HYPERLIQUID_XYZ100_SPEC = VenueSpec(
+    venue_id="hyperliquid_hip3_xyz",
+    primary_market=XYZ[0],
+    paired_market=XYZ[1],
+    price_tick=Decimal("0.1"),
+    lot_size=Decimal("0.0001"),
+    multiplier=Decimal(1),
+    min_notional=Decimal(10),
+    expected_maker_fee=Decimal("0.000016"),
+    expected_taker_fee=Decimal("0.000045"),
+    max_maker_fee=Decimal("0.00005"),
+    max_taker_fee=Decimal("0.00015"),
+    expected_growth_mode="enabled",
+    expected_deployer_fee_scale=Decimal(1),
+    has_hourly_funding=True,
+    primary_selection_mode="fixed_xyz100",
+)
+
+CME_MNQ_SPEC = VenueSpec(
+    venue_id="cme_globex_micro",
+    primary_market="CME:MNQ",
+    paired_market="CME:MES",
+    price_tick=Decimal("0.25"),
+    lot_size=Decimal(1),
+    multiplier=Decimal(2),
+    min_notional=Decimal(1),
+    expected_maker_fee=Decimal("0.00005"),
+    expected_taker_fee=Decimal("0.00008"),
+    max_maker_fee=Decimal("0.0002"),
+    max_taker_fee=Decimal("0.0003"),
+    expected_growth_mode=None,
+    expected_deployer_fee_scale=None,
+    has_hourly_funding=False,
+    primary_selection_mode="fixed_xyz100",
+)
+
+
+class CMEFuturesVenueAdapter:
+    """Reserved quarterly futures adapter (CME MNQ/MES) with zero hourly funding."""
+
+    def __init__(self, spec: VenueSpec = CME_MNQ_SPEC, *, contract_code: str = "MNQH7"):
+        if spec.has_hourly_funding:
+            raise ValueError("CME futures adapter requires has_hourly_funding=False")
+        if not contract_code or not contract_code.strip():
+            raise ValueError("explicit quarterly contract_code is required")
+        self.spec = spec
+        self.contract_code = contract_code.strip()
+
+    def hourly_funding_per_unit(self, *_args, **_kwargs) -> Decimal:
+        """Quarterly CME equity index futures do not charge hourly perpetual funding."""
+        return Decimal(0)
+
+    def check_fees(self, *, observed_maker=None, observed_taker=None) -> FeeSentinelResult:
+        return check_fee_drift(
+            self.spec,
+            observed_maker=observed_maker,
+            observed_taker=observed_taker,
+        )
+
+    def metadata(self) -> dict:
+        return {
+            "venue_id": self.spec.venue_id,
+            "primary_market": self.spec.primary_market,
+            "paired_market": self.spec.paired_market,
+            "contract_code": self.contract_code,
+            "price_tick": str(self.spec.price_tick),
+            "lot_size": str(self.spec.lot_size),
+            "multiplier": str(self.spec.multiplier),
+            "has_hourly_funding": False,
+        }
 
 
 @dataclass(frozen=True)

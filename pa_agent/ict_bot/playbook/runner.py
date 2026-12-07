@@ -19,6 +19,7 @@ from .candidate_archive import candidate_archive
 from .market_header import brief_header, cost_context, data_health
 from .measurements import (
     BRIEF_PROFILES,
+    CACHE_FIRST_BRIEF_PROFILE,
     CANDIDATE_CATALOG_PROFILE,
     DELTA_FIELDS,
     ID_FIELDS,
@@ -28,6 +29,7 @@ from .measurements import (
     POLICY,
     PRICE_FIELDS,
     PRICING_SESSION_PROFILE,
+    PRICING_SESSION_PROFILES,
     STRUCTURE_CONTEXT_PROFILE,
     TIME_FIELDS,
     TIME_MAP_PROFILE,
@@ -61,7 +63,7 @@ from .playbook_paper import Paper, Quote, Script, admit, validate_cost_model
 from .pricing_session import internal_context, nonexternal_xyz_mode
 from .scenarios import frozen_facts, validate_scenario
 from .structure_context import paired_structure, range_context, scheduled_4h_pivots
-from .time_map import teaching_windows, time_references
+from .time_map import extract_opening_gaps, teaching_windows, time_references
 
 VERSION = "ict_playbook_paper_v1"
 MODEL_CONTRACT = """Use only this frozen brief and the complete named setup.
@@ -160,6 +162,18 @@ def transport_json(value):
         value,
         default=str,
         sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+        ensure_ascii=False,
+    )
+
+
+def ordered_transport_json(value):
+    """Cache-First UTF-8 JSON preserving explicit insertion order (no top-level sort_keys)."""
+    return json.dumps(
+        value,
+        default=str,
+        sort_keys=False,
         separators=(",", ":"),
         allow_nan=False,
         ensure_ascii=False,
@@ -396,8 +410,9 @@ def brief(
     """Build a bounded projection over complete bars in explicit venue sessions."""
     if brief_profile is not None and brief_profile not in BRIEF_PROFILES:
         raise ValueError("unknown Brief profile")
+    quantize_ratios = brief_profile == CACHE_FIRST_BRIEF_PROFILE
     market_header = brief_profile in MARKET_HEADER_PROFILES
-    pricing = brief_profile == PRICING_SESSION_PROFILE
+    pricing = brief_profile in PRICING_SESSION_PROFILES
     xyz_pricing = pricing and tuple(markets) == XYZ
     day_modes = (observations or {}).get("pricing_calendar_days", {})
     calendar_days = frozenset(day_modes) if xyz_pricing else None
@@ -506,6 +521,7 @@ def brief(
                 asof,
                 include_current=market_header,
                 calendar_days=calendar_days,
+                quantize_ratios=quantize_ratios,
             )
             background["4h"] = background["4h"][-32:]
         if brief_profile:
@@ -517,6 +533,7 @@ def brief(
                 asof,
                 sessions,
                 calendar_days=calendar_days,
+                quantize_ratios=quantize_ratios,
             )
             background = background | {
                 kind: background[kind][-20:] for kind in ("civil_day", "globex_day")
@@ -543,6 +560,7 @@ def brief(
                     k=POLICY["pivot_k"],
                     tolerance=Decimal(POLICY["equal_tolerance_points"]),
                     reclaim_bars=POLICY["reclaim_bars"],
+                    quantize_ratios=quantize_ratios,
                 )
             ],
             "measurements": [
@@ -554,7 +572,9 @@ def brief(
                     ("ny_4h", background["4h"]),
                     ("ny_globex_day", background["globex_day"]),
                 )
-                for value in displacement(group, asof, POLICY["range_baseline_bars"])
+                for value in displacement(
+                    group, asof, POLICY["range_baseline_bars"], quantize_ratios=quantize_ratios
+                )
             ],
             "geometry_policy": dict(POLICY),
             "levels": {
@@ -629,7 +649,14 @@ def brief(
             },
         }
         if xyz_pricing:
-            value["markets"][market].update(internal_context(outside, asof, day_modes))
+            value["markets"][market].update(
+                internal_context(
+                    outside,
+                    asof,
+                    day_modes,
+                    include_candidates=brief_profile == PRICING_SESSION_PROFILE,
+                )
+            )
             for group in value["markets"][market]["venue_native_background"].values():
                 for record in group:
                     record["external_membership"] = (
@@ -693,11 +720,17 @@ def brief(
             opens, statuses, points, gaps, reference_source_ids = time_references(
                 rows, current, windows, asof, market
             )
+            opening_gaps, gap_statuses, gap_source_ids = extract_opening_gaps(
+                rows, asof, market, sessions=sessions
+            )
+            statuses.extend(gap_statuses)
+            reference_source_ids.update(gap_source_ids)
             current["reference_opens"].update(opens)
             current.update(
                 reference_status=statuses,
                 point_facts=points,
                 weekend_gaps=gaps,
+                opening_gaps=opening_gaps,
             )
         if structure_context:
             four_hour_run, scheduled_pivots = scheduled_4h_pivots(
@@ -723,7 +756,7 @@ def brief(
                 (row["name"], row["side"]): row for row in current.get("point_facts", ())
             }
             current["coordinates"] = [
-                range_coordinate(reference, latest)
+                range_coordinate(reference, latest, quantize_ratios=quantize_ratios)
                 for reference in (
                     *(row for row in current["levels"].values() if row is not None),
                     *current["calendar_background"]["4h"][-1:],
@@ -742,6 +775,7 @@ def brief(
                     calendar_days=calendar_days,
                     contract=reference["contract"],
                     latest_contract=latest.contract,
+                    quantize_ratios=quantize_ratios,
                 )
                 | {"name": name}
                 for name, reference in current["levels"].items()
@@ -770,7 +804,8 @@ def brief(
                 )
                 current["range_context"] = context
                 current["coordinates"].extend(
-                    range_coordinate(reference, latest) for reference in context
+                    range_coordinate(reference, latest, quantize_ratios=quantize_ratios)
+                    for reference in context
                 )
                 source_ids.update(identity for row in context for identity in row.get("bars", ()))
             source_ids.update(row.id for row in rows[-120:])
@@ -815,6 +850,7 @@ def brief(
             asof,
             sessions,
             calendar_days=calendar_days,
+            quantize_ratios=quantize_ratios,
         )
         for market, data in value["markets"].items():
             bars_by_id = market_paths[market][3]
@@ -869,6 +905,7 @@ def read_fact_catalog(frozen, market, *, snapshot, fact_id=None, kind=None, fram
         data.get("reference_status", ()),
         data.get("point_facts", ()),
         data.get("weekend_gaps", ()),
+        data.get("opening_gaps", ()),
         data.get("range_context", ()),
         data.get("structure_comparisons", ()),
         data.get("archived_candidates", ()),
@@ -1037,6 +1074,7 @@ def blind_brief(frozen, policy):
             "reference_status",
             "point_facts",
             "weekend_gaps",
+            "opening_gaps",
             "range_context",
             "structure_comparisons",
             "archived_candidates",

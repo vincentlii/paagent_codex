@@ -217,8 +217,10 @@ def test_observed_xyz_calendar_keeps_sunday_context_and_early_closes():
     friday, _ = session_settings(settings, "2026-11-27")
     assert friday["flatten"] == ny_at(date(2026, 11, 27), 13, 5)
     assert session_settings(settings, "2027-01-04") is None
+    cal_2027 = observed_xyz_calendar(2027)
+    assert cal_2027["year"] == 2027
     with pytest.raises(ValueError, match="no observed"):
-        observed_xyz_calendar(2027)
+        observed_xyz_calendar(2028)
 
 
 def test_neutral_candidate_catalog_has_confirmed_sequences_and_no_future_leakage():

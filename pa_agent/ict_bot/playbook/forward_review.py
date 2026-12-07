@@ -9,7 +9,8 @@ from datetime import date
 from pathlib import Path
 
 from ..research_budget import HistoryIntegrityError
-from .model import TOOLS_PROTOCOL, ModelResult, request_for, shared_capacity, tool_input
+from .compact import TOOLS_PROTOCOLS
+from .model import ModelResult, request_for, shared_capacity, tool_input
 from .patches import execution_manifest, read_session, revalidate
 from .playbook_market import MINUTE, XYZ, Bar, ny_at
 from .postmortem import POLICY as COUNTERFACTUAL_POLICY
@@ -538,7 +539,12 @@ class ForwardReview:
 
             cases = cases or [case_context(digest(original), original, case["receipt"]["raw"])]
             packet, request = outcome_request(
-                batch, packet, cases, report, output_schema, tools=batch.protocol == TOOLS_PROTOCOL
+                batch,
+                packet,
+                cases,
+                report,
+                output_schema,
+                tools=batch.protocol in TOOLS_PROTOCOLS,
             )
         outgoing = request
         if request["tools"] and batch.transport is None:

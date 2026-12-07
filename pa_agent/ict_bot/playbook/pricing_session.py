@@ -8,6 +8,9 @@ from .measurements import POLICY, candidate_catalog
 from .playbook_market import NY, aggregate
 
 INTERNAL_MODES = ("internal_maintenance", "internal_weekend", "internal_holiday")
+# Weekend and daily 17:00-18:00 ET maintenance windows carry no external index pricing;
+# enumerating FVG/Swing/Displacement candidates there only generates synthetic noise.
+NON_CANDIDATE_INTERNAL_MODES = ("internal_weekend", "internal_maintenance")
 
 
 def calendar_day_modes(calendar):
@@ -42,8 +45,8 @@ def nonexternal_xyz_mode(stamp, day_modes):
     return "calendar_unverified"
 
 
-def internal_context(rows, asof, day_modes):
-    """Bounded intraday geometry only, on complete bars of one known pricing mode."""
+def internal_context(rows, asof, day_modes, *, include_candidates=True):
+    """Minimal non-external continuity state; strips weekend/maintenance (and v2 holiday) fake candidates."""
     groups = {mode: [] for mode in INTERNAL_MODES}
     for row in rows:
         mode = nonexternal_xyz_mode(row.start, day_modes)
@@ -56,6 +59,7 @@ def internal_context(rows, asof, day_modes):
     sources, raw_sources, candidates, inventory = [], {}, [], []
     for mode, minutes in groups.items():
         starts = [row.start for row in minutes]
+        enumerate_candidates = include_candidates and mode not in NON_CANDIDATE_INTERNAL_MODES
         for width, limit, frame in (
             (5, 24, "internal_5m"),
             (15, 48, "internal_15m"),
@@ -72,24 +76,29 @@ def internal_context(rows, asof, day_modes):
                 sources.append(
                     record(bar, frame, mode) | {"bars": [row.id for row in constituents]}
                 )
-            catalog = candidate_catalog(
-                bars,
-                asof,
-                k=POLICY["pivot_k"],
-                tolerance=Decimal(POLICY["equal_tolerance_points"]),
-                reclaim_bars=POLICY["reclaim_bars"],
-            )
-            prefix = f"{frame}:{mode}:"
-            candidates.extend(
-                row
-                | {"id": prefix + row["id"], "frame": frame, "pricing_mode": mode}
-                | (
-                    {"parents": [prefix + key for key in row["parents"]]}
-                    if "parents" in row
-                    else {}
+            catalog = (
+                candidate_catalog(
+                    bars,
+                    asof,
+                    k=POLICY["pivot_k"],
+                    tolerance=Decimal(POLICY["equal_tolerance_points"]),
+                    reclaim_bars=POLICY["reclaim_bars"],
                 )
-                for row in catalog
+                if enumerate_candidates
+                else []
             )
+            if catalog:
+                prefix = f"{frame}:{mode}:"
+                candidates.extend(
+                    row
+                    | {"id": prefix + row["id"], "frame": frame, "pricing_mode": mode}
+                    | (
+                        {"parents": [prefix + key for key in row["parents"]]}
+                        if "parents" in row
+                        else {}
+                    )
+                    for row in catalog
+                )
             inventory.append(
                 {
                     "mode": mode,

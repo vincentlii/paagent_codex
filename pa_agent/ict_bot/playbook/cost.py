@@ -4,7 +4,7 @@ from decimal import Decimal, InvalidOperation
 
 from pydantic import Field, model_serializer
 
-from .playbook_market import XYZ
+from .playbook_market import XYZ, FeeSentinelResult, VenueSpec, check_fee_drift
 from .playbook_paper import EXPECTED_COST_MODEL, Contract, Quote, validate_cost_model
 from .runner import clock, digest, public_info
 
@@ -34,13 +34,38 @@ class CostPolicy(Contract):
     price_tick: Decimal = Field(gt=0)
     max_age_ms: int = Field(gt=0, le=30_000, strict=True)
     max_mark_oracle_bps: Decimal | None = Field(default=None, gt=0, le=10_000)
+    max_maker_fee: Decimal | None = Field(default=None, ge=0, lt=1)
+    max_taker_fee: Decimal | None = Field(default=None, ge=0, lt=1)
 
     @model_serializer(mode="wrap")
     def compatible_dump(self, handler):
         value = handler(self)
-        if self.max_mark_oracle_bps is None:
-            value.pop("max_mark_oracle_bps", None)
+        for optional in ("max_mark_oracle_bps", "max_maker_fee", "max_taker_fee"):
+            if getattr(self, optional) is None:
+                value.pop(optional, None)
         return value
+
+    def to_venue_spec(self, base: VenueSpec | None = None) -> VenueSpec:
+        from .playbook_market import HYPERLIQUID_XYZ100_SPEC
+
+        template = HYPERLIQUID_XYZ100_SPEC if base is None else base
+        return VenueSpec(
+            venue_id=template.venue_id,
+            primary_market=template.primary_market,
+            paired_market=template.paired_market,
+            price_tick=self.price_tick,
+            lot_size=template.lot_size,
+            multiplier=self.multiplier,
+            min_notional=self.min_notional,
+            expected_maker_fee=self.maker,
+            expected_taker_fee=self.taker,
+            max_maker_fee=self.max_maker_fee if self.max_maker_fee is not None else self.maker,
+            max_taker_fee=self.max_taker_fee if self.max_taker_fee is not None else self.taker,
+            expected_growth_mode=self.growth_mode,
+            expected_deployer_fee_scale=self.deployer_fee_scale,
+            has_hourly_funding=template.has_hourly_funding,
+            primary_selection_mode=template.primary_selection_mode,
+        )
 
     def require_entry_policy(self):
         if self.max_mark_oracle_bps is None:
@@ -148,7 +173,45 @@ def market_observation(policy, book, metadata, now, *, management=False, request
     return quote, asset, context
 
 
-def from_public(policy, book, metadata, now, *, requested_at=None, cost_model=None):
+def check_venue_fee_sentinel(
+    policy: CostPolicy,
+    *,
+    spec: VenueSpec | None = None,
+    observed_maker=None,
+    observed_taker=None,
+    asset: dict | None = None,
+) -> FeeSentinelResult:
+    """Enforce VenueSpec fee-drift sentinel; raise CostGateError on ceiling breach or mode flip."""
+    effective_spec = policy.to_venue_spec(spec) if spec is None else spec
+    result = check_fee_drift(
+        effective_spec,
+        observed_maker=policy.maker if observed_maker is None else observed_maker,
+        observed_taker=policy.taker if observed_taker is None else observed_taker,
+        observed_growth_mode=asset.get("growthMode") if asset is not None else policy.growth_mode,
+        observed_deployer_fee_scale=(
+            asset.get("deployerFeeScale") if asset is not None else policy.deployer_fee_scale
+        ),
+    )
+    if result.blocked:
+        raise CostGateError(
+            "fee_terms_changed",
+            f"venue fee sentinel blocked entry ({', '.join(result.reasons)})",
+        )
+    return result
+
+
+def from_public(
+    policy,
+    book,
+    metadata,
+    now,
+    *,
+    requested_at=None,
+    cost_model=None,
+    observed_maker=None,
+    observed_taker=None,
+    venue_spec: VenueSpec | None = None,
+):
     validate_cost_model(cost_model)
     policy.require_entry_policy()
     quote, asset, context = market_observation(
@@ -161,6 +224,20 @@ def from_public(policy, book, metadata, now, *, requested_at=None, cost_model=No
         or Decimal(asset["deployerFeeScale"]) != policy.deployer_fee_scale
     ):
         raise CostGateError("fee_terms_changed", "fee terms changed from the frozen policy")
+    if (
+        venue_spec is not None
+        or observed_maker is not None
+        or observed_taker is not None
+        or policy.max_maker_fee is not None
+        or policy.max_taker_fee is not None
+    ):
+        check_venue_fee_sentinel(
+            policy,
+            spec=venue_spec,
+            observed_maker=observed_maker,
+            observed_taker=observed_taker,
+            asset=asset,
+        )
     mark, oracle = (
         Decimal(quote.public_evidence["mark_price"]),
         reference_price(context, "oraclePx"),

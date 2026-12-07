@@ -12,6 +12,7 @@ RELEASES = (
     "0.5.0-experience-and-claim-boundaries",
     "0.6.1-curated-teaching-research",
     "0.7.0-applied-knowledge",
+    "0.8.0-applied-knowledge",
 )
 APPLICATION = (
     "catalog.json",
@@ -71,6 +72,7 @@ def build_assets(destination, *, source=None):
         raise ValueError("asset destination cannot be inside a source release")
     catalog, parent = source_paths(source)
     text = teaching.load_teaching(catalog_path=catalog, source_root=parent)
+    runtime_text = teaching.load_runtime_teaching(catalog_path=catalog, source_root=parent)
     names = ["application/" + name for name in APPLICATION]
     for release in RELEASES:
         directory = source / "knowledge_base/releases" / release
@@ -90,6 +92,8 @@ def build_assets(destination, *, source=None):
         "protocol": "ict_playbook_assets_v1",
         "teaching_sha256": sha(text.encode()),
         "knowledge_manifest_sha256": json.loads(text)["knowledge_manifest_sha256"],
+        "runtime_teaching_sha256": sha(runtime_text.encode()),
+        "runtime_knowledge_manifest_sha256": json.loads(runtime_text)["knowledge_manifest_sha256"],
         "members": sorted(members, key=lambda row: row["path"]),
     }
     destination.mkdir(parents=True)
@@ -104,7 +108,7 @@ def build_assets(destination, *, source=None):
 
 def verify_assets(root, *, expected=None):
     from ..research_budget import ResearchHistory
-    from .teaching import load_teaching
+    from .teaching import load_runtime_teaching, load_teaching
 
     root = fsroot(root)
     raw = (root / "manifest.json").read_bytes()
@@ -130,15 +134,24 @@ def verify_assets(root, *, expected=None):
         or json.loads(text)["knowledge_manifest_sha256"] != manifest["knowledge_manifest_sha256"]
     ):
         raise ValueError("asset teaching identity differs")
+    if "runtime_teaching_sha256" in manifest:
+        runtime_text = load_runtime_teaching(catalog_path=catalog, source_root=source)
+        if (
+            sha(runtime_text.encode()) != manifest["runtime_teaching_sha256"]
+            or json.loads(runtime_text)["knowledge_manifest_sha256"]
+            != manifest["runtime_knowledge_manifest_sha256"]
+        ):
+            raise ValueError("asset runtime teaching identity differs")
     ResearchHistory.from_bytes((root / "application/research_history.json").read_bytes())
     return manifest | {"manifest_sha256": sha(raw)}
 
 
 def load_settings(path):
-    from .teaching import load_teaching
+    from .teaching import RUNTIME_TEACHING_PROTOCOL, load_runtime_teaching, load_teaching
 
     path = Path(path).resolve()
     settings = json.loads(path.read_bytes())
+    use_runtime = settings.get("teaching_protocol") == RUNTIME_TEACHING_PROTOCOL
     if "assets" in settings:
         spec = settings["assets"]
         if set(spec) != {"root", "manifest_sha256"}:
@@ -146,13 +159,17 @@ def load_settings(path):
         root = (path.parent / spec["root"]).resolve()
         verify_assets(root, expected=spec["manifest_sha256"])
         catalog, source = source_paths(root)
-        text = load_teaching(catalog_path=catalog, source_root=source)
+        text = (
+            load_runtime_teaching(catalog_path=catalog, source_root=source)
+            if use_runtime
+            else load_teaching(catalog_path=catalog, source_root=source)
+        )
         if "teaching" in settings and settings["teaching"] != text:
             raise ValueError("profile teaching differs from its verified assets")
         settings["assets"] = spec | {"root": str(root)}
         settings["teaching"] = text
     elif "teaching" not in settings:
-        settings["teaching"] = load_teaching()
+        settings["teaching"] = load_runtime_teaching() if use_runtime else load_teaching()
     return settings
 
 

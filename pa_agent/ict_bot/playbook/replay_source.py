@@ -155,6 +155,7 @@ def visible_prices(market):
             market.get("volatility_sources", ()),
             market.get("point_facts", ()),
             market.get("weekend_gaps", ()),
+            market.get("opening_gaps", ()),
             market.get("range_context", ()),
             market.get("structure_comparisons", ()),
             market.get("archived_candidates", ()),

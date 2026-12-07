@@ -17,7 +17,7 @@ from pa_agent.execution.demo_worker import WorkerLock
 
 from ..research_batch import state_identity
 from .cli_transport import cli_dialogue, credential_ready, transport_for
-from .compact import PROTOCOL as TOOLS_PROTOCOL
+from .compact import TOOLS_PROTOCOLS
 from .model import (
     ModelResult,
     measured_usage,
@@ -205,8 +205,12 @@ class Diagnostics:
             instructions="Independent historical-date recall probe. Guess one permitted date or null from the frozen market geometry. This produces no trading decision. No outside tools or previous answers.",
         )
         view = json.loads(request["input"])
-        view.pop("teaching", None)
-        view["permitted_dates"] = options
+        if isinstance(view.get("static"), dict) and isinstance(view.get("dynamic"), dict):
+            view["static"].pop("teaching", None)
+            view["dynamic"]["permitted_dates"] = options
+        else:
+            view.pop("teaching", None)
+            view["permitted_dates"] = options
         request["input"] = transport_json(view)
         request["text"]["format"] = {
             "type": "json_schema",
@@ -321,7 +325,7 @@ class Diagnostics:
                         raise ValueError("probe guess is outside the preregistered date domain")
                 except ValueError:
                     result = replace(result, admission_failure="invalid_recall_probe")
-        elif role != "recall" and self.study.profile["protocol"] == TOOLS_PROTOCOL:
+        elif role != "recall" and self.study.profile["protocol"] in TOOLS_PROTOCOLS:
             result = tool_dialogue(
                 self.plan,
                 packet,
